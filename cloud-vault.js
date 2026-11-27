@@ -9,8 +9,8 @@ backup.onclick=()=>window.localDocumentVault(root,kind);
 const form=add('form','',article);
 const field=(label,type,required=false)=>{const l=add('label',label,form),v=add('input','',l);v.type=type;v.required=required;return v};
 const title=field('Název','text',true),category=field(kind==='study'?'Kategorie / předmět':'Druh dokladu','text',true);
+const issued=kind==='licences'?field('Vystavení průkazu','date'):null;
 const expiry=kind==='licences'?field('Platnost do','date'):null;
-const due=kind==='licences'?field('Splatnost do','date'):null;
 const unlimited=kind==='licences'?field('Neomezená platnost','checkbox'):null;
 const file=field('Přílohy (PDF, obrázky, TXT, DOCX; max. 25 MB na soubor)','file');
 file.multiple=true;file.accept='.pdf,.jpg,.jpeg,.png,.webp,.txt,.docx';
@@ -21,9 +21,9 @@ async function refresh(){const {data,error}=await db.from('mypilot_documents').s
 if(error){msg.textContent='Nelze načíst: '+error.message;return}
 msg.textContent='✓ Uloženo soukromě v cloudu · '+data.length+' položek';items.replaceChildren();
 for(const d of data){const box=add('article','',items);add('h3',d.title,box);add('p',d.category,box);
-if(kind==='licences'){add('p','Platnost: '+(d.unlimited?'Bez expirace':(d.expiry||'Nezadáno')+' · '+status(d.expiry)),box);add('p','Splatnost: '+(d.due||'Nezadáno')+' · '+status(d.due),box)}
+if(kind==='licences'){add('p','Vystavení průkazu: '+(d.issued_at||'Nezadáno'),box);add('p','Platnost do: '+(d.unlimited?'Bez omezení':(d.expiry||'Nezadáno')+' · '+status(d.expiry)),box)}
 for(const f of d.files||[]){const btn=add('button',f.name,box);btn.onclick=async()=>{btn.disabled=true;const {data,error}=await db.storage.from('mypilot-private').download(f.path);btn.disabled=false;if(error){alert(error.message);return}const link=document.createElement('a'),u=URL.createObjectURL(data);link.href=u;link.download=f.name;link.click();setTimeout(()=>URL.revokeObjectURL(u),4000)}}
-const edit=add('button','Upravit',box);edit.onclick=()=>{edited=d;oldFiles=d.files||[];title.value=d.title;category.value=d.category;if(expiry){expiry.value=d.expiry||'';due.value=d.due||'';unlimited.checked=d.unlimited}form.scrollIntoView()};
+const edit=add('button','Upravit',box);edit.onclick=()=>{edited=d;oldFiles=d.files||[];title.value=d.title;category.value=d.category;if(expiry){issued.value=d.issued_at||'';expiry.value=d.expiry||'';unlimited.checked=d.unlimited}form.scrollIntoView()};
 const del=add('button','Smazat',box);del.onclick=async()=>{if(!confirm('Smazat dokument i jeho cloudové přílohy?'))return;
 const {error}=await db.from('mypilot_documents').delete().eq('id',d.id);if(error){alert(error.message);return}
 if(d.files?.length){const rm=await db.storage.from('mypilot-private').remove(d.files.map(x=>x.path));if(rm.error)alert('Metadata smazána, ale soubory se nepodařilo odstranit: '+rm.error.message)}refresh()}
@@ -35,7 +35,7 @@ if(!types[ext])throw Error('Nepodporovaný typ: '+ext);
 const path=user.id+'/'+crypto.randomUUID()+'.'+ext;
 const upload=await db.storage.from('mypilot-private').upload(path,blob,{contentType:types[ext],upsert:false});if(upload.error)throw upload.error;
 files.push({name:blob.name,size:blob.size,path,type:types[ext]})}
-const payload={user_id:user.id,kind,title:title.value,category:category.value,expiry:unlimited?.checked?null:(expiry?.value||null),due:due?.value||null,unlimited:!!unlimited?.checked,files,updated_at:new Date().toISOString()};
+const payload={user_id:user.id,kind,title:title.value,category:category.value,issued_at:issued?.value||null,expiry:unlimited?.checked?null:(expiry?.value||null),unlimited:!!unlimited?.checked,files,updated_at:new Date().toISOString()};
 if(edited)payload.id=edited.id;
 const {error}=await db.from('mypilot_documents').upsert(payload);if(error)throw error;
 edited=null;oldFiles=[];form.reset();await refresh();
