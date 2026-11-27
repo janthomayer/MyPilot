@@ -33,6 +33,8 @@ const force=add('button','Nahradit cloud lokálními daty');force.onclick=async(
 try{
 const mod=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.10/+esm');
 db=mod.createClient(url,publishable,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+window.MyPilotCloud={client:db,get user(){return user}};
+window.dispatchEvent(new Event('mypilot-cloud-ready'));
 db.auth.onAuthStateChange((_event,session)=>{const next=session?.user||null;if(next?.id!==user?.id){user=next;enabled=false;version=null;setTimeout(()=>controls().catch(e=>status.textContent='Chyba: '+e.message),0)}});
 const {data}=await db.auth.getUser();if(data.user){user=data.user;await controls()}else await controls();
 }catch(e){status.textContent='Připojení ke cloudu není dostupné: '+e.message}
