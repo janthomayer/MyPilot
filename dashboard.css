@@ -1,0 +1,73 @@
+/* MyPilot Dashboard – responsive, no external chart library */
+:root{--mp-bg:#091321;--mp-card:#122439;--mp-line:rgba(151,192,233,.15);--mp-blue:#69b7ff;--mp-light:#99def5;--mp-muted:#a8bdd1}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(28,85,144,.2),transparent 42%),#091321}
+main{max-width:1536px;padding:22px 26px 56px}
+header{margin-bottom:14px}
+header h1{letter-spacing:-.7px;margin:0 0 2px}
+#sections{top:0;gap:6px;padding:12px 0 16px;box-shadow:0 12px 20px -20px #000;scrollbar-width:none}
+#sections button{padding:11px 15px;border-radius:12px;white-space:nowrap;color:#c7d7e9;background:transparent}
+#sections button:hover{background:#1b324d}
+#sections button.active{background:#173957;color:#fff;box-shadow:inset 0 0 0 1px #3375a7}
+#module[hidden],#logbook[hidden]{display:none!important}
+#module:has(.mp-dashboard){min-width:0}
+.mp-dashboard{--mp-gap:14px;display:grid;gap:var(--mp-gap);color:#eaf3ff}
+.mp-dashboard .mp-card{background:linear-gradient(150deg,#14283f,#102035 85%);border:1px solid var(--mp-line);border-radius:16px;padding:19px;min-width:0;box-shadow:0 10px 24px rgba(0,0,0,.1)}
+.mp-dashboard h2,.mp-dashboard h3{margin:0}
+.mp-dashboard h3{font-size:17px;font-weight:650;letter-spacing:-.25px}
+.mp-dashboard .mp-muted{color:var(--mp-muted);font-size:13px}
+.mp-dashboard .mp-hero{position:relative;overflow:hidden;min-height:178px;padding:32px 38px;display:flex;align-items:center;background:radial-gradient(ellipse at 75% 40%,rgba(248,180,119,.25),transparent 35%),linear-gradient(115deg,#112b49 9%,#243f5c 55%,#5f5461 85%,#a97267);border-radius:20px;border:1px solid rgba(135,180,230,.2)}
+.mp-dashboard .mp-hero::before{content:"";position:absolute;inset:auto -12% -50% 30%;height:90%;background:radial-gradient(ellipse at center,rgba(233,237,240,.12),transparent 68%);transform:rotate(-8deg)}
+.mp-dashboard .mp-hero::after{content:"";position:absolute;right:5%;top:12%;width:35%;height:80%;background:url('icon.svg') center/contain no-repeat;opacity:.13;transform:rotate(25deg)}
+.mp-dashboard .mp-hero-copy{position:relative;z-index:1}
+.mp-dashboard .mp-hero h2{font-size:clamp(25px,3vw,37px);letter-spacing:-1px;margin-bottom:9px}
+.mp-dashboard .mp-hero p{margin:0;color:#d9e7f5;font-size:clamp(15px,1.8vw,20px)}
+.mp-dashboard .mp-hero-line{width:63px;height:3px;background:#67c4ff;border-radius:8px;margin-top:20px}
+.mp-dashboard .mp-kpi-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+.mp-dashboard .mp-kpi{padding:17px 15px;min-height:110px;display:flex;flex-direction:column;justify-content:center;gap:7px}
+.mp-dashboard .mp-kpi:first-child{grid-column:span 2;background:linear-gradient(120deg,#1b598a,#235d92 60%,#18385b);border-color:#3376b3}
+.mp-dashboard .mp-kpi-label{display:flex;align-items:center;gap:6px;font-size:12px;color:#c4d6e8}
+.mp-dashboard .mp-kpi-label .mp-glyph{font-size:15px;opacity:.85}
+.mp-dashboard .mp-kpi strong{font-size:clamp(17px,1.75vw,29px);line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.7px}
+.mp-dashboard .mp-kpi:first-child strong{font-size:clamp(28px,3vw,44px)}
+.mp-dashboard .mp-analytics{display:grid;grid-template-columns:minmax(290px,1fr) minmax(0,1.85fr);gap:14px}
+.mp-dashboard .mp-chart-card{min-height:300px}
+.mp-dashboard .mp-chart-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:10px}
+.mp-dashboard .mp-donut-content{display:flex;align-items:center;justify-content:center;gap:27px;min-height:210px}
+.mp-dashboard .mp-donut{position:relative;flex:0 0 auto;width:min(16vw,205px);height:min(16vw,205px);min-width:146px;min-height:146px;border-radius:50%;display:grid;place-items:center}
+.mp-dashboard .mp-donut-hole{width:70%;height:70%;border-radius:50%;display:grid;place-content:center;background:#12243a;text-align:center;gap:5px}
+.mp-dashboard .mp-donut-hole strong{font-size:23px}
+.mp-dashboard .mp-legend{display:grid;gap:18px;font-size:14px}
+.mp-dashboard .mp-legend-row{display:flex;align-items:flex-start;gap:10px}
+.mp-dashboard .mp-color{width:11px;height:11px;flex-shrink:0;border-radius:3px;margin-top:5px}
+.mp-dashboard .mp-legend b{display:block;font-size:15px}
+.mp-dashboard .mp-graph-wrap{width:100%;overflow:hidden}
+.mp-dashboard .mp-graph-svg{display:block;width:100%;height:auto;max-height:270px;overflow:visible}
+.mp-dashboard .mp-empty{display:flex;min-height:180px;align-items:center;justify-content:center;color:#8da9c5;text-align:center;font-size:14px}
+.mp-dashboard .mp-bottom{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:14px}
+.mp-dashboard .mp-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
+.mp-dashboard .mp-link{background:transparent;border:0;padding:5px 0;color:#79cbff;font-size:12px;white-space:nowrap}
+.mp-dashboard .mp-link:hover{text-decoration:underline}
+.mp-dashboard .mp-plane-row,.mp-dashboard .mp-doc-row{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(166,198,238,.1)}
+.mp-dashboard .mp-plane-row:last-child,.mp-dashboard .mp-doc-row:last-child{border-bottom:0}
+.mp-dashboard .mp-plane-icon{display:grid;place-items:center;flex:0 0 52px;height:47px;border-radius:9px;background:linear-gradient(120deg,#23496d,#16283e);font-size:27px}
+.mp-dashboard .mp-plane-row b,.mp-dashboard .mp-doc-row b{display:block;font-size:14px}
+.mp-dashboard .mp-grow{flex:1;min-width:0}
+.mp-dashboard .mp-ellipsis{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-dashboard .mp-doc-icon{font-size:22px;opacity:.8}
+.mp-dashboard .mp-status{font-size:12px;padding:5px 8px;border-radius:20px;color:#c2d5ea;background:#24374a;white-space:nowrap}
+.mp-dashboard .mp-status.good{background:#154c44;color:#a6e8cf}
+.mp-dashboard .mp-status.warn{background:#594522;color:#fce0a9}
+.mp-dashboard .mp-status.bad{background:#5b3035;color:#ffbec7}
+.mp-dashboard .mp-table-wrap{overflow:auto}
+.mp-dashboard .mp-flights{width:100%;border-collapse:collapse;font-size:13px}
+.mp-dashboard .mp-flights th{text-align:left;color:#b5cbe0;font-size:11px;background:#20354e;font-weight:550}
+.mp-dashboard .mp-flights td,.mp-dashboard .mp-flights th{padding:11px 9px;white-space:nowrap}
+.mp-dashboard .mp-flights td{border-bottom:1px solid rgba(152,182,214,.12)}
+.mp-dashboard .mp-flights tr:last-child td{border-bottom:0}
+.mp-dashboard .mp-pill{display:inline-block;border-radius:15px;background:#21456e;color:#b3d8ff;padding:4px 9px;font-size:11px}
+.mp-dashboard .mp-pill.pic{background:#174a3f;color:#a4efd5}
+#module:has(.mp-dashboard)+#logbook{display:none}
+@media(max-width:1300px){.mp-dashboard .mp-kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.mp-dashboard .mp-kpi:first-child{grid-column:span 2}.mp-dashboard .mp-analytics{grid-template-columns:1fr 1.5fr}.mp-dashboard .mp-bottom{grid-template-columns:1fr 1fr}.mp-dashboard .mp-bottom>.mp-card:last-child{grid-column:1/-1}}
+@media(max-width:900px){main{padding:15px}.mp-dashboard .mp-analytics{grid-template-columns:1fr}.mp-dashboard .mp-donut{width:180px;height:180px}.mp-dashboard .mp-bottom{grid-template-columns:1fr 1fr}.mp-dashboard .mp-bottom>.mp-card:nth-child(2){grid-column:1/-1;grid-row:1}.mp-dashboard .mp-bottom>.mp-card:last-child{grid-column:auto}.mp-dashboard .mp-kpi strong{font-size:25px}#sections{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain}}
+@media(max-width:640px){main{padding:10px 12px 36px}.mp-dashboard{--mp-gap:11px}.mp-dashboard .mp-hero{min-height:130px;padding:22px 19px;border-radius:16px}.mp-dashboard .mp-hero h2{font-size:27px}.mp-dashboard .mp-hero p{font-size:15px}.mp-dashboard .mp-card{border-radius:14px;padding:16px}.mp-dashboard .mp-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mp-dashboard .mp-kpi:first-child{grid-column:1/-1}.mp-dashboard .mp-kpi{min-height:92px;padding:13px}.mp-dashboard .mp-kpi strong{font-size:25px}.mp-dashboard .mp-kpi:first-child strong{font-size:39px}.mp-dashboard .mp-bottom{grid-template-columns:1fr}.mp-dashboard .mp-bottom>.mp-card:nth-child(2),.mp-dashboard .mp-bottom>.mp-card:last-child{grid-column:auto;grid-row:auto}.mp-dashboard .mp-donut-content{gap:22px}.mp-dashboard .mp-donut{width:150px;height:150px;min-width:140px;min-height:140px}.mp-dashboard .mp-donut-hole strong{font-size:20px}.mp-dashboard .mp-legend{font-size:12px;gap:12px}.mp-dashboard .mp-legend b{font-size:13px}.mp-dashboard .mp-chart-card{min-height:0}.mp-dashboard .mp-flights{font-size:12px}.mp-dashboard .mp-flights td,.mp-dashboard .mp-flights th{padding:10px 6px}#sections button{padding:10px 12px;font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.mp-dashboard .mp-card,.mp-dashboard .mp-hero{transition:box-shadow .18s ease,transform .18s ease}.mp-dashboard .mp-card:hover{box-shadow:0 14px 34px rgba(0,0,0,.17)}}
