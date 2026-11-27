@@ -1,0 +1,31 @@
+name: Build MyPilot mobile icons
+on:
+  push:
+    branches: [main]
+    paths:
+      - icon.svg
+      - .github/workflows/build-icons.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create PNG icons from the same desktop SVG
+        run: |
+          python -m pip install --disable-pip-version-check cairosvg==2.7.1
+          python - <<'PY'
+          import cairosvg
+          for size in (180,192,512):
+              output='apple-touch-icon.png' if size==180 else f'icon-{size}.png'
+              cairosvg.svg2png(url='icon.svg',write_to=output,output_width=size,output_height=size)
+          PY
+      - name: Commit generated icons
+        run: |
+          git add apple-touch-icon.png icon-192.png icon-512.png
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Generate MyPilot mobile icons'
+            git push
+          fi
