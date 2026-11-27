@@ -1,0 +1,32 @@
+{
+  "name": "MyPilot – Personal Aviation Companion",
+  "short_name": "MyPilot",
+  "description": "Osobní letecký Logbook, Study, MyHangar a Flight Tools.",
+  "lang": "cs",
+  "id": "/MyPilot/",
+  "start_url": "/MyPilot/",
+  "scope": "/MyPilot/",
+  "display": "standalone",
+  "background_color": "#0a111e",
+  "theme_color": "#0a111e",
+  "icons": [
+    {
+      "src": "/MyPilot/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/MyPilot/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/MyPilot/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
