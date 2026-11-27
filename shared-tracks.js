@@ -26,12 +26,14 @@ function draw(segments){
  for(const seg of segments)for(const [y,x] of seg){minX=Math.min(minX,x*cos);maxX=Math.max(maxX,x*cos);minY=Math.min(minY,y);maxY=Math.max(maxY,y)}
  const scale=Math.min(600/Math.max(maxX-minX,1e-8),320/Math.max(maxY-minY,1e-8));
  for(const seg of segments){const p=document.createElementNS(ns,'polyline');p.setAttribute('points',seg.map(([y,x])=>[20+(x*cos-minX)*scale,340-(y-minY)*scale].join(',')).join(' '));p.setAttribute('fill','none');p.setAttribute('stroke','#69b7ff');p.setAttribute('stroke-width','2');svg.append(p)}
- return svg;
+ if(!window.L)return svg;
+ const div=el('div');div.style.height='320px';div.style.borderRadius='10px';
+ requestAnimationFrame(()=>{if(!div.isConnected)return;const map=L.map(div);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);const line=L.polyline(segments,{color:'#1675ce',weight:3}).addTo(map);map.fitBounds(line.getBounds(),{padding:[15,15]});});return div;
 }
 const oldRender=render;
 render=function(){oldRender();const rows=flights.filter(f=>view==='all'||f.category===view).slice().reverse();document.querySelectorAll('#list article').forEach((a,i)=>{
  const f=rows[i],track=data.tracks[data.links[id(f)]];
- if(track){a.append(el('h4','Shared Flight Track · celá dostupná trasa'),draw(track.segments),el('small','Schematická mapa bez mapového podkladu; letové údaje beze změny.'))}
+ if(track){a.append(el('h4','Shared Flight Track · celá dostupná trasa'),draw(track.segments),el('small','Celá dostupná GPS trasa; letové údaje beze změny. Mapový podklad vyžaduje internet.'))}
  const input=el('input');input.type='file';input.accept='.kml';input.multiple=true;
  const label=el('label','Připojit celou trasu (KML, více souborů)');label.append(input);a.append(label);
  input.onchange=async()=>{try{const segments=[];for(const file of input.files)segments.push(...parseKml(await file.text()));if(!segments.length)throw Error('Žádná platná trasa');
@@ -41,5 +43,7 @@ render=function(){oldRender();const rows=flights.filter(f=>view==='all'||f.categ
  }catch(e){alert(e.message)}};
  });};
 render();
+const imp=el('input');imp.type='file';imp.accept='.json';const lab=el('label','Import soukromé zálohy MyPilot (nahradí místní data)');lab.append(imp);document.querySelector('#export').after(lab);
+imp.onchange=async()=>{try{const x=JSON.parse(await imp.files[0].text());if(!Array.isArray(x.flights)||!x.tracks||!x.links||!x.flights.every(f=>typeof f.date==='string'&&Number.isFinite(f.total))||!Object.values(x.tracks).every(t=>Array.isArray(t.segments)&&t.segments.every(s=>Array.isArray(s)&&s.length>1&&s.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180)))||!Object.values(x.links).every(t=>Object.hasOwn(x.tracks,t)))throw Error('Neplatná záloha');if(!confirm('Nahradit místní zápisy a trasy? Nejprve si ulož zálohu.'))return;const prev=localStorage.getItem(key);try{localStorage.setItem(key,JSON.stringify(x.flights));save({tracks:x.tracks,links:x.links})}catch(e){if(prev===null)localStorage.removeItem(key);else localStorage.setItem(key,prev);throw e}flights=x.flights;render()}catch(e){alert(e.message)}};
 const backup=el('button','Export GPS zálohy JSON');document.querySelector('#export').after(backup);backup.onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='mypilot-tracks.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 })();
