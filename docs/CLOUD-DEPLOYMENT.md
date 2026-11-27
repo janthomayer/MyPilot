@@ -4,7 +4,7 @@ Project: ftcyirljbvioylrtmcrc (EU Central, Frankfurt). Supabase Free. Project AP
 
 Cloud flights and tracks: public.mypilot_state (owner-scoped RLS, optimistic version checking). Authentication: Supabase email magic link. The frontend keeps the original local data until the user explicitly chooses upload or download; then it synchronizes changes. Concurrent edits cause a version conflict rather than silent overwrite. Needs live browser verification.
 
-Documents: public.mypilot_documents and private bucket mypilot-private exist with owner RLS/storage policies, but the original local vault has not yet been connected to cloud. Existing documents remain local. Do not promise document synchronization until verified.
+Documents: authenticated cloud vault supports saving, editing, reading and deleting new study/licence documents through owner-scoped RLS and private storage. Legacy IndexedDB documents remain local and are NOT automatically migrated; a separate local archive button retains access to them. Cloud document functions require live browser verification. Avoid claiming all existing attachments are already synchronized.
 
 IMPORTANT MANUAL CONFIGURATION: Supabase Dashboard > Authentication > URL Configuration. Site URL: https://janthomayer.github.io/MyPilot/ and add this exact URL under Redirect URLs. Then test email login; magic link must return to the application. Also consider restricting signup to the intended owner once account is created. Do not disable RLS.
 
