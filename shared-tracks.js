@@ -4,6 +4,7 @@ let data=JSON.parse(localStorage.getItem(store)||'{"tracks":{},"links":{}}');
 const id=f=>JSON.stringify([f.category,f.date,f.registration,f.off,f.on]);
 const el=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e};
 function save(next){localStorage.setItem(store,JSON.stringify(next));data=next}
+window.MyPilotTracks={getSnapshot:()=>structuredClone(data),setSnapshot:next=>{data=next;render()}};
 function parseKml(raw){
  const doc=new DOMParser().parseFromString(raw,'application/xml');
  if(doc.querySelector('parsererror'))throw Error('Neplatné KML');
