@@ -15,7 +15,7 @@ header h1{letter-spacing:-.7px;margin:0 0 2px}
 .mp-dashboard h2,.mp-dashboard h3{margin:0}
 .mp-dashboard h3{font-size:17px;font-weight:650;letter-spacing:-.25px}
 .mp-dashboard .mp-muted{color:var(--mp-muted);font-size:13px}
-.mp-dashboard .mp-hero{position:relative;overflow:hidden;min-height:178px;padding:32px 38px;display:flex;align-items:center;background:radial-gradient(ellipse at 75% 40%,rgba(248,180,119,.25),transparent 35%),linear-gradient(115deg,#112b49 9%,#243f5c 55%,#5f5461 85%,#a97267);border-radius:20px;border:1px solid rgba(135,180,230,.2)}
+.mp-dashboard .mp-hero{position:relative;overflow:hidden;min-height:178px;padding:32px 38px;display:flex;align-items:center;background:#132b46 url('dashboard-hero.svg') center center/cover no-repeat;border-radius:20px;border:1px solid rgba(135,180,230,.2)}
 .mp-dashboard .mp-hero::before{content:"";position:absolute;inset:auto -12% -50% 30%;height:90%;background:radial-gradient(ellipse at center,rgba(233,237,240,.12),transparent 68%);transform:rotate(-8deg)}
 .mp-dashboard .mp-hero::after{content:"";position:absolute;right:5%;top:12%;width:35%;height:80%;background:url('icon.svg') center/contain no-repeat;opacity:.13;transform:rotate(25deg)}
 .mp-dashboard .mp-hero-copy{position:relative;z-index:1}
