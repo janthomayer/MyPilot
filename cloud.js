@@ -20,7 +20,7 @@ const oldFlights=localStorage.getItem('mypilot.flights.v1'),oldTracks=localStora
 try{localStorage.setItem('mypilot.flights.v1',JSON.stringify(x.flights));localStorage.setItem('mypilot.sharedTracks.v1',JSON.stringify({tracks:x.tracks,links:x.links}));flights=x.flights;window.MyPilotTracks?.setSnapshot({tracks:x.tracks,links:x.links});render();}catch(e){if(oldFlights!==null)localStorage.setItem('mypilot.flights.v1',oldFlights);if(oldTracks!==null)localStorage.setItem('mypilot.sharedTracks.v1',oldTracks);throw e}}
 const fill=async()=>{if(!user)return;let {data,error}=await db.from('mypilot_state').select('payload,version,updated_at').eq('user_id',user.id).maybeSingle();if(error)throw error;return data};
 async function push(){if(!enabled||!user||syncing){pending=true;return}syncing=true;try{const {data,error}=await db.rpc('mypilot_save',{expected_version:version,new_payload:snapshot()});if(error)throw error;version=Number(data);remember();status.textContent='✓ Cloud synchronizován ('+new Date().toLocaleTimeString('cs-CZ')+')';}catch(e){enabled=false;status.textContent='Synchronizace zastavena: '+e.message+' — lokální data zůstala zachována.';await controls()}finally{syncing=false;if(pending&&enabled){pending=false;queue()}}}
-function queue(){if(!enabled)return;clearTimeout(timer);timer=setTimeout(push,1000)}
+function queue(){if(!enabled)return;clearTimeout(timer);timer=setTimeout(()=>{timer=null;push()},1000)}
 const originalSet=Storage.prototype.setItem;
 Storage.prototype.setItem=function(k,v){const r=originalSet.call(this,k,v);if(this===localStorage&&['mypilot.flights.v1','mypilot.sharedTracks.v1'].includes(k))queue();return r};
 window.addEventListener('storage',e=>{if(['mypilot.flights.v1','mypilot.sharedTracks.v1'].includes(e.key))queue()});
