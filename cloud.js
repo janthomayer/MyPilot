@@ -10,12 +10,16 @@ const add=(tag,txt,parent=actions)=>{const a=document.createElement(tag);a.textC
 const url='https://ftcyirljbvioylrtmcrc.supabase.co';
 const publishable='sb_publishable_O9vZmusMkpqzkc4LSMSCug_CR8wv8nt';
 let db, user=null, version=null, enabled=false, syncing=false, pending=false, timer;
+const syncKey='mypilot.cloud.syncMarker';
+function fingerprint(x){const str=JSON.stringify(x);let hash=2166136261;for(let i=0;i<str.length;i++)hash=Math.imul(hash^str.charCodeAt(i),16777619);return (hash>>>0).toString(16)+':'+str.length}
+function remember(){if(user&&version!==null)localStorage.setItem(syncKey,JSON.stringify({user:user.id,version,hash:fingerprint(snapshot())}))}
+function marker(){try{const m=JSON.parse(localStorage.getItem(syncKey)||'null');return m?.user===user?.id?m:null}catch{return null}}
 function snapshot(){return {flights:JSON.parse(localStorage.getItem('mypilot.flights.v1')||'[]'),...JSON.parse(localStorage.getItem('mypilot.sharedTracks.v1')||'{"tracks":{},"links":{}}')}}
 function applySnapshot(x){if(!Array.isArray(x?.flights)||!x?.tracks||!x?.links)throw Error('Cloud data invalid');
 const oldFlights=localStorage.getItem('mypilot.flights.v1'),oldTracks=localStorage.getItem('mypilot.sharedTracks.v1');
 try{localStorage.setItem('mypilot.flights.v1',JSON.stringify(x.flights));localStorage.setItem('mypilot.sharedTracks.v1',JSON.stringify({tracks:x.tracks,links:x.links}));flights=x.flights;window.MyPilotTracks?.setSnapshot({tracks:x.tracks,links:x.links});render();}catch(e){if(oldFlights!==null)localStorage.setItem('mypilot.flights.v1',oldFlights);if(oldTracks!==null)localStorage.setItem('mypilot.sharedTracks.v1',oldTracks);throw e}}
 const fill=async()=>{if(!user)return;let {data,error}=await db.from('mypilot_state').select('payload,version,updated_at').eq('user_id',user.id).maybeSingle();if(error)throw error;return data};
-async function push(){if(!enabled||!user||syncing){pending=true;return}syncing=true;try{const {data,error}=await db.rpc('mypilot_save',{expected_version:version,new_payload:snapshot()});if(error)throw error;version=Number(data);status.textContent='✓ Cloud synchronizován ('+new Date().toLocaleTimeString('cs-CZ')+')';}catch(e){enabled=false;status.textContent='Synchronizace zastavena: '+e.message+' — lokální data zůstala zachována.';await controls()}finally{syncing=false;if(pending&&enabled){pending=false;queue()}}}
+async function push(){if(!enabled||!user||syncing){pending=true;return}syncing=true;try{const {data,error}=await db.rpc('mypilot_save',{expected_version:version,new_payload:snapshot()});if(error)throw error;version=Number(data);remember();status.textContent='✓ Cloud synchronizován ('+new Date().toLocaleTimeString('cs-CZ')+')';}catch(e){enabled=false;status.textContent='Synchronizace zastavena: '+e.message+' — lokální data zůstala zachována.';await controls()}finally{syncing=false;if(pending&&enabled){pending=false;queue()}}}
 function queue(){if(!enabled)return;clearTimeout(timer);timer=setTimeout(push,1000)}
 const originalSet=Storage.prototype.setItem;
 Storage.prototype.setItem=function(k,v){const r=originalSet.call(this,k,v);if(this===localStorage&&['mypilot.flights.v1','mypilot.sharedTracks.v1'].includes(k))queue();return r};
@@ -25,9 +29,10 @@ const signout=add('button','Odhlásit se');signout.onclick=()=>db.auth.signOut()
 const record=await fill();if(!record){status.textContent='Přihlášen: '+user.email+'. Cloud zatím neobsahuje lety.';const upload=add('button','Nahrát lokální Logbook a GPS trasy do cloudu');upload.onclick=async()=>{if(!confirm('Vytvořit cloudovou kopii aktuálních lokálních letů?'))return;version=0;enabled=true;await push();if(enabled)controls()};return}
 version=Number(record.version);
 const current=snapshot(),remote=record.payload;
-if(JSON.stringify(current)===JSON.stringify(remote)){enabled=true;status.textContent='✓ Synchronizace aktivní · '+user.email;return}
+if(JSON.stringify(current)===JSON.stringify(remote)){enabled=true;remember();status.textContent='✓ Synchronizace aktivní · '+user.email;return}
+const last=marker();if(last&&last.hash===fingerprint(current)&&last.version<=version){applySnapshot(remote);enabled=true;remember();status.textContent='✓ Novější cloudová data automaticky stažena · '+user.email;return}
 enabled=false;status.textContent='Cloud obsahuje data ('+(remote.flights?.length||0)+' letů), toto zařízení má '+current.flights.length+'. Vyber směr přenosu. Automaticky nic nepřepíšu.';
-const pull=add('button','Stáhnout cloud do tohoto zařízení');pull.onclick=()=>{if(!confirm('Nahradit lokální lety cloudovými? Nejprve exportuj lokální zálohu.'))return;applySnapshot(remote);enabled=true;status.textContent='✓ Cloud načten. Automatická synchronizace zapnutá.';actions.replaceChildren(signout)};
+const pull=add('button','Stáhnout cloud do tohoto zařízení');pull.onclick=()=>{if(!confirm('Nahradit lokální lety cloudovými? Nejprve exportuj lokální zálohu.'))return;applySnapshot(remote);enabled=true;remember();status.textContent='✓ Cloud načten. Automatická synchronizace zapnutá.';actions.replaceChildren(signout)};
 const force=add('button','Nahradit cloud lokálními daty');force.onclick=async()=>{if(!confirm('Opravdu nahradit cloudová data současným Logbookem v tomto zařízení?'))return;enabled=true;await push();if(enabled)controls()};
 }
 try{
@@ -36,6 +41,10 @@ db=mod.createClient(url,publishable,{auth:{persistSession:true,autoRefreshToken:
 window.MyPilotCloud={client:db,get user(){return user}};
 window.dispatchEvent(new Event('mypilot-cloud-ready'));
 db.auth.onAuthStateChange((_event,session)=>{const next=session?.user||null;if(next?.id!==user?.id){user=next;enabled=false;version=null;setTimeout(()=>controls().catch(e=>status.textContent='Chyba: '+e.message),0)}});
+setInterval(async()=>{if(!user||!enabled||syncing||pending||timer)return;try{
+const last=marker();if(!last||last.hash!==fingerprint(snapshot())){queue();return}
+const row=await fill();if(row&&Number(row.version)>version){enabled=false;applySnapshot(row.payload);version=Number(row.version);remember();enabled=true;status.textContent='✓ Novější data synchronizována z cloudu ('+new Date().toLocaleTimeString('cs-CZ')+')'}
+}catch(e){enabled=false;status.textContent='Synchronizace pozastavena: '+e.message;controls().catch(()=>{})}},30000);
 const {data}=await db.auth.getUser();if(data.user){user=data.user;await controls()}else await controls();
 }catch(e){status.textContent='Připojení ke cloudu není dostupné: '+e.message}
 })();
