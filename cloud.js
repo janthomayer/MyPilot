@@ -17,7 +17,7 @@ function marker(){try{const m=JSON.parse(localStorage.getItem(syncKey)||'null');
 function snapshot(){return {flights:JSON.parse(localStorage.getItem('mypilot.flights.v1')||'[]'),...JSON.parse(localStorage.getItem('mypilot.sharedTracks.v1')||'{"tracks":{},"links":{}}')}}
 function applySnapshot(x){if(!Array.isArray(x?.flights)||!x?.tracks||!x?.links)throw Error('Cloud data invalid');
 const oldFlights=localStorage.getItem('mypilot.flights.v1'),oldTracks=localStorage.getItem('mypilot.sharedTracks.v1');
-try{localStorage.setItem('mypilot.flights.v1',JSON.stringify(x.flights));localStorage.setItem('mypilot.sharedTracks.v1',JSON.stringify({tracks:x.tracks,links:x.links}));flights=x.flights;window.MyPilotTracks?.setSnapshot({tracks:x.tracks,links:x.links});render();}catch(e){if(oldFlights!==null)localStorage.setItem('mypilot.flights.v1',oldFlights);if(oldTracks!==null)localStorage.setItem('mypilot.sharedTracks.v1',oldTracks);throw e}}
+try{localStorage.setItem('mypilot.flights.v1',JSON.stringify(x.flights));localStorage.setItem('mypilot.sharedTracks.v1',JSON.stringify({tracks:x.tracks,links:x.links}));flights=x.flights;window.MyPilotTracks?.setSnapshot({tracks:x.tracks,links:x.links});render();window.dispatchEvent(new Event('mypilot:flights-changed'));}catch(e){if(oldFlights!==null)localStorage.setItem('mypilot.flights.v1',oldFlights);if(oldTracks!==null)localStorage.setItem('mypilot.sharedTracks.v1',oldTracks);throw e}}
 const fill=async()=>{if(!user)return;let {data,error}=await db.from('mypilot_state').select('payload,version,updated_at').eq('user_id',user.id).maybeSingle();if(error)throw error;return data};
 async function push(){if(!enabled||!user||syncing){pending=true;return}syncing=true;try{const {data,error}=await db.rpc('mypilot_save',{expected_version:version,new_payload:snapshot()});if(error)throw error;version=Number(data);remember();status.textContent='✓ Cloud synchronizován ('+new Date().toLocaleTimeString('cs-CZ')+')';}catch(e){enabled=false;status.textContent='Synchronizace zastavena: '+e.message+' — lokální data zůstala zachována.';await controls()}finally{syncing=false;if(pending&&enabled){pending=false;queue()}}}
 function queue(){if(!enabled)return;clearTimeout(timer);timer=setTimeout(()=>{timer=null;push()},1000)}
@@ -40,7 +40,7 @@ const mod=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.
 db=mod.createClient(url,publishable,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 window.MyPilotCloud={client:db,get user(){return user}};
 window.dispatchEvent(new Event('mypilot-cloud-ready'));
-db.auth.onAuthStateChange((_event,session)=>{const next=session?.user||null;if(next?.id!==user?.id){user=next;enabled=false;version=null;setTimeout(()=>controls().catch(e=>status.textContent='Chyba: '+e.message),0)}});
+db.auth.onAuthStateChange((_event,session)=>{const next=session?.user||null;if(next?.id!==user?.id){user=next;enabled=false;version=null;window.dispatchEvent(new Event('mypilot-cloud-ready'));setTimeout(()=>controls().catch(e=>status.textContent='Chyba: '+e.message),0)}});
 setInterval(async()=>{if(!user||!enabled||syncing||pending||timer)return;try{
 const last=marker();if(!last||last.hash!==fingerprint(snapshot())){queue();return}
 const row=await fill();if(row&&Number(row.version)>version){enabled=false;applySnapshot(row.payload);version=Number(row.version);remember();enabled=true;status.textContent='✓ Novější data synchronizována z cloudu ('+new Date().toLocaleTimeString('cs-CZ')+')'}
