@@ -2,6 +2,7 @@
 window.cloudVault=async function(root,kind,scope){
 const ctx=window.MyPilotCloud,db=ctx.client,user=ctx.user;
 const add=(tag,text,parent=root)=>{const a=document.createElement(tag);a.textContent=text||'';parent.append(a);return a};
+const dash=kind==='licences'?add('section',''):null;
 const article=add('article','');add('h3',kind==='study'?'Study · Cloud':'Licences & Documents · Cloud',article);
 const msg=add('p','Načítám dokumenty…',article),items=add('section','',article);
 const backup=add('button','Zobrazit lokální archív na tomto zařízení',article);
@@ -300,6 +301,7 @@ function renderPplAcademy(records){
 async function refresh(){const result=await db.from('mypilot_documents').select('*').eq('kind',kind).order('updated_at',{ascending:false});const error=result.error;const data=(result.data||[]).filter(d=>kind!=='study'||!scope||window.MyPilotStudyTrack?.(d.category)===scope);
 if(error){msg.textContent='Nelze načíst: '+error.message;return}
 msg.textContent='✓ Uloženo soukromě v cloudu · '+data.length+' položek';items.replaceChildren();
+if(dash)window.MyPilotLicenceDashboard?.(dash,data,false,form,items);
 if(kind==='study')data.sort((a,b)=>a.category.localeCompare(b.category,'cs'));
 const ppl=kind==='study'?data.filter(d=>d.category.startsWith('PPL(A) / GA / ')&&(d.files||[]).some(f=>f.type==='study_cards')):[];
 if(ppl.length)renderPplAcademy(ppl);
