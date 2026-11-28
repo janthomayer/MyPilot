@@ -31,13 +31,167 @@ const jump=block(d,'mp-study-jump');make('h3','Studijní materiály',jump);const
 studyRows().then(renderData).catch(e=>{if(!d.isConnected)return;loading.textContent='Přehled nelze načíst: '+(e.message||e);if(studyScope){const library=make('section','',d);window.documentVault(library,'study',studyScope)}});
 }
 
-function open(name){activePage=name;if(name!=='Study')shell.classList.remove('mp-shell');root.replaceChildren();root.hidden=name==='Logbook';log.hidden=name!=='Logbook';for(const b of nav.children)b.classList.toggle('active',b.textContent===name);if(name==='Logbook'){document.querySelector('#nav').hidden=false;render();return}if(name!=='Home'&&name!=='Study')make('h2',name,root);
+
+/* MyHangar dashboard: existing Logbook grouping, private per-registration thumbnails. */
+const hangarCSS=`
+.mp-hangar .mh-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mp-hangar .mh-kpis .mp-kpi:first-child{grid-column:auto}
+.mp-hangar .mh-kpis .mp-kpi{min-height:84px}
+.mp-hangar .mh-kpis .mp-kpi strong{font-size:clamp(23px,2.4vw,36px)}
+.mp-hangar .mh-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mp-hangar .mh-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.mp-hangar .mh-aircraft{display:grid;gap:14px;align-content:start}
+.mp-hangar .mh-header{display:flex;align-items:center;gap:13px;min-width:0}
+.mp-hangar .mh-thumb{width:76px;height:56px;flex:0 0 76px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#24486a,#162c43);display:grid;place-items:center;font-size:26px;color:#99def5}
+.mp-hangar .mh-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.mp-hangar .mh-name{min-width:0;flex:1}
+.mp-hangar .mh-name h3,.mp-hangar .mh-name small{overflow-wrap:anywhere}
+.mp-hangar .mh-name small{display:block;margin-top:5px}
+.mp-hangar .mh-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mp-hangar .mh-numbers>div{background:rgba(7,18,32,.37);padding:10px 8px;border-radius:9px;min-width:0}
+.mp-hangar .mh-numbers span{display:block;color:#a8bdd1;font-size:11px;margin-bottom:5px}
+.mp-hangar .mh-numbers strong{font-size:clamp(15px,2vw,20px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mp-hangar .mh-photo-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mp-hangar .mh-photo-actions button{white-space:normal;text-align:left}
+.mp-hangar .mh-photo-actions button:disabled{opacity:.5;cursor:default}
+.mp-hangar .mh-photo-status{font-size:12px;color:#a8bdd1;overflow-wrap:anywhere}
+.mp-hangar .mh-chart-row{display:grid;gap:6px;margin-top:13px}
+.mp-hangar .mh-chart-label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;overflow-wrap:anywhere}
+.mp-hangar .mh-chart-label b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.mp-hangar .mh-chart-track{height:8px;background:#263b53;border-radius:8px;overflow:hidden}
+.mp-hangar .mh-chart-fill{height:100%;background:linear-gradient(90deg,#4fa9f3,#93ddf6);border-radius:8px}
+.mp-hangar .mh-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mp-hangar .mh-heading h2{font-size:20px}
+@media(max-width:850px){.mp-hangar .mh-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.mp-hangar .mh-charts{grid-template-columns:1fr}}
+@media(max-width:640px){.mp-hangar .mh-kpis{gap:9px}.mp-hangar .mh-kpis .mp-kpi{padding:12px;min-height:76px}.mp-hangar .mh-list{grid-template-columns:1fr}}
+`;
+style.textContent+=hangarCSS;
+function hangarGroups(rows,key){
+ const groups=new Map();
+ for(const f of rows){
+  const n=String(f[key]||'Nezadáno').trim();
+  const g=groups.get(n)||{name:n,total:0,pic:0,dual:0,count:0,landings:0,types:new Set()};
+  g.total+=Number(f.total||0);g.pic+=Number(f.pic||0);g.dual+=Number(f.dual||0);g.count++;g.landings+=landingCount(f);
+  if(String(f.type||'').trim())g.types.add(String(f.type).trim());
+  groups.set(n,g);
+ }
+ return [...groups.values()];
+}
+async function hangarThumbnail(file){
+ if(!file||!file.type.startsWith('image/')||file.size>25*1024*1024)throw Error('Vyber obrázek do 25 MB.');
+ const url=URL.createObjectURL(file);
+ try{
+  const img=new Image();
+  await new Promise((ok,fail)=>{img.onload=ok;img.onerror=()=>fail(Error('Obrázek nelze otevřít. Zkus JPG nebo PNG.'));img.src=url});
+  if(!img.naturalWidth||!img.naturalHeight)throw Error('Neplatný obrázek.');
+  const scale=Math.min(1,320/img.naturalWidth,240/img.naturalHeight);
+  const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));
+  const ctx=c.getContext('2d');if(!ctx)throw Error('Obrázek nelze zpracovat.');
+  ctx.fillStyle='#132b46';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
+  const result=c.toDataURL('image/jpeg',.78);
+  if(!result.startsWith('data:image/jpeg;base64,')||result.length>180000)throw Error('Náhled je příliš velký.');
+  return result;
+ }finally{URL.revokeObjectURL(url)}
+}
+function renderHangar(){
+ shell.classList.add('mp-shell');root.replaceChildren();
+ const d=make('div','',root);d.className='mp-dashboard mp-hangar';
+ hero(d,'MyHangar','Můj hangár · letadla, nálet a osobní statistiky z Logbooku.');
+ const registrations=hangarGroups(flights,'registration'),types=hangarGroups(flights,'type');
+ const totals=registrations.reduce((a,g)=>({total:a.total+g.total,pic:a.pic+g.pic,dual:a.dual+g.dual,count:a.count+g.count,landings:a.landings+g.landings}),{total:0,pic:0,dual:0,count:0,landings:0});
+ const metrics=make('div','',d);metrics.className='mh-kpis';
+ stat(metrics,'Celkový nálet',fmt(totals.total)+' h','Všechny záznamy');
+ stat(metrics,'Letadla',registrations.filter(g=>g.name&&g.name!=='Nezadáno').length,'Unikátní imatrikulace');
+ stat(metrics,'Typy letadel',types.filter(g=>g.name&&g.name!=='Nezadáno').length,'Unikátní typy');
+ stat(metrics,'Počet letů',totals.count,'Záznamy v Logbooku');
+ stat(metrics,'PIC',fmt(totals.pic)+' h','Pilot in Command');
+ stat(metrics,'DUAL',fmt(totals.dual)+' h','Výcvik s instruktorem');
+ stat(metrics,'Přistání',totals.landings,'Celkový počet');
+ const charts=make('div','',d);charts.className='mh-charts';
+ for(const [title,groups] of [['Nálet podle imatrikulace',registrations],['Nálet podle typu',types]]){
+  const chart=block(charts);make('h3',title,chart);
+  const sorted=[...groups].sort((a,b)=>b.total-a.total),max=Math.max(1,...sorted.map(g=>g.total));
+  if(!sorted.length){make('p','Zatím žádné lety.',chart);continue}
+  for(const g of sorted){
+   const row=make('div','',chart);row.className='mh-chart-row';
+   const label=make('div','',row);label.className='mh-chart-label';make('span',g.name||'Nezadáno',label);make('b',fmt(g.total)+' h',label);
+   const track=make('div','',row);track.className='mh-chart-track';track.setAttribute('aria-hidden','true');
+   const fill=make('div','',track);fill.className='mh-chart-fill';fill.style.width=Math.max(0,Math.min(100,100*g.total/max))+'%';
+  }
+ }
+ const cloud=window.MyPilotCloud,uid=cloud?.user?.id,client=cloud?.client;
+ const photoWidgets=new Map();
+ for(const [label,sub,groups,isRegistration] of [['By Registration','Podle imatrikulace · malá fotografie každého letadla',registrations,true],['By Type','Podle typu letadla',types,false]]){
+  const h=make('div','',d);h.className='mh-heading';make('h2',label,h);const note=make('span',sub,h);note.className='mp-muted';
+  const list=make('div','',d);list.className='mh-list';
+  if(!groups.length){const empty=block(list);make('h3','Zatím žádné lety',empty);make('p','Importuj Logbook.',empty);continue}
+  for(const g of groups){
+   const c=block(list,'mh-aircraft'),head=make('div','',c);head.className='mh-header';
+   const thumb=make('div','✈',head);thumb.className='mh-thumb';thumb.setAttribute('aria-hidden','true');
+   const name=make('div','',head);name.className='mh-name';make('h3',g.name||'Nezadáno',name);
+   const detail=make('small',isRegistration?([...g.types].join(' · ')||'Typ nezadán'):'Typ letadla',name);detail.className='mp-muted';
+   const numbers=make('div','',c);numbers.className='mh-numbers';
+   for(const [k,v] of [['Total Time',fmt(g.total)+' h'],['PIC',fmt(g.pic)+' h'],['DUAL',fmt(g.dual)+' h'],['Letů',g.count],['Přistání',g.landings]]){
+    const cell=make('div','',numbers);make('span',k,cell);make('strong',String(v),cell);
+   }
+   if(!isRegistration||!g.name||g.name==='Nezadáno')continue;
+   const actions=make('div','',c);actions.className='mh-photo-actions';
+   const choose=make('button','+ Přidat fotografii',actions);choose.type='button';choose.className='mp-link';choose.disabled=true;
+   const remove=make('button','Odebrat',actions);remove.type='button';remove.className='mp-link';remove.hidden=true;remove.disabled=true;
+   const input=make('input','',actions);input.type='file';input.accept='image/*';input.hidden=true;
+   const status=make('small',uid?'Načítám fotografii…':'Pro uložení fotografie se přihlas.',c);status.className='mh-photo-status';
+   const sameUser=()=>window.MyPilotCloud?.user?.id===uid;
+   const paint=value=>{
+    thumb.replaceChildren();if(value&&value.startsWith('data:image/jpeg;base64,')){const im=make('img','',thumb);im.src=value;im.alt='';thumb.removeAttribute('aria-hidden');im.alt='Fotografie '+g.name;choose.textContent='Změnit fotografii';remove.hidden=false}
+    else{thumb.textContent='✈';thumb.setAttribute('aria-hidden','true');choose.textContent='+ Přidat fotografii';remove.hidden=true}
+    choose.disabled=false;remove.disabled=false;status.textContent='';
+   };
+   photoWidgets.set(g.name,{paint,status,choose,remove});
+   if(!uid||!client)continue;
+   choose.onclick=()=>input.click();
+   input.onchange=async()=>{
+    const file=input.files?.[0];input.value='';if(!file||!sameUser())return;
+    choose.disabled=true;remove.disabled=true;status.textContent='Ukládám fotografii…';
+    try{
+     const thumbnail=await hangarThumbnail(file);if(!sameUser())throw Error('Přihlášení se změnilo.');
+     const {error}=await client.from('mypilot_aircraft_photos').upsert({user_id:uid,registration:g.name,thumbnail},{onConflict:'user_id,registration'});
+     if(error)throw error;if(sameUser()&&d.isConnected)paint(thumbnail);
+    }catch(e){if(d.isConnected)status.textContent='Fotografii nelze uložit: '+(e.message||e)}
+    finally{if(sameUser()){choose.disabled=false;remove.disabled=false}}
+   };
+   remove.onclick=async()=>{
+    if(!sameUser()||!confirm('Odebrat fotografii letadla '+g.name+'?'))return;
+    choose.disabled=true;remove.disabled=true;status.textContent='Odebírám fotografii…';
+    try{const {error}=await client.from('mypilot_aircraft_photos').delete().eq('user_id',uid).eq('registration',g.name);if(error)throw error;if(sameUser()&&d.isConnected)paint(null)}
+    catch(e){if(d.isConnected)status.textContent='Fotografii nelze odebrat: '+(e.message||e)}
+    finally{if(sameUser()){choose.disabled=false;remove.disabled=false}}
+   };
+  }
+ }
+ if(uid&&client&&photoWidgets.size){
+  setTimeout(async()=>{
+   if(!d.isConnected||window.MyPilotCloud?.user?.id!==uid)return;
+   try{
+    const found=new Map();
+    for(let start=0;;start+=100){
+     const {data,error}=await client.from('mypilot_aircraft_photos').select('registration,thumbnail').eq('user_id',uid).order('registration').range(start,start+99);
+     if(error)throw error;for(const p of data||[])found.set(p.registration,p.thumbnail);
+     if(!d.isConnected||window.MyPilotCloud?.user?.id!==uid)return;
+     if(!data||data.length<100)break;
+    }
+    for(const [key,w] of photoWidgets)w.paint(found.get(key));
+   }catch(e){if(d.isConnected)for(const w of photoWidgets.values())w.status.textContent='Fotografie nelze načíst: '+(e.message||e)}
+  },0);
+ }
+}
+
+function open(name){activePage=name;if(name!=='Study')shell.classList.remove('mp-shell');root.replaceChildren();root.hidden=name==='Logbook';log.hidden=name!=='Logbook';for(const b of nav.children)b.classList.toggle('active',b.textContent===name);if(name==='Logbook'){document.querySelector('#nav').hidden=false;render();return}if(name!=='Home'&&name!=='Study'&&name!=='MyHangar')make('h2',name,root);
 if(name==='Home'){window.renderMyPilotDashboard(root,{flights,navigate:open});}
-if(name==='MyHangar'){for(const k of ['registration','type']){make('h3',k==='registration'?'By Registration':'By Type',root);const groups=new Map();for(const f of flights){const n=String(f[k]||'Nezadáno').trim();const g=groups.get(n)||[0,0,0,0];g[0]+=Number(f.total||0);g[1]+=Number(f.pic||0);g[2]+=Number(f.dual||0);g[3]++;g[4]=(g[4]||0)+landingCount(f);groups.set(n,g)}for(const [n,g] of groups)card(n,fmt(g[0])+' h · PIC '+fmt(g[1])+' · DUAL '+fmt(g[2])+' · '+g[3]+' letů · '+(g[4]||0)+' přistání');if(!groups.size)card('Zatím žádné lety','Importuj Logbook.');}}
+if(name==='MyHangar')renderHangar();
 if(name==='Study'){studyScope=null;renderStudy();}
 if(name==='Flight Tools'){const e=card('Flight Time Calculator','Zadej každý čas HH:MM na samostatný řádek.');const t=make('textarea','',e);t.placeholder='1:25\n0:48';t.rows=6;const out=make('strong','0:00',e);t.oninput=()=>{let sum=0;for(const l of t.value.split(/\n/).map(x=>x.trim()).filter(Boolean)){const m=l.match(/^(\d+):([0-5]\d)$/);if(!m){out.textContent='Neplatný čas: '+l;return}sum+=Number(m[1])*60+Number(m[2]);}out.textContent=Number.isSafeInteger(sum)?fmt(sum):'Příliš velký součet';};const durationCard=card('Flight Duration Calculator','Rozdíl mezi vzletem a přistáním v HH:MM a desetinných hodinách.');const times=document.createElement('div');times.className='grid';durationCard.append(times);const timeField=label=>{const l=make('label',label,times),i=make('input','',l);i.type='time';return i};const takeoff=timeField('Takeoff time'),landing=timeField('Landing time');const result=make('strong','—',durationCard),decimal=make('p','',durationCard),note=make('small','',durationCard);const calc=()=>{if(!takeoff.value||!landing.value){result.textContent='—';decimal.textContent='';note.textContent='';return}const minutes=v=>{const [h,m]=v.split(':').map(Number);return h*60+m};const a=minutes(takeoff.value),b=minutes(landing.value),n=(b-a+1440)%1440;result.textContent=fmt(n)+' h';decimal.textContent=(n/60).toLocaleString('cs-CZ',{maximumFractionDigits:4})+' h (desetinné)';note.textContent=b<a?'Přistání následující den; výsledek je zaokrouhlen na nejvýše 4 desetinná místa.':'Desetinný výsledek zaokrouhlen na nejvýše 4 desetinná místa.'};takeoff.oninput=landing.oninput=calc;const clear=make('button','Reset',durationCard);clear.onclick=()=>{takeoff.value=landing.value='';calc()};window.ullAssistant(root);if(typeof window.renderMyPilotFlightTools==='function'){const ull=[...root.children].filter(n=>n!==e&&n!==durationCard&&n.tagName!=='H2');window.renderMyPilotFlightTools(root,{time:e,duration:durationCard,ull});}}
 if(name==='Licences & Documents')window.documentVault(root,'licences');
 if(name==='Settings'){card('Lokální data','Import a export jsou v sekci Logbook. Data se nesynchronizují mezi zařízeními.');}
 }
-for(const n of ['Home','Logbook','Study','MyHangar','Flight Tools','Licences & Documents','Settings']){const b=make('button',n,nav);b.onclick=()=>open(n)}window.MyPilotNavigate=open;window.addEventListener('mypilot:flights-changed',()=>{if(activePage==='Home')open('Home')});window.addEventListener('mypilot-cloud-ready',()=>{if(activePage==='Home')open('Home');else if(activePage==='Study')renderStudy();else if(activePage==='Flight Tools')setTimeout(()=>{if(activePage==='Flight Tools')open('Flight Tools')},0)});open('Home');
+for(const n of ['Home','Logbook','Study','MyHangar','Flight Tools','Licences & Documents','Settings']){const b=make('button',n,nav);b.onclick=()=>open(n)}window.MyPilotNavigate=open;window.addEventListener('mypilot:flights-changed',()=>{if(activePage==='Home')open('Home');else if(activePage==='MyHangar')renderHangar()});window.addEventListener('mypilot-cloud-ready',()=>{if(activePage==='Home')open('Home');else if(activePage==='Study')renderStudy();else if(activePage==='MyHangar')renderHangar();else if(activePage==='Flight Tools')setTimeout(()=>{if(activePage==='Flight Tools')open('Flight Tools')},0)});open('Home');
 })();
