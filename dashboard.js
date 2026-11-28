@@ -42,20 +42,23 @@ const req=indexedDB.open('mypilot-vault',1);req.onupgradeneeded=()=>{if(!req.res
 catch(e){if(box.isConnected){body.replaceChildren();node('p',body,'mp-muted','Dokumenty teď nelze načíst.')}}})();
 }
 function render(container,context){
-container.replaceChildren();const rows=Array.isArray(context?.flights)?context.flights:[],go=context?.navigate||(()=>{}),total=rows.reduce((a,f)=>a+num(f.total),0),ga=rows.filter(f=>f.category==='GA'),ull=rows.filter(f=>f.category==='ULL'),sum=(rs,k)=>rs.reduce((a,f)=>a+num(f[k]),0);
+container.replaceChildren();const scope=context?.scope,rows=(Array.isArray(context?.flights)?context.flights:[]).filter(f=>!scope||f.category===scope),go=context?.navigate||(()=>{}),total=rows.reduce((a,f)=>a+num(f.total),0),ga=rows.filter(f=>f.category==='GA'),ull=rows.filter(f=>f.category==='ULL'),sum=(rs,k)=>rs.reduce((a,f)=>a+num(f[k]),0);
 const totalGA=sum(ga,'total'),totalULL=sum(ull,'total'),land=rows.reduce((a,f)=>a+landing(f,'total'),0),day=rows.reduce((a,f)=>a+landing(f,'day'),0),night=rows.reduce((a,f)=>a+landing(f,'night'),0);
 const dashboard=node('div',container,'mp-dashboard');
-const hero=node('div',dashboard,'mp-hero'),copy=node('div',hero,'mp-hero-copy');node('h2',copy,'','Vítejte v MyPilot');node('p',copy,'','Můj osobní letecký asistent');node('div',copy,'mp-hero-line');
+const hero=node('div',dashboard,'mp-hero'),copy=node('div',hero,'mp-hero-copy');node('h2',copy,'',scope==='ULL'?'ULL(A) · Pilot Dashboard':scope==='GA'?'PPL(A) / GA · Pilot Dashboard':'Vítejte v MyPilot');node('p',copy,'','Můj osobní letecký asistent');node('div',copy,'mp-hero-line');
 const metrics=node('div',dashboard,'mp-kpi-grid');
-for(const [label,value,glyph] of [['Celkový nálet',time(total)+' h','✈'],['GA',time(totalGA)+' h','✈'],['ULL',time(totalULL)+' h','✈'],['PIC',time(sum(rows,'pic'))+' h','◉'],['DUAL',time(sum(rows,'dual'))+' h','◉'],['Přistání celkem',land,'▤'],['Přistání den',day,'☀'],['Přistání noc',night,'☾']]){
+const indicators=[['Celkový nálet',time(total)+' h','✈'],...(scope?[['Počet letů',rows.length,'▤'],['Průměr na let',time(rows.length?Math.round(total/rows.length):0)+' h','◷']]:[['GA',time(totalGA)+' h','✈'],['ULL',time(totalULL)+' h','✈']]),['PIC',time(sum(rows,'pic'))+' h','◉'],['DUAL',time(sum(rows,'dual'))+' h','◉'],['Přistání celkem',land,'▤'],['Přistání den',day,'☀'],['Přistání noc',night,'☾']];for(const [label,value,glyph] of indicators){
  const c=card(metrics,'mp-kpi'),l=node('span',c,'mp-kpi-label');node('span',l,'mp-glyph',glyph);node('span',l,'',label);node('strong',c,'',value)}
 const analytics=node('div',dashboard,'mp-analytics');
-const left=card(analytics,'mp-chart-card');heading(left,'Podíl náletu (GA vs ULL)');
-const donutContent=node('div',left,'mp-donut-content'),d=node('div',donutContent,'mp-donut'),share=total?(totalGA/total*100):0;
-d.style.background='conic-gradient(#4fa9f3 0% '+share+'%,#93ddf6 '+share+'% 100%)';
+const left=card(analytics,'mp-chart-card');heading(left,scope?'Rozdělení náletu · PIC / DUAL':'Podíl náletu (GA vs ULL)');
+const pic=sum(rows,'pic'),dual=sum(rows,'dual'),other=Math.max(0,total-pic-dual);
+const segments=scope?[['PIC',pic,'#4fa9f3'],['DUAL',dual,'#93ddf6'],['Ostatní / neurčeno',other,'#526780']]:[['GA',totalGA,'#4fa9f3'],['ULL',totalULL,'#93ddf6']];
+const denominator=segments.reduce((n,x)=>n+x[1],0),donutContent=node('div',left,'mp-donut-content'),d=node('div',donutContent,'mp-donut');
+let cursor=0;const stops=segments.filter(x=>x[1]>0).map(([name,value,color])=>{const start=cursor;cursor+=100*value/denominator;return color+' '+start+'% '+cursor+'%'});
+d.style.background=denominator?'conic-gradient('+stops.join(',')+')':'#304157';d.setAttribute('role','img');d.setAttribute('aria-label',segments.map(x=>x[0]+' '+time(x[1])+' h').join(', '));
 const hole=node('div',d,'mp-donut-hole');node('strong',hole,'',time(total)+' h');node('span',hole,'mp-muted','celkem');
-const legend=node('div',donutContent,'mp-legend');
-for(const [name,value,color] of [['GA',totalGA,'#4fa9f3'],['ULL',totalULL,'#93ddf6']]){const group=node('div',legend,'mp-legend-row'),sw=node('span',group,'mp-color');sw.style.background=color;const valueArea=node('div',group,'');node('b',valueArea,'',name);node('div',valueArea,'mp-muted',time(value)+' h · '+(total?Math.round(value/total*100):0)+' %')}
+const legend=node('div',donutContent,'mp-legend');for(const [name,value,color] of segments){const group=node('div',legend,'mp-legend-row'),sw=node('span',group,'mp-color');sw.style.background=color;const valueArea=node('div',group,'');node('b',valueArea,'',name);node('div',valueArea,'mp-muted',time(value)+' h · '+(denominator?Math.round(value/denominator*100):0)+' %')}
+if(scope&&pic+dual>total)node('p',left,'mp-muted','Pozor: součet PIC a DUAL překračuje celkový čas. Zkontroluj zápisy.');
 const right=card(analytics,'mp-chart-card');heading(right,'Nálet podle měsíců');chart(node('div',right,'mp-graph-wrap'),rows);
 const bottom=node('div',dashboard,'mp-bottom');
 const hangar=card(bottom);heading(hangar,'MyHangar','MyHangar',go);const registrations=new Map();
@@ -70,7 +73,7 @@ else{const wrap=node('div',recent,'mp-table-wrap'),table=node('table',wrap,'mp-f
 for(const label of ['Datum','Letadlo','Trasa','Čas','Režim'])node('th',tr,'',label);
 const tbody=node('tbody',table);
 for(const f of latest){const line=node('tr',tbody);node('td',line,'',dateText(f.date));node('td',line,'',f.registration||'—');node('td',line,'',String(f.dep||'—')+' – '+String(f.arr||'—'));node('td',line,'',time(num(f.total))+' h');const td=node('td',line);let role=num(f.pic)>0&&num(f.dual)===0?'PIC':num(f.dual)>0&&num(f.pic)===0?'DUAL':f.category||'—';node('span',td,'mp-pill '+(role==='PIC'?'pic':''),role)}}
-const docs=card(bottom);heading(docs,'Doklady','Licences & Documents',go);documentPanel(docs);
+const docs=card(bottom);heading(docs,'Doklady · společné','Licences & Documents',go);documentPanel(docs);
 }
 window.renderMyPilotDashboard=render;
 })();
