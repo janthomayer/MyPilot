@@ -73,4 +73,107 @@ for(const f of latest){const line=node('tr',tbody);node('td',line,'',dateText(f.
 const docs=card(bottom);heading(docs,'Doklady','Licences & Documents',go);documentPanel(docs);
 }
 window.renderMyPilotDashboard=render;
+
+/* Logbook dashboard: read-only analytics over the same category-filtered records.
+   The original render, forms, GPS, import/export and storage are left intact. */
+function installLogbookDashboard(){
+ const log=document.getElementById('logbook'), nav=document.getElementById('nav'), stats=document.getElementById('stats'), list=document.getElementById('list');
+ if(!log||!nav||!stats||!list||typeof render!=='function')return;
+ const heroWrap=node('div',null,'mp-dashboard mp-log-hero');
+ log.insertBefore(heroWrap,nav);
+ const hero=node('div',heroWrap,'mp-hero'),copy=node('div',hero,'mp-hero-copy');
+ node('h2',copy,'','Logbook');node('p',copy,'','Můj letový zápisník · historie, nálet a pilotní statistiky');node('div',copy,'mp-hero-line');
+ const action=node('button',copy,'mp-log-add','+ Přidat let');action.type='button';action.onclick=()=>{document.getElementById('add').click();document.getElementById('form').scrollIntoView({block:'start'});};
+ const analytics=node('div',null,'mp-dashboard mp-log-analytics');
+ log.insertBefore(analytics,list);
+ const style=node('style',document.head);
+ style.textContent=
+ 'main:has(#logbook:not([hidden])){max-width:1536px;box-sizing:border-box;padding:22px 26px 56px}'+
+ '#logbook .mp-log-hero{margin:0 0 16px}#logbook .mp-log-hero .mp-hero{min-height:145px}'+
+ '#logbook .mp-log-add{margin-top:16px;background:#1a456b;border-color:#6298c4;font-size:14px}'+
+ '#logbook #nav{gap:8px;margin:12px 0}#logbook #nav button{border-radius:11px;background:#14283f;border:1px solid #344d67;color:#c7d7e9}#logbook #nav button.active{background:#173957;border-color:#69b7ff;color:#fff}'+
+ '#logbook #heading{font-size:20px;letter-spacing:-.3px;margin:16px 0 10px}'+
+ '#logbook #stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}'+
+ '#logbook #stats .panel{min-width:0;margin:0;padding:16px 14px;min-height:76px;display:grid;align-content:center;gap:6px;background:linear-gradient(150deg,#14283f,#102035 85%);border:1px solid var(--mp-line);color:#c4d6e8;font-size:13px;box-shadow:0 10px 24px rgba(0,0,0,.1)}'+
+ '#logbook #stats .panel:first-child{background:linear-gradient(120deg,#1b598a,#18385b);border-color:#3376b3}#logbook #stats .panel strong{font-size:clamp(23px,2.4vw,36px);color:#eef5ff;font-variant-numeric:tabular-nums;letter-spacing:-.6px}'+
+ '#logbook .mp-log-analytics{margin:20px 0}#logbook .mp-log-analytics .mp-log-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}'+
+ '#logbook .mp-log-trend{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}'+
+ '#logbook .mp-log-scroll{overflow-x:auto;padding-bottom:5px}#logbook .mp-log-months{display:grid;grid-template-columns:repeat(12,minmax(32px,1fr));min-width:430px;gap:5px}'+
+ '#logbook .mp-log-month{display:grid;grid-template-rows:22px 118px 28px;align-items:end;justify-items:center;gap:4px;min-width:0}'+
+ '#logbook .mp-log-month-value{font-size:10px;font-variant-numeric:tabular-nums;white-space:nowrap;color:#c4d6e8}'+
+ '#logbook .mp-log-column{width:75%;max-width:32px;height:118px;display:flex;align-items:flex-end;border-bottom:1px solid #47617a;background:repeating-linear-gradient(to top,transparent 0,transparent 28px,rgba(151,192,233,.09) 29px,transparent 30px)}'+
+ '#logbook .mp-log-fill{width:100%;border-radius:5px 5px 0 0;background:linear-gradient(0deg,#367db7,#82d7ff)}#logbook .mp-log-fill.land{background:linear-gradient(0deg,#297b78,#80dfcf)}'+
+ '#logbook .mp-log-month-label{font-size:10px;text-align:center;align-self:start;color:#a8bdd1}'+
+ '#logbook .mp-log-bars{display:grid;gap:14px}#logbook .mp-log-bar-label{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}#logbook .mp-log-bar-track{height:8px;border-radius:20px;background:#263d54;overflow:hidden;margin-top:6px}#logbook .mp-log-bar-fill{height:100%;border-radius:20px}'+
+ '#logbook .mp-log-note{margin-top:12px;line-height:1.55}#logbook #form{scroll-margin-top:85px}'+
+ '#logbook #list article{border:1px solid var(--mp-line);background:linear-gradient(150deg,#14283f,#102035 85%)}'+
+ '@media(max-width:900px){main:has(#logbook:not([hidden])){padding:15px}#logbook #stats{grid-template-columns:repeat(3,minmax(0,1fr))}#logbook .mp-log-trend{grid-template-columns:1fr}}'+
+ '@media(max-width:640px){main:has(#logbook:not([hidden])){padding:10px 12px 36px}#logbook #stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#logbook #stats .panel:first-child{grid-column:1/-1}#logbook .mp-log-analytics .mp-log-grid{grid-template-columns:1fr}#logbook .mp-log-hero .mp-hero{min-height:130px}#logbook #nav button{font-size:13px;padding:8px}}';
+ const sum=(rows,k)=>rows.reduce((a,f)=>a+num(f[k]),0);
+ function metric(label,value){const d=node('div',stats,'panel');node('span',d,'',label);node('strong',d,'',value)}
+ function panel(parent,title,subtitle){const c=card(parent);heading(c,title);if(subtitle)node('p',c,'mp-muted',subtitle);return c}
+ function bars(parent,items,denominator,unit){
+  if(!items.length||!denominator){node('p',parent,'mp-muted','Zatím nejsou k dispozici žádná data.');return}
+  const area=node('div',parent,'mp-log-bars');
+  for(const [label,value,color] of items){
+   const row=node('div',area),caption=node('div',row,'mp-log-bar-label');node('span',caption,'',label);
+   node('b',caption,'',unit(value)+' · '+Math.round(value/denominator*100)+' %');
+   const track=node('div',row,'mp-log-bar-track'),fill=node('div',track,'mp-log-bar-fill');fill.style.width=Math.max(0,Math.min(100,value/denominator*100))+'%';fill.style.background=color;
+  }
+ }
+ function trend(parent,months,kind){
+  const max=Math.max(1,...months.map(m=>m[kind])),wrap=node('div',parent,'mp-log-scroll'),grid=node('div',wrap,'mp-log-months');
+  const label=kind==='minutes'?'Nálet':'Přistání';
+  const display=v=>kind==='minutes'?time(v):String(v);
+  for(const m of months){
+   const v=m[kind],col=node('div',grid,'mp-log-month');col.title=label+' '+m.key+': '+display(v)+(kind==='minutes'?' h':'');
+   node('span',col,'mp-log-month-value',display(v));const track=node('div',col,'mp-log-column'),fill=node('div',track,'mp-log-fill'+(kind==='landings'?' land':''));
+   fill.style.height=(v?Math.max(1,v/max*100):0)+'%';node('span',col,'mp-log-month-label',m.label);
+  }
+  node('p',parent,'mp-muted mp-log-note',kind==='minutes'?'Hodiny : minuty (HH:MM).':'Počet evidovaných přistání.');
+ }
+ function refresh(){
+  const rows=flights.filter(f=>view==='all'||f.category===view),total=sum(rows,'total'),pic=sum(rows,'pic'),dual=sum(rows,'dual');
+  metric('Počet letů',rows.length);metric('Night',time(sum(rows,'night')));metric('IFR',time(sum(rows,'ifr')));
+  analytics.replaceChildren();
+  const scope=view==='GA'?'GA':view==='ULL'?'ULL':'GA + ULL';
+  const intro=node('div',analytics,'mp-section-title');node('h3',intro,'','Letové statistiky');node('span',intro,'mp-muted',scope);
+  const recent=new Date(),months=[],byMonth=new Map(),labels=['Led','Úno','Bře','Dub','Kvě','Čvn','Čvc','Srp','Zář','Říj','Lis','Pro'];
+  for(let i=11;i>=0;i--){const d=new Date(recent.getFullYear(),recent.getMonth()-i,1),key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),m={key,label:labels[d.getMonth()]+' '+String(d.getFullYear()).slice(-2),minutes:0,landings:0};months.push(m);byMonth.set(key,m)}
+  for(const f of rows){const m=byMonth.get(String(f.date||'').slice(0,7));if(m){m.minutes+=num(f.total);m.landings+=num(landing(f,'total'))}}
+  const trends=node('div',analytics,'mp-log-trend');
+  const period='Posledních 12 kalendářních měsíců · včetně aktuálního';
+  trend(panel(trends,'Měsíční nálet',period),months,'minutes');
+  trend(panel(trends,'Přistání podle měsíců',period),months,'landings');
+  const grid=node('div',analytics,'mp-log-grid'),role=panel(grid,'Rozdělení letového času','Za celou evidovanou historii vybrané kategorie');
+  const roleTotal=pic+dual,other=Math.max(0,total-roleTotal);
+  if(roleTotal>total){bars(role,[['PIC',pic,'#69b7ff'],['DUAL',dual,'#65d6a5']],roleTotal,v=>time(v)+' h');node('p',role,'mp-muted mp-log-note','PIC + DUAL převyšuje celkový nálet; podíly jsou počítány ze součtu těchto rolí. Zkontroluj záznamy.')}
+  else bars(role,[['PIC',pic,'#69b7ff'],['DUAL',dual,'#65d6a5'],['Ostatní / nerozlišeno',other,'#72849b']],total,v=>time(v)+' h');
+  const groups=new Map();
+  for(const f of rows){const reg=String(f.registration||'Neuvedeno').trim().toUpperCase()||'Neuvedeno';groups.set(reg,(groups.get(reg)||0)+num(f.total))}
+  const aircraft=panel(grid,'Nálet podle letadel','Pět nejvíce létaných registrací · podíl z celkového náletu');
+  const top=[...groups].sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>[k,v,'#69b7ff']);
+  bars(aircraft,top,total,v=>time(v)+' h');
+  if(view==='all'){
+   const cat=panel(grid,'GA vs ULL','Nálet podle kategorie · za celou historii');
+   const ga=sum(rows.filter(f=>f.category==='GA'),'total'),ull=sum(rows.filter(f=>f.category==='ULL'),'total');
+   const values=[['General Aviation',ga,'#4fa9f3'],['Ultralight',ull,'#93ddf6']];if(total>ga+ull)values.push(['Ostatní',total-ga-ull,'#72849b']);
+   bars(cat,values,total,v=>time(v)+' h');
+   node('p',cat,'mp-muted mp-log-note','Souhrn GA a ULL není automaticky uznatelným náletem podle Part-FCL.');
+  }
+  const last=rows.filter(f=>/^\d{4}-\d{2}-\d{2}$/.test(String(f.date||''))).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.off||'').localeCompare(String(a.off||'')))[0];
+  const activity=panel(grid,'Letová aktivita','Za posledních 90 dní a poslední zaznamenaný let');
+  const today=new Date();today.setHours(0,0,0,0);const cutoff=new Date(today);cutoff.setDate(cutoff.getDate()-89);
+  const recentRows=rows.filter(f=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(String(f.date||'')))return false;const d=new Date(f.date+'T00:00:00');return d>=cutoff&&d<=today});
+  node('strong',activity,'',time(sum(recentRows,'total'))+' h');node('p',activity,'mp-muted',recentRows.length+' letů · '+recentRows.reduce((a,f)=>a+num(landing(f,'total')),0)+' přistání');
+  node('p',activity,'',last?'Poslední let: '+dateText(last.date)+' · '+(last.registration||'—'):'Zatím žádný let');
+  node('p',activity,'mp-muted mp-log-note','Pouze evidenční přehled; nenahrazuje ověření rozlétanosti nebo kvalifikace.');
+ }
+ const original=render;
+ render=function(){original();refresh()};
+ // The initial base render has already occurred before dashboard.js loads.
+ refresh();
+}
+installLogbookDashboard();
+
 })();
