@@ -104,6 +104,7 @@ style.textContent+=`
 .mp-hangar .mh-reference{display:grid;gap:12px}
 .mp-hangar .mh-source{display:grid;gap:6px;overflow-wrap:anywhere}
 .mp-hangar .mh-source p,.mp-hangar .mh-reference p{margin:0;white-space:pre-wrap;line-height:1.55}
+.mp-hangar .mh-pdf-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.mp-hangar .mh-pdf-actions button{width:auto}.mp-hangar .mh-open-type:disabled{opacity:.5;cursor:default}
 .mp-hangar .mh-source select{max-width:100%;width:100%;box-sizing:border-box}
 .mp-hangar .mh-reference-table{width:100%;border-collapse:collapse;font-size:13px}
 .mp-hangar .mh-reference-table th,.mp-hangar .mh-reference-table td{text-align:left;vertical-align:top;padding:9px 7px;border-bottom:1px solid rgba(151,192,233,.15);white-space:normal;overflow-wrap:anywhere}
@@ -172,7 +173,7 @@ function renderHangarType(type){
   try{
    const {data,error}=await client.from('mypilot_aircraft_type_manuals').select('id,variant,source,sections').eq('user_id',uid).eq('type_key',hangarTypeKey(type)).order('variant');
    if(error)throw error;if(!current())return;
-   if(!data?.length){status.textContent='Příručka pro tento typ zatím nebyla zpracována. Po dodání příručky budou doplněny údaje v jednotlivých sekcích.';return}
+   if(!data?.length){status.textContent='Příručka pro tento typ zatím nebyla zpracována. Po dodání příručky budou doplněny údaje v jednotlivých sekcích.';const pending=make('button','▤ Otevřít originální příručku (PDF) ↗',source);pending.type='button';pending.className='mh-open-type';pending.disabled=true;return}
    status.remove();
    const label=make('label','Varianta / verze příručky',source),select=make('select','',label);
    for(const p of data){const option=make('option',p.variant,select);option.value=p.id}
@@ -182,6 +183,30 @@ function renderHangarType(type){
     const meta=p.source||{};
     make('strong',String(meta.title||'Letová příručka'),info);
     for(const [name,value] of [['Výrobce',meta.manufacturer],['Dokument',meta.document_number],['Revize',meta.revision],['Datum',meta.date],['Platnost / konfigurace',meta.applicability],['Poznámka',meta.note]])if(value){const line=make('p',name+': '+String(value),info);line.className='mp-muted'}
+    const pdfActions=make('div','',info);pdfActions.className='mh-pdf-actions';
+    const pdf=make('button','▤ Otevřít originální příručku (PDF) ↗',pdfActions);pdf.type='button';pdf.className='mh-open-type';
+    const pdfStatus=make('p','',info);pdfStatus.className='mp-muted';pdfStatus.setAttribute('role','status');
+    const pdfPath=typeof meta.pdf_path==='string'?meta.pdf_path:'';
+    const allowedPath=pdfPath.startsWith(uid+'/')&&/\.pdf$/i.test(pdfPath)&&!pdfPath.split('/').some(part=>part==='..'||part==='.');
+    pdf.disabled=!allowedPath;
+    if(!allowedPath)pdfStatus.textContent='Originální PDF zatím není připojeno k této revizi.';
+    pdf.onclick=async()=>{
+     if(!allowedPath||!current()||hangarVariant!==id)return;
+     // Open synchronously to avoid popup blockers; resolve a fresh private URL each time.
+     const tab=window.open('about:blank','_blank');if(tab)tab.opener=null;
+     pdf.disabled=true;pdfStatus.replaceChildren();pdfStatus.textContent='Otevírám PDF…';
+     try{
+      const {data:link,error}=await client.storage.from('mypilot-private').createSignedUrl(pdfPath,900);
+      if(error)throw error;
+      if(!current()||hangarVariant!==id||!info.contains(pdf)){if(tab&&!tab.closed)tab.close();return}
+      if(!link?.signedUrl)throw Error('Odkaz není dostupný.');
+      const url=new URL(link.signedUrl);if(url.protocol!=='https:')throw Error('Neplatný odkaz na PDF.');
+      pdfStatus.replaceChildren();
+      if(tab&&!tab.closed){tab.location.replace(url.href);pdfStatus.textContent='PDF otevřeno v nové kartě.'}
+      else{const a=make('a','Otevřít PDF v nové kartě ↗',pdfStatus);a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.style.color='#99def5'}
+     }catch(e){if(tab&&!tab.closed)tab.close();if(current()&&info.contains(pdf))pdfStatus.textContent='PDF nelze otevřít: '+(e.message||e)}
+     finally{if(current()&&info.contains(pdf))pdf.disabled=false}
+    };
     renderSections(p.sections);
    }
    select.value=data.some(x=>x.id===hangarVariant)?hangarVariant:data[0].id;select.onchange=()=>selectProfile(select.value);selectProfile(select.value);
