@@ -26,6 +26,63 @@ function renderPplAcademy(records){
   const top=add('div','',academy);top.className='ppl-top';
   add('h2','MyPilot Academy · PPL(A) / GA',top);
   add('p','Základ studia: původní otázky ÚCL a dodané výklady. Autorské lekce a praktická laboratoř jsou doplňkem.',top);
+
+  const importBox=add('details','',top);importBox.style.marginTop='12px';add('summary','Doplnit originální materiály a obrázky',importBox);
+  add('p','Jednorázový import balíčku MyPilot PPL. Originální soubory a obrázky se ukládají do tvého soukromého cloudu, nikoli do veřejného GitHubu.',importBox);
+  const packInput=add('input','',importBox);packInput.type='file';packInput.accept='.json,application/json';
+  const importButton=add('button','Importovat balíček PPL',importBox);importButton.type='button';
+  const importStatus=add('p','',importBox);importStatus.setAttribute('aria-live','polite');
+  const storage=db.storage.from('mypilot-private');
+  importButton.onclick=async()=>{
+    const f=packInput.files[0];if(!f){importStatus.textContent='Vyber připravený JSON balíček.';return}
+    if(f.size>150*1024*1024){importStatus.textContent='Soubor překračuje 150 MB.';return}
+    importButton.disabled=true;
+    try{
+      importStatus.textContent='Kontroluji obsah balíčku…';
+      const pack=JSON.parse(await f.text());
+      if(pack.format!=='mypilot-ppl-source-pack-v1'||!Array.isArray(pack.documents)||!pack.assets||typeof pack.assets!=='object'||pack.documents.length>40)throw Error('Neplatný formát balíčku.');
+      const allowed=new Set(['source_native_text','source_word_quiz','source_pdf_native']);
+      const assetEntries=Object.entries(pack.assets);
+      if(assetEntries.length>1000)throw Error('Příliš mnoho obrázků.');
+      const assetIds=new Set(assetEntries.map(([id])=>id));
+      for(const [id,a] of assetEntries){if(!/^[a-f0-9]{64}$/.test(id)||a.mime!=='image/jpeg'||typeof a.base64!=='string'||a.base64.length>10*1024*1024||!/^[A-Za-z0-9+/]+={0,2}$/.test(a.base64))throw Error('Neplatná obrazová příloha.');}
+      const refs=c=>[...(c.figure_assets||[]),...(c.explanation_figure_assets||[]),...(c.blocks||[]).flatMap(b=>b.figure_assets||[])];
+      for(const d of pack.documents){const st=d.files?.[0];if(typeof d.title!=='string'||!/^PPL\(A\) \/ GA \/ 0[1-9] /.test(d.category)||!allowed.has(st?.review_status)||!Array.isArray(st.cards)||st.cards.length>400||d.files.length!==1)throw Error('Neplatný studijní dokument.');for(const c of st.cards){if(typeof c.question!=='string'||typeof c.answer!=='string'||refs(c).some(id=>!assetIds.has(id)))throw Error('Neplatná studijní položka či odkaz na obrázek.');}}
+      // Pack illustrations into private text objects; avoids hundreds of separate uploads.
+      const assetPaths=new Map(),parts=[];let chunk={},size=0;
+      const flush=()=>{if(Object.keys(chunk).length){parts.push(chunk);chunk={};size=0}};
+      for(const [id,a] of assetEntries){if(size+a.base64.length>5*1024*1024)flush();chunk[id]=a.base64;size+=a.base64.length+100}flush();
+      for(let i=0;i<parts.length;i++){
+        const obj=parts[i],json=JSON.stringify(obj),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(json)))).map(x=>x.toString(16).padStart(2,'0')).join('');
+        const path=user.id+'/ppl-assets-'+hash+'.txt';const {error}=await storage.upload(path,new Blob([json],{type:'text/plain'}),{contentType:'text/plain',upsert:false});
+        if(error&&!/already exists|duplicate/i.test(error.message||''))throw error;
+        for(const id of Object.keys(obj))assetPaths.set(id,path);
+        importStatus.textContent='Soukromé obrázky: '+(i+1)+' / '+parts.length+' balíků';
+      }
+      const {data:existing,error:readError}=await db.from('mypilot_documents').select('id,title,category').eq('user_id',user.id).eq('kind','study');if(readError)throw readError;
+      for(let i=0;i<pack.documents.length;i++){
+        const d=pack.documents[i],st=d.files[0],copy={...st,cards:st.cards.map(c=>{const paths=Object.fromEntries(refs(c).map(id=>[id,assetPaths.get(id)]));return {...c,asset_paths:paths}})};
+        const existingDoc=existing.find(x=>x.title===d.title&&x.category===d.category);
+        const payload={user_id:user.id,kind:'study',category:d.category,title:d.title,files:[copy],updated_at:new Date().toISOString()};
+        if(existingDoc)payload.id=existingDoc.id;
+        const {error}=await db.from('mypilot_documents').upsert(payload);if(error)throw error;
+        importStatus.textContent='Studijní dokumenty: '+(i+1)+' / '+pack.documents.length;
+      }
+      importStatus.textContent='Import dokončen: '+pack.documents.length+' dokumentů, '+assetEntries.length+' obrázků.';await refresh();
+    }catch(e){importStatus.textContent='Import se nepodařilo dokončit: '+(e.message||e)+'. Je možné jej spustit znovu; již uložené objekty se neduplikují.';}finally{importButton.disabled=false}
+  };
+  const assetCache=new Map();
+  async function showAsset(id,paths,img){
+    const path=paths?.[id];if(!path||!path.startsWith(user.id+'/ppl-assets-'))return;
+    try{
+      if(!assetCache.has(path)){const pending=storage.download(path).then(async({data,error})=>{if(error)throw error;return JSON.parse(await data.text())});assetCache.set(path,pending);if(assetCache.size>5)assetCache.delete(assetCache.keys().next().value)}
+      const assetData=await assetCache.get(path),base64=assetData[id];if(typeof base64!=='string')throw Error('Chybí obrázek');img.src='data:image/jpeg;base64,'+base64;
+    }catch(e){assetCache.delete(path);img.replaceWith(document.createTextNode('Obrázek nelze načíst.'))}
+  }
+  function showFigures(ids,paths,parent){
+    for(const id of ids||[]){const box=add('details','',parent);add('summary','Zobrazit originální obrázek / graf',box);let loaded=false;box.ontoggle=()=>{if(!box.open||loaded)return;loaded=true;const img=add('img','',box);img.alt='Originální obrazová příloha';img.style.cssText='max-width:100%;height:auto;background:white;border-radius:6px;display:block;margin:10px auto';showAsset(id,paths,img)}}
+  }
+
   const groups=new Map();
   for(const d of records){
     const subject=d.category.replace(/^PPL\(A\) \/ GA \/ /,'');
@@ -50,6 +107,9 @@ function renderPplAcademy(records){
   const prev=add('button','← Předchozí',footer),position=add('small','',footer),next=add('button','Další →',footer);
   for(const b of [prev,next])b.type='button';
   function classify(d,study){
+    if(study.review_status==='source_pdf_native')return 'questions';
+    if(study.review_status==='source_word_quiz')return 'wordquiz';
+    if(study.review_status==='source_native_text')return 'native';
     if(study.review_status==='editorial_lesson')return 'lessons';
     if(study.review_status==='editorial_quiz')return 'quiz';
     if(d.title.startsWith('Učebnice – '))return 'source';
@@ -57,12 +117,14 @@ function renderPplAcademy(records){
     if(d.title.endsWith(' – zdrojové otázky k ověření'))return 'questions';
     return study.review_status==='partial_editorial_review'?'practice':'lessons';
   }
-  const entries=subject=> (groups.get(subject)||[]).flatMap(({doc,study})=>(Array.isArray(study.cards)?study.cards:[]).map((card,i)=>({doc,study,card,key:doc.id+':'+(card.source_question_number??card.source_page??i)+':'+i,mode:classify(doc,study)})));
+  const entries=subject=> {const group=groups.get(subject)||[],hasNative=group.some(x=>x.study.review_status==='source_pdf_native');return group.filter(x=>!hasNative||!x.doc.title.endsWith(' – zdrojové otázky k ověření')).flatMap(({doc,study})=>(Array.isArray(study.cards)?study.cards:[]).map((card,i)=>({doc,study,card,key:doc.id+':'+(card.source_question_number??card.source_page??i)+':'+i,mode:classify(doc,study)})));};
   const all=subjects.flatMap(entries);
   const quizAnswers=new Map();
   const sourceKey=c=>c.source_key_status==='word_green_highlight_matched'&&Array.isArray(c.source_options)&&c.source_options.length===4&&Number.isInteger(c.source_correct_index)&&c.source_correct_index>=0&&c.source_correct_index<4;
   const needsFigure=c=>/viz\s*(obr|příloh)|použij\w*\s*příloh|\b(?:AGK|PFP|NAV|POF|MET|OPS|HPL|COM|ALW)-\d+|zobrazena?\s+v\s+příloze|znázorněn\w*\s+v\s+příloze/i.test(c.question||'');
   const canScoreSource=c=>sourceKey(c)&&!needsFigure(c);
+  const validQuiz=c=>Array.isArray(c.options)&&c.options.length>=3&&Number.isInteger(c.correct_index)&&c.correct_index>=0&&c.correct_index<c.options.length&&c.options[c.correct_index]===c.answer;
+  const canScoreWord=c=>validQuiz(c)&&(!needsFigure(c)||(c.figure_assets||[]).length>0);
   const summary=add('small','',top);
   summary.textContent=subjects.length+' předmětů · '+all.filter(e=>e.mode==='questions').length+' původních otázek · '+all.filter(e=>e.mode==='questions'&&sourceKey(e.card)).length+' klíčů z dodaných Wordů · '+all.filter(e=>e.mode==='lessons').length+' doplňkových lekcí';
   function updateProgress(){
@@ -71,7 +133,7 @@ function renderPplAcademy(records){
     fill.style.width=(a.length?done/a.length*100:0)+'%';
   }
   function mark(key,value){progress[key]=progress[key]===value?undefined:value;try{localStorage.setItem(progressKey,JSON.stringify(progress))}catch{}draw();}
-  const modeNames=[['questions','Otázky ÚCL · hlavní studium'],['explanations','Dodané výklady'],['source','Dodané učebnice'],['lessons','Doplňkové lekce'],['quiz','Doplňkový trénink'],['practice','Kartičky']];
+  const modeNames=[['questions','Otázky ÚCL · hlavní studium'],['wordquiz','Originální Word testy'],['native','Originální učební text a obrázky'],['explanations','Dodané výklady'],['source','Dodané učebnice'],['lessons','Doplňkové lekce'],['quiz','Doplňkový trénink'],['practice','Kartičky']];
   for(const [v,t] of modeNames){const b=add('button',t,modes);b.type='button';b.onclick=()=>{mode=v;page=0;draw()};modeButtons.set(v,b);}
   for(const subject of subjects){const b=add('button','',subjectList);b.type='button';add('span',subject,b);add('small',entries(subject).filter(e=>e.mode==='questions').length+' otázek',b);b.onclick=()=>{selected=subject;search.value='';filter.value='all';page=0;const a=entries(subject);mode=a.some(e=>e.mode==='questions')?'questions':a.some(e=>e.mode==='explanations')?'explanations':'lessons';draw()};subjectButtons.set(subject,b);}
   function paragraph(text,parent){if(!text)return;const p=add('p',text,parent);p.className='ppl-body';}
@@ -80,18 +142,19 @@ function renderPplAcademy(records){
     for(const [k,b] of subjectButtons)b.setAttribute('aria-pressed',String(k===selected));
     const a=entries(selected);
     for(const [k,b] of modeButtons){const n=a.filter(e=>e.mode===k).length;b.textContent=modeNames.find(x=>x[0]===k)[1]+' ('+n+')';b.setAttribute('aria-pressed',String(k===mode));}
-    const term=search.value.trim().toLocaleLowerCase('cs');const matches=a.filter(e=>e.mode===mode&&[e.card.question,e.card.answer,e.card.explanation,e.doc.title].join(' ').toLocaleLowerCase('cs').includes(term)&&(filter.value==='all'||(filter.value==='new'&&!progress[e.key])||(filter.value==='review'&&progress[e.key]==='review')||(filter.value==='keyed'&&e.mode==='questions'&&canScoreSource(e.card))||(filter.value==='nokey'&&e.mode==='questions'&&!canScoreSource(e.card))));
+    const term=search.value.trim().toLocaleLowerCase('cs');const matches=a.filter(e=>e.mode===mode&&[e.card.question,e.card.answer,e.card.explanation,e.doc.title,...(e.card.blocks||[]).map(b=>b.text)].join(' ').toLocaleLowerCase('cs').includes(term)&&(filter.value==='all'||(filter.value==='new'&&!progress[e.key])||(filter.value==='review'&&progress[e.key]==='review')||(filter.value==='keyed'&&e.mode==='questions'&&canScoreSource(e.card))||(filter.value==='nokey'&&e.mode==='questions'&&!canScoreSource(e.card))));
     const pages=Math.max(1,Math.ceil(matches.length/pageSize));page=Math.max(0,Math.min(page,pages-1));body.replaceChildren();
     count.textContent=matches.length+' položek · '+(mode==='questions'?'původní otázky · hodnocení pouze s doloženým klíčem':mode==='quiz'?'autorský trénink, nikoli oficiální zkouška ÚCL':mode==='practice'?'dílčí odborná revize':'studijní text');
-    if(mode==='quiz'||mode==='questions'){const scorable=mode==='questions'?matches.filter(e=>canScoreSource(e.card)):matches.filter(e=>Array.isArray(e.card.options)&&e.card.options[e.card.correct_index]===e.card.answer);const answered=scorable.filter(e=>quizAnswers.has(e.key)),correct=answered.filter(e=>quizAnswers.get(e.key)===(mode==='questions'?e.card.source_correct_index:e.card.correct_index)).length;add('p','Výsledek: '+correct+' / '+answered.length+' zodpovězených · zbývá '+(scorable.length-answered.length)+' hodnotitelných'+(mode==='questions'?' · '+(matches.length-scorable.length)+' bez hodnocení':''),body);const reset=add('button','Začít trénink znovu',body);reset.type='button';reset.onclick=()=>{for(const e of a)quizAnswers.delete(e.key);draw()};}
+    if(mode==='quiz'||mode==='questions'||mode==='wordquiz'){const scorable=mode==='questions'?matches.filter(e=>canScoreSource(e.card)):matches.filter(e=>mode==='wordquiz'?canScoreWord(e.card):validQuiz(e.card));const answered=scorable.filter(e=>quizAnswers.has(e.key)),correct=answered.filter(e=>quizAnswers.get(e.key)===(mode==='questions'?e.card.source_correct_index:e.card.correct_index)).length;add('p','Výsledek: '+correct+' / '+answered.length+' zodpovězených · zbývá '+(scorable.length-answered.length)+' hodnotitelných'+(mode==='questions'?' · '+(matches.length-scorable.length)+' bez hodnocení':''),body);const reset=add('button','Začít trénink znovu',body);reset.type='button';reset.onclick=()=>{for(const e of a)quizAnswers.delete(e.key);draw()};}
     if(!matches.length)add('p','V tomto režimu nejsou žádné položky odpovídající filtru. Vyber jinou záložku nebo změň hledání.',body);
     for(const e of matches.slice(page*pageSize,(page+1)*pageSize)){
       const c=e.card,item=add('section','',body);item.className='ppl-item';add('h3',c.question,item);
       add('small',e.doc.title+(c.source_page?' · str. '+c.source_page:''),item);
-      if(e.mode==='quiz'&&Array.isArray(c.options)&&Number.isInteger(c.correct_index)&&c.correct_index>=0&&c.correct_index<c.options.length&&c.options[c.correct_index]===c.answer){const opts=add('div','',item);opts.className='ppl-tools';opts.style.flexDirection='column';const chosen=quizAnswers.get(e.key);for(let i=0;i<c.options.length;i++){const b=add('button',c.options[i],opts);b.type='button';b.style.textAlign='left';if(chosen!==undefined){b.disabled=true;if(i===c.correct_index)b.style.borderColor='#65d6a5';if(i===chosen&&chosen!==c.correct_index)b.style.borderColor='#fb8d8d';}b.onclick=()=>{quizAnswers.set(e.key,i);draw()};}if(chosen!==undefined){paragraph(chosen===c.correct_index?'Správně.':'Nesprávně. Správná odpověď: '+c.answer,item);paragraph(c.explanation,item);}else add('small','Vyber jednu odpověď.',item);}
-      else if(e.mode==='quiz'){paragraph('Klíč této otázky není validní. Otázka není hodnocena.',item);}
+      if(e.mode==='native'){for(const block of c.blocks||[]){if(block.heading)add('h3',block.text,item);else paragraph(block.text,item);showFigures(block.figure_assets,c.asset_paths,item);}}
+      else if((e.mode==='quiz'&&validQuiz(c))||(e.mode==='wordquiz'&&canScoreWord(c))){showFigures(c.figure_assets,c.asset_paths,item);const opts=add('div','',item);opts.className='ppl-tools';opts.style.flexDirection='column';const chosen=quizAnswers.get(e.key);for(let i=0;i<c.options.length;i++){const b=add('button',c.options[i],opts);b.type='button';b.style.textAlign='left';if(chosen!==undefined){b.disabled=true;if(i===c.correct_index)b.style.borderColor='#65d6a5';if(i===chosen&&chosen!==c.correct_index)b.style.borderColor='#fb8d8d';}b.onclick=()=>{quizAnswers.set(e.key,i);draw()};}if(chosen!==undefined){paragraph(chosen===c.correct_index?'Správně.':'Nesprávně. Správná odpověď: '+c.answer,item);paragraph(c.explanation,item);showFigures(c.explanation_figure_assets,c.asset_paths,item);}else add('small','Vyber jednu odpověď.',item);}
+      else if(e.mode==='quiz'||e.mode==='wordquiz'){paragraph('Otázka se nehodnotí: klíč či potřebný obrázek není bezpečně dostupný.',item);for(const o of c.options||[])paragraph(o,item);showFigures(c.figure_assets,c.asset_paths,item);}
       else if(e.mode==='practice'){const d=add('details','',item);add('summary','Odhalit odpověď',d);paragraph(c.answer,d);paragraph(c.explanation,d);}
-      else if(e.mode==='questions'){if(canScoreSource(c)){const opts=add('div','',item);opts.className='ppl-tools';opts.style.flexDirection='column';const chosen=quizAnswers.get(e.key);for(let i=0;i<c.source_options.length;i++){const b=add('button',c.source_options[i],opts);b.type='button';b.style.textAlign='left';if(chosen!==undefined){b.disabled=true;if(i===c.source_correct_index)b.style.borderColor='#65d6a5';if(i===chosen&&chosen!==c.source_correct_index)b.style.borderColor='#fb8d8d';}b.onclick=()=>{quizAnswers.set(e.key,i);draw()};}if(chosen!==undefined){paragraph(chosen===c.source_correct_index?'Shoda s dodaným klíčem.':'Podle dodaného klíče: '+c.source_options[c.source_correct_index],item);paragraph(c.source_key_explanation,item);}else add('small','Vyber odpověď · možnosti v pořadí z Wordu.',item);add('small','Klíč: '+c.source_key_origin+' (zelené zvýraznění, porovnáno s PDF).',item);const original=add('details','',item);add('summary','Původní pořadí možností v PDF',original);paragraph(c.answer,original);}else{paragraph(c.answer,item);const warning=add('p',needsFigure(c)?'Otázka odkazuje na obrázek či přílohu; bez ní se nehodnotí.':'Zatím bez bezpečně propojeného klíče z dodaných zdrojů.',item);warning.className='ppl-note';}const d=add('details','',item);add('summary',c.linked_source?'Zobrazit dodaný výklad':'Informace o zdroji',d);paragraph(c.explanation,d);if(c.linked_source)add('small',c.linked_source,d);}
+      else if(e.mode==='questions'){showFigures(c.figure_assets,c.asset_paths,item);if(canScoreSource(c)){const opts=add('div','',item);opts.className='ppl-tools';opts.style.flexDirection='column';const chosen=quizAnswers.get(e.key);for(let i=0;i<c.source_options.length;i++){const b=add('button',c.source_options[i],opts);b.type='button';b.style.textAlign='left';if(chosen!==undefined){b.disabled=true;if(i===c.source_correct_index)b.style.borderColor='#65d6a5';if(i===chosen&&chosen!==c.source_correct_index)b.style.borderColor='#fb8d8d';}b.onclick=()=>{quizAnswers.set(e.key,i);draw()};}if(chosen!==undefined){paragraph(chosen===c.source_correct_index?'Shoda s dodaným klíčem.':'Podle dodaného klíče: '+c.source_options[c.source_correct_index],item);paragraph(c.source_key_explanation,item);showFigures(c.explanation_figure_assets,c.asset_paths,item);}else add('small','Vyber odpověď · možnosti v pořadí z Wordu.',item);add('small','Klíč: '+c.source_key_origin+' (zelené zvýraznění, porovnáno s PDF).',item);const original=add('details','',item);add('summary','Původní pořadí možností v PDF',original);paragraph(c.answer,original);}else{paragraph(c.answer,item);const warning=add('p',needsFigure(c)?'Otázka odkazuje na obrázek či přílohu; bez ní se nehodnotí.':'Zatím bez bezpečně propojeného klíče z dodaných zdrojů.',item);warning.className='ppl-note';}const d=add('details','',item);add('summary',c.linked_source?'Zobrazit dodaný výklad':'Informace o zdroji',d);paragraph(c.explanation,d);if(c.linked_source)add('small',c.linked_source,d);if(!canScoreSource(c)&&c.source_key_explanation)paragraph(c.source_key_explanation,d);showFigures(c.explanation_figure_assets,c.asset_paths,d);}
       else {paragraph(c.answer,item);if(e.mode==='lessons'){paragraph(c.explanation,item);}if(e.mode==='explanations'){const d=add('details','',item);add('summary','Původní možnosti a doplňující text',d);paragraph(c.explanation,d);}}
       if(e.mode==='lessons'||e.mode==='quiz'){const warning=add('small','Autorský výukový obsah · dílčí redakční kontrola; není schválenou provozní dokumentací.',item);warning.className='ppl-note';if(c.source){const refs=add('details','',item);add('summary','Doporučené zdroje a reference',refs);paragraph(c.source,refs);}}else if(e.mode!=='practice'){const warning=add('small',e.mode==='questions'&&sourceKey(c)?'Původní otázka · klíč převzat z dodaného Wordu; aktuálnost a odborná revize nedokončena.':'Zdrojový obsah · k odborné revizi',item);warning.className='ppl-note';}
       const actions=add('div','',item);actions.className='ppl-tools';
@@ -101,6 +164,44 @@ function renderPplAcademy(records){
   }
   search.oninput=()=>{page=0;draw()};filter.onchange=()=>{page=0;draw()};prev.onclick=()=>{page--;draw();heading.scrollIntoView({block:'nearest'})};next.onclick=()=>{page++;draw();heading.scrollIntoView({block:'nearest'})};
 
+  
+  const exam=add('details','',academy);exam.className='ppl-item';add('summary','Zkouška nanečisto · původní otázky',exam);
+  const examNote=add('p','Časovaný trénink jednotlivého předmětu. Používá pouze původní PDF otázky s doloženým klíčem, bez chybějících příloh. Nejde o oficiální zkoušku ÚCL. Vyhodnocení až po odevzdání.',exam);examNote.className='ppl-note';
+  const examTools=add('div','',exam);examTools.className='ppl-tools';
+  const examSubject=add('select','',examTools);
+  for(const name of subjects){const o=add('option',name,examSubject);o.value=name}
+  const examNumber=add('select','',examTools);for(const n of [10,12,16,20,30]){const o=add('option',n+' otázek',examNumber);o.value=n}
+  const examTime=add('select','',examTools);for(const n of [15,20,25,30,35,45]){const o=add('option',n+' minut',examTime);o.value=n}
+  const examStart=add('button','Spustit zkoušku',examTools);examStart.type='button';
+  const examClock=add('p','',exam);examClock.setAttribute('aria-live','polite');
+  const examBody=add('section','',exam);let timer=null,session=null;
+  function examDraw(){
+    if(!session)return;examBody.replaceChildren();const e=session.questions[session.index],c=e.card;
+    add('h3','Otázka '+(session.index+1)+' / '+session.questions.length,examBody);paragraph(c.question,examBody);
+    const opts=add('div','',examBody);opts.className='ppl-tools';opts.style.flexDirection='column';
+    for(const choice of e.choices){const b=add('button',choice.text,opts);b.type='button';b.style.textAlign='left';b.setAttribute('aria-pressed',String(session.answers.get(e.key)===choice.index));b.onclick=()=>{session.answers.set(e.key,choice.index);examDraw()};}
+    const controls=add('div','',examBody);controls.className='ppl-tools';
+    const back=add('button','← Předchozí',controls),next=add('button','Další →',controls),end=add('button','Odevzdat',controls);
+    for(const b of [back,next,end])b.type='button';back.disabled=session.index===0;next.disabled=session.index===session.questions.length-1;
+    back.onclick=()=>{session.index--;examDraw()};next.onclick=()=>{session.index++;examDraw()};end.onclick=()=>{if(confirm('Odevzdat zkoušku?'))finishExam()};
+    add('small','Zodpovězeno '+session.answers.size+' / '+session.questions.length,examBody);
+  }
+  function finishExam(){
+    if(timer){clearInterval(timer);timer=null}if(!session)return;
+    const final=session;session=null;examStart.disabled=false;examBody.replaceChildren();
+    const correct=final.questions.filter(e=>final.answers.get(e.key)===e.card.source_correct_index).length,pct=100*correct/final.questions.length;
+    examClock.textContent='Výsledek: '+correct+' / '+final.questions.length+' ('+pct.toFixed(1)+' %)';
+    add('h3','Rozbor odpovědí',examBody);
+    for(const e of final.questions){const c=e.card,chosen=final.answers.get(e.key),ok=chosen===c.source_correct_index;const d=add('details','',examBody);add('summary',(ok?'✓ ':chosen===undefined?'– ':'× ')+c.question,d);paragraph('Tvoje odpověď: '+(chosen===undefined?'Nezodpovězeno':c.source_options[chosen]),d);paragraph('Podle dodaného klíče: '+c.source_options[c.source_correct_index],d);paragraph(c.source_key_explanation,d);if(!ok)progress[e.key]='review';}
+    try{localStorage.setItem(progressKey,JSON.stringify(progress))}catch{}updateProgress();
+  }
+  const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+  examStart.onclick=()=>{
+    if(session)return;const pool=entries(examSubject.value).filter(e=>e.mode==='questions'&&canScoreSource(e.card)),n=Number(examNumber.value);
+    if(pool.length<n){examClock.textContent='Dostupných je pouze '+pool.length+' bezpečně hodnotitelných otázek. Zvol méně otázek nebo jiný předmět.';return}
+    session={questions:shuffle(pool).slice(0,n).map(e=>({...e,choices:shuffle(e.card.source_options.map((text,index)=>({text,index})))})),answers:new Map(),index:0,deadline:Date.now()+Number(examTime.value)*60000};examStart.disabled=true;
+    const tick=()=>{if(!exam.isConnected){clearInterval(timer);timer=null;session=null;return}if(!session)return;const left=Math.max(0,Math.ceil((session.deadline-Date.now())/1000));examClock.textContent='Zbývá '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left===0)finishExam()};timer=setInterval(tick,1000);tick();examDraw();
+  };
   const trainerPanel=add('details','',academy);trainerPanel.className='ppl-item';add('summary','Praktická laboratoř · výpočty a navigační pomůcky',trainerPanel);
   const trainerInfo=add('p','Modelové výpočty pro studium, nikoliv provozní plánování. Používej AFM/POH a aktuální meteorologické a navigační údaje.',trainerPanel);trainerInfo.className='ppl-note';
   const trainerNav=add('div','',trainerPanel);trainerNav.className='ppl-tools';
