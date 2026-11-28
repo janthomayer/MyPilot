@@ -260,11 +260,10 @@ function hangarDualUnits(value){
 function hangarReferenceValue(cell,row){
  const original=[row.value,row.unit].filter(x=>x!=null&&String(x).trim()).join(' ')||'—';
  const dual=hangarDualUnits(original);
- make('span',original,cell);
- if(dual!==original){
-  const converted=make('small',dual.startsWith(original)?dual.slice(original.length).trim():dual,cell);
-  converted.className='mh-unit-converted';
- }
+ if(dual!==original&&dual.startsWith(original+' (≈ ')){
+  make('span',original,cell);
+  const converted=make('small',dual.slice(original.length).trim(),cell);converted.className='mh-unit-converted';
+ }else{make('span',dual,cell);}
 }
 style.textContent+='.mp-hangar .mh-unit-converted{display:block;color:#a8c9e6;font-size:12px;font-weight:500;line-height:1.45;margin-top:4px}.mp-hangar .mh-reference-table td{font-variant-numeric:tabular-nums}';
 
