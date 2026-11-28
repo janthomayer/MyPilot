@@ -50,22 +50,25 @@ function renderPplAcademy(records){
   const prev=add('button','← Předchozí',footer),position=add('small','',footer),next=add('button','Další →',footer);
   for(const b of [prev,next])b.type='button';
   function classify(d,study){
-    if(d.title.startsWith('Učebnice – '))return 'lessons';
+    if(study.review_status==='editorial_lesson')return 'lessons';
+    if(study.review_status==='editorial_quiz')return 'quiz';
+    if(d.title.startsWith('Učebnice – '))return 'source';
     if(d.title.startsWith('Výklad k otázkám – '))return 'explanations';
     if(d.title.endsWith(' – zdrojové otázky k ověření'))return 'questions';
     return study.review_status==='partial_editorial_review'?'practice':'lessons';
   }
   const entries=subject=> (groups.get(subject)||[]).flatMap(({doc,study})=>(Array.isArray(study.cards)?study.cards:[]).map((card,i)=>({doc,study,card,key:doc.id+':'+(card.source_question_number??card.source_page??i)+':'+i,mode:classify(doc,study)})));
   const all=subjects.flatMap(entries);
+  const quizAnswers=new Map();
   const summary=add('small','',top);
-  summary.textContent=subjects.length+' předmětů · '+all.filter(e=>e.mode==='questions').length+' zdrojových otázek · soukromé cloudové učivo';
+  summary.textContent=subjects.length+' předmětů · '+all.filter(e=>e.mode==='lessons').length+' lekcí · '+all.filter(e=>e.mode==='quiz').length+' autorských tréninkových otázek · '+all.filter(e=>e.mode==='questions').length+' zdrojových otázek';
   function updateProgress(){
     const a=entries(selected),done=a.filter(e=>progress[e.key]==='done').length;
     meta.textContent=done+' / '+a.length+' položek označeno jako prostudované na tomto zařízení';
     fill.style.width=(a.length?done/a.length*100:0)+'%';
   }
   function mark(key,value){progress[key]=progress[key]===value?undefined:value;try{localStorage.setItem(progressKey,JSON.stringify(progress))}catch{}draw();}
-  const modeNames=[['lessons','Učebnice'],['explanations','Výklady'],['questions','Testové otázky'],['practice','Kartičky · dílčí revize']];
+  const modeNames=[['lessons','Výukové lekce'],['quiz','Tréninkový test'],['questions','Zdrojové otázky'],['explanations','Původní výklady'],['source','Zdrojová učebnice'],['practice','Kartičky']];
   for(const [v,t] of modeNames){const b=add('button',t,modes);b.type='button';b.onclick=()=>{mode=v;page=0;draw()};modeButtons.set(v,b);}
   for(const subject of subjects){const b=add('button','',subjectList);b.type='button';add('span',subject,b);add('small',entries(subject).filter(e=>e.mode==='questions').length+' otázek',b);b.onclick=()=>{selected=subject;search.value='';filter.value='all';page=0;const a=entries(subject);mode=a.some(e=>e.mode==='lessons')?'lessons':a.some(e=>e.mode==='explanations')?'explanations':'questions';draw()};subjectButtons.set(subject,b);}
   function paragraph(text,parent){if(!text)return;const p=add('p',text,parent);p.className='ppl-body';}
@@ -76,21 +79,60 @@ function renderPplAcademy(records){
     for(const [k,b] of modeButtons){const n=a.filter(e=>e.mode===k).length;b.textContent=modeNames.find(x=>x[0]===k)[1]+' ('+n+')';b.setAttribute('aria-pressed',String(k===mode));}
     const term=search.value.trim().toLocaleLowerCase('cs');const matches=a.filter(e=>e.mode===mode&&[e.card.question,e.card.answer,e.card.explanation,e.doc.title].join(' ').toLocaleLowerCase('cs').includes(term)&&(filter.value==='all'||(filter.value==='new'?!progress[e.key]:progress[e.key]==='review')));
     const pages=Math.max(1,Math.ceil(matches.length/pageSize));page=Math.max(0,Math.min(page,pages-1));body.replaceChildren();
-    count.textContent=matches.length+' položek · '+(mode==='questions'?'zdrojová banka, bez hodnocení':mode==='practice'?'dílčí odborná revize':'studijní text');
+    count.textContent=matches.length+' položek · '+(mode==='questions'?'zdrojová banka, bez hodnocení':mode==='quiz'?'autorský trénink, nikoli oficiální zkouška ÚCL':mode==='practice'?'dílčí odborná revize':'studijní text');
+    if(mode==='quiz'){const answered=matches.filter(e=>quizAnswers.has(e.key)),correct=answered.filter(e=>quizAnswers.get(e.key)===e.card.correct_index).length;add('p','Výsledek: '+correct+' / '+answered.length+' zodpovězených · zbývá '+(matches.length-answered.length),body);const reset=add('button','Začít trénink znovu',body);reset.type='button';reset.onclick=()=>{for(const e of a)quizAnswers.delete(e.key);draw()};}
     if(!matches.length)add('p','V tomto režimu nejsou žádné položky odpovídající filtru. Vyber jinou záložku nebo změň hledání.',body);
     for(const e of matches.slice(page*pageSize,(page+1)*pageSize)){
       const c=e.card,item=add('section','',body);item.className='ppl-item';add('h3',c.question,item);
       add('small',e.doc.title+(c.source_page?' · str. '+c.source_page:''),item);
-      if(e.mode==='practice'){const d=add('details','',item);add('summary','Odhalit odpověď',d);paragraph(c.answer,d);paragraph(c.explanation,d);}
+      if(e.mode==='quiz'&&Array.isArray(c.options)&&Number.isInteger(c.correct_index)&&c.correct_index>=0&&c.correct_index<c.options.length&&c.options[c.correct_index]===c.answer){const opts=add('div','',item);opts.className='ppl-tools';opts.style.flexDirection='column';const chosen=quizAnswers.get(e.key);for(let i=0;i<c.options.length;i++){const b=add('button',c.options[i],opts);b.type='button';b.style.textAlign='left';if(chosen!==undefined){b.disabled=true;if(i===c.correct_index)b.style.borderColor='#65d6a5';if(i===chosen&&chosen!==c.correct_index)b.style.borderColor='#fb8d8d';}b.onclick=()=>{quizAnswers.set(e.key,i);draw()};}if(chosen!==undefined){paragraph(chosen===c.correct_index?'Správně.':'Nesprávně. Správná odpověď: '+c.answer,item);paragraph(c.explanation,item);}else add('small','Vyber jednu odpověď.',item);}
+      else if(e.mode==='quiz'){paragraph('Klíč této otázky není validní. Otázka není hodnocena.',item);}
+      else if(e.mode==='practice'){const d=add('details','',item);add('summary','Odhalit odpověď',d);paragraph(c.answer,d);paragraph(c.explanation,d);}
       else if(e.mode==='questions'){paragraph(c.answer,item);const d=add('details','',item);add('summary',c.linked_source?'Zobrazit propojený výklad':'Informace o zdroji',d);paragraph(c.explanation,d);if(c.linked_source)add('small',c.linked_source,d);}
-      else {paragraph(c.answer,item);if(e.mode==='explanations'){const d=add('details','',item);add('summary','Původní možnosti a doplňující text',d);paragraph(c.explanation,d);}}
-      if(e.mode!=='practice'){const warning=add('small','Zdrojový obsah · k odborné revizi',item);warning.className='ppl-note';}
+      else {paragraph(c.answer,item);if(e.mode==='lessons'){paragraph(c.explanation,item);}if(e.mode==='explanations'){const d=add('details','',item);add('summary','Původní možnosti a doplňující text',d);paragraph(c.explanation,d);}}
+      if(e.mode==='lessons'||e.mode==='quiz'){const warning=add('small','Autorský výukový obsah · dílčí redakční kontrola; není schválenou provozní dokumentací.',item);warning.className='ppl-note';if(c.source){const refs=add('details','',item);add('summary','Doporučené zdroje a reference',refs);paragraph(c.source,refs);}}else if(e.mode!=='practice'){const warning=add('small','Zdrojový obsah · k odborné revizi',item);warning.className='ppl-note';}
       const actions=add('div','',item);actions.className='ppl-tools';
       for(const [v,t] of [['done','✓ Prostudováno'],['review','↻ Zopakovat']]){const b=add('button',t,actions);b.type='button';b.setAttribute('aria-pressed',String(progress[e.key]===v));b.onclick=()=>mark(e.key,v);}
     }
     prev.disabled=page===0;next.disabled=page>=pages-1;position.textContent=(page+1)+' / '+pages;
   }
   search.oninput=()=>{page=0;draw()};filter.onchange=()=>{page=0;draw()};prev.onclick=()=>{page--;draw();heading.scrollIntoView({block:'nearest'})};next.onclick=()=>{page++;draw();heading.scrollIntoView({block:'nearest'})};
+
+  const trainerPanel=add('details','',academy);trainerPanel.className='ppl-item';add('summary','Praktická laboratoř · výpočty a navigační pomůcky',trainerPanel);
+  const trainerInfo=add('p','Modelové výpočty pro studium, nikoliv provozní plánování. Používej AFM/POH a aktuální meteorologické a navigační údaje.',trainerPanel);trainerInfo.className='ppl-note';
+  const trainerNav=add('div','',trainerPanel);trainerNav.className='ppl-tools';
+  const trainerBody=add('div','',trainerPanel);
+  function trainer(kind){
+    trainerBody.replaceChildren();let fields=[];
+    const field=(name,value,min,max,step=1)=>{const label=add('label',name,trainerBody),input=add('input','',label);input.type='number';input.value=value;input.min=min;input.max=max;input.step=step;fields.push(input);return input;};
+    const output=add('p','',trainerBody);output.className='ppl-body';output.setAttribute('aria-live','polite');
+    let calculate,diagram;
+    const valid=()=>fields.every(i=>i.value!==''&&i.validity.valid&&Number.isFinite(i.valueAsNumber));
+    if(kind==='stall'){
+      add('h3','Pádová rychlost a náklon',trainerBody);const vs=field('Základní pádová rychlost VS0 (kt)',50,1,300,0.1),bank=field('Náklon (°)',45,0,75,1);
+      calculate=()=>{const n=1/Math.cos(bank.valueAsNumber*Math.PI/180);return 'Násobek: '+n.toFixed(2)+' g\nModelová pádová rychlost: '+(vs.valueAsNumber*Math.sqrt(n)).toFixed(1)+' kt\nPlatí pro koordinovanou ustálenou vodorovnou zatáčku, stejnou hmotnost a konfiguraci.';};
+    }else if(kind==='wind'){
+      add('h3','Složky větru na dráze',trainerBody);const runway=field('Směr osy dráhy (°)',230,0,360),wind=field('Směr, ODKUD vítr vane (°)',270,0,360),speed=field('Rychlost větru (kt)',15,0,150,0.1);
+      calculate=()=>{const d=(wind.valueAsNumber-runway.valueAsNumber)*Math.PI/180,h=speed.valueAsNumber*Math.cos(d),x=speed.valueAsNumber*Math.sin(d);return (h>=0?'Protivítr: ':'Zadní vítr: ')+Math.abs(h).toFixed(1)+' kt\nBoční vítr: '+Math.abs(x).toFixed(1)+' kt'+(Math.abs(x)<0.05?'':x>0?' zprava':' zleva')+'\nOba směry musí používat stejnou referenci (magnetickou nebo zeměpisnou).';};
+    }else if(kind==='fuel'){
+      add('h3','Čas a spotřeba na úseku',trainerBody);const nm=field('Vzdálenost (NM)',90,0,3000,0.1),gs=field('GS (kt)',100,1,500,0.1),burn=field('Spotřeba (l/h)',20,0,500,0.1);
+      calculate=()=>{const h=nm.valueAsNumber/gs.valueAsNumber;return 'Čas: '+(h*60).toFixed(1)+' min\nPalivo na úsek: '+(h*burn.valueAsNumber).toFixed(1)+' l\nNezahrnuje pojíždění, jiné fáze, odchylky ani předepsané rezervy.';};
+    }else if(kind==='cg'){
+      add('h3','Model hmotnosti a centráže',trainerBody);const m1=field('Prázdný letoun (kg)',500,1,10000,0.1),a1=field('Rameno prázdného letounu (m)',0.8,-20,20,0.01),m2=field('Dodatečná hmotnost (kg)',150,0,10000,0.1),a2=field('Rameno dodatečné hmotnosti (m)',1.2,-20,20,0.01);
+      calculate=()=>{const m=m1.valueAsNumber+m2.valueAsNumber,mom=m1.valueAsNumber*a1.valueAsNumber+m2.valueAsNumber*a2.valueAsNumber;return 'Celková hmotnost: '+m.toFixed(1)+' kg\nCelkový moment: '+mom.toFixed(2)+' kg·m\nPoloha CG: '+(mom/m).toFixed(3)+' m\nModel neověřuje schválenou obálku letounu.';};
+    }else {
+      add('h3','VOR · radiál a příletový kurz',trainerBody);const radial=field('Radiál OD stanice (°)',90,0,360);
+      const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 240 240');svg.setAttribute('width','240');svg.setAttribute('role','img');svg.setAttribute('aria-label','Schéma radiálu VOR');trainerBody.append(svg);
+      const el=(name,attrs)=>{const e=document.createElementNS(ns,name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));svg.append(e);return e;};
+      el('circle',{cx:120,cy:120,r:86,fill:'#142235',stroke:'#9fb4ca'});for(const [t,x,y] of [['N',120,25],['E',219,124],['S',120,225],['W',21,124]]){const e=el('text',{x,y,fill:'#eef5ff','text-anchor':'middle','font-size':12});e.textContent=t;}
+      el('circle',{cx:120,cy:120,r:6,fill:'#eef5ff'});const line=el('line',{x1:120,y1:120,x2:206,y2:120,stroke:'#69b7ff','stroke-width':3});const dot=el('circle',{cx:206,cy:120,r:6,fill:'#69b7ff'});
+      calculate=()=>{const a=radial.valueAsNumber%360,angle=a*Math.PI/180,x=120+86*Math.sin(angle),y=120-86*Math.cos(angle);line.setAttribute('x2',x);line.setAttribute('y2',y);dot.setAttribute('cx',x);dot.setAttribute('cy',y);const fmt=v=>String(v%360===0?360:v%360).padStart(3,'0')+'°';return 'Radiál FROM: '+fmt(a)+'\nPříletový kurz TO po stejném radiálu: '+fmt(a+180)+'\nSchéma v referenci stanice, bez větru a odchylek indikace.';};
+    }
+    trainerBody.append(output);const run=()=>{output.textContent=valid()?calculate():'Zkontroluj rozsah a jednotky vstupů.'};for(const f of fields)f.oninput=run;run();
+  }
+  for(const [v,t] of [['stall','Pádová rychlost'],['wind','Vítr na dráze'],['fuel','Čas a palivo'],['cg','Těžiště'],['vor','VOR radiál']]){const b=add('button',t,trainerNav);b.type='button';b.onclick=()=>trainer(v);}
+  trainer('stall');
+
   if(selected){const a=entries(selected);mode=a.some(e=>e.mode==='lessons')?'lessons':a.some(e=>e.mode==='explanations')?'explanations':'questions';}draw();
 }
 
