@@ -39,5 +39,5 @@ if(name==='Flight Tools'){const e=card('Flight Time Calculator','Zadej každý �
 if(name==='Licences & Documents')window.documentVault(root,'licences');
 if(name==='Settings'){card('Lokální data','Import a export jsou v sekci Logbook. Data se nesynchronizují mezi zařízeními.');}
 }
-for(const n of ['Home','Logbook','Study','MyHangar','Flight Tools','Licences & Documents','Settings']){const b=make('button',n,nav);b.onclick=()=>open(n)}window.MyPilotNavigate=open;window.addEventListener('mypilot:flights-changed',()=>{if(activePage==='Home')open('Home')});window.addEventListener('mypilot-cloud-ready',()=>{if(activePage==='Home')open('Home');else if(activePage==='Study')renderStudy()});open('Home');
+for(const n of ['Home','Logbook','Study','MyHangar','Flight Tools','Licences & Documents','Settings']){const b=make('button',n,nav);b.onclick=()=>open(n)}window.MyPilotNavigate=open;window.addEventListener('mypilot:flights-changed',()=>{if(activePage==='Home')open('Home')});window.addEventListener('mypilot-cloud-ready',()=>{if(activePage==='Home')open('Home');else if(activePage==='Study')renderStudy();else if(activePage==='Flight Tools')setTimeout(()=>{if(activePage==='Flight Tools')open('Flight Tools')},0)});open('Home');
 })();
