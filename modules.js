@@ -93,6 +93,103 @@ async function hangarThumbnail(file){
   return result;
  }finally{URL.revokeObjectURL(url)}
 }
+
+/* Aircraft type reference dashboard. Data is private, source-specific and never inferred from flight records. */
+let hangarType=null,hangarVariant=null;
+style.textContent+=`
+.mp-hangar .mh-type-link{cursor:pointer;transition:border-color .15s}
+.mp-hangar .mh-type-link:hover,.mp-hangar .mh-type-link:focus-within{border-color:#69b7ff}
+.mp-hangar .mh-open-type{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#193a5b;border:1px solid #416b93;border-radius:10px;padding:10px 12px;color:#d9ebff;font-size:13px;font-weight:600;white-space:normal}
+.mp-hangar .mh-reference-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.mp-hangar .mh-reference{display:grid;gap:12px}
+.mp-hangar .mh-source{display:grid;gap:6px;overflow-wrap:anywhere}
+.mp-hangar .mh-source p,.mp-hangar .mh-reference p{margin:0;white-space:pre-wrap;line-height:1.55}
+.mp-hangar .mh-source select{max-width:100%;width:100%;box-sizing:border-box}
+.mp-hangar .mh-reference-table{width:100%;border-collapse:collapse;font-size:13px}
+.mp-hangar .mh-reference-table th,.mp-hangar .mh-reference-table td{text-align:left;vertical-align:top;padding:9px 7px;border-bottom:1px solid rgba(151,192,233,.15);white-space:normal;overflow-wrap:anywhere}
+.mp-hangar .mh-reference-table th{color:#a8bdd1;font-size:11px}
+.mp-hangar .mh-reference-table td:nth-child(2){font-weight:650;color:#d9ebff}
+.mp-hangar .mh-reference-note{border-left:3px solid #69b7ff;padding-left:10px;color:#b9cde0}
+.mp-hangar .mh-reference-empty{color:#a8bdd1;font-size:13px}
+.mp-hangar .mh-back{justify-self:start}
+@media(max-width:850px){.mp-hangar .mh-reference-grid{grid-template-columns:1fr}}
+`;
+const hangarSectionDefs=[
+ ['speeds','Letové rychlosti (V-speeds)','VNE, VNO, VA, VFE, VS/VS0, VX, VY, přiblížení a další publikované rychlosti.'],
+ ['performance','Letové výkony','Vzlet, přistání, stoupání, cestovní let, dostup, dolet a vytrvalost.'],
+ ['engine','Motor a vrtule','Typ motoru, výkon, otáčky, teploty, tlaky, provozní režimy a omezení.'],
+ ['fuel','Palivo a provozní kapaliny','Objem využitelného paliva, schválené druhy, spotřeba a olej.'],
+ ['mass','Hmotnost a vyvážení','MTOM, limity zatížení, zavazadla, těžiště a podmínky výpočtu.'],
+ ['limitations','Provozní omezení','Kategorie, povolené podmínky, násobky, klapky a vítr včetně rozlišení limitu a demonstrované hodnoty.'],
+ ['normal','Normální postupy','Předletová kontrola, spouštění, pojíždění, vzlet, let, přistání a vypnutí.'],
+ ['emergency','Nouzové a abnormální postupy','Postupy a omezení uvedené výrobcem; vždy podle konkrétní příručky.'],
+ ['systems','Systémy a vybavení','Elektrická, palivová a řídicí soustava, avionika a další vybavení.'],
+ ['technical','Technické údaje','Rozměry, konstrukce, kapacity a další údaje výrobce.']
+];
+function hangarTypeKey(value){return String(value||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase()}
+function renderHangarType(type){
+ hangarType=type;shell.classList.add('mp-shell');root.replaceChildren();
+ const d=make('div','',root);d.className='mp-dashboard mp-hangar';
+ const back=make('button','← Zpět do MyHangar',d);back.type='button';back.className='mh-back mp-link';back.onclick=()=>{hangarType=null;hangarVariant=null;renderHangar()};
+ hero(d,type,'Aircraft Type Dashboard · osobní nálet a reference z letové příručky.');
+ const g=hangarGroups(flights,'type').find(x=>x.name===type);
+ const metrics=make('div','',d);metrics.className='mh-kpis';
+ stat(metrics,'Celkový nálet',fmt(g?.total||0)+' h','Na tomto typu');
+ stat(metrics,'PIC',fmt(g?.pic||0)+' h','Pilot in Command');
+ stat(metrics,'DUAL',fmt(g?.dual||0)+' h','Výcvik s instruktorem');
+ stat(metrics,'Počet letů',g?.count||0,'Záznamy v Logbooku');
+ stat(metrics,'Přistání',g?.landings||0,'Celkový počet');
+ const regs=hangarGroups(flights.filter(f=>String(f.type||'Nezadáno').trim()===type),'registration').filter(x=>x.name&&x.name!=='Nezadáno');
+ const fleet=block(d,'mh-source');make('h3','Letadla tohoto typu',fleet);make('p',regs.map(x=>x.name).join(' · ')||'Imatrikulace nejsou v Logbooku uvedeny.',fleet);
+ const source=block(d,'mh-source');make('h3','Letová příručka · AFM / POH',source);
+ const status=make('p','Načítám podklady…',source);status.className='mp-muted';
+ const content=make('div','',d);content.className='mh-reference-grid';
+ const warning=make('p','Studijní a referenční přehled. Pro skutečný let používej platnou schválenou příručku konkrétního letadla, její revize a doplňky; hodnoty se mohou lišit podle varianty, hmotnosti a konfigurace.',d);warning.className='mp-muted mh-reference-note';
+ const cloud=window.MyPilotCloud,uid=cloud?.user?.id,client=cloud?.client;
+ const current=()=>d.isConnected&&window.MyPilotCloud?.user?.id===uid;
+ function renderSections(sections){
+  content.replaceChildren();const remaining=Array.isArray(sections)?sections.filter(x=>x&&typeof x==='object'):[];
+  const cards=hangarSectionDefs.map(([id,title,desc])=>({id,title,desc,section:remaining.find(s=>s.id===id)}));
+  for(const s of remaining)if(!hangarSectionDefs.some(x=>x[0]===s.id))cards.push({title:s.title||'Další informace',desc:'',section:s});
+  for(const item of cards){
+   const c=block(content,'mh-reference');make('h3',item.title,c);
+   const sec=item.section,rows=Array.isArray(sec?.rows)?sec.rows.filter(r=>r&&typeof r==='object'):[];
+   if(!rows.length&&!sec?.note){const p=make('p','Zatím bez údajů z příručky. '+item.desc,c);p.className='mh-reference-empty';continue}
+   if(rows.length){
+    const wrap=make('div','',c);wrap.className='mp-table-wrap';
+    const table=make('table','',wrap);table.className='mh-reference-table';
+    const head=make('tr','',make('thead','',table));for(const name of ['Údaj / postup','Hodnota / jednotka','Podmínky','Zdroj / str.'])make('th',name,head);
+    const body=make('tbody','',table);
+    for(const row of rows){const tr=make('tr','',body);make('td',String(row.label??'—'),tr);make('td',[row.value,row.unit].filter(x=>x!=null&&String(x).trim()).join(' ')||'—',tr);make('td',String(row.conditions??'—'),tr);make('td',String(row.page??'Neuvedeno'),tr)}
+   }
+   if(sec?.note){const n=make('p',String(sec.note),c);n.className='mh-reference-note'}
+  }
+ }
+ renderSections([]);
+ if(!uid||!client){status.textContent='Pro zobrazení uložených příruček se přihlas.';return}
+ setTimeout(async()=>{
+  if(!current())return;
+  try{
+   const {data,error}=await client.from('mypilot_aircraft_type_manuals').select('id,variant,source,sections').eq('user_id',uid).eq('type_key',hangarTypeKey(type)).order('variant');
+   if(error)throw error;if(!current())return;
+   if(!data?.length){status.textContent='Příručka pro tento typ zatím nebyla zpracována. Po dodání příručky budou doplněny údaje v jednotlivých sekcích.';return}
+   status.remove();
+   const label=make('label','Varianta / verze příručky',source),select=make('select','',label);
+   for(const p of data){const option=make('option',p.variant,select);option.value=p.id}
+   const info=make('div','',source);info.className='mh-source';
+   function selectProfile(id){
+    const p=data.find(x=>x.id===id);if(!p)return;hangarVariant=id;info.replaceChildren();
+    const meta=p.source||{};
+    make('strong',String(meta.title||'Letová příručka'),info);
+    for(const [name,value] of [['Výrobce',meta.manufacturer],['Dokument',meta.document_number],['Revize',meta.revision],['Datum',meta.date],['Platnost / konfigurace',meta.applicability],['Poznámka',meta.note]])if(value){const line=make('p',name+': '+String(value),info);line.className='mp-muted'}
+    renderSections(p.sections);
+   }
+   select.value=data.some(x=>x.id===hangarVariant)?hangarVariant:data[0].id;select.onchange=()=>selectProfile(select.value);selectProfile(select.value);
+  }catch(e){if(current())status.textContent='Příručku nelze načíst: '+(e.message||e)}
+ },0);
+}
+function refreshHangar(){if(hangarType!==null)renderHangarType(hangarType);else renderHangar()}
+
 function renderHangar(){
  shell.classList.add('mp-shell');root.replaceChildren();
  const d=make('div','',root);d.className='mp-dashboard mp-hangar';
@@ -134,7 +231,16 @@ function renderHangar(){
    for(const [k,v] of [['Total Time',fmt(g.total)+' h'],['PIC',fmt(g.pic)+' h'],['DUAL',fmt(g.dual)+' h'],['Letů',g.count],['Přistání',g.landings]]){
     const cell=make('div','',numbers);make('span',k,cell);make('strong',String(v),cell);
    }
-   if(!isRegistration||!g.name||g.name==='Nezadáno')continue;
+   if(!isRegistration){
+    if(g.name&&g.name!=='Nezadáno'){
+     c.classList.add('mh-type-link');
+     const openType=()=>{hangarVariant=null;renderHangarType(g.name);d.isConnected||window.scrollTo(0,0)};
+     const go=make('button','Otevřít dashboard typu →',c);go.type='button';go.className='mh-open-type';go.setAttribute('aria-label','Otevřít dashboard typu '+g.name);go.onclick=openType;
+     c.onclick=e=>{if(!e.target.closest('button'))openType()};
+    }
+    continue;
+   }
+   if(!g.name||g.name==='Nezadáno')continue;
    const actions=make('div','',c);actions.className='mh-photo-actions';
    const choose=make('button','+ Přidat fotografii',actions);choose.type='button';choose.className='mp-link';choose.disabled=true;
    const remove=make('button','Odebrat',actions);remove.type='button';remove.className='mp-link';remove.hidden=true;remove.disabled=true;
@@ -187,11 +293,11 @@ function renderHangar(){
 
 function open(name){activePage=name;if(name!=='Study')shell.classList.remove('mp-shell');root.replaceChildren();root.hidden=name==='Logbook';log.hidden=name!=='Logbook';for(const b of nav.children)b.classList.toggle('active',b.textContent===name);if(name==='Logbook'){document.querySelector('#nav').hidden=false;render();return}if(name!=='Home'&&name!=='Study'&&name!=='MyHangar')make('h2',name,root);
 if(name==='Home'){window.renderMyPilotDashboard(root,{flights,navigate:open});}
-if(name==='MyHangar')renderHangar();
+if(name==='MyHangar'){hangarType=null;hangarVariant=null;renderHangar();}
 if(name==='Study'){studyScope=null;renderStudy();}
 if(name==='Flight Tools'){const e=card('Flight Time Calculator','Zadej každý čas HH:MM na samostatný řádek.');const t=make('textarea','',e);t.placeholder='1:25\n0:48';t.rows=6;const out=make('strong','0:00',e);t.oninput=()=>{let sum=0;for(const l of t.value.split(/\n/).map(x=>x.trim()).filter(Boolean)){const m=l.match(/^(\d+):([0-5]\d)$/);if(!m){out.textContent='Neplatný čas: '+l;return}sum+=Number(m[1])*60+Number(m[2]);}out.textContent=Number.isSafeInteger(sum)?fmt(sum):'Příliš velký součet';};const durationCard=card('Flight Duration Calculator','Rozdíl mezi vzletem a přistáním v HH:MM a desetinných hodinách.');const times=document.createElement('div');times.className='grid';durationCard.append(times);const timeField=label=>{const l=make('label',label,times),i=make('input','',l);i.type='time';return i};const takeoff=timeField('Takeoff time'),landing=timeField('Landing time');const result=make('strong','—',durationCard),decimal=make('p','',durationCard),note=make('small','',durationCard);const calc=()=>{if(!takeoff.value||!landing.value){result.textContent='—';decimal.textContent='';note.textContent='';return}const minutes=v=>{const [h,m]=v.split(':').map(Number);return h*60+m};const a=minutes(takeoff.value),b=minutes(landing.value),n=(b-a+1440)%1440;result.textContent=fmt(n)+' h';decimal.textContent=(n/60).toLocaleString('cs-CZ',{maximumFractionDigits:4})+' h (desetinné)';note.textContent=b<a?'Přistání následující den; výsledek je zaokrouhlen na nejvýše 4 desetinná místa.':'Desetinný výsledek zaokrouhlen na nejvýše 4 desetinná místa.'};takeoff.oninput=landing.oninput=calc;const clear=make('button','Reset',durationCard);clear.onclick=()=>{takeoff.value=landing.value='';calc()};window.ullAssistant(root);if(typeof window.renderMyPilotFlightTools==='function'){const ull=[...root.children].filter(n=>n!==e&&n!==durationCard&&n.tagName!=='H2');window.renderMyPilotFlightTools(root,{time:e,duration:durationCard,ull});}}
 if(name==='Licences & Documents')window.documentVault(root,'licences');
 if(name==='Settings'){card('Lokální data','Import a export jsou v sekci Logbook. Data se nesynchronizují mezi zařízeními.');}
 }
-for(const n of ['Home','Logbook','Study','MyHangar','Flight Tools','Licences & Documents','Settings']){const b=make('button',n,nav);b.onclick=()=>open(n)}window.MyPilotNavigate=open;window.addEventListener('mypilot:flights-changed',()=>{if(activePage==='Home')open('Home');else if(activePage==='MyHangar')renderHangar()});window.addEventListener('mypilot-cloud-ready',()=>{if(activePage==='Home')open('Home');else if(activePage==='Study')renderStudy();else if(activePage==='MyHangar')renderHangar();else if(activePage==='Flight Tools')setTimeout(()=>{if(activePage==='Flight Tools')open('Flight Tools')},0)});open('Home');
+for(const n of ['Home','Logbook','Study','MyHangar','Flight Tools','Licences & Documents','Settings']){const b=make('button',n,nav);b.onclick=()=>open(n)}window.MyPilotNavigate=open;window.addEventListener('mypilot:flights-changed',()=>{if(activePage==='Home')open('Home');else if(activePage==='MyHangar')refreshHangar()});window.addEventListener('mypilot-cloud-ready',()=>{if(activePage==='Home')open('Home');else if(activePage==='Study')renderStudy();else if(activePage==='MyHangar')refreshHangar();else if(activePage==='Flight Tools')setTimeout(()=>{if(activePage==='Flight Tools')open('Flight Tools')},0)});open('Home');
 })();
