@@ -228,6 +228,46 @@ function renderTypeChecklist(parent,p,uid,client,current){
  pdfStatus.classList.add('mh-pdf-status');
 }
 
+
+/* Dual units for aircraft reference data. Preserve source strings and speed basis. */
+function hangarDualUnits(value){
+ const raw=String(value??'');
+ const num=String.raw`(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:[.,]\d+)?`;
+ const pattern=new RegExp(String.raw`(^|[^\p{L}\d.,])([−+-]?`+num+String.raw`(?:\s*(?:[–—-]|\/|×)\s*[−+-]?`+num+String.raw`)*)\s*(km\/h(?:\s+(?:IAS|CAS|TAS|EAS)(?:\s*\/\s*(?:IAS|CAS|TAS|EAS))?)?|KIAS|KCAS|KTAS|KEAS|knots?|kts?|ft\/min|fpm|m\/s|m\/min|ft|feet|m|cm|mm)(?![\p{L}\d²³/])`,'giu');
+ return raw.replace(pattern,(all,prefix,amount,unit,offset)=>{
+  const u=unit.toLowerCase().replace(/\s+/g,' ');
+  // Skip compound ratios and existing paired speed/length expressions rather than imply an equivalence.
+  if(/\/\s*$/.test(raw.slice(0,offset+prefix.length))&&u==='ft')return all;
+  let factor,target;
+  const basis=u.match(/^km\/h\s+(ias|cas|tas|eas)(?:\s*\/\s*(ias|cas|tas|eas))?$/);
+  if(basis){factor=1/1.852;target='K'+basis[1].toUpperCase()+(basis[2]?' / K'+basis[2].toUpperCase():'')}
+  else if(u==='km/h'){factor=1/1.852;target='kt'}
+  else if(/^(kias|kcas|ktas|keas)$/.test(u)){factor=1.852;target='km/h '+u.slice(1).toUpperCase()}
+  else if(/^(kt|kts|knot|knots)$/.test(u)){factor=1.852;target='km/h'}
+  else if(u==='ft'||u==='feet'){factor=.3048;target='m'}
+  else if(u==='m'||u==='cm'||u==='mm'){factor=(u==='m'?1:u==='cm'?.01:.001)/.3048;target='ft'}
+  else if(u==='ft/min'||u==='fpm'){factor=.3048/60;target='m/s'}
+  else if(u==='m/s'){factor=60/.3048;target='ft/min'}
+  else if(u==='m/min'){factor=1/.3048;target='ft/min'}
+  else return all;
+  const converted=amount.replace(new RegExp(num,'g'),v=>{
+   const n=Number(v.replace(/[ \u00a0\u202f]/g,'').replace(',','.'))*factor;
+   return n.toLocaleString('cs-CZ',{maximumFractionDigits:2});
+  });
+  return all+' (≈ '+converted+' '+target+')';
+ });
+}
+function hangarReferenceValue(cell,row){
+ const original=[row.value,row.unit].filter(x=>x!=null&&String(x).trim()).join(' ')||'—';
+ const dual=hangarDualUnits(original);
+ make('span',original,cell);
+ if(dual!==original){
+  const converted=make('small',dual.startsWith(original)?dual.slice(original.length).trim():dual,cell);
+  converted.className='mh-unit-converted';
+ }
+}
+style.textContent+='.mp-hangar .mh-unit-converted{display:block;color:#a8c9e6;font-size:12px;font-weight:500;line-height:1.45;margin-top:4px}.mp-hangar .mh-reference-table td{font-variant-numeric:tabular-nums}';
+
 function renderHangarType(type){
  hangarType=type;shell.classList.add('mp-shell');root.replaceChildren();
  const d=make('div','',root);d.className='mp-dashboard mp-hangar';
@@ -244,6 +284,7 @@ function renderHangarType(type){
  const fleet=block(d,'mh-source');make('h3','Letadla tohoto typu',fleet);make('p',regs.map(x=>x.name).join(' · ')||'Imatrikulace nejsou v Logbooku uvedeny.',fleet);
  const source=block(d,'mh-source');make('h3','Letová příručka · AFM / POH',source);
  const status=make('p','Načítám podklady…',source);status.className='mp-muted';
+ const unitNote=make('p','Jednotky: originální údaje AFM + přibližné převody (≈) kt / km/h, ft / m a ft/min / m/s. IAS, CAS, TAS a EAS nejsou zaměnitelné; pro provozní limity používej originální hodnoty.',d);unitNote.className='mp-muted';
  const content=make('div','',d);content.className='mh-reference-grid';
  const warning=make('p','Studijní a referenční přehled. Pro skutečný let používej platnou schválenou příručku konkrétního letadla, její revize a doplňky; hodnoty se mohou lišit podle varianty, hmotnosti a konfigurace.',d);warning.className='mp-muted mh-reference-note';
  const cloud=window.MyPilotCloud,uid=cloud?.user?.id,client=cloud?.client;
@@ -261,7 +302,7 @@ function renderHangarType(type){
     const table=make('table','',wrap);table.className='mh-reference-table';
     const head=make('tr','',make('thead','',table));for(const name of ['Údaj / postup','Hodnota / jednotka','Podmínky','Zdroj / str.'])make('th',name,head);
     const body=make('tbody','',table);
-    for(const row of rows){const tr=make('tr','',body);make('td',String(row.label??'—'),tr);make('td',[row.value,row.unit].filter(x=>x!=null&&String(x).trim()).join(' ')||'—',tr);make('td',String(row.conditions??'—'),tr);make('td',String(row.page??'Neuvedeno'),tr)}
+    for(const row of rows){const tr=make('tr','',body);make('td',hangarDualUnits(row.label??'—'),tr);hangarReferenceValue(make('td','',tr),row);make('td',hangarDualUnits(row.conditions??'—'),tr);make('td',String(row.page??'Neuvedeno'),tr)}
    }
    if(sec?.note){const n=make('p',String(sec.note),c);n.className='mh-reference-note'}
   }
