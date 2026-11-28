@@ -189,6 +189,41 @@ function renderHangarType(type){
     const pdfPath=typeof meta.pdf_path==='string'?meta.pdf_path:'';
     const allowedPath=pdfPath.startsWith(uid+'/')&&/\.pdf$/i.test(pdfPath)&&!pdfPath.split('/').some(part=>part==='..'||part==='.');
     pdf.disabled=!allowedPath;
+    // Attach the exact original file from the user's device; no metadata edit privileges needed.
+    if(allowedPath&&/^[a-f0-9]{64}$/.test(meta.pdf_sha256||'')&&pdfPath===uid+'/aircraft-manuals/'+meta.pdf_sha256+'.pdf'){
+     const upload=make('button','Připojit originální PDF',pdfActions);upload.type='button';upload.className='mh-open-type';
+     const picker=make('input','',pdfActions);picker.type='file';picker.accept='application/pdf,.pdf';picker.hidden=true;
+     upload.onclick=()=>picker.click();
+     picker.onchange=async()=>{
+      const file=picker.files?.[0];picker.value='';if(!file||!current()||hangarVariant!==id)return;
+      upload.disabled=true;pdf.disabled=true;pdfStatus.textContent='Ověřuji originál PDF…';
+      try{
+       if(file.size>25*1024*1024)throw Error('PDF je větší než 25 MB.');
+       const buffer=await file.arrayBuffer();
+       const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buffer)),b=>b.toString(16).padStart(2,'0')).join('');
+       if(sha!==meta.pdf_sha256)throw Error('Soubor neodpovídá zpracované příručce. Vyber přesný původní PDF soubor.');
+       if(!current()||hangarVariant!==id||!info.contains(upload))return;
+       pdfStatus.textContent='Nahrávám ověřený originál…';
+       const bucket=client.storage.from('mypilot-private');
+       const existing=await bucket.createSignedUrl(pdfPath,60);
+       if(existing.error||!existing.data?.signedUrl){
+        const {error}=await bucket.upload(pdfPath,new Blob([buffer],{type:'application/pdf'}),{contentType:'application/pdf',upsert:false});
+        if(error){const check=await bucket.createSignedUrl(pdfPath,60);if(check.error||!check.data?.signedUrl)throw error}
+       }
+       if(current()&&info.contains(upload)){pdfStatus.textContent='Originál ověřen a uložen v soukromém úložišti.';upload.hidden=true}
+      }catch(e){if(current()&&info.contains(upload))pdfStatus.textContent='PDF nelze připojit: '+(e.message||e)}
+      finally{if(current()&&info.contains(upload)){upload.disabled=false;pdf.disabled=false}}
+     };
+     setTimeout(async()=>{
+      if(!current()||!info.contains(upload))return;
+      try{
+       const result=await client.storage.from('mypilot-private').createSignedUrl(pdfPath,60);
+       if(!current()||!info.contains(upload)||upload.disabled)return;
+       const present=!result.error&&!!result.data?.signedUrl;upload.hidden=present;pdf.disabled=!present;
+       pdfStatus.textContent=present?'Originální PDF je připojeno.':'Připoj původní soubor PDF, ze kterého byly údaje zpracovány.';
+      }catch(e){if(current()&&info.contains(upload))pdfStatus.textContent='Stav PDF nelze ověřit; můžeš zkusit připojit originál.'}
+     },0);
+    }
     if(!allowedPath)pdfStatus.textContent='Originální PDF zatím není připojeno k této revizi.';
     pdf.onclick=async()=>{
      if(!allowedPath||!current()||hangarVariant!==id)return;
