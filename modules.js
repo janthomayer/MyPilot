@@ -128,6 +128,106 @@ const hangarSectionDefs=[
  ['technical','Technické údaje','Rozměry, konstrukce, kapacity a další údaje výrobce.']
 ];
 function hangarTypeKey(value){return String(value||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase()}
+
+style.textContent+=`
+.mp-hangar .mh-checklist{display:grid;gap:14px}
+.mp-hangar .mh-checklist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;align-items:start}
+.mp-hangar .mh-check-group{display:grid;gap:10px;background:#102035;border:1px solid rgba(151,192,233,.15);border-radius:12px;padding:12px;min-width:0}
+.mp-hangar .mh-check-row{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1fr);align-items:start;gap:8px;padding:9px 5px;border-bottom:1px solid rgba(151,192,233,.14);font-size:12px;line-height:1.45;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere}
+.mp-hangar .mh-check-row input{width:18px;height:18px;margin:0;accent-color:#69b7ff}
+.mp-hangar .mh-check-row.mh-critical{background:#ffdf57;color:#792313;border-radius:6px;font-weight:700}
+.mp-hangar .mh-check-row.mh-done{opacity:.65}
+.mp-hangar .mh-check-footer{font-weight:700;text-align:center;padding:8px;background:#223a53;border-radius:6px}
+.mp-hangar .mh-check-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media print{body.mh-print-checklist *{visibility:hidden!important}body.mh-print-checklist .mh-check-print,body.mh-print-checklist .mh-check-print *{visibility:visible!important}body.mh-print-checklist .mh-check-print{position:absolute;left:0;top:0;width:100%;background:#fff!important;color:#000!important;padding:0!important;box-shadow:none!important;border:0!important}body.mh-print-checklist .mh-check-print .mh-check-actions,body.mh-print-checklist .mh-check-print .mh-pdf-actions,body.mh-print-checklist .mh-check-print .mh-pdf-status{display:none!important}body.mh-print-checklist .mh-check-print .mh-checklist-grid{display:block}body.mh-print-checklist .mh-check-print .mh-check-group{background:white!important;color:black!important;break-inside:avoid;margin-bottom:12px}body.mh-print-checklist .mh-check-print .mh-check-row{color:black!important;border-bottom:1px solid #bbb}body.mh-print-checklist .mh-check-print .mp-muted{color:#333!important}body.mh-print-checklist .mh-check-print .mh-check-footer{color:black!important;background:#ddd!important}}
+`;
+function renderTypeChecklist(parent,p,uid,client,current){
+ const info=block(parent,'mh-checklist mh-check-print'),meta=p.source||{};
+ make('h3',String(meta.title||'Aircraft Checklists'),info);
+ const sub=make('p',[meta.manufacturer,'verze '+(meta.revision||'—')].filter(Boolean).join(' · '),info);sub.className='mp-muted';
+ for(const value of [meta.applicability,meta.note])if(value){const n=make('p',String(value),info);n.className='mh-reference-note mp-muted'}
+ const actions=make('div','',info);actions.className='mh-check-actions';
+ const reset=make('button','Resetovat úkony',actions);reset.type='button';
+ const print=make('button','Vytisknout checklist',actions);print.type='button';
+ const progress=make('strong','',actions);
+ const grid=make('div','',info);grid.className='mh-checklist-grid';const inputs=[];
+ const update=()=>{progress.textContent=inputs.filter(x=>x.checked).length+' / '+inputs.length+' úkonů';for(const input of inputs)input.closest('label').classList.toggle('mh-done',input.checked)};
+ for(const sec of p.sections||[]){
+  const group=make('section','',grid);group.className='mh-check-group';make('h3',String(sec.title||''),group);
+  const ref=make('small','Zdroj: PDF str. '+String(sec.page||'—'),group);ref.className='mp-muted';
+  for(const row of sec.rows||[]){
+   const label=make('label','',group);label.className='mh-check-row'+(row.highlight?' mh-critical':'');
+   const input=make('input','',label);input.type='checkbox';input.onchange=update;inputs.push(input);
+   make('span',String(row.label||''),label);make('strong',String(row.value||''),label);
+  }
+  if(sec.footer){const footer=make('div',String(sec.footer),group);footer.className='mh-check-footer'}
+ }
+ reset.onclick=()=>{for(const input of inputs)input.checked=false;update()};
+ print.onclick=()=>{document.body.classList.add('mh-print-checklist');try{window.print()}finally{document.body.classList.remove('mh-print-checklist')}};
+ update();
+     const pdfActions=make('div','',info);pdfActions.className='mh-pdf-actions';
+    const pdf=make('button','▤ Otevřít originální checklist (PDF) ↗',pdfActions);pdf.type='button';pdf.className='mh-open-type';
+    const pdfStatus=make('p','',info);pdfStatus.className='mp-muted';pdfStatus.setAttribute('role','status');
+    const pdfPath=typeof meta.pdf_path==='string'?meta.pdf_path:'';
+    const allowedPath=pdfPath.startsWith(uid+'/')&&/\.pdf$/i.test(pdfPath)&&!pdfPath.split('/').some(part=>part==='..'||part==='.');
+    pdf.disabled=!allowedPath;
+    // Attach the exact original file from the user's device; no metadata edit privileges needed.
+    if(allowedPath&&/^[a-f0-9]{64}$/.test(meta.pdf_sha256||'')&&pdfPath===uid+'/aircraft-manuals/'+meta.pdf_sha256+'.pdf'){
+     const upload=make('button','Připojit originální PDF',pdfActions);upload.type='button';upload.className='mh-open-type';
+     const picker=make('input','',pdfActions);picker.type='file';picker.accept='application/pdf,.pdf';picker.hidden=true;
+     upload.onclick=()=>picker.click();
+     picker.onchange=async()=>{
+      const file=picker.files?.[0];picker.value='';if(!file||!current()||!info.isConnected)return;
+      upload.disabled=true;pdf.disabled=true;pdfStatus.textContent='Ověřuji originál PDF…';
+      try{
+       if(file.size>25*1024*1024)throw Error('PDF je větší než 25 MB.');
+       const buffer=await file.arrayBuffer();
+       const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buffer)),b=>b.toString(16).padStart(2,'0')).join('');
+       if(sha!==meta.pdf_sha256)throw Error('Soubor neodpovídá zpracované příručce. Vyber přesný původní PDF soubor.');
+       if(!current()||!info.isConnected||!info.contains(upload))return;
+       pdfStatus.textContent='Nahrávám ověřený originál…';
+       const bucket=client.storage.from('mypilot-private');
+       const existing=await bucket.createSignedUrl(pdfPath,60);
+       if(existing.error||!existing.data?.signedUrl){
+        const {error}=await bucket.upload(pdfPath,new Blob([buffer],{type:'application/pdf'}),{contentType:'application/pdf',upsert:false});
+        if(error){const check=await bucket.createSignedUrl(pdfPath,60);if(check.error||!check.data?.signedUrl)throw error}
+       }
+       if(current()&&info.contains(upload)){pdfStatus.textContent='Originál ověřen a uložen v soukromém úložišti.';upload.hidden=true}
+      }catch(e){if(current()&&info.contains(upload))pdfStatus.textContent='PDF nelze připojit: '+(e.message||e)}
+      finally{if(current()&&info.contains(upload)){upload.disabled=false;pdf.disabled=false}}
+     };
+     setTimeout(async()=>{
+      if(!current()||!info.contains(upload))return;
+      try{
+       const result=await client.storage.from('mypilot-private').createSignedUrl(pdfPath,60);
+       if(!current()||!info.contains(upload)||upload.disabled)return;
+       const present=!result.error&&!!result.data?.signedUrl;upload.hidden=present;pdf.disabled=!present;
+       pdfStatus.textContent=present?'Originální PDF je připojeno.':'Připoj původní soubor PDF, ze kterého byly údaje zpracovány.';
+      }catch(e){if(current()&&info.contains(upload))pdfStatus.textContent='Stav PDF nelze ověřit; můžeš zkusit připojit originál.'}
+     },0);
+    }
+    if(!allowedPath)pdfStatus.textContent='Originální PDF zatím není připojeno k této verzi.';
+    pdf.onclick=async()=>{
+     if(!allowedPath||!current()||!info.isConnected)return;
+     // Open synchronously to avoid popup blockers; resolve a fresh private URL each time.
+     const tab=window.open('about:blank','_blank');if(tab)tab.opener=null;
+     pdf.disabled=true;pdfStatus.replaceChildren();pdfStatus.textContent='Otevírám PDF…';
+     try{
+      const {data:link,error}=await client.storage.from('mypilot-private').createSignedUrl(pdfPath,900);
+      if(error)throw error;
+      if(!current()||!info.isConnected||!info.contains(pdf)){if(tab&&!tab.closed)tab.close();return}
+      if(!link?.signedUrl)throw Error('Odkaz není dostupný.');
+      const url=new URL(link.signedUrl);if(url.protocol!=='https:')throw Error('Neplatný odkaz na PDF.');
+      pdfStatus.replaceChildren();
+      if(tab&&!tab.closed){tab.location.replace(url.href);pdfStatus.textContent='PDF otevřeno v nové kartě.'}
+      else{const a=make('a','Otevřít PDF v nové kartě ↗',pdfStatus);a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.style.color='#99def5'}
+     }catch(e){if(tab&&!tab.closed)tab.close();if(current()&&info.contains(pdf))pdfStatus.textContent='PDF nelze otevřít: '+(e.message||e)}
+     finally{if(current()&&info.contains(pdf))pdf.disabled=false}
+    };
+
+ pdfStatus.classList.add('mh-pdf-status');
+}
+
 function renderHangarType(type){
  hangarType=type;shell.classList.add('mp-shell');root.replaceChildren();
  const d=make('div','',root);d.className='mp-dashboard mp-hangar';
@@ -171,8 +271,11 @@ function renderHangarType(type){
  setTimeout(async()=>{
   if(!current())return;
   try{
-   const {data,error}=await client.from('mypilot_aircraft_type_manuals').select('id,variant,source,sections').eq('user_id',uid).eq('type_key',hangarTypeKey(type)).order('variant');
+   const {data:profiles,error}=await client.from('mypilot_aircraft_type_manuals').select('id,variant,source,sections').eq('user_id',uid).eq('type_key',hangarTypeKey(type)).order('variant');
    if(error)throw error;if(!current())return;
+   const data=(profiles||[]).filter(p=>p.source?.kind!=='checklist');
+   const checklists=(profiles||[]).filter(p=>p.source?.kind==='checklist');
+   if(checklists.length){const checklistHost=make('section','');checklistHost.className='mp-dashboard';d.insertBefore(checklistHost,content);make('h2','Aircraft Checklists',checklistHost);for(const p of checklists)renderTypeChecklist(checklistHost,p,uid,client,current)}
    if(!data?.length){status.textContent='Příručka pro tento typ zatím nebyla zpracována. Po dodání příručky budou doplněny údaje v jednotlivých sekcích.';const pending=make('button','▤ Otevřít originální příručku (PDF) ↗',source);pending.type='button';pending.className='mh-open-type';pending.disabled=true;return}
    status.remove();
    const label=make('label','Varianta / verze příručky',source),select=make('select','',label);
