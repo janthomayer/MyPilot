@@ -78,7 +78,7 @@ window.renderMyPilotDashboard=render;
    The original render, forms, GPS, import/export and storage are left intact. */
 function installLogbookDashboard(){
  const log=document.getElementById('logbook'), nav=document.getElementById('nav'), stats=document.getElementById('stats'), list=document.getElementById('list');
- if(!log||!nav||!stats||!list||typeof render!=='function')return;
+ if(!log||!nav||!stats||!list||typeof window.render!=='function')return;
  const heroWrap=node('div',null,'mp-dashboard mp-log-hero');
  log.insertBefore(heroWrap,nav);
  const hero=node('div',heroWrap,'mp-hero'),copy=node('div',hero,'mp-hero-copy');
@@ -169,8 +169,8 @@ function installLogbookDashboard(){
   node('p',activity,'',last?'Poslední let: '+dateText(last.date)+' · '+(last.registration||'—'):'Zatím žádný let');
   node('p',activity,'mp-muted mp-log-note','Pouze evidenční přehled; nenahrazuje ověření rozlétanosti nebo kvalifikace.');
  }
- const original=render;
- render=function(){original();refresh()};
+ const original=window.render;
+ window.render=function(){original();refresh()};
  // The initial base render has already occurred before dashboard.js loads.
  refresh();
 }
