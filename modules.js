@@ -291,7 +291,7 @@ function renderHangarType(type){
  function renderSections(sections){
   content.replaceChildren();const remaining=Array.isArray(sections)?sections.filter(x=>x&&typeof x==='object'):[];
   const cards=hangarSectionDefs.map(([id,title,desc])=>({id,title,desc,section:remaining.find(s=>s.id===id)}));
-  for(const s of remaining)if(!hangarSectionDefs.some(x=>x[0]===s.id))cards.push({title:s.title||'Další informace',desc:'',section:s});
+  for(const s of remaining)if(!hangarSectionDefs.some(x=>x[0]===s.id)){const item={title:s.title||'Další informace',desc:'',section:s};if(s.id==='flight_planning')cards.unshift(item);else cards.push(item)}
   for(const item of cards){
    const c=block(content,'mh-reference');make('h3',item.title,c);
    const sec=item.section,rows=Array.isArray(sec?.rows)?sec.rows.filter(r=>r&&typeof r==='object'):[];
@@ -420,7 +420,7 @@ function renderHangar(){
   }
  }
  const cloud=window.MyPilotCloud,uid=cloud?.user?.id,client=cloud?.client;
- const photoWidgets=new Map();
+ const photoWidgets=new Map(),planningWidgets=[];
  for(const [label,sub,groups,isRegistration] of [['By Registration','Podle imatrikulace · malá fotografie každého letadla',registrations,true],['By Type','Podle typu letadla',types,false]]){
   const h=make('div','',d);h.className='mh-heading';make('h2',label,h);const note=make('span',sub,h);note.className='mp-muted';
   const list=make('div','',d);list.className='mh-list';
@@ -434,6 +434,7 @@ function renderHangar(){
    for(const [k,v] of [['Total Time',fmt(g.total)+' h'],['PIC',fmt(g.pic)+' h'],['DUAL',fmt(g.dual)+' h'],['Letů',g.count],['Přistání',g.landings]]){
     const cell=make('div','',numbers);make('span',k,cell);make('strong',String(v),cell);
    }
+   const planSlot=make('small','',c);planSlot.className='mp-muted';planSlot.hidden=true;planningWidgets.push({slot:planSlot,types:isRegistration?[...g.types]:[g.name]});
    if(!isRegistration){
     if(g.name&&g.name!=='Nezadáno'){
      c.classList.add('mh-type-link');
@@ -477,6 +478,7 @@ function renderHangar(){
    };
   }
  }
+ if(uid&&client&&planningWidgets.length&&window.MyPilotPlanning){(async()=>{try{const {data,error}=await client.from('mypilot_aircraft_type_manuals').select('type_key,source,sections').eq('user_id',uid);if(error||!d.isConnected||window.MyPilotCloud?.user?.id!==uid)return;for(const w of planningWidgets){let profiles=w.types.map(t=>window.MyPilotPlanning.profile(t,data)).filter(Boolean);if(profiles.length!==1||w.types.length!==1)continue;let p=profiles[0];w.slot.textContent='Flight Planning · '+[p.cruiseKias?p.cruiseKias+' KIAS / '+(p.cruiseKias*1.852).toLocaleString('cs-CZ',{maximumFractionDigits:1})+' km/h IAS':'',p.rpm?p.rpm+' RPM':'',p.burnLph+' l/h'].filter(Boolean).join(' · ');w.slot.hidden=false}}catch{}})()}
  if(uid&&client&&photoWidgets.size){
   setTimeout(async()=>{
    if(!d.isConnected||window.MyPilotCloud?.user?.id!==uid)return;
