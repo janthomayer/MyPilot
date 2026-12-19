@@ -58,7 +58,7 @@ function demo(el,kind){
     const chord=control(inputs,'Sklon tětivy',-5,17,1,-1,'°',paint);
     const path=control(inputs,'Sklon dráhy',-12,12,1,-9,'°',paint);
     const actions=add(inputs,'div','tb-presets');
-    for(const [t,a,b] of [['Stoupání',11,8],['Klesání',-1,-9],['Pomalý horizont',12,0]]){
+    for(const [t,a,b] of [['Stoupání · 3°',11,8],['Klesání · 8°',-1,-9],['Pomalý let v horizontu · 12°',12,0]]){
       button(actions,t,()=>{chord.value=a;path.value=b;paint()});
     }
     function paint(){
@@ -106,14 +106,14 @@ function demo(el,kind){
     const bank=control(inputs,'Náklon',0,60,1,45,'°',paint);
     const vs=control(inputs,'Příklad Vₛ při 1 g',30,75,1,50,' kt',paint);
     function paint(){
-      const phi=bank.value*rad,n=1/Math.cos(phi),x=225,y=175,dx=116*Math.tan(phi);
+      const phi=bank.value*rad,n=1/Math.cos(phi),x=225,y=161,dx=(y-59)*Math.tan(phi);
       g.clearRect(0,0,600,282);line(20,y,580,y,gray,1,[5,6]);
       if(dx>2){arrow(x,y,x,59,blue,2.8);arrow(x,59,x+dx,59,gold,2.8);line(x+dx,59,x+dx,y,gray,1,[4,5])}
-      arrow(x,y,x+dx,59,mint,4);arrow(x,y,x,263,red,4);
+      arrow(x,y,x+dx,59,mint,4);arrow(x,y,x,y+(y-59),red,4);
       g.save();g.translate(x,y);g.rotate(phi);line(-89,0,89,0,'#e1efff',8);g.beginPath();g.arc(0,0,12,0,Math.PI*2);g.fillStyle='#e1efff';g.fill();g.restore();
       label('Vztlak L',x+dx,36,mint,'center');label('Tíha W',x-17,261,red,'right');
       label('Násobek',461,143,gray,'center',18);label(fmt(n,2)+' g',461,193,'#fff','center',36);
-      report('Při náklonu '+bank.value+'° vychází Vₛ přibližně '+fmt(vs.value*Math.sqrt(n))+' kt ('+fmt(vs.value*Math.sqrt(n)*1.852)+' km/h), tedy o '+fmt(100*(Math.sqrt(n)-1))+' % víc. Modrá složka drží výšku, žlutá zatáčí. Hodnoty slouží jen k výuce.');
+      report('Při náklonu '+bank.value+'° vychází Vₛ přibližně '+fmt(vs.value*Math.sqrt(n))+' kt ('+fmt(vs.value*Math.sqrt(n)*1.852)+' km/h), tedy o '+fmt(100*(Math.sqrt(n)-1))+' % víc. Svislá složka vztlaku vyrovnává tíhu, vodorovná zatáčí. Hodnoty slouží jen k výuce.');
     }
     paint();
   }else{
@@ -150,7 +150,7 @@ window.MyPilotIllustratedReader=function(root,book){
   function navigate(elem){
     const y=n=>n?.getBoundingClientRect().height||0;
     const nav=y(document.getElementById('sections')),bar=window.matchMedia('(max-width: 930px)').matches?y(controls)+10:0;
-    window.scrollBy({top:elem.getBoundingClientRect().top-nav-bar-18,behavior:'instant'});
+    window.scrollBy({top:elem.getBoundingClientRect().top-nav-bar-18,behavior:'auto'});
   }
   function lookup(){
     const match=content.get(Number(input.value));
