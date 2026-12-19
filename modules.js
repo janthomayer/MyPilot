@@ -61,7 +61,6 @@ function renderPplTextbooks(d,books,unassigned){
     const button=make('button','',choices);button.className='mp-choice';button.type='button';
     const ico=make('span','▤',button);ico.className='mp-choice-icon';
     make('h3',book.title,button);
-    const count=make('span','1 kapitola',button);count.className='mp-choice-count';
     make('p',book.rows.some(window.MyPilotIsTextbookContentRecord)?'Otevřít souvislý výklad':'Obsah bude doplněn',button);
     const foot=make('span','Otevřít učebnici →',button);foot.className='mp-choice-bottom';
     button.onclick=()=>{studyScope=book.id;renderStudy();window.scrollTo(0,0)};
