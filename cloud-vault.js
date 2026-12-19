@@ -3,7 +3,8 @@ window.cloudVault=async function(root,kind,scope){
 const ctx=window.MyPilotCloud,db=ctx.client,user=ctx.user;
 const add=(tag,text,parent=root)=>{const a=document.createElement(tag);a.textContent=text||'';parent.append(a);return a};
 const dash=kind==='licences'?add('section',''):null;
-const article=add('article','');add('h3',kind==='study'?'Study · Cloud':'Licences & Documents · Cloud',article);
+const isTextbook=kind==='study'&&window.MyPilotStudyIsTextbook?.(scope);
+const article=add('article','');add('h3',kind==='study'?(isTextbook?'Kapitoly a podklady · Cloud':'Study · Cloud'):'Licences & Documents · Cloud',article);
 const msg=add('p','Načítám dokumenty…',article),items=add('section','',article);
 const backup=add('button','Zobrazit lokální archív na tomto zařízení',article);
 backup.onclick=()=>{root.replaceChildren();window.localDocumentVault(root,kind,scope)};

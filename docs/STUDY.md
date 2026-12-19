@@ -10,6 +10,11 @@ Study is a primary application section alongside Home, Logbook, Aircraft and Mor
 - PPL(A): Air Law, Aircraft General Knowledge, Flight Performance and Planning, Human Performance, Meteorology, Navigation, Operational Procedures, Principles of Flight, Communications.
 - Future: Night Rating, IR/BIR, CPL(A), ICAO English.
 
+## Textbook sections
+- Učebnice ULL and Učebnice PPL(A) are separate Study areas, each with a chapter/material overview and its own private document list.
+- New document categories use the prefixes `Učebnice ULL / ` and `Učebnice PPL(A) / ` in the existing study vault. Existing Q&A prefixes and progress remain unchanged; textbook records are excluded from Q&A totals.
+- The sections start empty. The actual textbook chapters and a dedicated native textbook reader can be added later; the existing attachment vault remains available for source materials.
+
 ## Features
 Document library, theory notes, interactive trainers (including VOR/ILS), question bank, practice exams, flashcards, personal notes, progress, references and favorites.
 
