@@ -15,6 +15,8 @@ Study is a primary application section alongside Home, Logbook, Aircraft and Mor
 - New document categories use the prefixes `Učebnice ULL / ` and `Učebnice PPL(A) / ` in the existing study vault. Existing Q&A prefixes and progress remain unchanged; textbook records are excluded from Q&A totals.
 - The sections start empty. The actual textbook chapters and a dedicated native textbook reader can be added later; the existing attachment vault remains available for source materials.
 
+The PPL(A) area contains nine separate subject textbooks: Letecký zákon a postupy ATC (ALW), Lidská výkonnost (HPL), Meteorologie (MET), Komunikace (COM), Základy letu (POF), Provozní postupy (OPR), Letová výkonnost a plánování letů (PFP), Obecné znalosti letadla (AGK), Letecká navigace (NAV). Each uses the category prefix `Učebnice PPL(A) / <subject> / `. Any existing unmatched PPL textbook documents remain accessible under Nezařazené podklady.
+
 ## Features
 Document library, theory notes, interactive trainers (including VOR/ILS), question bank, practice exams, flashcards, personal notes, progress, references and favorites.
 

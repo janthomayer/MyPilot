@@ -9,9 +9,37 @@ const textbookInfo=[
   ['TEXTBOOK_ULL','Učebnice ULL','Teoretická výuka ULL(A) podle kapitol','Učebnice ULL / '],
   ['TEXTBOOK_PPL','Učebnice PPL(A)','Teoretická výuka PPL(A) podle kapitol','Učebnice PPL(A) / ']
 ];
-window.MyPilotStudyIsTextbook=scope=>textbookInfo.some(x=>x[0]===scope);
-window.MyPilotStudyPrefix=scope=>[...trackInfo,...textbookInfo].find(x=>x[0]===scope)?.[3]||'';
+const pplTextbookSubjects=[
+  ['ALW','Letecký zákon a postupy ATC'],
+  ['HPL','Lidská výkonnost'],
+  ['MET','Meteorologie'],
+  ['COM','Komunikace'],
+  ['POF','Základy letu'],
+  ['OPR','Provozní postupy'],
+  ['PFP','Letová výkonnost a plánování letů'],
+  ['AGK','Obecné znalosti letadla'],
+  ['NAV','Letecká navigace']
+].map(([code,title])=>({id:'TEXTBOOK_PPL:'+code,title,parentId:'TEXTBOOK_PPL'}));
+const pplUnassigned={id:'TEXTBOOK_PPL:OTHER',title:'Nezařazené podklady',parentId:'TEXTBOOK_PPL'};
+const pplTextbookSubjectByScope=scope=>pplTextbookSubjects.find(x=>x.id===scope);
+window.MyPilotStudyIsTextbook=scope=>textbookInfo.some(x=>x[0]===scope)||!!pplTextbookSubjectByScope(scope)||scope===pplUnassigned.id;
+window.MyPilotStudyPrefix=scope=>{
+  const subject=pplTextbookSubjectByScope(scope);
+  if(subject)return 'Učebnice PPL(A) / '+subject.title+' / ';
+  if(scope===pplUnassigned.id)return 'Učebnice PPL(A) / ';
+  return [...trackInfo,...textbookInfo].find(x=>x[0]===scope)?.[3]||'';
+};
 window.MyPilotStudyTrack=category=>{const c=String(category||'').trim();if(/^Učebnice ULL(?:\(A\))?(?:\s*\/|\s*$)/i.test(c))return 'TEXTBOOK_ULL';if(/^Učebnice PPL(?:\(A\))?(?:\s*\/|\s*$)/i.test(c))return 'TEXTBOOK_PPL';if(/^ULL(?:\(A\))?(?:\s*\/|\s*$)/i.test(c))return 'ULL';if(/^(?:PPL(?:\(A\))?|GA)(?:\s*\/|\s*$)/i.test(c))return 'GA';if(/^Letecká komunikace(?:\s*\/|\s*$)/i.test(c))return 'COM';return 'OTHER'};
+function pplSubjectOf(category){
+  if(window.MyPilotStudyTrack(category)!=='TEXTBOOK_PPL')return null;
+  const name=String(category||'').split('/')[1]?.trim().toLocaleLowerCase('cs');
+  return pplTextbookSubjects.find(x=>x.title.toLocaleLowerCase('cs')===name)?.id||pplUnassigned.id;
+}
+window.MyPilotStudyMatchesScope=(category,scope)=>{
+  if(!scope)return true;
+  if(pplTextbookSubjectByScope(scope)||scope===pplUnassigned.id)return pplSubjectOf(category)===scope;
+  return window.MyPilotStudyTrack(category)===scope;
+};
 const shell=document.querySelector('main');
 const style=make('style','',document.head);style.textContent="\nmain.mp-shell{max-width:1536px;box-sizing:border-box;padding:22px 26px 56px}\n.mp-shell #sections[hidden],.mp-shell #nav[hidden],.mp-shell #module[hidden],.mp-shell #logbook[hidden],.mp-shell .mp-mode-switch[hidden]{display:none!important}.mp-shell .mp-mode-switch{margin-left:auto;background:#173957;border-color:#3375a7;border-radius:12px;padding:10px 14px;font-size:13px;color:#d9ebff;white-space:normal}.mp-shell .mp-mode-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mp-shell .mp-study-choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.mp-shell .mp-choice{width:100%;text-align:left;background:linear-gradient(145deg,#193651,#122439);color:#eaf3ff;border:1px solid rgba(151,192,233,.22);border-radius:18px;padding:23px;display:grid;gap:12px;min-width:0}.mp-shell .mp-choice:hover{border-color:#69b7ff}.mp-shell .mp-choice[aria-pressed=true]{border-color:#69b7ff;background:#1a3b5b}.mp-shell .mp-choice h3{margin:0;font-size:23px;letter-spacing:-.4px}.mp-shell .mp-choice p{margin:0;color:#a8bdd1;font-size:13px;line-height:1.55}.mp-shell .mp-choice-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:13px;background:#244c70;color:#99def5;font-size:25px}.mp-shell .mp-choice-count{font-size:27px;font-weight:700;letter-spacing:-.5px}.mp-shell .mp-choice-bottom{font-size:13px;color:#99def5;font-weight:600}.mp-shell .mp-study-bars{display:grid;gap:13px}.mp-shell .mp-study-bar{display:grid;gap:5px}.mp-shell .mp-study-bar-label{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:13px;color:#d7e6f4}.mp-shell .mp-study-bar-track{height:8px;background:#263b53;border-radius:8px;overflow:hidden}.mp-shell .mp-study-bar-fill{height:100%;background:linear-gradient(90deg,#4fa9f3,#93ddf6);border-radius:8px}.mp-shell .mp-study-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.mp-shell .mp-study-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.mp-shell .mp-study-metrics .mp-kpi{padding:16px;min-width:0}.mp-shell .mp-study-metrics strong{font-size:30px}.mp-shell .mp-study-library{min-width:0}.mp-shell .mp-study-chapter summary{cursor:pointer;color:#b9dcff;font-weight:650;line-height:1.5}.mp-shell .mp-study-chapter input{width:100%;margin:12px 0}.mp-shell .mp-study-chapter article p{white-space:pre-wrap;line-height:1.65}.mp-shell .mp-study-library>article{background:transparent;padding:0}.mp-shell .mp-study-library>article>form{margin-top:16px}.mp-shell .mp-study-archive{display:grid;gap:12px}.mp-shell .mp-study-archive>article{margin:0}.mp-shell .mp-study-archive summary{cursor:pointer;color:#99def5}.mp-shell .mp-study-library>article>h3{margin:0}.mp-shell button:focus-visible{outline:2px solid #99def5;outline-offset:3px}.mp-shell .mp-study-caption{font-size:12px;color:#a8bdd1;line-height:1.5}\n@media(max-width:900px){main.mp-shell{padding:15px}.mp-shell .mp-study-choice{grid-template-columns:1fr}.mp-shell .mp-study-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:640px){main.mp-shell{padding:10px 12px 36px}.mp-shell .mp-mode-choice{grid-template-columns:1fr}.mp-shell .mp-choice{padding:17px;border-radius:14px;gap:8px}.mp-shell .mp-choice h3{font-size:20px}.mp-shell .mp-mode-switch{font-size:12px;padding:9px;max-width:125px}.mp-shell .mp-study-metrics{gap:8px}.mp-shell .mp-study-metrics strong{font-size:24px}.mp-shell .mp-study-metrics .mp-kpi{padding:12px}.mp-shell .mp-study-header h2{font-size:22px}}\n"+"\n.mp-shell .mp-study-analytics{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}\n.mp-shell .mp-study-analytics h3{margin:0 0 16px}\n.mp-shell .mp-study-donut{min-width:120px;min-height:120px;width:144px;height:144px}\n.mp-shell .mp-study-jump{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}\n.mp-shell .mp-study-jump button{background:#23527e;border-color:#5094c8;border-radius:11px;font-weight:600}\n.mp-shell .mp-study-donut-area{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;padding:8px 0}\n.mp-shell .mp-study-donut-area .mp-legend{gap:12px;flex:1;min-width:130px}\n.mp-shell .mp-study-donut-area .mp-donut-hole strong{font-size:20px}\n@media(max-width:850px){.mp-shell .mp-study-analytics{grid-template-columns:1fr}}\n";
 function block(parent,cls=''){const e=make('section','',parent);e.className='mp-card '+cls;return e}
@@ -22,14 +50,35 @@ function measure(rows){const cards=rows.flatMap(studyCards);return {docs:rows.le
 function stat(parent,label,value,caption){const c=block(parent,'mp-kpi');const l=make('span',label,c);l.className='mp-kpi-label';make('strong',String(value),c);const n=make('small',caption,c);n.className='mp-muted'}
 function bars(parent,items){const wrap=make('div','',parent);wrap.className='mp-study-bars';const max=Math.max(1,...items.map(x=>x[1]));for(const [label,value] of items){const row=make('div','',wrap);row.className='mp-study-bar';const text=make('div','',row);text.className='mp-study-bar-label';make('span',label,text);make('b',String(value),text);const track=make('div','',row);track.className='mp-study-bar-track';const fill=make('div','',track);fill.className='mp-study-bar-fill';fill.style.width=100*value/max+'%';track.setAttribute('aria-label',label+': '+value+' položek')}}
 function studyDonut(parent,segments){const total=segments.reduce((n,x)=>n+x[1],0),wrap=make('div','',parent);wrap.className='mp-study-donut-area';const ring=make('div','',wrap);ring.className='mp-donut mp-study-donut';let at=0;const stops=segments.filter(x=>x[1]>0).map(([label,n,color])=>{const start=at;at+=100*n/total;return color+' '+start+'% '+at+'%'});ring.style.background=total?'conic-gradient('+stops.join(',')+')':'#304157';ring.setAttribute('role','img');ring.setAttribute('aria-label',segments.map(x=>x[0]+': '+x[1]).join(', '));const hole=make('div','',ring);hole.className='mp-donut-hole';make('strong',total.toLocaleString('cs-CZ'),hole);make('small','položek',hole);const legend=make('div','',wrap);legend.className='mp-legend';for(const [label,n,color] of segments){const row=make('div','',legend);row.className='mp-legend-row';const sw=make('span','',row);sw.className='mp-color';sw.style.background=color;const copy=make('div','',row);make('b',label,copy);const m=make('small',n.toLocaleString('cs-CZ')+' · '+(total?Math.round(n/total*100):0)+' %',copy);m.className='mp-muted'}}
+function renderPplTextbooks(d,books,unassigned){
+  const stats=make('div','',d);stats.className='mp-mode-choice';
+  stat(stats,'Učebnice',books.length,'Předměty PPL(A)');
+  stat(stats,'Kapitoly a podklady',books.reduce((n,b)=>n+b.rows.length,0)+unassigned.rows.length,'Uložené materiály');
+  const choices=make('div','',d);choices.className='mp-study-choice';
+  for(const book of books){
+    const button=make('button','',choices);button.className='mp-choice';button.type='button';
+    const ico=make('span','▤',button);ico.className='mp-choice-icon';
+    make('h3',book.title,button);
+    const count=make('span',String(book.rows.length),button);count.className='mp-choice-count';
+    make('p','kapitol a podkladů',button);
+    const foot=make('span','Otevřít učebnici →',button);foot.className='mp-choice-bottom';
+    button.onclick=()=>{studyScope=book.id;renderStudy()};
+  }
+  if(unassigned.rows.length){
+    const archive=block(d,'mp-study-jump');
+    make('h3','Nezařazené podklady · '+unassigned.rows.length,archive);
+    const open=make('button','Zobrazit podklady →',archive);open.type='button';
+    open.onclick=()=>{studyScope=unassigned.id;renderStudy()};
+  }
+}
 function renderTextbookArea(d,selected){
   const stats=make('div','',d);stats.className='mp-mode-choice';
   const groups=new Map();
   for(const record of selected.rows){
-    const category=String(record.category||'').trim().replace(/^Učebnice (?:ULL(?:\(A\))?|PPL(?:\(A\))?)\s*\/?\s*/i,'').trim()||'Obecné materiály';
+    const category=String(record.category||'').split('/').slice(selected.parentId&&selected.id!==pplUnassigned.id?2:1).join('/').trim()||'Obecné materiály';
     groups.set(category,(groups.get(category)||0)+1);
   }
-  stat(stats,'Předměty / kategorie',groups.size,'Studijní okruhy učebnice');
+  stat(stats,selected.parentId?'Skupiny kapitol':'Předměty / kategorie',groups.size,'Studijní okruhy učebnice');
   stat(stats,'Kapitoly a podklady',selected.rows.length,'Uložené materiály');
   const overview=block(d);
   make('h3','Obsah učebnice',overview);
@@ -40,8 +89,11 @@ function renderTextbookArea(d,selected){
 }
 function renderStudy(){shell.classList.add('mp-shell');root.replaceChildren();const d=make('div','',root);d.className='mp-dashboard';hero(d,'MyPilot Study','Studium Q&A · Učebnice ULL a PPL(A) · Zkouškové testy');
 const loading=make('p','Načítám přehled studijních materiálů…',d);loading.className='mp-muted';
-const renderData=rows=>{if(!d.isConnected)return;loading.remove();const tracks=trackInfo.map(([id,title,sub])=>({id,title,sub,rows:rows.filter(x=>window.MyPilotStudyTrack(x.category)===id)}));const other=rows.filter(x=>window.MyPilotStudyTrack(x.category)==='OTHER');if(other.length)tracks.push({id:'OTHER',title:'Nezařazené podklady',sub:'Starší materiály bez přiřazené studijní oblasti',rows:other});const textbooks=textbookInfo.map(([id,title,sub])=>({id,title,sub,rows:rows.filter(x=>window.MyPilotStudyTrack(x.category)===id)}));const selected=[...tracks,...textbooks].find(t=>t.id===studyScope);const qaRows=rows.filter(x=>!window.MyPilotStudyIsTextbook(window.MyPilotStudyTrack(x.category)));
-const title=make('div','',d);title.className='mp-study-header';make('h2',selected?selected.title+' · Study Dashboard':'Přehled studia Q&A',title);if(selected){const back=make('button','← Přehled Study',title);back.type='button';back.onclick=()=>{studyScope=null;renderStudy()}}
+const renderData=rows=>{if(!d.isConnected)return;loading.remove();const tracks=trackInfo.map(([id,title,sub])=>({id,title,sub,rows:rows.filter(x=>window.MyPilotStudyTrack(x.category)===id)}));const other=rows.filter(x=>window.MyPilotStudyTrack(x.category)==='OTHER');if(other.length)tracks.push({id:'OTHER',title:'Nezařazené podklady',sub:'Starší materiály bez přiřazené studijní oblasti',rows:other});const textbooks=textbookInfo.map(([id,title,sub])=>({id,title,sub,rows:rows.filter(x=>window.MyPilotStudyTrack(x.category)===id)}));const pplBooks=pplTextbookSubjects.map(book=>({...book,rows:rows.filter(x=>window.MyPilotStudyMatchesScope(x.category,book.id))}));
+const unassigned={...pplUnassigned,rows:rows.filter(x=>window.MyPilotStudyMatchesScope(x.category,pplUnassigned.id))};
+const selected=[...tracks,...textbooks,...pplBooks,unassigned].find(t=>t.id===studyScope);const qaRows=rows.filter(x=>!window.MyPilotStudyIsTextbook(window.MyPilotStudyTrack(x.category)));
+const title=make('div','',d);title.className='mp-study-header';make('h2',selected?selected.title+' · Study Dashboard':'Přehled studia Q&A',title);if(selected){const back=make('button',selected.parentId?'← Učebnice PPL(A)':'← Přehled Study',title);back.type='button';back.onclick=()=>{studyScope=selected.parentId||null;renderStudy()}}
+if(selected?.id==='TEXTBOOK_PPL'){renderPplTextbooks(d,pplBooks,unassigned);return}
 if(selected&&window.MyPilotStudyIsTextbook(selected.id)){renderTextbookArea(d,selected);return}
 const stats=make('div','',d);stats.className='mp-study-metrics';const current=measure(selected?selected.rows:qaRows);
 stat(stats,selected?'Předměty / kategorie':'Studijní oblasti',selected?current.subjects:3,selected?'Samostatné okruhy':'ULL · GA · komunikace');stat(stats,'Studijní dokumenty',current.docs,'Uložené podklady');stat(stats,'Studijní položky',current.cards,'Včetně souběžných verzí');stat(stats,'Položky s klíčem',current.keys,'Rozpoznaný strukturovaný klíč');
@@ -52,8 +104,8 @@ for(const t of textbooks){
   const b=make('button','',bookChoices);b.className='mp-choice';b.type='button';
   const ico=make('span','▤',b);ico.className='mp-choice-icon';
   make('h3',t.title,b);make('p',t.sub,b);
-  const count=make('span',String(t.rows.length),b);count.className='mp-choice-count';
-  make('p','kapitol a podkladů',b);
+  const count=make('span',String(t.id==='TEXTBOOK_PPL'?pplTextbookSubjects.length:t.rows.length),b);count.className='mp-choice-count';
+  make('p',t.id==='TEXTBOOK_PPL'?'učebnic · '+t.rows.length+' kapitol a podkladů':'kapitol a podkladů',b);
   const foot=make('span','Otevřít učebnici →',b);foot.className='mp-choice-bottom';
   b.onclick=()=>{studyScope=t.id;renderStudy()};
 }

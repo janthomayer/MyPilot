@@ -299,7 +299,7 @@ function renderPplAcademy(records){
   if(selected){const a=entries(selected);mode=a.some(e=>e.mode==='questions')?'questions':a.some(e=>e.mode==='explanations')?'explanations':'lessons';}draw();
 }
 
-async function refresh(){const result=await db.from('mypilot_documents').select('*').eq('kind',kind).order('updated_at',{ascending:false});const error=result.error;const data=(result.data||[]).filter(d=>kind!=='study'||!scope||window.MyPilotStudyTrack?.(d.category)===scope);
+async function refresh(){const result=await db.from('mypilot_documents').select('*').eq('kind',kind).order('updated_at',{ascending:false});const error=result.error;const data=(result.data||[]).filter(d=>kind!=='study'||!scope||window.MyPilotStudyMatchesScope?.(d.category,scope));
 if(error){msg.textContent='Nelze načíst: '+error.message;return}
 msg.textContent='✓ Uloženo soukromě v cloudu · '+data.length+' položek';items.replaceChildren();
 if(dash)window.MyPilotLicenceDashboard?.(dash,data,false,form,items);
@@ -316,7 +316,7 @@ const {error}=await db.from('mypilot_documents').delete().eq('id',d.id);if(error
 if(d.files?.length){const rm=await db.storage.from('mypilot-private').remove(d.files.map(x=>x.path));if(rm.error)alert('Metadata smazána, ale soubory se nepodařilo odstranit: '+rm.error.message)}refresh()}
 }}
 form.onsubmit=async ev=>{ev.preventDefault();submit.disabled=true;msg.textContent='Nahrávám do soukromého úložiště…';
-try{if(kind==='study'&&scope&&window.MyPilotStudyTrack?.(category.value)!==scope)throw Error('Kategorie musí patřit do zvolené studijní oblasti: '+window.MyPilotStudyPrefix(scope));const files=[...oldFiles];for(const blob of file.files){if(blob.size>25*1024*1024)throw Error('Soubor překročil limit 25 MB: '+blob.name);
+try{if(kind==='study'&&scope&&!window.MyPilotStudyMatchesScope?.(category.value,scope))throw Error('Kategorie musí patřit do zvolené studijní oblasti: '+window.MyPilotStudyPrefix(scope));const files=[...oldFiles];for(const blob of file.files){if(blob.size>25*1024*1024)throw Error('Soubor překročil limit 25 MB: '+blob.name);
 const ext=blob.name.split('.').pop().toLowerCase(),types={pdf:'application/pdf',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',txt:'text/plain',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'};
 if(!types[ext])throw Error('Nepodporovaný typ: '+ext);
 const path=user.id+'/'+crypto.randomUUID()+'.'+ext;
