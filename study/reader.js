@@ -45,7 +45,210 @@ function control(p,t,min,max,step,v,unit,update){
   i.oninput=()=>{show();update()};show();
   return {get value(){return +i.value},set value(x){i.value=x;show()}};
 }
+// Standalone visual exercises for the operational procedures reader.
+// Any values used in the drawings are illustrative, never aircraft performance data.
+const opNames={
+ reach:'Vyjde dokluz na ostrov?',
+ smoke:'Odkud se do kabiny dostávají zplodiny?',
+ shear:'Co udělá změna větru s rychloměrem?',
+ burst:'Sleduj letoun od bodu 1 k bodu 3',
+ wake:'Který vír zůstane u dráhy?',
+ fields:'Co z výšky snadno přehlédneš?',
+ thirds:'Která část dráhy je zasažená?'
+};
+function operations(el,kind){
+  const box=add(el,'figure','tb-demo');add(box,'h5','',opNames[kind]);
+  const c=add(box,'canvas');c.setAttribute('role','img');
+  const controls=add(box,'div','tb-controls'),out=add(box,'figcaption');
+  const {g,line,arrow,label,dot}=paper(c,320);
+  const white='#e6f4ff',light='#b1cce1',slate='#294860',dark='#0b1a2c';
+  const reset=()=>g.clearRect(0,0,600,320);
+  const center=(s,x,y,color=white,size=21)=>label(s,x,y,color,'center',size);
+  const rect=(x,y,w,h,fill)=>{g.fillStyle=fill;g.fillRect(x,y,w,h)};
+  const poly=(points,color)=>{g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=color;g.fill()};
+  const report=t=>{out.textContent=t;c.setAttribute('aria-label',opNames[kind]+' '+t)};
+  function plane(x,y,scale,angle=0){
+    g.save();g.translate(x,y);g.rotate(angle);g.scale(scale,scale);
+    poly([[-35,1],[-46,-19],[-37,-19],[-24,-6],[-4,-8],[4,-17],[15,-17],[25,-7],[39,-5],[44,1],[36,6],[0,6]],white);
+    poly([[0,-8],[7,-15],[14,-15],[21,-8]],'#2a7499');
+    poly([[-7,1],[17,1],[0,14],[-21,14]],gold);
+    line(44,-10,44,12,light,2);dot(44,0,mint,3);g.restore();
+  }
+  function options(names,paint,initial=0){
+    const row=add(controls,'div','tb-presets');
+    const choose=i=>{buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));paint(i)};
+    const buttons=names.map((s,i)=>button(row,s,()=>choose(i)));choose(initial);
+  }
+  if(kind==='reach'){
+    const height=control(controls,'Výška nad břehem',1000,6000,250,3000,' ft',paint);
+    const wind=control(controls,'Vítr (+ proti, − do zad)',-20,25,5,0,' kt',paint);
+    function paint(){
+      reset();
+      const h=height.value,w=wind.value,v=65,ratio=10,d=h*ratio/6076*(v-w)/v;
+      const X=nm=>50+nm*37,Y=ft=>238-0.029*ft;
+      label('Břeh ve vzdálenosti 6 NM',10,26,light);
+      label(fmt(d,2)+' NM',589,28,mint,'right',26);
+      for(const z of [2000,4000,6000])line(14,Y(z),572,Y(z),slate,1,[3,7]);
+      rect(0,238,600,34,'#1b5778');for(let x=6;x<270;x+=31)line(x,255,x+12,255,blue,2);
+      poly([[X(6),238],[507,238],[553,208],[600,208],[600,272],[X(6),272]],'#31705d');
+      line(X(6),238,X(6),59,gold,2,[7,6]);
+      line(X(0),Y(h),X(d),238,mint,3,[8,6]);
+      plane(X(0),Y(h),.87,Math.atan2(238-Y(h),X(d)-X(0)));
+      dot(X(d),238,mint,6);dot(X(6),238,gold,4);
+      for(const z of [0,3,6,9,12])center(z+' NM',X(z),301,z===6?gold:light,18);
+      const note=d<6?'K břehu schází '+fmt(6-d,2)+' NM.':'Teoretický dosah sahá o '+fmt(d-6,2)+' NM za břeh.';
+      report('Modelová klouzavost 10 : 1, vodorovná rychlost vůči vzduchu 65 kt a GS '+(v-w)+' kt. '+note+' Výška je na obrázku zvětšená. Výpočet nepočítá se zatáčkou ani rezervou.');
+    }
+    paint();return;
+  }
+  if(kind==='smoke'){
+    options(['Kouř od motoru','Kabeláž','Únik CO'],i=>{
+      reset();
+      const elec=i===1,gas=i===2,col=gas?gold:red;
+      center('Motorový prostor',130,33,light);center('Kabina',436,33,light);
+      rect(14,53,246,209,'#142d42');rect(267,53,317,209,'#163449');
+      line(263,53,263,262,light,4);
+      rect(56,87,130,76,'#335167');
+      for(let j=0;j<4;j++)rect(65+j*30,78,21,30,'#6a8da4');
+      center('Motor',120,141);
+      line(123,163,123,214,gray,11);line(42,214,235,214,gray,11);
+      rect(79,192,132,43,'#5b5540');line(80,214,210,214,light,5);
+      line(212,197,389,197,elec?slate:col,8);
+      rect(293,92,55,80,'#537089');
+      for(let j=0;j<3;j++)dot(320,106+24*j,dark,8);
+      dot(477,119,light,23);line(477,153,487,212,light,26);line(482,164,437,168,light,14);
+      line(437,168,414,148,light,12);line(521,155,521,233,gray,10);line(521,233,450,233,gray,10);
+      if(elec){line(276,109,292,109,red,4);line(276,109,276,150,red,4);arrow(348,111,425,105,col)}
+      else{arrow(183,196,386,196,col);arrow(389,196,436,139,col);if(gas)center('CO',236,178,gold,19)}
+      if(!gas)for(let j=0;j<5;j++)dot(392+j*10,(elec?106:168)-j*8,'rgba(230,235,255,.32)',8+j);
+      center('Výměník topení',134,296,gold,19);
+      center(['Cesta kouře','Zdroj za panelem','CO není vidět'][i],440,296,col,20);
+      report(['Přes přívod topení může do kabiny proudit kouř z motorového prostoru. Izolace přívodu řeší vstup kouře, samotný požár trvá.','Závada může být přímo za panelem. Cílem je odpojit zdroj elektrické energie podle nouzového postupu typu.','Netěsnost výfuku ve výměníku může přivést CO do kabiny bez jakéhokoli kouře. Žlutá šipka ukazuje jeho možnou cestu.'][i]+' Schéma ukazuje princip, konkrétní zástavby se liší.');
+    });return;
+  }
+  if(kind==='shear'){
+    const a=control(controls,'Před změnou (+ proti, − do zad)',-20,20,1,15,' kt',paint);
+    const b=control(controls,'Po změně (+ proti, − do zad)',-20,20,1,5,' kt',paint);
+    const row=add(controls,'div','tb-presets');
+    for(const [t,x,y] of [['Slábne protivítr',15,5],['Sílí protivítr',5,15],['Slábne zadní vítr',-12,-2]]){
+      button(row,t,()=>{a.value=x;b.value=y;paint()});
+    }
+    function paint(){
+      reset();const gs=70-a.value,v=gs+b.value,change=v-70;
+      center('GS v prvním okamžiku   '+gs+' kt',300,30,light);
+      for(const [i,w] of [a.value,b.value].entries()){
+        const y=95+123*i,airspeed=gs+w;
+        label(i?'Potom':'Předtím',6,y-11,white,'left',19);
+        plane(155,y-17,.68);
+        if(w)arrow(354+w*5,y-17,354-w*5,y-17,gold,4);
+        center(!w?'Bezvětří':Math.abs(w)+' kt '+(w>0?'proti':'do zad'),354,y-38,gold,18);
+        rect(7,y+16,582,35,'#193951');rect(7,y+16,airspeed*5.25,35,i?mint:blue);
+        label('IAS ≈ '+airspeed+' kt',16,y+41,dark,'left',20);
+      }
+      center('Změna IAS   '+(change>0?'+':'')+change+' kt',300,308,change<0?red:mint,24);
+      report('Na začátku je IAS přibližně 70 kt. '+(change===0?'Bez změny větru se v modelu IAS nemění.':change>0?'IAS vzroste. Bez korekce má letoun tendenci vychýlit se nad původní dráhu.':'IAS klesne. Bez korekce má letoun tendenci vychýlit se pod původní dráhu.')+' Model u země bez svislého proudu, IAS ≈ TAS.');
+    }
+    paint();return;
+  }
+  if(kind==='burst'){
+    options(['1 · Protivítr','2 · Sestupný proud','3 · Zadní vítr'],i=>{
+      reset();
+      for(const [x,y,r] of [[225,49,39],[280,45,46],[337,43,38],[383,55,26],[300,63,38]])dot(x,y,'#2c465c',r);
+      rect(0,262,600,10,'#43675e');
+      for(const s of [-1,1]){
+        for(let j=0;j<3;j++){
+          const x=300+s*(28+j*17),y=248-24*j,edge=300+s*(205+28*j);
+          g.beginPath();g.moveTo(x,69);g.bezierCurveTo(x,194,300+s*107,y,edge-s*26,y);
+          const col=(s<0?i===0:i===2)?gold:'#668ba8';g.strokeStyle=col;g.lineWidth=3;g.stroke();
+          arrow(edge-s*26,y,edge,y,col);
+        }
+      }
+      arrow(299,88,299,236,i===1?red:blue,5);
+      const points=[[109,199],[299,151],[491,178]];
+      for(let j=0;j<3;j++){
+        const [x,y]=points[j];dot(x,y-54,j===i?gold:slate,18);center(String(j+1),x,y-47,j===i?dark:white,20);
+        if(j===i){dot(x,y,dark,31);plane(x,y,.94,-.07)}
+      }
+      line(24,277,125,277,light,4);arrow(32,301,110,301,white);
+      center(['IAS roste','Stoupavost klesá','IAS klesá'][i],322,307,i?red:mint,23);
+      report(['1. Proti letounu míří sílící proud vzduchu. Krátké zlepšení výkonu v letu může předcházet prudkému propadu.','2. Proud míří dolů. Stoupavost vůči zemi klesne, někdy až do klesání. Tady hledej odpověď k otázce 25.','3. Proud se obrací do zad letounu. Klesá rychlost vůči vzduchu. To je situace z otázky 26.'][i]+' Schematické polohy pro výuku, průlet je nebezpečný.');
+    });return;
+  }
+  if(kind==='wake'){
+    options(['Bez bočního větru','Vítr zleva','Vítr zprava'],i=>{
+      reset();const dir=[0,1,-1][i];
+      if(dir)arrow(300-dir*120,32,300+dir*120,32,gold,4);
+      else center('Bez bočního větru',300,38,light);
+      line(22,260,578,260,'#527561',4);rect(163,249,274,24,'#526579');
+      line(164,243,164,277,white,3);line(436,243,436,277,white,3);
+      center('Dráha',300,301,white,21);
+      line(200,88,300,100,light,6);line(300,100,400,88,light,6);
+      line(300,90,300,57,light,7);line(267,71,333,71,light,4);dot(300,100,white,15);
+      for(const s of [-1,1]){
+        const x=300+s*185+dir*67,y=198,col=s===-dir?gold:blue;
+        line(300+s*90,97,x,155,gray,1.5,[4,6]);
+        for(const r of [20,39]){
+          const a0=s<0?-.75:Math.PI+.75;
+          const ang=a0-s*5.5;
+          g.beginPath();g.arc(x,y,r,a0,ang,s>0);g.strokeStyle=col;g.lineWidth=2.5;g.stroke();
+          arrow(x+r*Math.cos(ang+s*.13),y+r*Math.sin(ang+s*.13),x+r*Math.cos(ang),y+r*Math.sin(ang),col,2.4);
+        }
+      }
+      arrow(300,141,300,214,light,3);
+      report(dir?'Slabý vítr '+(dir===1?'zleva':'zprava')+' může udržet návětrný vír (žlutě) u '+(dir===1?'levého':'pravého')+' okraje dráhy. Druhý se posouvá dál po větru.':'Pohled zezadu. Mezi protiběžnými víry míří vzduch dolů. U země se víry rozestupují do stran. Přepni směr větru.');out.textContent+=' Poloha je ilustrační a neurčuje bezpečný rozstup.';
+    });return;
+  }
+  if(kind==='fields'){
+    options(['Co vidíš?', 'A · Vedení','B · Porost','C · Přílet'],i=>{
+      reset();
+      rect(0,0,600,254,'#1b4138');rect(0,186,600,18,'#8a8064');
+      line(4,195,596,195,white,1.3,[8,8]);
+      for(const [j,color] of ['#ad8350','#59804c','#c89e59'].entries()){
+        const x=12+j*198;rect(x,11,179,164,color);
+        for(let z=9;z<175;z+=13)line(x+z,12,x+z,174,'#ffffff25',4);
+        rect(x,213,179,38,color);dot(x+89,40,i===j+1?gold:dark,20);
+        center(['A','B','C'][j],x+89,47,i===j+1?dark:white,20);
+      }
+      for(const x of [25,171,204]){
+        line(x,122,x+10,146,dark,3);rect(x-5,118,10,9,light);
+      }
+      line(25,122,204,122,i===1?red:dark,i===1?5:1);
+      for(let j=0;j<28;j++){
+        const x=220+(j%7)*25,y=78+Math.floor(j/7)*27;
+        line(x,y,x+8,y-7,'#93b467',3);line(x,y,x-5,y-9,'#acc687',3);
+      }
+      if(i===2){line(211,148,384,100,gold,5,[9,6]);center('?',297,111,white,32)}
+      for(let j=0;j<6;j++)dot(412+30*j,12,'#31583a',13);
+      if(i===3){arrow(500,233,500,83,dark,9);arrow(500,233,500,83,mint,4)}
+      center(['Co může být skryté?','Sloupy prozradí dráty','Co zakrývá porost?','Prověř i konec plochy'][i],300,296,i?gold:light,22);
+      report(['Pohled shora od spodního okraje. Zvaž přístup přes silnici, povrch a překážky. Vyber A, B nebo C a zkontroluj svůj odhad.','Před polem A stojí sloupy. Vodiče mohou být i v ose přístupu. Z letadla je snadno přehlédneš.','Vyšší plodina může zakrývat i hlubokou strouhu. Přerušovaná čára ukazuje možné riziko, které jsi při prvním pohledu nemohl vyloučit.','Nízký porost pole C je dobře čitelný. Před cestou k němu prověř dopravu a vedení podél silnice, vítr, povrch, délku i stromy na konci. Z obrázku nelze zaručit vhodnost žádné plochy.'][i]);
+    });return;
+  }
+  if(kind==='thirds'){
+    const cover=control(controls,'Pokrytí prostřední třetiny',0,100,5,45,' %',paint);
+    const depth=control(controls,'Hloubka vody',1,8,1,5,' mm',paint);
+    function paint(){
+      reset();const p=cover.value,h=depth.value,wet=h<=3;
+      center('A',108,40);center('B',300,40,gold);center('C',492,40);
+      rect(12,65,576,129,'#30445b');
+      const w=192*p/100;
+      rect(300-w/2,65,w,129,wet?'#477fa1':'#2586a8');
+      if(!wet)for(let y=70;y<190;y+=13)line(300-w/2,y,300+w/2,y,'#b2edff68',3);
+      for(const y of [65,194])line(12,y,588,y,light,2);
+      for(const x of [204,396])line(x,52,x,206,gold,2,[7,6]);
+      for(let j=0;j<6;j++)for(const x of [23,556])rect(x,78+18*j,21,8,white);
+      line(62,129,538,129,white,3,[22,18]);
+      center('0 %',108,235,light);center(p+' %',300,235,gold,24);center('0 %',492,235,light);
+      center(!p?'Bez vody':(wet?'Mokrý povrch':'Stojatá voda')+' · '+h+' mm',300,293,blue,23);
+      const note=!p?'V modelu je dráha suchá.':(p<=25?'Pokrytí v B nepřesáhlo čtvrtinu. I malá plocha vody může ležet ve stopě kol.':wet?'Pokrytí přesáhlo čtvrtinu, ale hloubka vody nepřesáhla 3 mm. Jde o mokrý povrch.':'V B je stojatá voda na více než čtvrtině její plochy. Tato třetina je kontaminovaná.');
+      report(note+' Na celé dráze zabírá voda '+fmt(p/3)+' %. Hodnocení se provádí po třetinách. Ukázka platí pro vodu na zpevněné dráze a neurčuje RWYCC.');
+    }
+    paint();
+  }
+}
+
 function demo(el,kind){
+  if(Object.prototype.hasOwnProperty.call(opNames,kind))return operations(el,kind);
   const names={incidence:'Jak se mění úhel náběhu',drag:'Kdy se oba odpory vyrovnají?',bank:'Co s pádovou rychlostí udělá náklon?',flaps:'Co mění klapka na profilu?'};
   if(!names[kind])return;
   const box=add(el,'figure','tb-demo');add(box,'h5','',names[kind]);
@@ -188,12 +391,22 @@ window.MyPilotIllustratedReader=function(root,book){
         const box=add(topic,'div','tb-callout tb-'+it.kind);prose(add(box,'b'),it.label);prose(add(box,'p'),it.s);
       }else if(it.kind==='p')prose(add(topic,'p'),it.s);
     }
+    if(Array.isArray(s.reading)&&Array.isArray(book.references)){
+      const links=add(topic,'details','tb-reading');
+      add(links,'summary','','Zdroje k tématu');
+      for(const index of s.reading){
+        const ref=book.references[index];
+        if(!Array.isArray(ref)||!/^https:\/\//.test(ref[1]))continue;
+        const a=add(links,'a','',ref[0]);a.href=ref[1];a.target='_blank';a.rel='noopener noreferrer';
+      }
+    }
     if(!s.questions?.length)continue;
     const details=add(topic,'details','tb-questions');
     add(details,'summary','','Otázky z podkladu ('+s.questions.length+')');
     for(const q of s.questions){
       const row=add(details,'div','tb-question');content.set(q.n,[details,row,title,index]);
       add(row,'b','',q.n+'. '+q.q);add(row,'p','',q.a);
+      if(q.note)add(row,'div','tb-practice',q.note);
       if(q.figure)button(row,'K obrázku ↑',()=>{if(pictures.has(q.figure))navigate(pictures.get(q.figure))});
       button(row,'K výkladu ↑',()=>navigate(title));
     }

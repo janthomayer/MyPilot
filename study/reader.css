@@ -67,3 +67,9 @@
  .tb-presets button{font-size:13px;padding:8px}
  .tb-topic{margin-top:1.7em;padding-top:1.65em}
 }
+
+.tb-reading{font-size:.87em;margin:1.35em 0 .4em}
+.tb-reading summary{cursor:pointer;color:#afc7dc}
+.tb-reading a{display:block;color:var(--tb-sky);line-height:1.5;margin:10px 0;text-underline-offset:3px}
+.tb-practice{color:#e2d4b8;border-left:2px solid #d6aa61;padding:3px 0 3px 12px;margin:6px 0 10px}
+.tb-reading+.tb-questions{margin-top:.25em}
