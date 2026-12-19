@@ -1,6 +1,6 @@
 # MyPilot Study
 
-Status: planned; implementation pending.
+Status: Study dashboards and private textbook reader implemented.
 
 ## Navigation
 Study is a primary application section alongside Home, Logbook, Aircraft and More.
@@ -18,6 +18,9 @@ Study is a primary application section alongside Home, Logbook, Aircraft and Mor
 The PPL(A) area contains nine separate subject textbooks: Letecký zákon a postupy ATC (ALW), Lidská výkonnost (HPL), Meteorologie (MET), Komunikace (COM), Základy letu (POF), Provozní postupy (OPR), Letová výkonnost a plánování letů (PFP), Obecné znalosti letadla (AGK), Letecká navigace (NAV). Each uses the category prefix `Učebnice PPL(A) / <subject> / `. Any existing unmatched PPL textbook documents remain accessible under Nezařazené podklady.
 
 The PPL native reader loads one private study document per subject containing a `files` item with `type: "textbook_content"` and either `text` (continuous text), or `sections` (objects with `title`, optional `text`, and/or `paragraphs` strings). Headings are within the same reading view, not separate chapters. Such content records are hidden from the attachment vault; source attachments remain accessible. No content records are created until actual material is supplied.
+
+### Illustrated single-chapter reader
+The private textbook record may specify `format: "illustrated-v1"`. Use `sections[].items` for text, examples, formulas, original PNG/JPEG/WebP illustrations and optional interactive models. Plain paragraphs remain available for the fallback reader. The optional question index uses the source document’s numbering. Keep study text, question keys and image data in the owner's private record only. `#study-ppl-pof` opens the Principles of Flight reader and uses the existing cloud-ready event after sign-in.
 
 ## Features
 Document library, theory notes, interactive trainers (including VOR/ILS), question bank, practice exams, flashcards, personal notes, progress, references and favorites.
