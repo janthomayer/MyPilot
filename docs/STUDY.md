@@ -13,9 +13,11 @@ Study is a primary application section alongside Home, Logbook, Aircraft and Mor
 ## Textbook sections
 - Učebnice ULL and Učebnice PPL(A) are separate Study areas, each with a chapter/material overview and its own private document list.
 - New document categories use the prefixes `Učebnice ULL / ` and `Učebnice PPL(A) / ` in the existing study vault. Existing Q&A prefixes and progress remain unchanged; textbook records are excluded from Q&A totals.
-- The sections start empty. The actual textbook chapters and a dedicated native textbook reader can be added later; the existing attachment vault remains available for source materials.
+- The sections start empty. PPL(A) subjects open directly into a single continuous native reader, with optional headings within the text; source files are kept separately in a collapsed source-material area. The actual lesson content will be added from the user's supplied materials.
 
 The PPL(A) area contains nine separate subject textbooks: Letecký zákon a postupy ATC (ALW), Lidská výkonnost (HPL), Meteorologie (MET), Komunikace (COM), Základy letu (POF), Provozní postupy (OPR), Letová výkonnost a plánování letů (PFP), Obecné znalosti letadla (AGK), Letecká navigace (NAV). Each uses the category prefix `Učebnice PPL(A) / <subject> / `. Any existing unmatched PPL textbook documents remain accessible under Nezařazené podklady.
+
+The PPL native reader loads one private study document per subject containing a `files` item with `type: "textbook_content"` and either `text` (continuous text), or `sections` (objects with `title`, optional `text`, and/or `paragraphs` strings). Headings are within the same reading view, not separate chapters. Such content records are hidden from the attachment vault; source attachments remain accessible. No content records are created until actual material is supplied.
 
 ## Features
 Document library, theory notes, interactive trainers (including VOR/ILS), question bank, practice exams, flashcards, personal notes, progress, references and favorites.

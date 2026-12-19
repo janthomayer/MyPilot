@@ -3,8 +3,8 @@ window.cloudVault=async function(root,kind,scope){
 const ctx=window.MyPilotCloud,db=ctx.client,user=ctx.user;
 const add=(tag,text,parent=root)=>{const a=document.createElement(tag);a.textContent=text||'';parent.append(a);return a};
 const dash=kind==='licences'?add('section',''):null;
-const isTextbook=kind==='study'&&window.MyPilotStudyIsTextbook?.(scope);
-const article=add('article','');add('h3',kind==='study'?(isTextbook?'Kapitoly a podklady · Cloud':'Study · Cloud'):'Licences & Documents · Cloud',article);
+const isTextbook=kind==='study'&&window.MyPilotStudyIsTextbook?.(scope),isPplChapter=kind==='study'&&window.MyPilotStudyIsPplChapter?.(scope);
+const article=add('article','');add('h3',kind==='study'?(isPplChapter?'Podklady učebnice · Cloud':isTextbook?'Kapitoly a podklady · Cloud':'Study · Cloud'):'Licences & Documents · Cloud',article);
 const msg=add('p','Načítám dokumenty…',article),items=add('section','',article);
 const backup=add('button','Zobrazit lokální archív na tomto zařízení',article);
 backup.onclick=()=>{root.replaceChildren();window.localDocumentVault(root,kind,scope)};
@@ -299,7 +299,7 @@ function renderPplAcademy(records){
   if(selected){const a=entries(selected);mode=a.some(e=>e.mode==='questions')?'questions':a.some(e=>e.mode==='explanations')?'explanations':'lessons';}draw();
 }
 
-async function refresh(){const result=await db.from('mypilot_documents').select('*').eq('kind',kind).order('updated_at',{ascending:false});const error=result.error;const data=(result.data||[]).filter(d=>kind!=='study'||!scope||window.MyPilotStudyMatchesScope?.(d.category,scope));
+async function refresh(){const result=await db.from('mypilot_documents').select('*').eq('kind',kind).order('updated_at',{ascending:false});const error=result.error;const data=(result.data||[]).filter(d=>kind!=='study'||(!window.MyPilotIsTextbookContentRecord?.(d)&&(!scope||window.MyPilotStudyMatchesScope?.(d.category,scope))));
 if(error){msg.textContent='Nelze načíst: '+error.message;return}
 msg.textContent='✓ Uloženo soukromě v cloudu · '+data.length+' položek';items.replaceChildren();
 if(dash)window.MyPilotLicenceDashboard?.(dash,data,false,form,items);
