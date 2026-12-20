@@ -56,8 +56,8 @@ const opNames={
  fields:'Co z výšky snadno přehlédneš?',
  thirds:'Která část dráhy je zasažená?'
 };
-function operations(el,kind){
-  const box=add(el,'figure','tb-demo');add(box,'h5','',opNames[kind]);
+function trainingFigure(el,name){
+  const box=add(el,'figure','tb-demo');add(box,'h5','',name);
   const c=add(box,'canvas');c.setAttribute('role','img');
   const controls=add(box,'div','tb-controls'),out=add(box,'figcaption');
   const {g,line,arrow,label,dot}=paper(c,320);
@@ -66,7 +66,7 @@ function operations(el,kind){
   const center=(s,x,y,color=white,size=21)=>label(s,x,y,color,'center',size);
   const rect=(x,y,w,h,fill)=>{g.fillStyle=fill;g.fillRect(x,y,w,h)};
   const poly=(points,color)=>{g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=color;g.fill()};
-  const report=t=>{out.textContent=t;c.setAttribute('aria-label',opNames[kind]+' '+t)};
+  const report=t=>{out.textContent=t;c.setAttribute('aria-label',name+' '+t)};
   function plane(x,y,scale,angle=0){
     g.save();g.translate(x,y);g.rotate(angle);g.scale(scale,scale);
     poly([[-35,1],[-46,-19],[-37,-19],[-24,-6],[-4,-8],[4,-17],[15,-17],[25,-7],[39,-5],[44,1],[36,6],[0,6]],white);
@@ -79,6 +79,10 @@ function operations(el,kind){
     const choose=i=>{buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));paint(i)};
     const buttons=names.map((s,i)=>button(row,s,()=>choose(i)));choose(initial);
   }
+  return {out,g,line,arrow,label,dot,controls,white,light,slate,dark,reset,center,rect,poly,report,plane,options};
+}
+function operations(el,kind){
+  const {out,g,line,arrow,label,dot,controls,white,light,slate,dark,reset,center,rect,poly,report,plane,options}=trainingFigure(el,opNames[kind]);
   if(kind==='reach'){
     const height=control(controls,'Výška nad břehem',1000,6000,250,3000,' ft',paint);
     const wind=control(controls,'Vítr (+ proti, − do zad)',-20,25,5,0,' kt',paint);
@@ -247,7 +251,222 @@ function operations(el,kind){
   }
 }
 
-function demo(el,kind){
+// Training models. The scenarios and source chart coordinates come from the private book.
+const pfpNames={
+  pfpBalance:'Proč se příď zvedá jinak?',
+  pfpFuelCG:'Kam se posune těžiště při odběru paliva?',
+  pfpClimb:'Co rozhodne u překážky a co na stopkách?',
+  pfpWind:'Odkud fouká při pohledu ve směru dráhy?',
+  pfpPower:'Zkus najít hodnotu mezi dvěma řádky',
+  pfpReserve:'Jakou zásobu předpovídáš při přistání?',
+  pfpTrack:'Změní deklinace i řadu hladin?',
+  pfpRunway:'Od kterého místa smíš počítat délku přistání?'
+};
+function performanceDemo(el,kind,data){
+  const {g,line,arrow,label,dot,controls,white,light,slate,dark,reset,center,rect,poly,report,plane,options}=trainingFigure(el,pfpNames[kind]);
+  const deg=Math.PI/180;
+  const signed=x=>(x>0?'+':'')+fmt(x);
+  const mark=(x,y,color)=>{dot(x,y,dark,9);dot(x,y,color,6)};
+  if(kind==='pfpBalance'){
+    const cg=control(controls,'Poloha těžiště od přední k zadní mezi',0,100,1,25,' %',paint);
+    function paint(){
+      reset();
+      const f=cg.value/100,x=388-86*f,arm=421-x;
+      label('Příď',18,32,light);
+      line(22,232,580,232,gray,3);
+      g.save();g.translate(300,150);g.scale(-1,1);plane(0,0,5.25);g.restore();
+      for(const wx of [135,421]){line(wx,171,wx,217,gray,5);dot(wx,217,light,15);dot(wx,217,dark,9)}
+      line(x,87,x,199,dark,2,[4,5]);arrow(x,149,x,199,dark,8);arrow(x,149,x,199,gold,4);
+      dot(x,149,dark,12);dot(x,149,gold,8);
+      center('Tíha',x,74,gold);
+      arrow(546,55,546,82+arm*.81,mint,5);
+      center('Síla ocasu',515,33,mint,19);
+      line(x,250,421,250,gold,2);for(const n of [x,421])line(n,241,n,259,gold,3);
+      label('Rameno tíhy',x-11,257,gold,'right',18);center('Hlavní kola',420,286,light,18);
+      report('Při stejné hmotnosti je pro rotaci potřeba přibližně '+fmt(100*arm/119,0)+' % vyrovnávacího momentu oproti přední poloze v modelu. Posuň těžiště dozadu a sleduj rameno k hlavním kolům. Ukázka izoluje pouze vliv tíhy.');
+    }
+    paint();return;
+  }
+  if(kind==='pfpFuelCG'){
+    const {mass,cg,rho,litres,arm}=data;
+    const burn=control(controls,'Spotřebované palivo',0,60,.5,litres,' l',paint);
+    const tank=control(controls,'Rameno nádrže',25,50,.1,arm,' cm',paint);
+    function paint(){
+      reset();const m=burn.value*rho,after=mass-m,x=(mass*cg-m*tank.value)/after;
+      const pos=v=>300+(v-cg)*185;
+      label('Detail polohy CG',22,36,light);label(fmt(after,2)+' kg',577,36,white,'right');
+      line(28,162,572,162,gray,2);
+      for(let j=-5;j<=5;j++){const a=300+j*46.25;line(a,148,a,176,slate,2);if(!(j%2))center(fmt(cg+j*.25,2),a,205,light,17)}
+      line(300,90,300,163,gold,2,[6,4]);center('Vzlet  '+fmt(cg)+' cm',300,77,gold);
+      line(pos(x),165,pos(x),232,mint,2);mark(300,162,gold);mark(pos(x),162,mint);
+      center('Nyní  '+fmt(x,2)+' cm',Math.max(108,Math.min(492,pos(x))),257,mint);
+      label('← k přídi',21,301,light);label('k ocasu →',578,301,light,'right');
+      report('Ubylo '+fmt(m,2)+' kg. '+(Math.abs(cg-x)<.00001?'Poloha CG se nezměnila.':'CG se posunulo o '+fmt(Math.abs(cg-x)*10,2)+' mm '+(x>cg?'dozadu.':'dopředu.'))+' Zkus nastavit nádrž přesně na počáteční CG. Potom změň spotřebu.');
+    }
+    paint();return;
+  }
+  if(kind==='pfpClimb'){
+    options(['Stejná vzdálenost','Stejný čas'],mode=>{
+      reset();
+      const ends=[[60,600],[84,700]].map(([gs,roc])=>[45+(mode?gs/60:1)*356,245-(mode?roc:roc*60/gs)*.245]);
+      line(28,245,575,245,gray);line(45,245,45,38,gray);
+      label(mode?'Po jedné minutě':'Po jedné námořní míli',25,28,white);
+      const base=mode?[600,700]:[600,500];
+      for(const [j,[x,y]] of ends.entries()){
+        const col=j?blue:mint;
+        line(45,245,x,y,col,4);line(x,y,x,245,col,1,[5,6]);
+        if(mode||j===0)plane(x,y,.5,-Math.atan2(245-y,x-45));else mark(x,y,col);
+        label((j?'Vy':'Vx')+' · '+base[j]+' ft',mode?x:x+23,mode?y-24:y+(j?20:-14),col,mode?'center':'left',19);
+      }
+      center('Vx   60 kt • 600 ft/min',146,290,mint,18);center('Vy   84 kt • 700 ft/min',447,290,blue,18);
+      report(mode?'Za minutu je při Vy letoun o 100 ft výš, ale také o 0,4 NM dál. Čas a vzdálenost odpovídají modelu bez větru.':'Po jedné míli je v modelu při Vx letoun o 100 ft výš. Zobrazené rychlosti jsou pouze příklad, výška je pro názornost zvětšená.');
+    });return;
+  }
+  if(kind==='pfpWind'){
+    const axis=control(controls,'Směr dráhy',10,360,10,220,'°',paint);
+    const dir=control(controls,'Vítr od',0,360,5,250,'°',paint);
+    const speed=control(controls,'Rychlost větru',0,30,1,10,' kt',paint);
+    function paint(){
+      reset();const d=(dir.value-axis.value)*deg,v=speed.value;
+      const head=v*Math.cos(d),cross=v*Math.sin(d),a=Math.abs(head)<.05?'Podélná':head>0?'Čelní':'Zadní',b=Math.abs(cross)<.05?'Boční':cross>0?'Zprava':'Zleva';
+      const x=162,y=165,r=65+v*2.35,dx=r*Math.sin(d),dy=-r*Math.cos(d);
+      g.beginPath();g.arc(x,y,134,0,Math.PI*2);g.strokeStyle=slate;g.lineWidth=2;g.stroke();
+      rect(x-32,49,64,231,'#324863');line(x,86,x,267,gray,2,[9,8]);
+      label('RWY '+String(axis.value/10).padStart(2,'0'),20,27,white,'left',18);
+      line(x-140,y,x+140,y,gray,1,[4,4]);
+      if(v){
+        line(x,y,x,y+dy,head>=0?mint:red,4);line(x,y+dy,x+dx,y+dy,blue,4);
+        arrow(x+dx,y+dy,x,y,gold,4);dot(x+dx,y+dy,gold,6);
+      }
+      label('Vítr od '+dir.value+'°',335,51,gold);
+      label(a,335,106,light);label(fmt(Math.abs(head))+' kt',335,149,head>=-.05?mint:red,'left',33);
+      label(b,335,216,light);label(fmt(Math.abs(cross))+' kt',335,259,blue,'left',33);
+      report((v?'Žlutá šipka míří po větru. Úhel vůči dráze je '+fmt(Math.abs(((dir.value-axis.value+540)%360)-180))+'°. '+a+' '+fmt(Math.abs(head))+' kt, '+b.toLowerCase()+' '+fmt(Math.abs(cross))+' kt.':'Bezvětří. Obě složky jsou nulové.')+' Vyzkoušej opačný směr dráhy se stejným větrem.');
+    }
+    const row=add(controls,'div','tb-presets');
+    for(const [r,w,s] of data)button(row,'RWY '+String(r/10).padStart(2,'0')+' · '+w+'°/'+s,()=>{axis.value=r;dir.value=w;speed.value=s;paint()});
+    paint();return;
+  }
+  if(kind==='pfpPower'){
+    const power=control(controls,'Nastavený výkon',data[0][0],data[2][0],1,60,' %',paint);
+    function paint(){
+      reset();const p=power.value,j=p>data[1][0]?1:0;
+      const [a,t,f]=data[j],[b,u,h]=data[j+1],k=(p-a)/(b-a);
+      const tas=t+k*(u-t),flow=f+k*(h-f);
+      const x=n=>62+476*(n-data[0][0])/(data[2][0]-data[0][0]),y=n=>213-6*(n-data[0][1]);
+      label('TAS',26,28,blue);center(fmt(tas,2)+' kt',300,34,white,27);label(fmt(flow,2)+' l/h',570,34,gold,'right',24);
+      for(const [i,[s,r]] of data.entries()){
+        if(i)line(x(data[i-1][0]),y(data[i-1][1]),x(s),y(r),blue,4);
+        line(x(s),y(r),x(s),256,slate,2,[4,5]);mark(x(s),y(r),blue);
+        center(r+' kt',x(s),y(r)-19,blue,18);center(s+' %',x(s),286,light,19);
+      }
+      line(51,255,549,255,gray);
+      line(x(p),y(tas),x(p),255,mint,3);mark(x(p),y(tas),mint);
+      report('Mezi '+a+' a '+b+' % urazíš '+fmt(k*100)+' % intervalu. Přenes stejný podíl na oba sloupce. Vyjde '+fmt(tas,2)+' kt a '+fmt(flow,2)+' l/h. Model platí pro zvolené tři řádky tabulky.');
+    }
+    paint();return;
+  }
+  if(kind==='pfpReserve'){
+    const [start,use,keep]=data;
+    const init=control(controls,'Při vzletu',90,110,1,start,' USG',paint);
+    const spent=control(controls,'Úbytek za polovinu trati',25,45,1,use,' USG',paint);
+    function paint(){
+      reset();const a=init.value,b=spent.value,c=a-b*2,d=c-keep,x=v=>36+4.8*v;
+      label('Dvě stejně náročné poloviny trati',28,34,white);
+      const col=d<0?red:mint;
+      rect(36,74,a*4.8,58,slate);rect(36,74,b*4.8,58,'#3274a7');rect(x(b),74,b*4.8,58,'#295781');rect(x(2*b),74,c*4.8,58,col);
+      center('1. úsek',x(b/2),110);center('2. úsek',x(1.5*b),110);
+      if(c>=12)center(String(c),x(2*b+c/2),110,dark,19);
+      line(x(a-keep),60,x(a-keep),155,gold,3,[4,4]);
+      label('Chráněno '+keep+' USG',x(a-keep),182,gold,'center',18);
+      center('Po přistání',151,235,light);center('Rozdíl proti plánu',443,235,light);
+      center(c+' USG',151,284,white,32);center(signed(d)+' USG',443,284,col,32);
+      report('Teď zbývá '+(a-b)+' USG. Při stejné spotřebě v druhé půli '+(d<0?'bude chybět '+(-d)+' USG do požadované zásoby. Vyhodnoť včas odklon.':d===0?'vyjde přesně požadovaná zásoba. Další zdržení ji ohrozí.':'zbude '+d+' USG navíc nad požadovanou zásobu.')+' Předletový plán posuzuj zvlášť.');
+    }
+    const row=add(controls,'div','tb-presets');
+    for(const [a,b] of [[start,use],data.slice(3)])button(row,a+' USG · úbytek '+b,()=>{init.value=a;spent.value=b;paint()});
+    paint();return;
+  }
+  if(kind==='pfpTrack'){
+    const track=control(controls,'Zeměpisná trať',0,359,1,181,'°',paint);
+    const variation=control(controls,'Deklinace (− západ, + východ)',-15,15,1,3,'°',paint);
+    function paint(){
+      reset();const mt=(track.value-variation.value+360)%360,east=mt<180,col=east?mint:blue;
+      const x=157,y=159;
+      for(const [angle,color] of [[0,'#1b4a4b'],[Math.PI,'#1a3859']]){
+        g.beginPath();g.moveTo(x,y);g.arc(x,y,112,angle-Math.PI/2,angle+Math.PI/2);g.closePath();g.fillStyle=color;g.fill();
+      }
+      line(x,46,x,272,gray,1,[7,6]);
+      center('000°',x,32,white);center('180°',x,303,white);
+      center('W',72,166,blue);center('E',242,166,mint);
+      arrow(x,y,x+103*Math.sin(mt*deg),y-103*Math.cos(mt*deg),gold,5);dot(x,y,gold);
+      label('Magnetická trať',307,65,light);label(String(mt).padStart(3,'0')+'°',307,120,gold,'left',44);
+      label(east?'Liché tisíce + 500':'Sudé tisíce + 500',307,182,col);
+      label(east?'055   075   095':'045   065   085',307,228,col,'left',26);
+      label('Příklady řady VFR',307,265,light,'left',17);
+      report('Trať po opravě je '+mt+'°. '+(east?'Patří do rozsahu 000° až 179°.':'Patří do rozsahu 180° až 359°.')+' Jde pouze o výběr řady. Použitelnost konkrétní hladiny ověř samostatně.');
+    }
+    paint();return;
+  }
+  if(kind==='pfpRunway'){
+    const [length,needed,displaced]=data;
+    const shift=control(controls,'Posunutí prahu',0,300,1,displaced,' m',paint);
+    function paint(){
+      reset();const avail=length-shift.value,d=avail-needed,col=d<0?red:mint;
+      const s=490/length,x=24+shift.value*s,endpoint=x+needed*s;
+      label('Délka dráhy '+length+' m',22,34,light);label('LDA '+avail+' m',575,34,col,'right');
+      rect(24,118,490,72,'#3b5068');rect(24,118,x-24,72,'#695446');
+      line(x,107,x,203,white,4);line(x+58,154,503,154,white,2,[8,9]);
+      center('17',x+31,163,white,23);
+      if(shift.value>95)center(shift.value+' m',(x+24)/2,162,gold,17);
+      line(514,94,514,267,gray,2,[6,5]);
+      arrow(x,83,514,83,col,3);line(x,77,x,106,col,2);
+      arrow(x,223,endpoint,223,gold,3);line(x,204,x,228,gold,2);
+      center('Potřeba '+needed+' m',(x+endpoint)/2,254,gold,19);
+      center((d<0?'Chybí ':'Zbývá ')+Math.abs(d)+' m',300,300,col,25);
+      report('Od '+length+' m odečti posunutí '+shift.value+' m. '+(d<0?'Požadovaná délka přesahuje LDA.':'Samotné porovnání délek vychází. Zohledni i další omezení a bezpečnostní rezervu.')+' Změna posuvníku je jen cvičná.');
+    }
+    const row=add(controls,'div','tb-presets');
+    for(const [n,t] of [[0,'Původní práh'],[displaced,'Podle NOTAM'],[length-needed,'Přesně na hranici']])button(row,t,()=>{shift.value=n;paint()});
+    paint();
+  }
+}
+// The chart and its optional solution share an aspect ratio at both zoom levels.
+function guidedChart(parent,src,caption,guide,large=false){
+  const frame=add(parent,'span','tb-chart');
+  frame.style.setProperty('--chart-width',large?'min(95vw, 1280px, '+(77*guide.w/guide.h)+'dvh)':'min(100%, '+(500*guide.w/guide.h)+'px)');
+  const img=add(frame,'img');img.src=src;img.alt=caption;
+  img.style.aspectRatio=guide.w+' / '+guide.h;
+  const layer=add(frame,'canvas');layer.width=guide.w*2;layer.height=guide.h*2;layer.setAttribute('aria-hidden','true');
+  const g=layer.getContext('2d');g.scale(2,2);
+  return path=>{
+    g.clearRect(0,0,guide.w,guide.h);
+    if(!path)return;
+    const p=path.points;
+    g.beginPath();g.moveTo(p[0],p[1]);g.lineJoin='round';
+    for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);
+    g.strokeStyle='#ffffffce';g.lineWidth=5;g.stroke();
+    g.strokeStyle='#c00044';g.lineWidth=2.7;g.stroke();
+    for(let i=2;i<p.length-2;i+=2){
+      g.beginPath();g.arc(p[i],p[i+1],6.5,0,2*Math.PI);
+      g.strokeStyle='white';g.lineWidth=4;g.stroke();g.strokeStyle='#c00044';g.lineWidth=2.8;g.stroke();
+    }
+  };
+}
+function chartSwitches(fig,guide,paint){
+  const group=add(fig,'div','tb-presets tb-traces'),message=add(fig,'div','tb-trace-note');
+  message.setAttribute('role','status');
+  const paths=[null,...guide.paths];
+  const choose=index=>{
+    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(index===j)));
+    const path=paths[index];paint(path);message.textContent=path?.desc||'Nejdřív zkus odečet sám. Číslem otázky zapneš pomocné čáry.';
+  };
+  const buttons=paths.map((path,i)=>button(group,path?'Č. '+path.n:'Originál',()=>choose(i)));
+  choose(0);
+}
+function demo(el,kind,data){
+  if(Object.prototype.hasOwnProperty.call(pfpNames,kind))return performanceDemo(el,kind,data);
+
   if(Object.prototype.hasOwnProperty.call(opNames,kind))return operations(el,kind);
   const names={incidence:'Jak se mění úhel náběhu',drag:'Kdy se oba odpory vyrovnají?',bank:'Co s pádovou rychlostí udělá náklon?',flaps:'Co mění klapka na profilu?'};
   if(!names[kind])return;
@@ -377,15 +596,21 @@ window.MyPilotIllustratedReader=function(root,book){
     const title=add(topic,'h3','',s.title);anchor(s.title,title);
     for(const it of s.items){
       if(it.kind==='heading')add(topic,'h4','',it.s);
-      else if(it.kind==='demo')demo(topic,it.key);
+      else if(it.kind==='demo')demo(topic,it.key,it.data);
       else if(it.kind==='image'){
         const src=book.figures?.[it.key];if(!/^data:image\/(jpeg|png|webp);base64,/.test(src||''))continue;
         const fig=add(topic,'figure','tb-original');pictures.set(it.key,fig);
+        let selectedPath=null;
+        const guide=it.guide?.paths?.length?it.guide:null;
         const zoom=button(fig,'',()=>{const dialog=add(root,'dialog','tb-zoom');
-          const close=button(dialog,'Zavřít',()=>dialog.close());const big=add(dialog,'img');big.src=src;big.alt=it.s;
+          const close=button(dialog,'Zavřít',()=>dialog.close());if(guide)guidedChart(dialog,src,it.s,guide,true)(selectedPath);
+          else{const big=add(dialog,'img');big.src=src;big.alt=it.s}
           dialog.onclick=e=>{if(e.target===dialog)dialog.close()};dialog.onclose=()=>dialog.remove();dialog.showModal();close.focus();
         });zoom.setAttribute('aria-label','Zvětšit obrázek. '+it.s);
-        const img=add(zoom,'img');img.src=src;img.alt=it.s;
+        if(guide){
+          const draw=guidedChart(zoom,src,it.s,guide);
+          chartSwitches(fig,guide,path=>{selectedPath=path;draw(path);zoom.setAttribute('aria-label','Zvětšit obrázek. '+it.s+' '+(path?.desc||''))});
+        }else{const img=add(zoom,'img');img.src=src;img.alt=it.s}
         add(fig,'figcaption','',it.s);
       }else if(['note','formula','example'].includes(it.kind)){
         const box=add(topic,'div','tb-callout tb-'+it.kind);prose(add(box,'b'),it.label);prose(add(box,'p'),it.s);

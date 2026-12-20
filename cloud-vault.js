@@ -299,7 +299,9 @@ function renderPplAcademy(records){
   if(selected){const a=entries(selected);mode=a.some(e=>e.mode==='questions')?'questions':a.some(e=>e.mode==='explanations')?'explanations':'lessons';}draw();
 }
 
-async function refresh(){const result=await db.from('mypilot_documents').select('*').eq('kind',kind).order('updated_at',{ascending:false});const error=result.error;const data=(result.data||[]).filter(d=>kind!=='study'||(!window.MyPilotIsTextbookContentRecord?.(d)&&(!scope||window.MyPilotStudyMatchesScope?.(d.category,scope))));
+async function refresh(){const docs=db.from('mypilot_documents').select('*').eq('kind',kind);
+if(kind==='study')docs.not('files','cs','[{"type":"textbook_content"}]');
+const result=await docs.order('updated_at',{ascending:false});const error=result.error;const data=(result.data||[]).filter(d=>kind!=='study'||(!window.MyPilotIsTextbookContentRecord?.(d)&&(!scope||window.MyPilotStudyMatchesScope?.(d.category,scope))));
 if(error){msg.textContent='Nelze načíst: '+error.message;return}
 msg.textContent='✓ Uloženo soukromě v cloudu · '+data.length+' položek';items.replaceChildren();
 if(dash)window.MyPilotLicenceDashboard?.(dash,data,false,form,items);

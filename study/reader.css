@@ -73,3 +73,11 @@
 .tb-reading a{display:block;color:var(--tb-sky);line-height:1.5;margin:10px 0;text-underline-offset:3px}
 .tb-practice{color:#e2d4b8;border-left:2px solid #d6aa61;padding:3px 0 3px 12px;margin:6px 0 10px}
 .tb-reading+.tb-questions{margin-top:.25em}
+
+.tb-chart{display:block;position:relative;max-width:100%;width:var(--chart-width);margin:auto}
+.tb-reader .tb-chart img{width:100%;height:auto;max-height:none;object-fit:fill}
+.tb-chart canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tb-traces{margin-top:12px}
+.tb-original .tb-traces button{width:auto;border:1px solid #416583;background:#19364e;color:#dbedff;border-radius:9px;cursor:pointer}
+.tb-original .tb-traces button[aria-pressed=true]{background:#2468a1;border-color:#85caff;color:white}
+.tb-trace-note{color:#a7e4ff;font-size:.88em;margin:8px 0}
