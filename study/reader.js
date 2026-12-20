@@ -1363,7 +1363,288 @@ function humanDemo(el,kind){
   },1);
  }
 }
+// Radio exchanges stay with the signed-in reader's book, including both translations.
+function radioPair(el,data){
+  if(!Array.isArray(data)||data.length!==7)return;
+  const [title,intro,cz,en,replyCZ,replyEN,note]=data;
+  const box=add(el,'div','tb-callout tb-example tb-radio');
+  add(box,'b','',title);
+  add(box,'p','',intro);
+  const controls=add(box,'div','tb-presets');
+  controls.style.margin='12px 0';
+  const ask=add(box,'p','tb-transmission');
+  ask.setAttribute('aria-live','polite');
+  const answer=add(box,'div','tb-reply');
+  const response=add(answer,'p'),reason=add(answer,'p');
+  response.style.color='#80efd2';
+  response.style.padding='8px 0';
+  let second=false,expanded=false;
+  const chooseCZ=button(controls,'Česky',()=>{second=false;paint()});
+  const chooseEN=button(controls,'English',()=>{second=true;paint()});
+  const toggle=button(controls,'Ukázat odpověď',()=>{expanded=!expanded;paint()});
+  function paint(){
+    chooseCZ.setAttribute('aria-pressed',String(!second));
+    chooseEN.setAttribute('aria-pressed',String(second));
+    ask.lang=response.lang=second?'en':'cs';
+    ask.textContent=second?en:cz;
+    toggle.textContent=expanded?'Skrýt odpověď':'Ukázat odpověď';
+    toggle.setAttribute('aria-expanded',String(expanded));
+    answer.hidden=!expanded;
+    response.textContent=expanded?(second?replyEN:replyCZ):'';
+    reason.textContent=expanded?note:'';
+  }
+  paint();
+}
+const radioNames={
+ rtAbeam:'Kdy jsi na úrovni letiště?',
+ rtService:'Na jaké stanoviště se obracíš?',
+ rtTerrain:'Uvidí na sebe obě antény?',
+ rtNumbers:'Jak vyslovit číslici v obou jazycích',
+ rtChannel:'Které nuly musí zaznít?',
+ rtSpell:'Hláskovací abeceda ICAO',
+ rtShort:'Kdy můžeš zkrátit registraci?',
+ rtRead:'Srozumitelnost od jedné do pěti',
+ rtClock:'Kam se podívat z kabiny?',
+ rtAlt:'Stejná poloha, jiná nula výškoměru',
+ rtBearing:'Dva severní směry a čtyři Q-kódy',
+ rtPriority:'Pořadí zpráv na společném kanálu',
+ rtBack:'Co musí obsahovat tvoje odpověď?',
+ rtCloud:'Kdy už vrstva tvoří strop?',
+ rtVis:'Převeď dohlednost na skupinu METAR',
+ rtAtis:'Kterou informaci máš na palubě?',
+ rtFailure:'Selhání spojení při letu VFR'
+};
+function radioDemo(el,kind){
+  const {g,line,arrow,label,dot,controls,white,light,slate,dark,reset,center,rect,poly,report,plane,options}=trainingFigure(el,radioNames[kind]);
+  const choose=(names,fn,index=0)=>options(names,j=>{reset();fn(j)},index);
+  const slider=(title,lo,hi,step,start,unit,draw)=>{
+    const update=()=>{reset();draw(value.value)};
+    const value=control(controls,title,lo,hi,step,start,unit,update);
+    update();
+  };
+  const top=(x,y,k=1,a=0)=>{
+    g.save();g.translate(x,y);g.scale(k,k);g.rotate(a);
+    poly([[0,-42],[5,-32],[6,-10],[40,4],[40,11],[5,6],[3,29],[15,34],[15,39],[0,36],[-15,39],[-15,34],[-3,29],[-5,6],[-40,11],[-40,4],[-6,-10],[-5,-32]],white);
+    poly([[-4,-15],[0,-19],[4,-15],[3,-7],[-3,-7]],blue);
+    line(-37,5,-37,9,red,4);line(37,5,37,9,mint,4);
+    g.restore();
+  };
+  const pad=n=>String(n).padStart(3,'0')+'°';
+  const degree=Math.PI/180;
+  const card=(title,main,small,foot,color=mint)=>{
+    center(title,300,48,light,21);
+    rect(28,78,544,154,'#132e45');rect(28,78,5,154,color);
+    center(main,300,151,color,Math.min(42,Math.floor(840/main.length)));
+    center(small,300,201,white,small.length>35?18:22);
+    center(foot,300,281,gold,20);
+  };
+  if(kind==='rtAbeam'){
+    choose(['Před bodem','Na úrovni','Za bodem'],i=>{
+      const x=[106,300,494][i],c=i===1?mint:gold;
+      arrow(27,95,575,95,slate,3);
+      line(300,54,300,249,gray,2,[7,6]);line(x,95,300,237,c,3);
+      if(i===1){line(324,95,324,119,c);line(300,119,324,119,c)}
+      top(x,95,.9,Math.PI/2);
+      line(245,254,355,218,light,15);line(246,254,354,218,dark,2,[7,8]);
+      center('Trať letu',300,34,white);
+      center(['Vpravo vpředu','ABM vpravo  ·  90°','Vpravo vzadu'][i],300,302,c,22);
+      report(['Letiště je ještě před pravým křídlem. Kolmice z letiště zatím protíná trať před letadlem.','Spojnice s letištěm je kolmá na trať. Teď můžeš ohlásit polohu na úrovni letiště.','Letiště zůstalo vzadu po pravé straně. Na úrovni jsi byl před několika okamžiky.'][i]);
+    },1);
+  }else if(kind==='rtService'){
+    const rows=[
+      ['GROUND','Pohyb na zemi','Pojíždění podle pokynů','Při pojíždění sleduj hranice povolení. Přechod na věž sám neopravňuje ke vstupu na dráhu.'],
+      ['TOWER','Letištní řízení','Vstup na dráhu, vzlet a přistání','Na řízeném letišti musíš obdržet příslušné povolení. Zopakuj dráhu a instrukci.'],
+      ['INFORMATION','FIC nebo AFIS','Poznej stanoviště podle názvu','Letové informační středisko a stanoviště AFIS mají různé úkoly. Ověř celý volací znak.'],
+      ['RADIO','Informace známému provozu','Neřízené letiště v ČR','Vyslechni informace, sleduj ostatní provoz a přizpůsob let. O bezpečném manévru rozhoduje pilot.']
+    ];
+    choose(rows.map(r=>r[0]),i=>{
+      const [a,b,c,d]=rows[i];card('Volací znak pozemní stanice',a,b,c,i<2?blue:mint);report(d)
+    },1);
+  }else if(kind==='rtTerrain'){
+    slider('Výška letadla v modelu',1000,5000,100,2000,' ft',h=>{
+      const y=275-h*.043,ty=247+(y-247)*.5,ok=ty<176,c=ok?mint:red;
+      poly([[0,280],[80,270],[165,247],[234,213],[300,176],[385,252],[470,271],[600,258],[600,320],[0,320]],slate);
+      line(70,273,70,247,white,5);dot(70,247,gold);
+      line(70,247,530,y,c,3,[8,5]);plane(530,y,.92);
+      center(ok?'Přímá cesta je volná':'V cestě je hřeben',300,35,c,24);
+      center('Anténa',70,302,white,18);center('Hřeben',300,282,white,19);
+      center(fmt(h)+' ft',510,301,blue,19);
+      report('Při '+fmt(h)+' ft '+(ok?'spojnice v modelu prochází nad vrcholem. Ani to samo nezaručí kvalitní příjem.':'hřeben zasahuje do přímé spojnice. Zkus posunout letadlo výše.')+' Schéma nemá navigační měřítko.');
+    });
+  }else if(kind==='rtNumbers'){
+    const cz='NULA JEDNA DVA TŘI ČTYRY PĚT ŠEST SEDUM OSUM DEVĚT'.split(' ');
+    const en='ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINER'.split(' ');
+    const say='ZE-RO WUN TOO TREE FOW-er FIFE SIX SEV-en AIT NIN-er'.split(' ');
+    slider('Číslice',0,9,1,9,'',i=>{
+      center(String(i),300,96,gold,78);
+      line(300,129,300,285,slate);
+      center('ČESKY',150,161,light,17);center('ENGLISH',450,161,light,17);
+      center(cz[i],150,223,mint,35);center(en[i],450,223,blue,35);
+      center('Anglická výslovnost',150,272,light,18);center(say[i],450,272,white,25);
+      report('Číslice '+i+' zní česky '+cz[i]+', anglicky '+en[i]+' ('+say[i]+'). Zkus ji vyslovit samostatně a potom v trojmístném kurzu.');
+    });
+  }else if(kind==='rtChannel'){
+    const ids=['119,500','119,505','118,050','129,005'];
+    const cz='NULA JEDNA DVA TŘI ČTYRY PĚT ŠEST SEDUM OSUM DEVĚT'.split(' ');
+    const en='ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINER'.split(' ');
+    choose(ids,i=>{
+      const s=ids[i],n=s.endsWith('00')?5:7;
+      const voice=words=>[...s.slice(0,n)].map(c=>c===','?words===cz?'ČÁRKA':'DECIMAL':words[c]).join(' ');
+      center(n===5?'Vyslov čtyři číslice':'Vyslov všech šest číslic',300,43,white);
+      [...s].forEach((v,j)=>{const x=66+68*j;rect(x,72,61,83,'#16364c');center(v,x+30,132,j>=n?gray:v===','?gold:mint,44);if(j>=n)line(x+8,140,x+52,89,gray,3)});
+      center(voice(cz),300,214,white,19);center(voice(en),300,267,blue,19);
+      report(s+' vyslovíš „'+voice(cz)+'“. '+(n===5?'Obě poslední číslice jsou nuly.':'Koncovku přečti celou včetně všech nul.')+' Na displeji nastav celý kanál.');
+    });
+  }else if(kind==='rtSpell'){
+    const alphabet='Alfa Bravo Charlie Delta Echo Foxtrot Golf Hotel India Juliett Kilo Lima Mike November Oscar Papa Quebec Romeo Sierra Tango Uniform Victor Whiskey X-ray Yankee Zulu'.split(' ');
+    const names=alphabet.map(x=>x[0]);
+    choose(names,i=>{
+      center('ICAO  ·  '+(i+1)+' / 26',300,42,light,19);
+      center(names[i],300,164,white,116);
+      center(alphabet[i],300,237,mint,45);
+      center([i-1,i,i+1].map(n=>alphabet[(n+26)%26]).join('    ·    '),300,294,light,18);
+      report(names[i]+' se hláskuje '+alphabet[i]+'. Zvol další písmeno registrace a zkus ho nejdřív vyslovit zpaměti. Pomlčka se nečte.');
+    },7);
+  }else if(kind==='rtShort'){
+    choose(['První kontakt','Stanice zkrátila','Hrozí záměna'],i=>{
+      const ok=i===1;center('Registrace letadla',300,42,light);
+      [...'D-EAZF'].forEach((v,j)=>{const x=102+68*j,c=j===1||(ok&&(j===2||j===3))?gray:mint;rect(x,69,57,76,slate);center(v,x+28,121,c,39)});
+      arrow(300,155,300,185,light);center(ok?'DZF':'D-EAZF',300,236,ok?mint:gold,40);
+      center(ok?'Delta Zulu Foxtrot':'Delta Echo Alfa Zulu Foxtrot',300,287,white,22);
+      report(['Na novém kanálu se představ celým znakem. Stanice potřebuje vědět, kdo přesně ji volá.','Po oslovení zkrácenou značkou a bez rizika záměny můžeš použít první znak a poslední dva.','Pokud se můžeš splést s jiným letadlem, vrať se k plné registraci a ověř, komu pokyn patří.'][i]);
+    },1);
+  }else if(kind==='rtRead'){
+    const grades=['Nesrozumitelné','Chvílemi srozumitelné','Srozumitelné s obtížemi','Srozumitelné','Dokonale srozumitelné'];
+    const en=['UNREADABLE','READABLE NOW AND THEN','READABLE BUT WITH DIFFICULTY','READABLE','PERFECTLY READABLE'];
+    slider('Stupeň čitelnosti',1,5,1,3,'',i=>{
+      for(let j=1;j<=5;j++){rect(58+j*76,172-24*j,50,24*j,j<=i?(i<=2?red:i===3?gold:mint):slate);center(j,83+j*76,199,light,18)}
+      center(grades[i-1],300,249,white,25);center(en[i-1],300,290,blue,19);
+      report('Stupeň '+i+' znamená „'+grades[i-1].toLowerCase()+'“. Hodnotíš, jak dobře rozumíš slovům. Ukazatel síly signálu sám o čitelnosti nerozhoduje.');
+    });
+  }else if(kind==='rtClock'){
+    slider('Poloha na ciferníku',1,12,1,2,' h',i=>{
+      const a=i*30*degree;
+      for(let j=1;j<=12;j++){
+        const x=Math.sin(j*30*degree),y=-Math.cos(j*30*degree);
+        line(163+103*x,159+103*y,163+112*x,159+112*y,slate,3);
+        center(j,163+135*x,166+135*y,j===i?gold:light,21);
+      }
+      arrow(163,159,163+99*Math.sin(a),159-99*Math.cos(a),gold,4);
+      top(163,159,.83);
+      center('PROVOZ',449,92,light,17);
+      center(i+' h',449,157,gold,48);
+      const dir=['přímo vpředu','vpravo vpředu','vpravo vpředu','vpravo','vpravo vzadu','vpravo vzadu','za ocasem','vlevo vzadu','vlevo vzadu','vlevo','vlevo vpředu','vlevo vpředu'][i%12];
+      center(dir,449,209,white,23);center(pad((i*30)%360)+' od přídě',449,255,blue,18);
+      report('Na ciferníku '+i+' h znamená '+dir+'. Zde má letadlo nulový snos. Při hlášení od řídícího počítej i s rozdílem mezi tratí a kurzem.');
+    });
+  }else if(kind==='rtAlt'){
+    choose(['QNH','QFE'],i=>{
+      const y=i?187:291,c=i?mint:blue;
+      rect(0,291,600,29,'#11436a');
+      poly([[0,187],[155,187],[250,207],[350,155],[455,219],[600,210],[600,291],[0,291]],slate);
+      line(15,187,571,187,light,2,[7,7]);
+      line(12,291,590,291,blue,2);line(30,187,141,187,white,6);
+      label('Letiště',37,222,white,'left',19);label('1 188 ft AMSL',37,249,light,'left',18);
+      label('Střední hladina moře',25,312,white,'left',16);
+      plane(101,63,.93);
+      line(157,63,562,63,gray,2,[7,6]);
+      arrow(526,y,526,63,c,4);
+      center(i?'QFE   ·   ≈ 1 012 ft':'QNH   ·   2 200 ft',331,42,c,27);
+      label(i?'Nula na letišti':'Nula u moře',502,y-11,c,'right',20);
+      report(i?'QFE vztažené k letišti ukáže přibližně 1 012 ft nad jeho úrovní. Nad kopcem bys měl menší rezervu.':'QNH ukazuje 2 200 ft nad střední hladinou moře. Přepni na QFE a sleduj stejnou polohu letadla.');
+    });
+  }else if(kind==='rtBearing'){
+    const paint=()=>{
+      reset();
+      const t=bearing.value,m=(t-varE.value+360)%360,rev=a=>(a+180)%360;
+      const x=157,y=162,p=(a,r)=>[x+r*Math.sin(a*degree),y-r*Math.cos(a*degree)];
+      for(let i=0;i<36;i++)line(...p(10*i,112),...p(10*i,i%9===0?126:119),slate,i%9===0?4:2);
+      center('N',x,25,white,17);center('S',x,310,light,17);center('W',18,169,light,17);center('E',298,169,light,17);
+      line(x,y,...p(0,124),white,2,[4,5]);line(x,y,...p(varE.value,119),gold,2);
+      const [ex,ey]=p(t,99),[mx,my]=p(t,76),[sx,sy]=p(t,17),dx=6*Math.cos(t*degree),dy=6*Math.sin(t*degree);
+      arrow(sx+dx,sy+dy,mx+dx,my+dy,blue);arrow(mx-dx,my-dy,sx-dx,sy-dy,mint);
+      dot(x,y,white,9);dot(x,y,dark,5);top(ex,ey,.39,rev(t)*degree);
+      label('Zeměpisný sever',329,45,white,'left',19);
+      label('QTE   '+pad(t),329,84,blue,'left',22);label('QUJ   '+pad(rev(t)),329,117,mint,'left',22);
+      label('Magnetický sever',329,171,gold,'left',19);
+      label('QDR   '+pad(m),329,210,blue,'left',22);label('QDM   '+pad(rev(m)),329,243,mint,'left',22);
+      label('OD STANICE',320,295,blue,'left',18);label('KE STANICI',467,295,mint,'left',18);
+      report('Od stanice je QTE '+pad(t)+' a QDR '+pad(m)+'. Zpět ke stanici je QUJ '+pad(rev(t))+' a za bezvětří QDM '+pad(rev(m))+'. Změň deklinaci a sleduj, které dva údaje zůstanou stejné.');
+    };
+    const bearing=control(controls,'Zeměpisný směr od stanice',0,355,5,90,'°',paint);
+    const varE=control(controls,'Východní deklinace',0,20,1,5,'° E',paint);paint();
+  }else if(kind==='rtPriority'){
+    const titles=['Tíseň','Pilnost','Rádiové zaměřování','Bezpečnost letu','Meteorologie','Pravidelnost letů'];
+    const examples=['Nucené přistání','Pilnostní hlášení','Žádost o QDM','Pokyn ATC','Běžná zpráva o počasí','Zajištění obsluhy'];
+    choose(['MAYDAY','PAN PAN','QDM','Pokyn ATC','Počasí','Obsluha'],i=>{
+      titles.forEach((s,j)=>{
+        const y=15+49*j,c=j===i?mint:light;
+        if(i===j)rect(17,y,566,43,'#143c4b');
+        center(j+1,47,y+29,c,21);label(s,80,y+29,c,'left',20);label(examples[j],562,y+28,j===i?gold:light,'right',17);
+      });
+      report(examples[i]+' patří do kategorie „'+titles[i]+'“. '+(i===0?'Má přednost před ostatním provozem.':'Přednost mají zprávy uvedené nad vybraným řádkem.')+' Rozhoduje skutečný účel zprávy.');
+    },2);
+  }else if(kind==='rtBack'){
+    const rows=[
+      ['Vítr','270° / 6 kt','Informace','Vítr posuď a zohledni při letu. Běžnou informaci o větru není nutné opakovat doslova.'],
+      ['QNH','1016 hPa','QNH 1016','Nastavení výškoměru přečti zpět a ověř na přístroji. Při záměně vznikne chyba ve výšce.'],
+      ['Kurz','Vpravo 080°','Doprava kurz 080','Zopakuj i směr zatáčky a úvodní nulu kurzu. Nezapomeň připojit svou značku.'],
+      ['Dráha','Vyčkávejte před dráhou 12','Vyčkávat před dráhou 12','Vyčkávání před dráhou podléhá povinnému potvrzení. Zůstaň před ní, dokud nedostaneš další povolení.'],
+      ['Provoz','Provoz na 2 h','Informace','Na hlášení o provozu reaguj podle skutečnosti. Potvrď vizuální kontakt jen tehdy, když letadlo opravdu vidíš.']
+    ];
+    choose(rows.map(r=>r[0]),i=>{
+      const [,item,reply,help]=rows[i],optional=i===0||i===4;
+      card('Z vysílání řídícího',item,reply,optional?'Vyhodnoť informaci':'Zopakuj údaj a přidej svůj znak',optional?gold:mint);report(help)
+    },3);
+  }else if(kind==='rtCloud'){
+    slider('Pokrytí oblohy',1,8,1,5,' / 8',i=>{
+      const code=i<=2?'FEW':i<=4?'SCT':i<=7?'BKN':'OVC';
+      dot(157,161,'#194f76',120);
+      for(let j=0;j<8;j++){
+        const a=j*Math.PI/4-Math.PI/2;
+        if(j<i){g.beginPath();g.moveTo(157,161);g.arc(157,161,120,a,a+Math.PI/4);g.closePath();g.fillStyle=white;g.fill()}
+      }
+      for(let j=0;j<8;j++)line(157,161,157+121*Math.cos(j*Math.PI/4),161+121*Math.sin(j*Math.PI/4),dark,3);
+      center(i+' / 8 oblohy',438,82,light);
+      center(code+'025',438,155,i>4?gold:mint,44);
+      center('Základna 2 500 ft',438,205,white,21);
+      center(i>4?'Strop v 2 500 ft':'Bez stropu z této vrstvy',438,253,i>4?gold:mint,19);
+      report('Vrstva '+code+'025 zakrývá '+i+'/8 oblohy. '+(i>4?'Při této jediné vrstvě se její základna počítá jako strop.':'Ani bez stropu se VFR pilot nemůže spoléhat na volnou cestu podél celé trati.')+' Výseče ukazují množství, ne skutečnou polohu oblaků.');
+    });
+  }else if(kind==='rtVis'){
+    slider('Dohlednost před zaokrouhlením',0,12000,10,5800,' m',v=>{
+      const step=v<800?50:v<5000?100:1000;
+      const code=v>=10000?'9999':String(Math.floor(v/step)*step).padStart(4,'0');
+      card('METAR   ·   bez použití CAVOK',code,v>=10000?'10 km nebo více':v<50?'Méně než 50 m':'Krok '+fmt(step)+' m',fmt(v)+' m před zakódováním');
+      report('Při dohlednosti '+fmt(v)+' m vychází '+code+'. '+(v>=10000?'Od deseti kilometrů už přesnou vzdálenost ze čtyř číslic nezískáš.':'Mezilehlé hodnoty zaokrouhli dolů. Vyzkoušej rozhraní 800, 5 000 a 10 000 metrů.'));
+    });
+  }else if(kind==='rtAtis'){
+    choose(['12.00 UTC','12.02 UTC','12.03 UTC'],i=>{
+      center('Výcvikový ATIS   ·   změna dráhy',300,44,light);
+      const old=i<2;
+      for(const j of [0,1]){
+        const x=25+282*j,bravo=j===1?i>0:!old;
+        rect(x,77,265,154,'#13324c');
+        center(j?'Na letišti':'Máš zapsáno',x+132,112,light,18);
+        center(bravo?'BRAVO':'ALFA',x+132,164,(!j&&i===1)?red:mint,32);
+        center(bravo?'RWY 27':'RWY 09',x+132,204,white);
+      }
+      center(['Máš aktuální informaci','Ověř změnu před pokračováním','Po poslechu potvrď BRAVO'][i],300,284,i===1?gold:mint,22);
+      report(['Ve 12.00 UTC máš informaci ALFA a dráhu 09. Posuň čas o pouhé dvě minuty.','Po změně na dráhu 27 je vydána informace BRAVO. Předchozí zápis už nesouhlasí, i když ještě neuplynulo 30 minut.','Ověř celé nové vydání a aktualizuj si poznámky. Při spojení sděl aktuální písmeno ATIS.'][i]);
+    },1);
+  }else if(kind==='rtFailure'){
+    const list=[
+      ['Ještě před hranicí','Bez povolení','Mimo třídu D','Plánuj bezpečnou alternativu','Jestliže před ztrátou spojení nebyl vstup povolen, do prostoru třídy D nevstupuj. Samotné volání nebo kód SSR nestačí.'],
+      ['Ztráta spojení VFR','7600','Pokračuj ve VMC','Nejbližší vhodné letiště','Indikuj ztrátu spojení a podle možností vysílej úmysly. Přistaň na nejbližším vhodném letišti a přílet neprodleně oznam ATS.'],
+      ['Řízené letiště','Vizuální signály','Sleduj pokyny z věže','Ověř místní postup','Jako součást letištního provozu na řízeném letišti sleduj případné vizuální signály. Předem si připrav místní postup.'],
+      ['Po přistání','Oznam přílet','Kontaktuj příslušné ATS','Co nejrychlejším způsobem','Zajisti předání zprávy o přistání co nejrychleji, například telefonicky. Připrav si identifikaci, místo a čas přistání.']
+    ];
+    choose(['Před CTR','VFR','U věže','Po přistání'],i=>{const [a,b,c,d,e]=list[i];card(a,b,c,d,blue);report(e)},1);
+  }
+}
+
 function demo(el,kind,data){
+  if(Object.prototype.hasOwnProperty.call(radioNames,kind))return radioDemo(el,kind);
   if(Object.prototype.hasOwnProperty.call(humanNames,kind))return humanDemo(el,kind);
   if(Object.prototype.hasOwnProperty.call(lawNames,kind))return lawDemo(el,kind,data);
   if(Object.prototype.hasOwnProperty.call(agkNames,kind))return aircraftDemo(el,kind,data);
@@ -1503,6 +1784,7 @@ window.MyPilotIllustratedReader=function(root,book){
     for(const it of s.items){
       if(it.kind==='heading')add(topic,'h4','',it.s);
       else if(it.kind==='demo')demo(topic,it.key,it.data);
+      else if(it.kind==='radio')radioPair(topic,it.data);
       else if(it.kind==='image'){
         const src=book.figures?.[it.key];if(!/^data:image\/(jpeg|png|webp);base64,/.test(src||''))continue;
         const fig=add(topic,'figure','tb-original');const picture={fig};pictures.set(it.key,picture);
