@@ -1032,7 +1032,339 @@ function lawDemo(el,kind,data){
     },1);
   }
 }
+// Human performance: qualitative models and examples for ground study.
+const humanNames={
+ hpDefences:'Kde můžeš zachytit chybný údaj o palivu?',
+ hpPressure:'Co se při stoupání mění a co zůstává stejné?',
+ hpChain:'Který krok dodávky kyslíku selhává?',
+ hpOxygen:'Kdy se uplatní pravidlo 30 minut?',
+ hpHeater:'Jak mohou spaliny proniknout do topení?',
+ hpBreathing:'Které vodítko je v této situaci důležité?',
+ hpDive:'Proč je další pokles tlaku po ponoru důležitý?',
+ hpParallax:'Proti které rysce se promítne stejná ručička?',
+ hpLens:'Co udělá natočení polarizačního filtru?',
+ hpEar:'Kterým směrem se vychýlí bubínek?',
+ hpTurn:'Pravá zatáčka očima pilota a podle přístroje',
+ hpAccel:'Kde cítíš směr dolů, když změníš rychlost?',
+ hpSlope:'Jak se změní obraz dráhy při stejném přiblížení?',
+ hpLoad:'Kolik vztlaku potřebuje vodorovná zatáčka?',
+ hpRecall:'Zapamatuješ si údaje z jedné zprávy?',
+ hpBoundary:'Kolik času uběhne, než doletíš k hranici?',
+ hpMode:'Udrží stejný kurz letoun na plánované trati?',
+ hpMindset:'Co by sis mohl říct před rozhodnutím?',
+ hpWork:'Kdy už další požadavek snižuje výkon?'
+};
+function humanDemo(el,kind){
+ const {g,line,arrow,label,dot,controls,white,light,slate,dark,reset,center,rect,poly,report,plane,options}=trainingFigure(el,humanNames[kind]);
+ const rad=Math.PI/180;
+ const dial=(x,y,r,a,b,c,w=3)=>{g.beginPath();g.arc(x,y,r,a*rad,b*rad);g.lineWidth=w;g.strokeStyle=c;g.stroke()};
+ const stat=(x,y,t,v,c=mint)=>{center(t,x,y,light,19);center(v,x,y+34,c,24)};
+ const ft=h=>fmt(h,0)+' ft';
+ const pressure=h=>1013.25*Math.pow(1-2.25577e-5*h*.3048,5.25588);
+ const switcher=(names,paint,i=0)=>options(names,j=>{reset();paint(j)},i);
+ if(kind==='hpDefences'){
+  switcher(['Bez kontroly','Před letem','Na trati'],i=>{
+   const stop=i;
+   for(let j=0;j<3;j++){
+    const x=89+j*185,hole=stop&&stop===j?94:161;
+    center(['Plán','Stav nádrží','Spotřeba'][j],x+22,43);
+    rect(x,69,44,174,j===stop&&stop?mint:'#96743b');
+    for(const y of [hole,206+12*j])dot(x+22,y,dark,16);
+   }
+   arrow(19,161,stop?83+185*stop:572,161,stop?mint:red,4);
+   if(stop)dot(111+185*stop,161,dark,5);
+   center(['Chyba zůstala skrytá','Rozdíl odhalen před odletem','Rozdíl odhalen za letu'][i],300,291,stop?mint:red,23);
+   report(['Do plánu se dostalo více paliva, než máš. Když všechny další kontroly vynecháš, chybná představa projde až do letu.','Skutečné množství v nádržích neodpovídá plánu. Před startem zjisti příčinu, doplň palivo nebo změň plán.','Při kontrole na trati zjistíš nesoulad. Vyhodnoť skutečnou výdrž a rozhodni včas o bezpečném přistání.'][i]);
+  });
+ }else if(kind==='hpPressure'){
+  const alt=control(controls,'Tlaková výška',0,18000,500,6000,' ft',paint);
+  function paint(){
+   reset();const h=alt.value,p=pressure(h),o=p*.2095;
+   stat(138,37,'Výška',ft(h),white);stat(436,37,'Podíl kyslíku', '20,95 %',mint);
+   for(const j of [0,1]){
+    const y=114+j*93,v=j?o:p;
+    label(j?'Tlak kyslíku':'Tlak vzduchu',35,y,light);
+    label(fmt(v,0)+' hPa',562,y,white,'right',23);
+    rect(35,y+18,528,32,slate);rect(35,y+18,528*v/1013.25,32,j?mint:blue);
+   }
+   center('Oba tlaky jsou na '+fmt(100*p/1013.25,0)+' % hodnoty u moře',300,299,gold,20);
+   report('Při '+ft(h)+' ('+fmt(h*.3048,0)+' m) v suché standardní atmosféře je celkový tlak '+fmt(p,0)+' hPa a tlak kyslíku '+fmt(o,0)+' hPa. Oba pruhy mají společné měřítko. Nejde o saturaci krve.');
+  }
+  paint();
+ }else if(kind==='hpChain'){
+  switcher(['Výška','CO v krvi','Velké +Gz','Využití v buňce'],i=>{
+   center(['Hypoxická','Transportní','Stagnační','Histotoxická'][i]+' hypoxie',300,44,gold,26);
+   for(let j=0;j<4;j++){
+    const x=83+144*j,c=i===j?red:i>j?mint:light;
+    dot(x,143,slate,49);dial(x,143,49,0,360,c,3);
+    if(j===0){
+     line(x,110,x,136,c,6);
+     for(const a of [-1,1]){line(x,128,x+19*a,142,c,5);for(let n=0;n<3;n++)dot(x+(16+4*n)*a,141+n*9,c,9)}
+    }else if(j===1){
+     for(const a of [-1,1]){dot(x+a*12,143+a*12,c,16);dot(x+a*12,143+a*12,slate,7)}
+    }else if(j===2){
+     for(const a of [-1,1])line(x-30,143+a*18,x+30,143+a*18,c);
+     arrow(x-25,143,x+25,143,c,4);
+    }else{dot(x,143,c,30);dot(x+6,137,slate,12)}
+    center(['Plíce','Hemoglobin','Průtok','Buňka'][j],x,229,c,19);
+    if(j<3)arrow(x+55,143,x+87,143,i>j?mint:gray);
+   }
+   const t=['Nízký parciální tlak kyslíku','Méně dostupného hemoglobinu','Málo krve proudí k orgánu','Selhává využití kyslíku'][i];
+   center(t,300,289,white,23);
+   report(t+'. '+['Ve výšce je nižší parciální tlak kyslíku ve vdechovaném vzduchu.','CO obsazuje hemoglobin. Obrázek ukazuje hlavní poruchu přenosu, další účinky CO se mohou přidat.','Při velkém kladném přetížení může být omezeno prokrvení očí a mozku.','Okysličená krev dorazí, ale buňka dodaný kyslík neumí normálně využít.'][i]);
+  },1);
+ }else if(kind==='hpOxygen'){
+  const alt=control(controls,'Tlaková výška v kabině',8000,14500,500,11000,' ft',paint);
+  const dur=control(controls,'Souvislá doba v této výšce',5,90,5,45,' min',paint);
+  function paint(){
+   reset();const h=alt.value,t=dur.value,all=h>13000,crew=h>=10000,n=all?t:crew?Math.max(0,t-30):0;
+   center('NCO.OP.190(b)   ·   model jedné výšky',300,38,light,21);
+   stat(150,90,'Výška kabiny',ft(h),blue);stat(452,90,'Doba použití kyslíku',n+' min',gold);
+   rect(30,169,540,36,slate);rect(30,169,t*6,36,blue);rect(30+(t-n)*6,169,n*6,36,gold);
+   for(let a=0;a<=90;a+=30){line(30+6*a,158,30+6*a,211,white,1.5);center(String(a),30+6*a,235,light,18)}
+   center(all?'Všichni na palubě':n?'Posádka zajišťující bezpečný let':'Zde nevzniká časový požadavek',300,287,white,21);
+   report('Doba použití kyslíku v modelu je '+n+' min. '+(all?'Nad 13 000 ft používají kyslík všichni po celou dobu.':crew?'Žlutě je vyznačen případný čas nad 30 minut pro posádku plnící nezbytné úkoly.':'Pod 10 000 ft se zde časový požadavek neuplatní.')+' Příklad pro případ, kdy nelze posoudit vliv na všechny osoby. Podle písmene (a) může být kyslík potřebný dříve.');
+  }
+  paint();
+ }else if(kind==='hpHeater'){
+  switcher(['Těsný výměník','Trhlina'],i=>{
+   center('Vzduch pro topení',152,45,blue);center('Kabina',505,45,white);
+   rect(34,75,378,164,slate);rect(439,66,136,182,i?'#58303a':'#164b49');
+   for(const y of [107,207])arrow(14,y,462,y,i?gold:blue,4);
+   rect(14,134,407,46,'#6c4131');arrow(41,157,389,157,gold,4);
+   for(const y of [134,180])line(14,y,421,y,light,4);
+   if(i){
+    poly([[217,125],[235,125],[230,144],[219,144]],slate);
+    arrow(223,154,253,108,red,4);
+    for(let j=0;j<7;j++)dot(256+j*31,96+(j%2)*18,red,5);
+   }
+   center(i?'CO':'Vzduch',507,165,i?red:mint,26);
+   center('Spaliny ve výfukovém potrubí',300,283,gold);
+   report(i?'Trhlinou mohou do kabinového vzduchu proniknout spaliny včetně neviditelného CO. Červené tečky znázorňují cestu plynu.':'Stěna potrubí vede teplo. Proud spalin a vzduch pro kabinu zůstávají v tomto schématu oddělené.');
+  },1);
+ }else if(kind==='hpBreathing'){
+  switcher(['Po stresu','Ve výšce','Po zapnutí topení'],i=>{
+   const rows=[
+    ['Brní prsty','Rychlé dýchání','Pokles oxidu uhličitého v krvi','Zklidnit dech, ověřit jiné příčiny'],
+    ['Přehlížíš údaje','Nezvyklá veselost','Možná hypoxie','Kyslík a bezpečný sestup'],
+    ['Bolest hlavy','U více osob','Podezření na CO','Vypnout topení a větrat']
+   ][i];
+   for(const j of [0,1]){rect(18+291*j,32,271,69,slate);center(rows[j],153+291*j,74,white,21);arrow(153+j*291,112,261+j*78,157,light)}
+   center(rows[2],300,201,gold,24);center(rows[3],300,273,mint,24);
+   report(['Hyperventilace je jedna z možností. Hypoxie ji může doprovázet. Při pochybnosti ve výšce přednostně řeš možný nedostatek kyslíku.','Nečekej na cyanózu. Udrž řízení, použij dostupný kyslík, ověř jeho dodávku, bezpečně sestup a informuj ATS.','Postupuj podle příručky, vypni topení, zajisti čerstvý vzduch a dostupný kyslík, informuj ATS a bezpečně přistaň co nejdříve. Zajisti lékařskou pomoc.'][i]+' Jde o výukové vodítko, příznaky samy neurčují diagnózu.');
+  });
+ }else if(kind==='hpDive'){
+  switcher(['Ponor','Na hladině','Výstup letadlem'],i=>{
+   rect(0,127,600,193,'#123b55');line(0,127,600,127,blue);
+   const coords=[[110,245],[298,127],[476,60]];
+   line(110,245,298,127,light,2,[6,6]);line(298,127,476,60,light,2,[6,6]);plane(476,54,.85,-.16);
+   coords.forEach(([x,y],j)=>{
+    dial(x,y,j===2?44:19,0,360,j===i?gold:gray,j===i?4:1);
+    if(j<2)dot(x,y,j===i?gold:light,6);
+   });
+   center('30 m pod vodou',114,293,light,19);center('Hladina moře',300,177,blue,19);center('8 000 ft',467,122,white,19);
+   stat(133,45,'Okolní tlak',['asi 4 bar','asi 1 bar','asi 0,75 bar'][i],gold);
+   center(['Dusík se rozpouští','Dusík se uvolňuje','Tlak znovu klesá'][i],414,254,white,21);
+   report(['Ve 30 m je okolní tlak asi čtyřikrát vyšší než u mořské hladiny. Dýchání stlačeného vzduchu zvyšuje množství rozpuštěného dusíku.','Po vynoření může v tkáních stále zůstávat přebytek dusíku. Tlak okolí se změní rychleji než množství plynu v tkáních.','Další pokles tlaku při letu může přispět ke vzniku bublin. Obrázek srovnává tlaky, neudává časový průběh ani bezpečný interval.'][i]);
+  },2);
+ }else if(kind==='hpParallax'){
+  const pos=control(controls,'Poloha oka vůči středu',-3,3,1,-2,'',paint);
+  function paint(){
+   reset();const x=300+pos.value*68,at=300-pos.value*34;
+   center('Pohled shora',300,24,light,17);
+   line(60,234,540,234,light);
+   for(let j=-6;j<=6;j++){
+    const u=300+j*34;
+    line(u,234,u,250,white);
+    center(String(50+j),u,277,u===at?gold:light,17);
+   }
+   line(300,45,300,234,gray,2,[7,7]);line(x,42,at,234,gold,3);
+   dot(x,42,white,16);dot(x,42,dark,8);
+   rect(292,163,16,14,blue);line(219,170,284,170,blue,1.5,[4,6]);dot(300,170,blue,8);
+   dot(at,234,gold,7);center('Ručička',134,176,blue,20);
+   center('Skutečná poloha 50   ·   odečet '+(50-pos.value),300,311,white,20);
+   report('Odečet '+(50-pos.value)+'. '+(pos.value?'Zlatá přímka od oka prochází přes ručičku až k jiné rysce. Vrať posuvník na nulu.':'Kolmý pohled ukazuje správnou hodnotu 50.')+' Vzdálenost ručičky od stupnice je pro názornost zvětšená.');
+  }
+  paint();
+ }else if(kind==='hpLens'){
+  const angle=control(controls,'Vzájemné natočení os',0,90,5,60,'°',paint);
+  function paint(){
+   reset();const a=angle.value*rad,k=Math.cos(a)**2;
+   for(const j of [0,1]){
+    const x=22+290*j;
+    center(j?'Přes filtr':'Původní LCD',x+131,43,white);
+    rect(x,69,261,155,slate);rect(x+9,78,243,137,'#04080b');
+    g.save();g.globalAlpha=j?k:1;
+    rect(x+17,86,227,61,'#347bb1');rect(x+17,147,227,60,'#815637');
+    line(x+17,147,x+244,147,white);
+    center('2 500 ft',x+131,131,white,23);center('HDG  230°',x+131,182,white,21);g.restore();
+   }
+   dial(123,270,30,0,360,blue);line(123,245,123,295,blue,3);
+   line(123-25*Math.sin(a),270+25*Math.cos(a),123+25*Math.sin(a),270-25*Math.cos(a),gold,4);
+   center('Prochází asi '+fmt(100*k,0)+' % světla',366,280,gold);
+   report('Při úhlu '+angle.value+'° propustí ideální filtr asi '+fmt(100*k,0)+' % původně lineárně polarizovaného světla. Skutečné displeje se liší. Zkus polohu 90°.');
+  }
+  paint();
+ }else if(kind==='hpEar'){
+  switcher(['Stoupání','Klesání','Po vyrovnání'],i=>{
+   const dx=[-38,38,0][i];
+   center('Zvukovod',136,42,blue);center('Střední ucho',429,42,white);
+   rect(22,76,478,127,slate);g.beginPath();g.moveTo(22,76);g.lineTo(276,76);g.quadraticCurveTo(276+2*dx,140,276,203);g.lineTo(22,203);g.fillStyle='#153e56';g.fill();
+   line(403,185,481,266,slate,36);
+   line(387,196,465,277,light);line(419,174,497,255,light);
+   g.beginPath();g.moveTo(276,76);g.quadraticCurveTo(276+2*dx,140,276,203);g.lineWidth=7;g.strokeStyle=gold;g.stroke();
+   if(i===2){arrow(462,245,418,199,mint);arrow(432,187,479,235,mint)}
+   else{
+    if(i===0)arrow(387,139,260,139,red,4);else arrow(139,139,292,139,red,4);
+    line(420,232,452,200,red,8);
+   }
+   center(['Přetlak uvnitř','Podtlak uvnitř','Stejný tlak'][i],163,257,white);
+   center('Bubínek',159,295,gold,18);
+   center('Eustachova trubice',461,308,light,18);
+   report(['Okolní tlak klesá. Pokud se trubice dosud neotevřela, vzduch ve středním uchu tlačí bubínek ven ke zvukovodu.','Tlak v kabině roste. Při neprůchodné trubici zůstává za bubínkem nižší tlak a bubínek je tlačen dovnitř.','Po otevření spojení s nosohltanem se tlaky mohou vyrovnat. Bubínek je v modelu opět bez vychýlení.'][i]+' Žlutě je bubínek, šikmo dolů vede spojení s nosohltanem.');
+  },1);
+ }else if(kind==='hpTurn'){
+  switcher(['Náklon vpravo','Ustálená zatáčka','Srovnání křídel'],i=>{
+   for(const j of [0,1]){
+    const x=151+j*298,y=153,a=(j?[24,0,-24]:[24,24,0])[i]*rad;
+    center(j?'Možný pocit':'Poloha letounu',x,37,j?gold:blue);
+    g.save();g.beginPath();g.arc(x,y,91,0,2*Math.PI);g.clip();
+    rect(x-92,y-92,184,92,'#265b87');rect(x-92,y,184,92,'#68523e');line(x-95,y,x+95,y,white);
+    g.translate(x,y);g.rotate(a);line(-71,0,71,0,dark,11);line(-71,0,71,0,j?gold:mint,6);
+    line(0,0,0,-22,j?gold:mint,6);dot(0,0,white,9);g.restore();dial(x,y,93,0,360,gray,3);
+    center((j?['Doprava','Jako rovně','Doleva']:['Pravý náklon','Pravý náklon','Křídla rovně'])[i],x,288,j?gold:mint,21);
+   }
+   report(['Pohled zezadu. Při vstupu do pravé zatáčky vnímáš změnu pohybu správně.','Při delším ustáleném otáčení vjem slábne. Letadlo ale stále mění kurz doprava.','Křídla jsou vodorovně, ale po ukončení pravé zatáčky můžeš krátce cítit levou. Nevracej se do náklonu jen podle pocitu.'][i]+' Jde o schéma, nikoli odečet úhlu z přístroje.');
+  },2);
+ }else if(kind==='hpAccel'){
+  switcher(['Zpomalení','Stálá rychlost','Zrychlení'],i=>{
+   const d=i-1,tip=295-96*d;
+   line(35,104,565,104,light,2,[7,8]);plane(295,94,1.3);
+   center('Skutečná dráha letu je vodorovná',300,33,white);
+   if(d)arrow(295+70*d,74,295+181*d,74,blue,5);
+   arrow(295,120,295,251,gray,3);arrow(295,120,tip,251,gold,5);
+   if(d){line(tip,251,295,251,light,1,[3,6]);label('Tíže',d>0?307:278,224,light,d>0?'left':'right',17)}
+   center(['Pocit sklopení přídě','Bez podélného zrychlení','Pocit zvednutí přídě'][i],300,296,gold,23);
+   report('Letoun míří doprava. Modrá znázorňuje případné zrychlení, šedá svislici a žlutá zdánlivý směr dolů. '+['Při zpomalení míří žlutá šipka dopředu. Můžeš mít dojem klesání.','Při stálé rychlosti oba směry splývají.','Při zrychlení míří žlutá šipka dozadu. Můžeš mít dojem stoupání.'][i]+' Změna je pro názornost zvětšena.');
+  },2);
+ }else if(kind==='hpSlope'){
+  const slope=control(controls,'Podélný sklon dráhy',-2,2,.25,2,' %',paint);
+  function paint(){
+   reset();const pct=slope.value;
+   for(const j of [0,1]){
+    const x=151+298*j,k=j?pct:0;
+    center(j?'Sklon '+fmt(k,2)+' %':'Vodorovná dráha',x,33,white,20);
+    rect(x-140,53,280,193,'#264e63');rect(x-140,96,280,150,'#245046');
+    line(x-140,96,x+140,96,blue,2);
+    // Pinhole projection of the same threshold, changing only the far end elevation.
+    const project=(z,side)=>[x+side*110*400/(400+z),96+5.25*(21-z*k/100)*400/(400+z)];
+    poly([project(0,-1),project(1000,-1),project(1000,1),project(0,1)],'#172537');
+    for(const s of [-1,1])line(...project(0,s),...project(1000,s),white,2);
+    for(let z=50;z<940;z+=120)line(...project(z,0),...project(z+64,0),white,2);
+    line(...project(0,-1),...project(0,1),mint,5);
+    line(...project(1000,-1),...project(1000,1),gold,4);
+    center(j?'Rozdíl konců '+fmt(k*10)+' m':'Stejný práh',x,237,mint,17);
+   }
+   center(pct>0?'Pocit velké výšky → riziko podklesání':pct<0?'Pocit malé výšky → riziko vysokého přiblížení':'Stejný sklon, stejný obraz',300,293,gold,20);
+   report('Pohled ze stejného místa 21 m nad úrovní prahu ve vzdálenosti 400 m. Zelený práh stojí, žlutý konec se '+(pct>0?'zvedl. Dráha vypadá delší v obraze a pilot si může připadat vysoko.':pct<0?'snížil. Pilot může mít dojem malé výšky.':'shoduje s referencí.')+' Šířka je pro názornost zvětšená.');
+  }
+  paint();
+ }else if(kind==='hpLoad'){
+  const bank=control(controls,'Náklon v ustálené zatáčce',0,60,5,45,'°',paint);
+  function paint(){
+   reset();const a=bank.value*rad,n=1/Math.cos(a),x=127,y=191,dx=108*Math.tan(a);
+   line(20,y,335,y,gray,1,[5,6]);
+   line(x-92*Math.cos(a),y-92*Math.sin(a),x+92*Math.cos(a),y+92*Math.sin(a),white,6);dot(x,y,white,11);
+   line(x,83,x+dx,83,light,2,[5,5]);arrow(x,y,x,83,blue,3);arrow(x,y,x+dx,83,mint,4);arrow(x,y,x,299,gold,4);
+   center('Vztlak',x+dx,59,mint,20);label('Tíha',80,278,gold,'right',19);
+   stat(468,71,'Násobek n',fmt(n,2));stat(468,166,'Pádová rychlost','+ '+fmt((Math.sqrt(n)-1)*100,0)+' %',gold);
+   center('Stálá výška a rychlost',464,274,light,18);
+   report('Při náklonu '+bank.value+'° je ve vodorovné koordinované zatáčce násobek '+fmt(n,2)+'. Svislá složka zeleného vztlaku vyrovnává žlutou tíhu. Změna pádové rychlosti platí při stejné hmotnosti a konfiguraci.');
+  }
+  paint();
+ }else if(kind==='hpRecall'){
+  switcher(['Přečíst','Zakryj údaje','Ověř zápis'],i=>{
+   center(['Modelová zpráva','Co si pamatuješ?','Porovnej tři skupiny'][i],300,48,light,23);
+   if(i===0){
+    rect(24,93,552,94,slate);
+    center('2   3   2   5   0   0   1   0   1   6',300,152,white,30);
+   }else{
+    ['Dráha','Výška','QNH'].forEach((t,j)=>{
+     const x=21+189*j;rect(x,87,179,111,slate);
+     stat(x+90,125,t,i===1?'?':['23','2 500 ft','1016'][j],i===1?gold:mint);
+    });
+   }
+   center(['Přečti jednou a zakryj.','Zapiš údaje na nákoleník.','Sedí také pořadí číslic?'][i],300,260,white,22);
+   report(['Zkus si zapamatovat deset číslic v pořadí dráha, výška a QNH. Potom je zakryj.','Bez pohledu na čísla si zapiš tři údaje. Co uděláš, jestli si nejsi jistý poslední číslicí?','Dráha 23, výška 2 500 ft a QNH 1016. Při nejistotě si údaj nech zopakovat. Zkontroluj také skutečné nastavení.'][i]);
+  });
+ }else if(kind==='hpBoundary'){
+  const gs=control(controls,'Rychlost vůči zemi',60,150,5,90,' kt',paint);
+  const elapsed=control(controls,'Čas od bodu 6 NM',0,180,10,120,' s',paint);
+  function paint(){
+   reset();const d=6-gs.value*elapsed.value/3600,t=3600*d/gs.value,b=407,x=b-d*61;
+   stat(138,40,'Vzdálenost',fmt(Math.abs(d),2)+' NM',d<=0?red:mint);
+   stat(443,40,t<0?'Čas za hranicí':'Čas do hranice',fmt(Math.abs(t),0)+' s',t<=0?red:gold);
+   rect(b,94,174,156,'#553443');line(b,94,b,252,red,4);
+   center('Prostor',491,127,red);center('s povolením',491,153,red,18);
+   line(39,180,564,180,gray,2,[7,6]);
+   for(let j=0;j<=6;j++){line(b-61*j,199,b-61*j,210,light);center(String(j),b-61*j,234,light,16)}
+   plane(x,180,.72);
+   center(d>0?'Let přímo k hranici':d===0?'Právě na hranici':'Hranice už je za tebou',300,292,d>0?white:red,23);
+   report('Zbývající vzdálenost je 6 NM minus dráha uletěná za nastavený čas. '+(d>0?'Do hranice je asi '+fmt(t,0)+' sekund.':'Model už dosáhl hranice nebo ji překročil.')+' Předem započítej čas a prostor na obrat. Bez potřebného povolení zůstaň venku.');
+  }
+  paint();
+ }else if(kind==='hpMode'){
+  switcher(['HDG · kurz','NAV · trať'],i=>{
+   center(i?'Zachycená trať na sever':'Kurz přídě na sever',300,36,white,22);
+   line(283,65,283,283,light,2,[8,6]);
+   for(const y of [114,157,200])arrow(39,y,158,y,blue,3);
+   center('Vítr od západu',103,244,blue,18);
+   const x=i?283:378;
+   line(283,278,x,114,mint,4);
+   g.save();g.translate(x,105);g.rotate(i?-22*rad:0);g.scale(.78,.78);
+   poly([[0,-46],[6,-34],[6,-6],[43,8],[43,16],[5,11],[4,32],[17,39],[17,44],[0,41],[-17,44],[-17,39],[-4,32],[-5,11],[-43,16],[-43,8],[-6,-6],[-6,-34]],white);g.restore();
+   if(!i){arrow(287,118,346,118,gold);center('Snos',480,125,gold)}
+   else{arrow(421,100,329,100,gold);center('Korekce',483,106,gold)}
+   center('Plánovaná trať',281,308,light,18);
+   report(i?'Při správně zvoleném zdroji, zachycené trati a dostupné korekci větru udržuje systém trať. Příď míří proti větru doleva.':'Udržuješ kurz přídě k severu. Západní vítr tě unáší vpravo od plánované čáry, přestože vybraný kurz sedí.');
+  });
+ }else if(kind==='hpMindset'){
+  const cases=[
+   ['Předvádění','„Všichni se dívají.“','Komu ten manévr prospěje?','Diváci tě pobízejí k nízkému průletu. Dodrž původní bezpečný plán.'],
+   ['Nezranitelnost','„Mně se nic nestane.“','Co když to potká právě mě?','Včerejší úspěch nesnižuje dnešní nárazy větru ani nezkrátí brzdnou dráhu.'],
+   ['Impulzivita','„Musím hned něco udělat.“','Co má přednost?','Udrž řízení a proveď neodkladné nacvičené úkony. Vyhni se pokusným zásahům naslepo.'],
+   ['Odpor k autoritě','„Pravidla mě jen zdržují.“','Před čím mě postup chrání?','Soustřeď se na důvod pravidla. Pokud je pokyn nejasný nebo nebezpečný, vyžádej si vyjasnění nebo změnu.'],
+   ['Rezignace','„Už nic nezmůžu.“','Co ještě mohu ovlivnit?','Stále můžeš řídit, zvolit bezpečnější variantu a včas požádat o pomoc.']
+  ];
+  switcher(cases.map(row=>row[0]),i=>{
+   const [name,thought,question,desc]=cases[i];
+   center(name,300,46,light,21);rect(29,75,542,73,'#523443');center(thought,300,120,white,24);
+   arrow(300,157,300,196,light,3);rect(29,207,542,77,'#164b49');center(question,300,254,mint,23);
+   report(thought+' '+question+' '+desc);
+  });
+ }else if(kind==='hpWork'){
+  const points=[[122,213],[211,135],[308,72],[437,214]];
+  const cases=[
+   ['A · Klid','Pozornost slábne','Dlouhý klidný úsek. Pravidelně obnovuj kontrolu času, paliva, polohy a provozu.'],
+   ['B · Rezerva','Prostor pro další úkol','Zvládáš běžný provoz a dokážeš přijmout nový požadavek. Tuto pracovní úroveň hledá otázka 55.'],
+   ['C · Vrchol','Maximum křivky','Nejvyšší hodnota výkonu na obrázku. Další zátěž tě může posunout na sestupnou část.'],
+   ['D · Přetížení','Zúžená pozornost','Zabýváš se jen rádiem a uniká ti trend rychlosti. Řiď letadlo, zjednoduš situaci a odlož méně důležité úkoly.']
+  ];
+  switcher(cases.map(c=>c[0]),i=>{
+   arrow(60,269,60,37,light);arrow(60,269,550,269,light);
+   label('Výkon',79,38,light,'left',18);label('Aktivace',554,301,light,'right',18);
+   g.beginPath();g.moveTo(60,269);g.lineTo(122,213);g.lineTo(211,135);
+   g.bezierCurveTo(246,102,283,72,308,72);
+   g.bezierCurveTo(350,72,396,136,437,214);g.lineTo(467,269);g.strokeStyle=blue;g.lineWidth=4;g.stroke();
+   const [u,v]=points[i],c=i===3?red:mint;
+   line(60,v,u,v,c,1.7,[5,6]);line(u,v,u,269,c,2,[5,6]);
+   points.forEach(([x,y],j)=>{dot(x,y,j===i?c:gray,j===i?9:5);center('ABCD'[j],x+(j===3?17:-14),y-14,j===i?c:white,22)});
+   center(cases[i][1],250,306,c,20);report(cases[i][0]+'. '+cases[i][2]);
+  },1);
+ }
+}
 function demo(el,kind,data){
+  if(Object.prototype.hasOwnProperty.call(humanNames,kind))return humanDemo(el,kind);
   if(Object.prototype.hasOwnProperty.call(lawNames,kind))return lawDemo(el,kind,data);
   if(Object.prototype.hasOwnProperty.call(agkNames,kind))return aircraftDemo(el,kind,data);
   if(Object.prototype.hasOwnProperty.call(pfpNames,kind))return performanceDemo(el,kind,data);
