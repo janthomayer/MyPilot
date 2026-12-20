@@ -442,6 +442,14 @@ function guidedChart(parent,src,caption,guide,large=false){
   return path=>{
     g.clearRect(0,0,guide.w,guide.h);
     if(!path)return;
+    if(path.spot){
+      const [x,y,rx,ry,angle]=path.spot;
+      g.beginPath();g.ellipse(x,y,rx,ry,angle*Math.PI/180,0,Math.PI*2);
+      const width=Math.max(1.5,guide.w/210);
+      g.strokeStyle='white';g.lineWidth=width*2;g.stroke();
+      g.strokeStyle='#c00044';g.lineWidth=width;g.stroke();
+      return;
+    }
     const p=path.points;
     g.beginPath();g.moveTo(p[0],p[1]);g.lineJoin='round';
     for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);
@@ -459,12 +467,281 @@ function chartSwitches(fig,guide,paint){
   const paths=[null,...guide.paths];
   const choose=index=>{
     buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(index===j)));
-    const path=paths[index];paint(path);message.textContent=path?.desc||'Nejdřív zkus odečet sám. Číslem otázky zapneš pomocné čáry.';
+    const path=paths[index];paint(path);message.textContent=path?.desc||(guide.spots?'Číslem otázky zvýrazníš detail na obrázku.':'Nejdřív zkus odečet sám. Číslem otázky zapneš pomocné čáry.');
   };
   const buttons=paths.map((path,i)=>button(group,path?'Č. '+path.n:'Originál',()=>choose(i)));
   choose(0);
 }
+// Aircraft general knowledge. Schematic models for study only.
+const agkNames={
+  agProfile:'Kde je profil nejtlustší?',
+  agTrim:'Co udělá malá ploška s celou výškovkou?',
+  agBus:'Kudy teče proud do palubní sítě?',
+  agStroke:'Podle ventilů rozpoznej pracovní dobu',
+  agIce:'Co udělá ohřev s otáčkami pevné vrtule?',
+  agProp:'Stejné nastavení listu, jiný úhel náběhu',
+  agPitot:'Co ukážou tři přístroje při jedné závadě?',
+  agQnh:'Změníš tlak v okénku. Změní se výška?',
+  agWind:'Co ukazuje rychloměr a co GPS?',
+  agArcs:'Patří 95 kt do rozsahu pro plné klapky?',
+  agCompass:'Při jakém údaji dokončíš zatáčku?',
+  agTurn:'Jaký náklon odpovídá 3° za sekundu?',
+  agHsi:'Podívej se na trať shora'
+};
+function aircraftDemo(el,kind,data){
+  const {g,line,arrow,label,dot,controls,white,light,slate,dark,reset,center,rect,poly,report,plane,options}=trainingFigure(el,agkNames[kind]);
+  const rad=Math.PI/180;
+  const arc=(x,y,r,a,b,c,w=3)=>{
+    g.beginPath();g.arc(x,y,r,a*rad,b*rad);g.strokeStyle=c;g.lineWidth=w;g.stroke();
+  };
+  function stat(x,y,t,v,c=mint){
+    center(t,x,y,light,20);center(v,x,y+38,c,29);
+  }
+  function rose(x,y,hdg){
+    dot(x,y,'#122c44',109);arc(x,y,109,0,360,slate,3);
+    for(let i=0;i<360;i+=10){
+      const a=(i-hdg-90)*rad,c=Math.cos(a),s=Math.sin(a),l=i%30?101:95;
+      line(x+c*l,y+s*l,x+c*108,y+s*108,light,2);
+      if(!(i%30))center(({0:'N',90:'E',180:'S',270:'W'})[i]||i/10,x+c*82,y+6+s*82,white,17);
+    }
+  }
+  if(kind==='agProfile'){
+    const chord=control(controls,'Délka tětivy',100,200,5,150,' cm',paint);
+    const thick=control(controls,'Relativní tloušťka',8,20,1,12,' %',paint);
+    function paint(){
+      reset();
+      const c=chord.value*2.6,t=thick.value/100,x0=300-c/2,x=x0+.3*c;
+      // Normalized, symmetric 4-digit profile with a closed trailing edge.
+      const half=u=>.2969*Math.sqrt(u)-.126*u-.3516*u*u+.2843*u**3-.1036*u**4;
+      const pts=[];
+      for(let j=0;j<=240;j++){
+        const a=j*rad*1.5,u=(1-Math.cos(a))/2;
+        pts.push([x0+c*u,150+(j<120?-1:1)*c*t*.5*half(u)/half(.3)]);
+      }
+      poly(pts,slate);
+      for(let j=1;j<pts.length;j++)line(...pts[j-1],...pts[j],blue,2.4);
+      line(x0,150,x0+c,150,white,1.8,[6,6]);
+      const h=c*t/2;
+      arrow(x,50,x,150-h,mint);arrow(x,245,x,150+h,mint);line(x,150-h,x,150+h,mint,3);
+      center('Maximum  '+fmt(chord.value*t)+' cm',x,32,mint,23);
+      line(x0,164,x0,278,gray,1.5,[4,6]);line(x0+c,164,x0+c,278,gray,1.5,[4,6]);
+      arrow(300,269,x0,269,gold);arrow(300,269,x0+c,269,gold);center('Tětiva  '+chord.value+' cm',300,303,gold,23);
+      report('Na tomto souměrném profilu je maximum asi ve 30 % tětivy. '+chord.value+' cm × '+thick.value+' % = '+fmt(chord.value*t)+' cm. Zkus změnit délku a ponechat procenta.');
+    }
+    paint();
+  }else if(kind==='agTrim'){
+    options(['Příď nahoru','Neutrál','Příď dolů'],i=>{
+      reset();
+      const s=1-i,y=154-s*55,end=y+s*40;
+      label('Proudění',25,48,light);arrow(30,68,162,68,blue);
+      line(27,154,574,154,gray,1.5,[5,6]);
+      poly([[28,154],[65,135],[206,139],[206,169],[65,173]],slate);
+      poly([[210,139],[423,y-7],[423,y+7],[210,169]],blue);
+      line(425,y,537,end,gold,10);dot(208,154,white,7);dot(425,y,white,6);
+      if(s){
+        arrow(316,154,316,154-29*s,white,3);
+        arrow(506,end+54*s,506,end-59*s,mint,4);
+        line(425,y,548,y-32*s,light,1.5,[6,5]);
+      }
+      center('Stabilizátor',113,217,light,19);center('Výškovka',314,70,blue);
+      center('Ploška',506,260,gold);center(s?'Síla vzduchu na plošku '+(s>0?'↑':'↓'):'Ploška v ose výškovky',300,297,mint,22);
+      report(s?'Zlatá ploška se vůči výškovce vychýlí '+(s>0?'dolů. Síla na plošku zvedá výškovku a přispívá ke zvednutí přídě.':'nahoru. Síla na plošku sklápí výškovku dolů a pomáhá sklopit příď.'):'Boční pohled na běžnou vyvažovací plošku. Přepni požadovaný směr a sleduj plošku vůči prodloužené ose výškovky.');
+    });
+  }else if(kind==='agBus'){
+    let off=false;
+    const watts=control(controls,'Celkový příkon spotřebičů',24,240,12,84,' W',paint);
+    options(['Alternátor pracuje','Bez dobíjení'],i=>{off=!!i;paint()});
+    function paint(){
+      reset();
+      const v=off?12:14,a=watts.value/v;
+      stat(144,44,'Alternátor',off?'Výpadek':'14 V',off?red:mint);
+      stat(456,44,'Baterie',off?'Napájí síť':'Dobíjení',off?gold:light);
+      arrow(144,98,144,157,off?gray:mint,4);
+      if(off){line(126,110,162,144,red,5);line(126,144,162,110,red,5);arrow(456,98,456,157,gold,4)}
+      else arrow(456,157,456,98,blue,3);
+      line(44,160,556,160,off?gold:mint,6);
+      center('Sběrnice',300,143,white,19);arrow(300,161,300,211,white,3);
+      stat(109,251,'Napětí',v+' V',blue);stat(300,251,'Příkon',watts.value+' W',white);stat(494,251,'Odběr',fmt(a,2)+' A',gold);
+      report('Zjednodušená síť se stálým příkonem. Spotřebiče odebírají '+watts.value+' W ÷ '+v+' V = '+fmt(a,2)+' A. '+(off?'Proud dodává baterie. Čas do vybití tímto výpočtem nezjistíš.':'Případný dobíjecí proud baterie se k odběru spotřebičů přičítá.'));
+    }
+  }else if(kind==='agStroke'){
+    const stages=['Sání','Komprese','Expanze','Výfuk'];
+    options(stages,i=>{
+      reset();
+      const down=i%2===0,ink=[blue,gold,red,gray][i],cx=171,cy=242;
+      const pin=cx+(down?37:-37),py=cy-Math.sqrt(111**2-37**2);
+      rect(94,57,154,py-74,ink+'55');
+      rect(82,41,178,16,slate);
+      for(const x of [88,254])line(x,49,x,200,slate,12);
+      for(const [x,open] of [[121,i===0],[221,i===3]]){
+        const y=open?75:55;
+        rect(x-15,39,30,20,dark);line(x,15,x,y,white,5);line(x-18,y,x+18,y,white,6);
+        if(open)arrow(x-11,i===0?21:103,x-11,i===0?103:21,ink,3);
+      }
+      arc(cx,cy,37,0,360,slate,4);line(cx,cy,pin,cy,gray,14);line(pin,cy,cx,py,white,11);
+      dot(pin,cy,blue,6);dot(cx,cy,gold,8);
+      rect(96,py-17,150,34,light);line(96,py-11,246,py-11,dark);dot(cx,py,slate,7);
+      arrow(48,down?82:179,48,down?179:82,ink,4);
+      arc(cx,cy,55,207,333,gold,2);arrow(209,202,220,217,gold,2);
+      center('Píst '+(down?'dolů':'nahoru'),171,305,ink);
+      center((i+1)+' · '+stages[i],429,52,ink,29);
+      center((i*180)+'° až '+((i+1)*180)+'°',429,89,light);
+      stat(429,152,'Sací ventil',i===0?'otevřený':'zavřený',i===0?blue:white);
+      stat(429,241,'Výfukový ventil',i===3?'otevřený':'zavřený',i===3?blue:white);
+      report(['Přes otevřený sací ventil proudí náplň do zvětšujícího se prostoru nad pístem.','Oba ventily těsní. Píst stoupá a objem náplně se zmenšuje.','Tlak spalin koná práci. Píst klesá stejně jako při sání, ale oba ventily jsou uzavřené.','Píst stoupá a přes otevřený výfukový ventil vytlačuje spaliny. Dvě otáčky jsou u konce.'][i]+' Schéma ukazuje střed každé doby.');
+    });
+  }else if(kind==='agIce'){
+    options(['Čisté sání','Led v karburátoru'],i=>{
+      reset();
+      const pts=i?[[49,75],[179,138],[258,196],[301,164],[336,182],[427,119],[485,109],[502,75],[564,75]]:[[49,75],[179,75],[258,75],[274,111],[485,111],[502,75],[564,75]];
+      rect(268,50,225,182,'#443933');center('Ohřev zapnutý',380,34,gold);
+      center('Bez ohřevu',146,34,light);line(49,75,562,75,gray,1,[3,6]);
+      arrow(41,231,41,46,gray);arrow(41,231,578,231,gray);
+      for(let j=1;j<pts.length;j++)line(...pts[j-1],...pts[j],i?gold:mint,4);
+      dot(260,pts[2][1],white,5);dot(502,75,white,5);
+      center('Zapnout',268,263,gold);center('Vypnout',493,263,gold);label('Otáčky ↑',45,298,blue);label('Čas →',566,298,light,'right');
+      report(i?'Před ohřevem otáčky postupně klesají. Během tání mohou kolísat, potom opět rostou. Křivka je názorná, neurčuje dobu ohřevu.':'Při stejné poloze plynu je pokles vázaný na teplý, méně hustý vzduch. Po návratu na studený vzduch se otáčky obnoví. Průběh je schematický.');
+    });
+  }else if(kind==='agProp'){
+    const speed=control(controls,'Dopředná rychlost',35,110,5,75,' kt',paint);
+    function paint(){
+      reset();
+      const f=Math.atan(speed.value/220)/rad,b=30,x=46,y=235;
+      const ray=(a,c,r)=>line(x,y,x+r*Math.cos(a*rad),y-r*Math.sin(a*rad),c,3);
+      ray(0,white,350);ray(f,blue,342);ray(b,mint,347);
+      arc(x,y,88,-b,0,mint);arc(x,y,200,-b,-f,gold,5);
+      dot(x,y,white);label('C · tětiva',216,46,mint);label('R · rovina otáčení',103,266,white, 'left',19);
+      stat(490,76,'Nastavení β','30°',mint);stat(490,170,'Náběh α',fmt(b-f)+'°',gold);
+      center('D · směr relativního proudění',300,303,blue);
+      report('Při obvodové rychlosti 220 kt má v tomto řezu směr proudu sklon '+fmt(f)+'°. Náběh je 30° − '+fmt(f)+'° = '+fmt(b-f)+'°. Zvýšení dopředné rychlosti úhel náběhu zmenší. Model zanedbává indukované proudění.');
+    }
+    paint();
+  }else if(kind==='agPitot'){
+    let climb=true,fault=0;
+    options(['Stoupám','Klesám'],i=>{climb=!i;paint()});
+    options(['V pořádku','Vstup ucpaný','Vstup i odtok','Statika ucpaná'],i=>{fault=i;paint()},3);
+    function paint(){
+      reset();
+      const trapped=fault===2,blocked=fault===3,up=climb?'roste':'klesá';
+      const readings=[['stálá','k nule',climb?'roste':'klesá',climb?'klesá':'roste'][fault],blocked?'stojí':up,blocked?'nula':climb?'nahoru':'dolů'];
+      const feed=(x,y,bad)=>{if(bad){line(x-9,y-9,x+9,y+9,red,4);line(x-9,y+9,x+9,y-9,red,4)}};
+      label('Celkový tlak',30,40,gold);line(30,60,78,60,gold,4);line(78,60,78,156,gold,4);
+      line(78,101,32,101,gold,3);label('Odtok',17,134,light,'left',17);feed(30,60,fault===1||trapped);feed(32,101,trapped);
+      label('Statický tlak',566,40,blue,'right');line(567,60,320,60,blue,4);feed(567,60,blocked);
+      line(320,60,320,102,blue,4);line(126,102,500,102,blue,4);
+      for(const [j,x] of [100,300,500].entries()){
+        const xx=j?x:x+26;line(xx,102,xx,156,blue,4);dot(xx,102,blue,5);
+        rect(x-87,156,174,99,slate);stat(x,190,['Rychloměr','Výškoměr','Variometr'][j],readings[j],blocked||(!j&&fault)?gold:mint);
+      }
+      center((climb?'Stoupání':'Klesání')+' při stálé CAS',300,301,white);
+      report(['Při stálé kalibrované rychlosti se IAS v modelu nemění. Výškoměr i variometr správně reagují na změnu výšky.','Odtok zůstává otevřený. Tlak v Pitotově vedení se blíží okolnímu tlaku, rozdíl téměř zmizí.','Celkový tlak je uvězněný. Rychloměr reaguje na změnu výšky, protože se mění jen statický tlak.','Statický tlak se v přístrojích nemění. Výškoměr zůstává na původním údaji a variometr se po chvíli ustálí na nule.'][fault]);
+    }
+  }else if(kind==='agQnh'){
+    const set=control(controls,'Nastavení na výškoměru',980,1020,1,1010,' hPa',paint);
+    function paint(){
+      reset();
+      const err=8*(set.value-1000),y=158-err*.56;
+      stat(146,46,'Místní QNH','1 000 hPa',blue);
+      stat(146,143,'Indikovaná výška',fmt(400+err)+' m',gold);
+      stat(146,238,'Chyba údaje',(err>0?'+':'')+err+' m',err===0?mint:gold);
+      line(292,158,575,158,mint,2,[5,6]);plane(393,158,.85);line(302,y,566,y,gold,3);
+      if(Math.abs(err)>32)arrow(545,158,545,y,gold);
+      center('Skutečná výška 400 m',432,303,mint);
+      report('Při stejném okolním tlaku a standardní teplotě ukazuje výškoměr '+(err===0?'správnou výšku.':('o '+Math.abs(err)+' m '+(err>0?'víc. Pozor na menší odstup od země.':'méně.')))+' Model používá zaokrouhlení 8 m na 1 hPa z testu.');
+    }
+    paint();
+  }else if(kind==='agWind'){
+    const h=control(controls,'Tlaková výška',0,8000,500,0,' ft',paint);
+    const w=control(controls,'Vítr (+ do zad, − proti)',-40,40,5,-30,' kt',paint);
+    function paint(){
+      reset();
+      const tas=100+h.value/500,gs=tas+w.value,x=58+tas*3.1,end=58+gs*3.1;
+      stat(98,36,'IAS ≈ CAS','100 kt',white);stat(300,36,'Odhad TAS',tas+' kt',blue);stat(500,36,'GS',gs+' kt',mint);
+      arrow(58,125,x,125,blue,5);plane(60,125,.63);
+      line(x,125,x,190,gray,1.5,[4,6]);line(end,190,end,253,gray,1.5,[4,6]);
+      if(w.value)arrow(x,190,end,190,gold,4);else dot(x,190,gold);
+      label(w.value===0?'Bezvětří':(w.value<0?'Protivítr ':'Do zad ')+Math.abs(w.value)+' kt',42,196,gold);
+      arrow(58,253,end,253,mint,5);center('35 NM za '+fmt(35/gs*60)+' min',300,301,mint,24);
+      report('Bez přístrojových a polohových chyb. Při stálé IAS vychází odhad TAS '+tas+' kt. '+(w.value<0?'Protivítr ubírá ':w.value>0?'Zadní vítr přidá ':'Při bezvětří je rozdíl ')+Math.abs(w.value)+' kt vůči zemi. Model počítá pouze vítr ve směru tratě.');
+    }
+    paint();
+  }else if(kind==='agArcs'){
+    const [v0,v1,fe,no,ne,start]=data;
+    const speed=control(controls,'Indikovaná rychlost',30,ne,5,start,' kt',paint);
+    function paint(){
+      reset();
+      const a=v=>135+v*270/(ne+10),x=164,y=158,v=speed.value;
+      arc(x,y,131,0,360,slate,5);arc(x,y,119,a(v0),a(fe),white,10);
+      arc(x,y,106,a(v1),a(no),mint,9);arc(x,y,106,a(no),a(ne),gold,9);
+      const tick=(k,r,l,c,w)=>{const cs=Math.cos(a(k)*rad),sn=Math.sin(a(k)*rad);line(x+cs*r,y+sn*r,x+cs*l,y+sn*l,c,w)};
+      for(let j=0;j<=ne+10;j+=10){
+        tick(j,98,j%20?93:90,light,2);
+        if(!(j%20))center(j,x+Math.cos(a(j)*rad)*73,y+Math.sin(a(j)*rad)*73+6,white,16);
+      }
+      tick(ne,91,125,red,6);tick(v,0,99,white,4);dot(x,y,blue,9);
+      center(v+' kt',x,235,white,22);
+      const rows=[[white,'Klapky',v0+'–'+fe],[mint,'Normální rozsah',v1+'–'+no],[gold,'Opatrně',no+'–'+ne],[red,'Mez VNE',ne]];
+      rows.forEach(([c,t,s],i)=>{const top=44+67*i;line(330,top-5,351,top-5,c,7);label(t,366,top,c,'left',19);label(s+' kt',366,top+27,white,'left',22)});
+      report('Modelová stupnice. '+(v>=ne?'Na červené čáře jsi na nepřekročitelné mezi.':v>no?'Žlutý oblouk vyžaduje zvýšenou pozornost a klidné ovzduší.':v>fe?'V zeleném rozsahu, ale nad limitem pro plné vysunutí klapek.':v>=v1?'Oblouky se překrývají. Samotná rychlost v bílém oblouku neurčuje správnou polohu klapek.':v>=v0?'V bílém oblouku, ale pod začátkem zeleného. Záleží na konfiguraci a zatížení.':'Pod začátkem obou oblouků. Zkontroluj, kde leží dolní mez bílého oblouku.')+' Čísla nepatří žádnému konkrétnímu typu.');
+    }
+    paint();
+  }else if(kind==='agCompass'){
+    const hdg=v=>String(v).padStart(3,'0')+'°';
+    options(data.map(([a,b])=>hdg(a)+' → '+hdg(b)),i=>{
+      reset();
+      const [from,to,shown,dir]=data[i];
+      rose(158,157,0);
+      function pointer(a,r,c){arrow(158,157,158+r*Math.sin(a*rad),157-r*Math.cos(a*rad),c,4)}
+      pointer(to,68,mint);pointer(shown,to===shown?47:67,gold);dot(158,157,white);
+      const end=to-90;
+      arc(158,157,126,Math.min(from-90,end),Math.max(from-90,end),blue,2.5);
+      const px=158+126*Math.cos(end*rad),py=157+126*Math.sin(end*rad);
+      arrow(px+dir*12*Math.sin(end*rad),py-dir*12*Math.cos(end*rad),px,py,blue);
+      stat(432,42,'Zatáčka '+(dir===1?'vpravo':'vlevo'),hdg(from),blue);
+      stat(432,140,'Údaj při vyrovnání',shown+'°',gold);stat(432,239,'Po ustálení',to+'°',mint);
+      report(['Na severu kompas zaostává. Vyrovnej před tím, než se na kompasu objeví sever.','Při dotáčení na západ test zanedbává chybu. Obě šipky leží na stejném směru.','Na jihu údaj předbíhá. Při této pravé zatáčce už kompas ukazuje za jih.'][i]+' Jde o výukové porovnání kurzů na severní polokouli.');
+    });
+  }else if(kind==='agTurn'){
+    const speed=control(controls,'Pravá rychlost TAS',60,180,5,100,' kt',paint);
+    const bank=control(controls,'Pravý náklon',0,40,1,25,'°',paint);
+    button(controls,'Nastavit nejbližší celý stupeň',()=>{bank.value=Math.round(ideal());paint()});
+    function ideal(){return Math.atan(3*rad*speed.value*1852/3600/9.81)/rad}
+    function paint(){
+      reset();
+      const b=ideal(),d=bank.value-b,matched=Math.abs(d)<=.5;
+      const wing=(a,col,w)=>{
+        const x=119*Math.cos(a*rad),y=119*Math.sin(a*rad);
+        line(165-x,112-y,165+x,112+y,col,w);
+      };
+      line(28,112,304,112,slate,2,[5,6]);wing(b,mint,5);wing(bank.value,white,9);dot(165,112,white,14);dot(165,112,dark,7);
+      stat(461,53,'Pro 3°/s',fmt(b)+'°',mint);stat(461,151,'Zvolený náklon',bank.value+'°',white);
+      line(55,251,279,251,slate,42);line(147,229,147,273,gray,2);line(185,229,185,273,gray,2);
+      dot(166+(matched?0:Math.sign(d)*Math.min(96,26+Math.abs(d)*4)),251,matched?mint:gold,15);
+      center(matched?'Střed':d>0?'Skluz':'Výkluz',462,261,matched?mint:gold,27);
+      report('Při '+speed.value+' kt a 3°/s potřebuješ náklon asi '+fmt(b)+'°. '+(matched?'Kulička je přibližně uprostřed.':d>0?'Vpravo je uvnitř zatáčky. Zkus zmenšit náklon.':'Vlevo je vně zatáčky. Zkus při stejném tempu náklon zvětšit.')+' Poloha kuličky je schematická.');
+    }
+    paint();
+  }else if(kind==='agHsi'){
+    const heading=control(controls,'Kurz přídě',70,110,5,90,'°',paint);
+    const cdi=control(controls,'Odchylka CDI (+ trať vpravo)',-2,2,1,1,'',paint);
+    function paint(){
+      reset();rose(156,159,heading.value);
+      g.save();g.translate(156,159);g.rotate((90-heading.value)*rad);
+      for(const x of [-42,-21,21,42])dot(x,0,gray,3);
+      arrow(0,-39,0,-68,mint,4);line(0,39,0,68,mint,4);line(21*cdi.value,-37,21*cdi.value,37,mint,4);g.restore();
+      line(139,159,173,159,gold,3);line(156,135,156,182,gold,3);line(148,179,164,179,gold);
+      poly([[146,35],[166,35],[156,48]],gold);
+      stat(434,49,'Kurz přídě',String(heading.value).padStart(3,'0')+'°',gold);
+      stat(434,148,'Zvolená trať','090°  TO',mint);
+      center(!cdi.value?'Na trati':cdi.value>0?'Trať vpravo':'Trať vlevo',434,265,white,25);
+      report('Změň jen kurz přídě. Růžice se pootočí, ale poloha vůči zvolené trati zůstane stejná. Posun střední části mění až druhý ovladač. Jde o statický příklad příletu k VOR.');
+    }
+    paint();
+  }
+}
+
 function demo(el,kind,data){
+  if(Object.prototype.hasOwnProperty.call(agkNames,kind))return aircraftDemo(el,kind,data);
   if(Object.prototype.hasOwnProperty.call(pfpNames,kind))return performanceDemo(el,kind,data);
 
   if(Object.prototype.hasOwnProperty.call(opNames,kind))return operations(el,kind);

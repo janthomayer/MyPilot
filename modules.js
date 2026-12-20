@@ -17,10 +17,10 @@ const pplTextbookSubjects=[
   ['POF','Základy letu'],
   ['OPR','Provozní postupy'],
   ['PFP','Letová výkonnost a plánování letů'],
-  ['AGK','Obecné znalosti letadla'],
+  ['AGK','Všeobecné znalosti o letadle'],
   ['NAV','Letecká navigace']
 ].map(([code,title])=>({id:'TEXTBOOK_PPL:'+code,title,parentId:'TEXTBOOK_PPL'}));
-const bookLinks=new Map([['study-ppl-pof','TEXTBOOK_PPL:POF'],['study-ppl-opr','TEXTBOOK_PPL:OPR'],['study-ppl-pfp','TEXTBOOK_PPL:PFP']]);
+const bookLinks=new Map([['study-ppl-pof','TEXTBOOK_PPL:POF'],['study-ppl-opr','TEXTBOOK_PPL:OPR'],['study-ppl-pfp','TEXTBOOK_PPL:PFP'],['study-ppl-agk','TEXTBOOK_PPL:AGK']]);
 const isLinkedBook=scope=>[...bookLinks.values()].includes(scope);
 const pplUnassigned={id:'TEXTBOOK_PPL:OTHER',title:'Nezařazené podklady',parentId:'TEXTBOOK_PPL'};
 const pplTextbookSubjectByScope=scope=>pplTextbookSubjects.find(x=>x.id===scope);
@@ -37,6 +37,7 @@ window.MyPilotStudyTrack=category=>{const c=String(category||'').trim();if(/^Uč
 function pplSubjectOf(category){
   if(window.MyPilotStudyTrack(category)!=='TEXTBOOK_PPL')return null;
   const name=String(category||'').split('/')[1]?.trim().toLocaleLowerCase('cs');
+  if(name==='obecné znalosti letadla')return 'TEXTBOOK_PPL:AGK';
   return pplTextbookSubjects.find(x=>x.title.toLocaleLowerCase('cs')===name)?.id||pplUnassigned.id;
 }
 window.MyPilotStudyMatchesScope=(category,scope)=>{
