@@ -20,7 +20,7 @@ const pplTextbookSubjects=[
   ['AGK','Všeobecné znalosti o letadle'],
   ['NAV','Letecká navigace']
 ].map(([code,title])=>({id:'TEXTBOOK_PPL:'+code,title,parentId:'TEXTBOOK_PPL'}));
-const bookLinks=new Map([['study-ppl-pof','TEXTBOOK_PPL:POF'],['study-ppl-opr','TEXTBOOK_PPL:OPR'],['study-ppl-pfp','TEXTBOOK_PPL:PFP'],['study-ppl-agk','TEXTBOOK_PPL:AGK']]);
+const bookLinks=new Map([['study-ppl-pof','TEXTBOOK_PPL:POF'],['study-ppl-opr','TEXTBOOK_PPL:OPR'],['study-ppl-pfp','TEXTBOOK_PPL:PFP'],['study-ppl-agk','TEXTBOOK_PPL:AGK'],['study-ppl-alw','TEXTBOOK_PPL:ALW']]);
 const isLinkedBook=scope=>[...bookLinks.values()].includes(scope);
 const pplUnassigned={id:'TEXTBOOK_PPL:OTHER',title:'Nezařazené podklady',parentId:'TEXTBOOK_PPL'};
 const pplTextbookSubjectByScope=scope=>pplTextbookSubjects.find(x=>x.id===scope);
