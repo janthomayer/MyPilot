@@ -1643,7 +1643,384 @@ function radioDemo(el,kind){
   }
 }
 
+// Interactive meteorology illustrations. All numbers are classroom examples.
+const wxNames={
+  wxIsa:'Jak se mění vzduch při stoupání?',
+  wxLayer:'Co říká směr teplotní křivky?',
+  wxColumn:'Tloušťka vrstvy mezi dvěma tlakovými plochami',
+  wxDensity:'Kolik vzduchu je v jednom krychlovém metru?',
+  wxTrue:'Z letové hladiny ke skutečné výšce',
+  wxWind:'Vítr vůči dráze a jeho složky',
+  wxBars:'Co znamená menší rozestup izobar?',
+  wxPressure:'Přízemní proudění na severní polokouli',
+  wxSlope:'Kterým směrem proudí vzduch na svahu?',
+  wxFoehn:'Jak se vzduch ohřeje za hřebenem?',
+  wxShear:'Náhlá změna větru při vzletu',
+  wxDew:'Co se stane, když se louka ochladí?',
+  wxStability:'Zůstane bublina teplejší než okolí?',
+  wxCloud:'Od osmin kódu METAR ke stropu oblačnosti',
+  wxFog:'Tři cesty k nasycení u země',
+  wxRain:'Udrží výstup kapku ve vzduchu?',
+  wxFront:'Jak poznáš typ fronty na mapě?',
+  wxLow:'Časový průběh při přechodu níže',
+  wxIce:'Jak velikost kapek mění tvar námrazy?',
+  wxStorm:'Život jedné bouřkové buňky',
+  wxSources:'Kde hledat odpověď při přípravě?',
+  wxMetar:'Přečti meteorologickou zprávu po skupinách',
+  wxTaf:'Které skupiny předpovědi právě platí?',
+  wxTerrain:'Co zbývá mezi terénem a základnou?'
+};
+function weatherDemo(el,kind){
+  const {g,line,arrow,label,dot,controls,white,light,slate,dark,reset,center,rect,poly,report,plane,options}=trainingFigure(el,wxNames[kind]);
+  const rad=Math.PI/180,ice='#d6edff',ground='#395754',sea='#23537c',panel='#132e45';
+  const pad=x=>String(x).padStart(3,'0')+'°';
+  const choose=(names,draw,start=0)=>options(names,j=>{reset();draw(j)},start);
+  function range(args,draw){
+    const show=()=>{reset();draw(...inputs.map(k=>k.value))};
+    const inputs=args.map(row=>control(controls,...row,show));show();
+  }
+  const ell=(x,y,a,b,c)=>{g.beginPath();g.ellipse(x,y,a,b,0,0,2*Math.PI);g.fillStyle=c;g.fill()};
+  function cloud(x,y,k=1,c=ice){
+    ell(x,y,55*k,11*k,c);dot(x-27*k,y-9*k,c,15*k);dot(x-4*k,y-15*k,c,24*k);dot(x+23*k,y-10*k,c,18*k);
+  }
+  function rain(x,y,n=6,h=42){
+    for(let i=0;i<n;i++)line(x+i*14,y+(i%3)*5,x+i*14-9,y+h,blue,2.4);
+  }
+  function item(x,y,k,v,c=mint){
+    label(k,x,y,light,'left',18);label(v,x,y+34,c,'left',26);
+  }
+  const path=(p,c,w=3)=>p.slice(1).forEach((a,i)=>line(...p[i],...a,c,w));
+  const measure=(x,y1,y2,c)=>{line(x,y1,x,y2,c);for(const y of [y1,y2])line(x-8,y,x+8,y,c,3)};
+  function readCard(k,v,s,h,c=mint){
+    center(k,300,48,light,22);rect(21,77,558,147,panel);rect(21,77,5,147,c);
+    center(v,300,148,c,Math.min(42,Math.floor(845/v.length)));
+    center(s,300,195,white,s.length>38?18:22);center(h,300,277,gold,h.length>40?18:21);
+  }
+  if(kind==='wxIsa'){
+    range([['Výška v ISA',0,11000,100,5500,' m']],m=>{
+      const t=15-.0065*m,p=1013.25*((t+273.15)/288.15)**5.25588,rho=100*p/(287.05*(t+273.15)),y=270-m/50;
+      rect(82,50,245,220,panel);
+      for(const h of [0,2500,5000,7500,11000]){
+        const py=270-h/50;
+        label(fmt(h),72,py+5,light,'right',16);line(82,py,327,py,slate);
+      }
+      center('Výška v metrech',181,28,white,18);
+      line(109,50,300,270,red,4);line(82,y,330,y,blue,2,[5,6]);dot(300-191*m/11000,y,gold,7);
+      center('−56,5 °C',112,304,light,17);center('+15 °C',298,304,light,17);
+      item(373,52,'Teplota',fmt(t,2)+' °C',red);item(373,136,'Tlak',fmt(p,1)+' hPa',blue);item(373,220,'Hustota',fmt(rho,3)+' kg/m³');
+      report(fmt(m)+' m odpovídá asi '+fmt(m/.3048,0)+' ft. V ISA je tu '+fmt(t,2)+' °C a '+fmt(p,1)+' hPa. Čára ukazuje teplotu. Tlak ani hustota se nemění lineárně.');
+    });
+  }else if(kind==='wxLayer'){
+    const titles=['Pokles','Izotermie','U země','Ve výšce'];
+    choose(titles,i=>{
+      const profiles=[[[10,0],[0,1500]],[[6,0],[6,1500]],[[2,0],[9,400],[2,1500]],[[13,0],[6,850],[10,1150],[8,1500]]];
+      const p=profiles[i].map(([t,h])=>[68+t*18,269-h*.15]);
+      for(let j=0;j<=3;j++){line(68,269-j*75,330,269-j*75,slate);label(j*500,57,275-j*75,light,'right',16)}
+      for(let j=0;j<4;j++)center(j*5+'°',68+j*90,298,light,16);
+      center('m',45,27,light,18);center('Výška a teplota',205,28,white,18);
+      for(let j=1;j<p.length;j++){
+        const c=p[j][0]>p[j-1][0]?gold:blue;
+        line(...p[j-1],...p[j],c,5);dot(...p[j-1],white);dot(...p[j],white)
+      }
+      center(['Běžný pokles','Izotermie','Noční inverze','Výšková inverze'][i],463,92,i>1?gold:blue,22);
+      center(['S výškou chladněji','Teplota beze změny','Chladná zem','Teplá vrstva výše'][i],464,146,white,19);
+      center(['10 → 0 °C','6 → 6 °C','2 → 9 °C','6 → 10 °C'][i],464,213,mint,26);
+      report(['Přes 1 500 m teplota klesne o 10 °C. Samotný pokles ještě nestačí k určení instability.','V celém zobrazeném úseku je 6 °C. Bublina se při výstupu ochlazuje, okolí nikoliv.','Za jasné noci vychladla přízemní vrstva. V prvních 400 metrech roste teplota o 7 °C.','Od 850 do 1 150 m teplota roste. Taková vrstva může omezit další vývoj kupovité oblačnosti.'][i]);
+    },2);
+  }else if(kind==='wxColumn'){
+    range([['Průměrná virtuální teplota vrstvy',-35,15,1,-20,' °C']],t=>{
+      const thick=temp=>287.05*(temp+273.15)/9.80665*Math.log(2);
+      [0,t].forEach((temp,i)=>{
+        const x=44+276*i,h=thick(temp),y=264-h*.032,c=i?blue:gold;
+        rect(x,y,226,264-y,i?'#153b59':'#473a2d');line(x,y,x+226,y,c,4);line(x,264,x+226,264,mint,4);
+        center('500 hPa',x+113,y-13,c,18);center(fmt(h,0)+' m',x+113,161,white,28);
+        center(temp+' °C',x+113,204,c,22);center('1 000 hPa',x+113,292,mint,18);
+      });
+      const d=thick(t)-thick(0);
+      report('Oproti vrstvě s průměrnou virtuální teplotou 0 °C je plocha 500 hPa '+(t===0?'ve stejné výšce.':'asi o '+fmt(Math.abs(d),0)+' m '+(d<0?'níže.':'výše.'))+' Obě spodní plochy jsou v modelu ve stejné výšce.');
+    });
+  }else if(kind==='wxDensity'){
+    range([['Tlak v místě',700,1050,1,979,' hPa'],['Teplota vzduchu',-20,40,1,12,' °C']],(p,t)=>{
+      const rho=p*100/(287.05*(273.15+t)),f=rho/1.225;
+      rect(35,51,221,222,panel);center('Objem 1 m³',145,33,white,20);
+      for(let j=0;j<Math.round(100*f);j++)dot(48+((j*79)%197),65+((j*43)%191),blue,4);
+      item(298,48,'Hustota suchého vzduchu',fmt(rho,3)+' kg/m³');item(298,139,'Vůči ISA u moře',fmt(f*100,1)+' %',gold);
+      rect(298,212,260,20,slate);rect(298,212,205*f,20,mint);line(503,201,503,243,white);
+      center('100 %',502,267,white,17);
+      report('Výpočet pro suchý vzduch dává '+fmt(rho,3)+' kg/m³. Každý bod představuje část hmotnosti v pevném objemu. Bílá ryska je 1,225 kg/m³. Tlak zadávej pro dané místo.');
+    });
+  }else if(kind==='wxTrue'){
+    range([['QNH',970,1040,1,983,' hPa'],['Odchylka teploty od ISA',-20,20,1,-10,' °C']],(p,t)=>{
+      const dp=(p-1013)*30,alt=8500+dp,dt=alt*t*.004,truth=alt+dt,round=Math.round(truth/50)*50;
+      const sign=v=>(v>0?'+':'')+fmt(v,0)+' ft';
+      [8500,alt,truth].forEach((a,j)=>{
+        const x=38+j*188,y=260-a*.02;
+        rect(x,y,145,260-y,[slate,sea,'#196457'][j]);
+        center(fmt(a,0)+' ft',x+72,y-12,white,22);center(['FL 85','Po tlaku','Po teplotě'][j],x+72,242,white,18);
+      });
+      center('Tlak  '+sign(dp),199,294,blue,19);center('Teplota  '+sign(dt),420,294,gold,19);
+      report('Při FL 85 je tlaková oprava '+sign(dp)+' a teplotní '+sign(dt)+'. Po zaokrouhlení na 50 ft vychází '+fmt(round,0)+' ft. Výukový model s referencí u moře, 30 ft/hPa a 4 % na 10 °C.');
+    });
+  }else if(kind==='wxWind'){
+    range([['Směr větru',0,355,5,260,'°'],['Rychlost větru',0,30,1,16,' kt']],(d,v)=>{
+      const a=(d-230)*rad,h=Math.cos(a)*v,b=Math.sin(a)*v,base=155,off=161;
+      rect(130,20,50,280,slate);line(base,33,base,288,white,2,[13,12]);center('23',base,282,white,19);
+      topView();
+      function topView(){poly([[155,122],[160,152],[190,165],[190,170],[160,164],[157,185],[168,192],[142,192],[153,185],[150,164],[120,170],[120,165],[150,152]],ice)}
+      if(v){
+        const x=base+b*4.4,y=off-h*4.4;
+        if(Math.abs(h)>.5)line(base,y,base,off,blue,5);
+        if(Math.abs(b)>.5)line(x,y,base,y,gold,5);
+        arrow(x,y,base,off,mint,3);dot(x,y,mint);
+      }
+      item(325,45,'Osa dráhy 230°',pad(d)+' / '+v+' kt');
+      item(325,134,Math.abs(h)<.01?'Podélná složka':h<-.01?'Zadní vítr':'Protivítr',fmt(Math.abs(h),1)+' kt',blue);
+      item(325,223,Math.abs(b)<.01?'Bez boční složky':b>0?'Zprava':'Zleva',fmt(Math.abs(b),1)+' kt',gold);
+      if(!v)return report('Je bezvětří. Obě složky mají hodnotu 0 kt a poloha ovladače směru nemá vliv.');
+      report('Dráha míří vzhůru na obrázku, tedy do 230°. Vítr '+pad(d)+' / '+v+' kt dává podélně '+fmt(Math.abs(h),1)+' kt '+(Math.abs(h)<.01?'':h<-.01?'zezadu':'proti')+' a bočně '+fmt(Math.abs(b),1)+' kt. Oba směry mají stejnou severní referenci.');
+    });
+  }else if(kind==='wxBars'){
+    range([['Rozteč sousedních izobar',50,200,10,120,' km']],km=>{
+      const gap=.52*km;
+      for(let j=-2;j<=2;j++){
+        const y=162-j*gap;
+        if(y<52||y>269)continue;
+        line(47,y,411,y,slate,2);label((1012-j*4)+' hPa',439,y+6,light,'left',18);
+      }
+      arrow(90,162,90,162-Math.min(111,6000/km),gold,4);
+      arrow(170,162,170+11000/km,162,mint,5);
+      center('Tlakový gradient',131,29,gold,18);center('Vítr nad třením',446,29,mint,18);
+      center(fmt(400/km,1)+' hPa na 100 km',300,307,white,22);
+      report('Rozdíl 4 hPa na '+km+' km odpovídá '+fmt(400/km,1)+' hPa na 100 km. V idealizovaném proudění severní polokoule zůstává nižší tlak nalevo od směru pohybu. Šipky nemají měřítko rychlosti.');
+    });
+  }else if(kind==='wxPressure'){
+    choose(['Níže','Výše'],i=>{
+      const c=i?gold:blue;
+      for(let j=1;j<=3;j++){g.strokeStyle=slate;g.lineWidth=2;g.beginPath();g.arc(157,157,42*j,0,Math.PI*2);g.stroke()}
+      const s=i?1:-1;
+      for(let j=0;j<4;j++){
+        const pts=Array.from({length:34},(_,n)=>{
+          const a=j*Math.PI/2+s*n*.041,r=90+s*(n-16)*2.1;
+          return [157+r*Math.cos(a),157+r*Math.sin(a)];
+        });
+        path(pts,c);arrow(...pts[29],...pts[33],c);
+      }
+      center(i?'V':'N',157,171,white,40);center(i?'Divergence':'Konvergence',453,56,c,23);
+      line(332,258,574,258,slate,6);if(!i)cloud(452,126,.86);
+      const flow=(x,y,u,v)=>i?arrow(u,v,x,y,c):arrow(x,y,u,v,c);
+      flow(339,236,423,236);flow(565,236,481,236);flow(452,218,452,144);
+      center(i?'Sestup':'Výstup',453,294,white,20);
+      report(i?'V tlakové výši se přízemní vítr stáčí po hodinových ručičkách a rozbíhá se. Sestup podporuje vznik výškové inverze.':'V níži se přízemní vzduch stáčí proti směru hodinových ručiček a sbíhá se. Dostatečně vlhký vzduch může při výstupu vytvořit oblak.');
+    });
+  }else if(kind==='wxSlope'){
+    choose(['Osluněný svah','Za jasné noci'],i=>{
+      const c=i?blue:gold;
+      dot(85,72,c,30);if(i)dot(98,60,dark,26);
+      poly([[0,132],[216,268],[272,268],[519,64],[600,103],[600,320],[0,320]],ground);
+      if(i){ell(236,245,46,9,light);ell(238,231,61,7,ice)}
+      for(let j=0;j<3;j++){
+        const x=212+81*j,y=235-j*67;
+        if(i)arrow(x+70,y-59,x,y,c,4);else arrow(x,y,x+70,y-59,c,4);
+      }
+      center(i?'Katabatický vítr':'Anabatický vítr',338,41,c,24);
+      center(i?'Studený vzduch stéká do údolí':'Teplý vzduch stoupá po svahu',300,302,white,21);
+      report(i?'Po západu slunce se ochladí svah a od něj vzduch. Stéká dolů a může přispět ke vzniku údolní mlhy.':'Slunce ohřívá povrch. Teplejší vzduch stoupá po svahu. Na návětří se tak může spojit svahový výstup s termikou.');
+    });
+  }else if(kind==='wxFoehn'){
+    range([['Nasycení nad údolím',0,2000,100,1000,' m']],h=>{
+      const t=18-h*.01-(2000-h)*.006,final=t+20;
+      poly([[0,256],[70,248],[293,84],[310,84],[530,248],[600,256],[600,320],[0,320]],ground);
+      const x=71+h*.106,y=228-h*.082;
+      if(h>0)line(71,228,x,y,gold,4);
+      if(h<2000){line(x,y,283,64,blue,5);const cx=Math.min(226,(x+283)/2-18),cy=Math.max(68,(y+64)/2-12);cloud(cx,cy,.68);rain(cx-21,cy+8,4,22)}
+      arrow(317,64,536,228,red,4);center(fmt(t)+' °C',300,36,white,24);
+      center('18 °C',78,285,white,24);center(fmt(final)+' °C',517,285,gold,24);
+      center('2 000 m',301,195,white,20);center('Návětří',98,36,blue,19);center('Závětří',507,36,red,19);
+      report('Vrcholek má v modelu '+fmt(t)+' °C a údolí v závětří '+fmt(final)+' °C. První část výstupu ubírá 1 °C na 100 m, nasycená 0,6 °C. Při celém suchém sestupu se přičte 20 °C.');
+    });
+  }else if(kind==='wxShear'){
+    range([['Nová podélná složka (+ protivítr)',-20,25,1,-5,' kt']],v=>{
+      line(29,162,571,162,slate,2,[7,6]);
+      for(const [w,y,k] of [[15,81,'Před změnou'],[v,232,'Po změně']]){
+        plane(88,y,.85);center(k,112,y-40,white,18);
+        if(w)arrow(272+w*3,y,272-w*3,y,w>0?blue:red,4);
+        center(!w?'Bezvětří':(w>0?'Proti ':'Zezadu ')+Math.abs(w)+' kt',274,y+43,w>=0?blue:red,18);
+        center(60+w+' kt',476,y+7,white,31);center('vůči vzduchu',476,y+42,light,17);
+      }
+      report('Při okamžitě zachované rychlosti vůči zemi 60 kt vychází před změnou 75 kt a po změně '+(60+v)+' kt vůči vzduchu. Jde o zjednodušený okamžik bez reakce letadla, bez svislé složky a bez vlivu hustoty na IAS.');
+    });
+  }else if(kind==='wxDew'){
+    range([['Teplota vzduchu při Td 7 °C',7,25,1,9,' °C']],t=>{
+      const sat=x=>6.112*Math.exp(17.62*x/(243.12+x));
+      const rh=100*sat(7)/sat(t),spread=t-7;
+      center('T − Td = '+spread+' °C',300,50,white,30);
+      rect(53,92,494,51,slate);rect(53,92,494*rh/100,51,'#236787');
+      center('Relativní vlhkost '+fmt(rh,0)+' %',300,126,white,22);
+      item(48,204,'Rosný bod','7 °C',blue);
+      item(248,204,'Odhad základny Cu',spread?fmt(spread*125)+' m AGL':'Nasycení u země',gold);
+      report('Při nezměněném rosném bodu 7 °C vychází relativní vlhkost asi '+fmt(rh,0)+' %. '+(spread?'Odhad základny platí jen při promíchané vrstvě a konvekci.':'Vzduch dosáhl nasycení. Mlha závisí i na účincích větru, povrchu a množství vzniklých kapek.'));
+    });
+  }else if(kind==='wxStability'){
+    range([['Pokles teploty okolí na 100 m',.2,1.3,.1,.8,' °C']],lapse=>{
+      const outside=20-5*lapse;
+      const x=t=>60+(t-13)*62;
+      center('Výstup o 500 m z 20 °C',300,32,white,20);
+      for(const [i,t] of [15,outside,17].entries()){
+        const c=[gold,white,blue][i],y=83+i*65;
+        rect(60,y-8,434,16,slate);line(x(t),y,x(20),y,c,5);dot(x(t),y,c,8);
+        label(['Suchá','Okolí','Nasycená'][i],60,y-15,c,'left',17);
+        label(fmt(t,1)+'°',571,y+6,c,'right',21);
+      }
+      const state=lapse<.6?'Stabilní pro obě částice':lapse===.6?'Nasycená v rovnováze':lapse<1?'Podmíněná instabilita':lapse===1?'Suchá v rovnováze':'Instabilní pro obě částice';
+      center(state,300,285,mint,24);
+      report(state+'. Po zdvihu má okolí '+fmt(outside)+' °C, nenasycená částice 15 °C a stále nasycená 17 °C. Bod víc vpravo znamená vyšší teplotu. Zjednodušený model se stálými gradienty.');
+    });
+  }else if(kind==='wxCloud'){
+    range([['Pokrytí oblohy',1,8,1,5,' / 8']],i=>{
+      const code=i<=2?'FEW':i<=4?'SCT':i<=7?'BKN':'OVC';
+      center(code+'020',300,50,i<=4?mint:gold,34);
+      for(let j=0;j<8;j++){
+        const x=23+j*70;
+        rect(x,83,64,100,j<i?sea:panel);if(j<i)cloud(x+32,143,.51);center(j+1,x+32,209,light,18);
+      }
+      center(i>4?'Strop ve 2 000 ft':'Vrstva sama netvoří strop',300,263,white,23);
+      center('Nad úrovní letiště',300,298,light,17);
+      report(code+'020 pokrývá '+i+' z osmi dílů oblohy. '+(i>4?'Je-li tato vrstva jediná, její základna tvoří strop.':'Ani bez stropu není zaručena volná cesta podél trati.')+' Dílky vyjadřují množství, ne rozmístění oblaků.');
+    });
+  }else if(kind==='wxFog'){
+    choose(['Radiační','Advekční','Orografická'],i=>{
+      const y=i===2?244:240;
+      if(!i){dot(485,72,ice,28);dot(498,60,dark,23)}
+      poly([[0,y],[180,y],[600,i===2?82:y],[600,320],[0,320]],i===1?sea:ground);
+      center(['Noční ochlazování','Vlhký vzduch v pohybu','Vynucený výstup'][i],244,42,white,22);
+      if(i===2){
+        arrow(61,205,344,106,blue,4);cloud(450,118,1.3);cloud(519,105,.9);
+        line(180,244,599,82,light);
+      }else{
+        for(let j=0;j<5;j++)ell(109+j*94,223-(j%2)*12,88,16,j%2?light:ice);
+        if(!i)for(let j=0;j<4;j++)arrow(107+j*114,192,107+j*114,114,gold);
+        else{arrow(48,116,540,116,gold,4);for(let j=0;j<3;j++)arrow(157+j*136,138,157+j*136,193,blue)}
+      }
+      center(['Vychladlá zem','Chladný povrch','Svah v oblaku'][i],300,289,white,23);
+      report(['Při jasné noci půda vyzařuje teplo a ochlazuje vzduch zdola. Vlhký vzduch se při malé teplotní rezervě může nasytit.','Teplý vlhký vzduch se přesouvá nad chladnou plochu a od ní se ochlazuje až k rosnému bodu. Mlha může vydržet i za dne.','Vzduch při výstupu po svahu expanduje a chladne. Od místa nasycení je kopec v oblaku, i když je v údolí dobře vidět.'][i]);
+    });
+  }else if(kind==='wxRain'){
+    range([['Rychlost výstupu',0,10,1,3,' m/s']],v=>{
+      const net=5-v;
+      cloud(296,98,1.96,light);dot(296,168,blue,10);
+      arrow(134,248,134,148,gold,4);
+      if(v)arrow(458,247,458,247-20*v,mint,4);
+      if(net){if(net<0)arrow(296,168,296,168+net*18,dark,8);arrow(296,168,296,168+net*18,white,4)}
+      center('Pád 5 m/s',134,281,gold,18);center('Výstup '+v+' m/s',456,281,mint,18);
+      center(net===0?'Rovnováha':(net>0?'Klesá ':'Stoupá ')+Math.abs(net)+' m/s',300,303,white,18);
+      report('Cvičná kapka padá vůči vzduchu rychlostí 5 m/s. '+(net===0?'Vůči zemi zůstává na místě.':net>0?'Vůči zemi klesá o '+net+' m za sekundu.':'S proudem stoupá o '+(-net)+' m za sekundu.')+' Skutečná pádová rychlost závisí na velikosti a tvaru částice.');
+    });
+  }else if(kind==='wxFront'){
+    const names=['Studená','Teplá','Okluze','Stacionární'],violet='#dc91ff';
+    choose(names,i=>{
+      const c=[blue,red,violet,white][i];
+      center(i===2?'Okluzní fronta':names[i]+' fronta',300,46,c,28);
+      for(let n=0;n<6;n++){
+        const tri=i===0||(i>=2&&n%2===0),a=i===2?violet:tri?blue:red,x=80+n*88;
+        line(x-44,164,x+44,164,a,5);
+        if(tri)poly([[x-25,164],[x+25,164],[x,126]],a);
+        else{g.fillStyle=a;g.beginPath();g.arc(x,164,26,i===3?0:Math.PI,i===3?Math.PI:Math.PI*2);g.fill()}
+      }
+      if(i!==3)arrow(300,120,300,77,c,3);
+      center(['Trojúhelníky','Půlkruhy','Stejná strana','Opačné strany'][i],300,247,white,24);
+      center(i===3?'Malý posun rozhraní':'Směr postupu ukazují značky',300,287,light,18);
+      report(['Studená fronta postupuje do teplého vzduchu. Hroty trojúhelníků ukazují směr jejího pohybu.','Teplá fronta postupuje do chladnějšího vzduchu. Půlkruhy označují směr postupu.','U okluze leží oba druhy značek na téže straně. Původní teplý vzduch se zvedá od země.','Stacionární fronta má značky po opačných stranách. Přenášení vzduchu podél ní může trvat dál.'][i]);
+    });
+  }else if(kind==='wxLow'){
+    const names=['Před frontou','Teplý sektor','Studená fronta','Za ní'];
+    choose(names,i=>{
+      const p=[[60,86],[213,166],[380,190],[534,77]];
+      center('Tlak v čase  ·  modelový průchod',300,36,light,21);
+      rect(146,51,234,155,'#49302e');line(146,51,146,206,red,3);line(380,51,380,206,blue,3);
+      path([[28,68],p[0],[146,161],p[1],[316,164],p[2],p[3],[565,73]],ice);
+      dot(...p[i],gold,9);arrow(28,212,568,212,slate);
+      center(['Tlak klesá','Malá změna tlaku','Pokles a obrat','Tlak stoupá'][i],300,255,gold,24);
+      center(['Vítr z jihovýchodu','Vítr z jihozápadu','Nárazy, stočení větru','Vítr ze severozápadu'][i],300,292,white,19);
+      report(names[i]+'. '+['Teplá fronta se teprve blíží, tlak už klesá. Červená čára vyznačuje její přechod.','Mezi teplou a studenou frontou bývá změna tlaku menší, postup níže nelze určit z jediného měření.','U studené fronty, vyznačené modře, se tlaková tendence může rychle obrátit.','Za studenou frontou tlak obvykle roste. I při lepší dohlednosti mezi přeháňkami počítej s nárazy.'][i]);
+    },1);
+  }else if(kind==='wxIce'){
+    choose(['Malé kapky','Velké kapky','Smíšená'],i=>{
+      for(let j=0;j<4;j++)for(let n=0;n<4;n++)dot(48+j*44,95+n*37+7*Math.sin(j+2*n),blue,i===0?3:i===1?8:3+5*(n%2));
+      arrow(42,53,203,53,light,3);
+      if(i>0){
+        g.beginPath();g.moveTo(500,145);g.bezierCurveTo(365,57,218,58,224,158);
+        g.bezierCurveTo(228,225,314,220,440,193);g.lineTo(327,150);g.fillStyle=blue;g.fill();
+      }
+      if(i!==1){
+        for(let k=0;k<11;k++){const a=(k-5)*.24;dot(313-75*Math.cos(a),154+64*Math.sin(a),ice,11+6*Math.cos(4*a))}
+      }
+      g.beginPath();g.moveTo(575,168);g.bezierCurveTo(383,32,243,79,243,158);g.bezierCurveTo(243,235,365,208,575,168);g.fillStyle=slate;g.fill();g.strokeStyle=white;g.lineWidth=2;g.stroke();
+      center(['Zrnitá námraza','Průsvitná námraza','Smíšená námraza'][i],302,275,i===1?blue:white,25);
+      center('Schematický řez náběžnou hranou',300,305,light,16);
+      report(['Menší kapky rychle mrznou a vzniká drsný bělavý nános. Změna profilu může výrazně snížit maximální vztlak.','Velké kapky se mohou před zmrznutím rozlít i dál za náběžnou hranu. Průsvitný led snadno přehlédneš.','Při proměnlivých podmínkách se oba mechanismy kombinují. Tvar kresby je názorný, nezobrazuje konkrétní profil ani rychlost růstu.'][i]);
+    });
+  }else if(kind==='wxStorm'){
+    choose(['Kumulus','Zralá buňka','Rozpad'],i=>{
+      if(i>0)ell(343,63,183,17,i===2?light:ice);
+      for(let j=0;j<(i?4:2);j++)cloud(277+j*4,193-36*j,2.4-j*.29,i===2?gray:ice);
+      line(30,269,570,269,ground,9);
+      if(i<2)arrow(213,247,239,i?58:112,'#c84d31',7);
+      if(i>0){
+        rain(286,216,9,38);arrow(353,93,353,247,'#2471ae',7);arrow(353,247,534,247,blue,4);arrow(353,247,101,247,blue,4);
+        if(i===1)poly([[309,117],[273,166],[297,166],[278,222],[331,150],[302,150]],'#d87d15');
+      }
+      center(['Výstup','Výstup i sestup','Převaha sestupu'][i],300,306,white,22);
+      report(['Teplý vzduch stoupá a kupa roste. První odraz na srážkovém radaru se může objevit až později.','Ve zralé buňce sousedí výstup se silným sestupem a srážkami. Modré šipky dole znázorňují nebezpečný výtok studeného vzduchu.','Sestup převládá a buňka slábne. Na hranici rozbíhajícího se vzduchu může vznikat nový vývoj a nebezpečí přetrvává.'][i]);
+    },1);
+  }else if(kind==='wxSources'){
+    const rows=[
+      ['Fronty','Synoptická mapa','Izobary a středy útvarů','Analýza, nebo předpověď?','Pro polohu tlakových útvarů a front u země vyber přízemní synoptickou mapu. Ověř její čas a porovnej předchozí stav.'],
+      ['Oblačnost','Družice','Rozložení oblačnosti','Co ukazuje vybraný kanál?','Na družici sleduj pohyb oblačnosti. Viditelný kanál ukazuje odražené světlo, infračervený umožní odhad teploty vršků.'],
+      ['Srážky','Radar','Srážkové odrazy','Porovnej více časů','Sleduj pohyb i změnu intenzity odrazů. Absence odrazu nevylučuje nízkou oblačnost, mlhu ani turbulenci.'],
+      ['Rizika na trati','SWL','Předpověď pro nízké hladiny','Najdi čas, vrstvu a legendu','Na mapě SWL hledej oblasti významných jevů. Radarová měření hledej v radarovém produktu, nikoliv v předpovědní mapě.']
+    ];
+    choose(rows.map(r=>r[0]),i=>{const [a,b,c,d,e]=rows[i];readCard(a,b,c,d);report(e)});
+  }else if(kind==='wxMetar'){
+    const data=[
+      ['+RA','Silný déšť','+ intenzita','RA = déšť','Plus označuje silnou intenzitu deště. Bez SH kód sám neříká, že se jedná o přeháňku.'],
+      ['SHRA','Mírná přeháňka','SH + RA','Chybí znaménko intenzity','SH označuje přeháňkový charakter. RA znamená déšť a absence znaménka před skupinou označuje mírnou intenzitu.'],
+      ['-SHRA','Slabá přeháňka','− intenzita','SH = přeháňka','Záporné znaménko je údaj o slabé intenzitě srážek. Samotné SH není údaj o jejich síle.'],
+      ['TSRA','Bouřka s deštěm','TS + RA','Počítej s rizikem Cb','TS je bouřka. I při dobré dohlednosti mimo srážky může být nebezpečné se k této oblasti přibližovat.'],
+      ['FZRA','Mrznoucí déšť','FZ + RA','Riziko rychlé tvorby ledu','FZRA označuje mrznoucí déšť. Přechlazená kapalná voda může rychle namrzat i pod základnou oblačnosti.']
+    ];
+    choose(data.map(r=>r[0]),i=>{const [a,b,c,d,e]=data[i];readCard(a,b,c,d,i>2?red:mint);report(e)},1);
+  }else if(kind==='wxTaf'){
+    const times=['29. · 16 UTC','29. · 20 UTC','30. · 05 UTC','30. · 13 UTC'];
+    choose(times,i=>{
+      const slots=[[0,7,'Přeháňky'],[0,6,'Bouřky 30 %'],[15,18,'Mělká mlha'],[16,18,'Mlha 30 %'],[20,24,'Změna větru'],[22,30,'Přeháňky']];
+      const t=[4,8,17,25][i],x=h=>177+h*13;
+      center(times[i],300,31,white,21);
+      for(const [j,[a,b,s]] of slots.entries()){
+        const y=68+34*j,c=t>=a&&t<b?gold:gray;
+        label(s,15,y+6,c,'left',17);rect(x(0),y-6,390,12,panel);rect(x(a),y-7,x(b)-x(a),14,c);
+      }
+      line(x(t),49,x(t),264,mint,3);
+      for(let j=0;j<=30;j+=6)center(['12','18','00','06','12','18'][j/6],x(j),288,white,16);
+      center('29. den',240,311,light,15);center('30. den',440,311,light,15);
+      report(['Překrývá se TEMPO s přeháňkami a PROB30 TEMPO pro bouřku. Zvaž také možnost BKN014CB a dohlednosti 4 km.','Obě odpolední skupiny skončily. V tomto příkladu se uplatní výchozí podmínky, pokud mezitím nepřišla aktualizace.','Běží TEMPO s mělkou mlhou a současně PROB30 TEMPO s 800 m v mlze. To jsou alternativní situace, nikoli součet.','Změna větru na 340° a 8 kt už má být dokončená. Stále platí možnost dočasných přeháněk se 7 km a SCT025TCU.'][i]);
+    });
+  }else if(kind==='wxTerrain'){
+    range([['Základna oblačnosti AMSL',2000,5000,100,3000,' ft'],['Výška hřebene AMSL',1200,3500,100,1800,' ft']],(ceiling,hill)=>{
+      const y=h=>281-.040*h,c=y(ceiling),r=y(hill),d=ceiling-hill;
+      rect(0,0,600,c,'#577188');
+      for(let x=10;x<630;x+=76)cloud(x,c-7,.74,light);
+      poly([[0,264],[97,236],[194,r+40],[284,r],[326,r+8],[456,226],[600,251],[600,316],[0,316]],ground);
+      measure(283,c,r,d>0?gold:red);line(292,c,558,c,ice,2,[7,5]);line(292,r,558,r,light,2,[7,5]);
+      center('Základna '+fmt(ceiling)+' ft AMSL',300,34,white,20);
+      center('Hřeben '+fmt(hill)+' ft AMSL',294,266,white,18);
+      center(d>0?'Rozdíl '+fmt(d)+' ft':'Hřeben v oblačnosti',300,299,d>0?gold:red,23);
+      report('Rozdíl základny a vrcholu je '+fmt(d)+' ft. '+(d>0?'Tato vzdálenost ještě nezohledňuje minima, odstup od oblaků ani navigační rezervu.':'Vrchol dosahuje do modelové vrstvy. Neplánuj průlet pod oblačností přes tento hřeben.'));
+    });
+  }
+}
+
 function demo(el,kind,data){
+  if(Object.prototype.hasOwnProperty.call(wxNames,kind))return weatherDemo(el,kind);
   if(Object.prototype.hasOwnProperty.call(radioNames,kind))return radioDemo(el,kind);
   if(Object.prototype.hasOwnProperty.call(humanNames,kind))return humanDemo(el,kind);
   if(Object.prototype.hasOwnProperty.call(lawNames,kind))return lawDemo(el,kind,data);
@@ -1745,7 +2122,7 @@ window.MyPilotIllustratedReader=function(root,book){
   const head=add(controls,'div','tb-controls-head');
   const select=add(head,'select');select.setAttribute('aria-label','Přejít na téma');
   const find=add(head,'div','tb-find'),input=add(find,'input');
-  input.placeholder='Č. otázky';input.inputMode='numeric';input.type='text';input.maxLength=4;input.setAttribute('aria-label','Číslo otázky z Wordu');
+  input.placeholder='Č. otázky';input.inputMode='numeric';input.type='text';input.maxLength=4;input.setAttribute('aria-label',book.questionSource==='ÚCL'?'Číslo otázky ÚCL':'Číslo otázky z Wordu');
   const go=button(find,'Najít',lookup);
   const info=add(controls,'div','tb-info');info.setAttribute('role','status');
   const list=add(controls,'div','tb-index');
@@ -1778,6 +2155,30 @@ window.MyPilotIllustratedReader=function(root,book){
     const opt=add(select,'option','',name);opt.value=String(i);
     links.push(button(list,name,()=>{info.textContent='';select.selectedIndex=i;navigate(elem)}));
   }
+  function illustration(parent,it){
+    const src=book.figures?.[it.key];if(!/^data:image\/(jpeg|png|webp);base64,/.test(src||''))return;
+    const fig=add(parent,'figure','tb-original');const picture={fig};pictures.set(it.key,picture);
+    let selectedPath=null;
+    const guide=it.guide?.paths?.length?it.guide:null;
+    const zoom=button(fig,'',()=>{const dialog=add(root,'dialog','tb-zoom');
+      const close=button(dialog,'Zavřít',()=>dialog.close());if(guide)guidedChart(dialog,src,it.s,guide,true)(selectedPath);
+      else{const big=add(dialog,'img');big.src=src;big.alt=it.s}
+      dialog.onclick=e=>{if(e.target===dialog)dialog.close()};dialog.onclose=()=>dialog.remove();dialog.showModal();close.focus();
+    });zoom.setAttribute('aria-label','Zvětšit obrázek. '+it.s);
+    if(guide){
+      const draw=guidedChart(zoom,src,it.s,guide);
+      picture.focusQuestion=chartSwitches(fig,guide,path=>{selectedPath=path;draw(path);zoom.setAttribute('aria-label','Zvětšit obrázek. '+it.s+' '+(path?.desc||''))});
+    }else{
+      const img=add(zoom,'img');
+      if(it.dim){
+        img.loading='lazy';img.decoding='async';
+        img.style.aspectRatio=it.dim[0]+' / '+it.dim[1];
+        img.style.width='min(100%, '+Math.round(Math.min(it.dim[0],430*it.dim[0]/it.dim[1]))+'px)';
+      }
+      img.src=src;img.alt=it.s;
+    }
+    add(fig,'figcaption','',it.s);
+  }
   for(const [index,s] of book.sections.entries()){
     const topic=add(body,'section','tb-topic');
     const title=add(topic,'h3','',s.title);anchor(s.title,title);
@@ -1785,21 +2186,12 @@ window.MyPilotIllustratedReader=function(root,book){
       if(it.kind==='heading')add(topic,'h4','',it.s);
       else if(it.kind==='demo')demo(topic,it.key,it.data);
       else if(it.kind==='radio')radioPair(topic,it.data);
-      else if(it.kind==='image'){
-        const src=book.figures?.[it.key];if(!/^data:image\/(jpeg|png|webp);base64,/.test(src||''))continue;
-        const fig=add(topic,'figure','tb-original');const picture={fig};pictures.set(it.key,picture);
-        let selectedPath=null;
-        const guide=it.guide?.paths?.length?it.guide:null;
-        const zoom=button(fig,'',()=>{const dialog=add(root,'dialog','tb-zoom');
-          const close=button(dialog,'Zavřít',()=>dialog.close());if(guide)guidedChart(dialog,src,it.s,guide,true)(selectedPath);
-          else{const big=add(dialog,'img');big.src=src;big.alt=it.s}
-          dialog.onclick=e=>{if(e.target===dialog)dialog.close()};dialog.onclose=()=>dialog.remove();dialog.showModal();close.focus();
-        });zoom.setAttribute('aria-label','Zvětšit obrázek. '+it.s);
-        if(guide){
-          const draw=guidedChart(zoom,src,it.s,guide);
-          picture.focusQuestion=chartSwitches(fig,guide,path=>{selectedPath=path;draw(path);zoom.setAttribute('aria-label','Zvětšit obrázek. '+it.s+' '+(path?.desc||''))});
-        }else{const img=add(zoom,'img');img.src=src;img.alt=it.s}
-        add(fig,'figcaption','',it.s);
+      else if(it.kind==='image')illustration(topic,it);
+      else if(it.kind==='gallery'&&Array.isArray(it.pics)){
+        const extra=add(topic,'details','tb-reading tb-gallery');
+        add(extra,'summary','',it.s+' ('+it.pics.length+')');
+        if(it.desc)prose(add(extra,'p'),it.desc);
+        for(const pic of it.pics)illustration(extra,pic);
       }else if(['note','formula','example'].includes(it.kind)){
         const box=add(topic,'div','tb-callout tb-'+it.kind);prose(add(box,'b'),it.label);prose(add(box,'p'),it.s);
       }else if(it.kind==='p')prose(add(topic,'p'),it.s);
@@ -1815,7 +2207,7 @@ window.MyPilotIllustratedReader=function(root,book){
     }
     if(!s.questions?.length)continue;
     const details=add(topic,'details','tb-questions');
-    add(details,'summary','','Otázky z podkladu ('+s.questions.length+')');
+    add(details,'summary','',(book.questionSource==='ÚCL'?'Otázky ÚCL':'Otázky z podkladu')+' ('+s.questions.length+')');
     for(const q of s.questions){
       const row=add(details,'div','tb-question');content.set(q.n,[details,row,title,index]);
       add(row,'b','',q.n+'. '+q.q);add(row,'p','',q.a);
