@@ -26,7 +26,7 @@ const isLinkedBook=scope=>[...bookLinks.values()].includes(scope);
 const generalFlying={
   id:'GENERAL_FLYING',link:'study-general-flying',title:'Všeobecné létání',
   topics:[{
-    title:'Základy řízení letadla',href:'study/controls/?v=5',sim:'#sim',summary:'study/controls/summary.html',
+    title:'Základy řízení letadla',href:'study/controls/?v=6',sim:'#sim',summary:'study/controls/summary.html?v=6',
     count:'14 interaktivních ukázek · Simulátor',
     description:'Pohni kniplem nebo pedály a sleduj řídicí plochy na 3D modelu. Vyzkoušej si klonění, klopení, vybočení, koordinaci zatáčky i vyvážení.'
   }]
