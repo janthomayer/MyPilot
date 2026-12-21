@@ -183,6 +183,22 @@ function renderStudyMenu(d,textbooks,tracks){
     return b;
   }
   function openArea(id){studyScope=id;renderStudy();window.scrollTo(0,0)}
+  function wideChoice(grid,icon,title,description,count,label,action){
+    const b=choice(grid,icon,action);
+    b.classList.add('mp-study-wide');
+    const copy=make('div','',b);
+    make('h3',title,copy);
+    make('p',description,copy);
+    make('span',count,b).className='mp-choice-count';
+    make('span',label,b).className='mp-choice-bottom';
+  }
+  const n=generalFlying.topics.length;
+  wideChoice(group('general',generalFlying.title,'mp-study-general'),'✈︎','Základy v kostce',
+    'Nejdůležitější pojmy a principy létání pro ULL(A) i PPL(A).',
+    n+(n===1?' téma':n>=2&&n<=4?' témata':' témat'),'Otevřít témata →',()=>{
+      if(!location.hash)history.replaceState(history.state,'','#study');
+      location.hash=generalFlying.link;
+    });
   const books=group('books','Učebnice','mp-mode-choice');
   for(const t of textbooks){
     const b=choice(books,'▤',()=>openArea(t.id));
@@ -202,25 +218,9 @@ function renderStudyMenu(d,textbooks,tracks){
     make('p','Studijní položky · '+n+' '+docs,b);
     make('span',other?'Otevřít podklady →':'Otevřít procvičování →',b).className='mp-choice-bottom';
   }
-  function wideChoice(grid,icon,title,description,count,label,action){
-    const b=choice(grid,icon,action);
-    b.classList.add('mp-study-wide');
-    const copy=make('div','',b);
-    make('h3',title,copy);
-    make('p',description,copy);
-    make('span',count,b).className='mp-choice-count';
-    make('span',label,b).className='mp-choice-bottom';
-  }
   wideChoice(group('tests','Testy','mp-study-tests'),'✓','Testy PPL(A)',
     'Originální testová databáze · letouny a komunikace','866 otázek',
     'Otevřít testy →',()=>{location.href='study/ppl-tests/index.html'});
-  const n=generalFlying.topics.length;
-  wideChoice(group('general',generalFlying.title,'mp-study-general'),'✈︎','Základy v kostce',
-    'Nejdůležitější pojmy a principy létání pro ULL(A) i PPL(A).',
-    n+(n===1?' téma':n>=2&&n<=4?' témata':' témat'),'Otevřít témata →',()=>{
-      if(!location.hash)history.replaceState(history.state,'','#study');
-      location.hash=generalFlying.link;
-    });
 }
 function renderGeneralFlying(d){
   hero(d,generalFlying.title,'Základy létání pro ULL(A) i PPL(A)');
@@ -240,7 +240,7 @@ function renderStudy(){
   shell.classList.add('mp-shell');root.replaceChildren();
   const d=make('div','',root);d.className='mp-dashboard';
   if(studyScope===generalFlying.id){renderGeneralFlying(d);return}
-  if(!isLinkedBook(studyScope))hero(d,'MyPilot Study','Učebnice · Procvičování Q&A · Testy PPL(A) · '+generalFlying.title);
+  if(!isLinkedBook(studyScope))hero(d,'MyPilot Study',generalFlying.title+' · Učebnice · Procvičování Q&A · Testy PPL(A)');
 const loading=make('p','Načítám přehled studijních materiálů…',d);loading.className='mp-muted';
 const renderData=rows=>{if(!d.isConnected)return;loading.remove();const tracks=trackInfo.map(([id,title,sub])=>({id,title,sub,rows:rows.filter(x=>window.MyPilotStudyTrack(x.category)===id)}));const other=rows.filter(x=>window.MyPilotStudyTrack(x.category)==='OTHER');if(other.length)tracks.push({id:'OTHER',title:'Nezařazené podklady',sub:'Starší materiály bez přiřazené studijní oblasti',rows:other});const textbooks=textbookInfo.map(([id,title,sub])=>({id,title,sub,rows:rows.filter(x=>window.MyPilotStudyTrack(x.category)===id)}));const pplBooks=pplTextbookSubjects.map(book=>({...book,rows:rows.filter(x=>window.MyPilotStudyMatchesScope(x.category,book.id))}));
 const unassigned={...pplUnassigned,rows:rows.filter(x=>window.MyPilotStudyMatchesScope(x.category,pplUnassigned.id))};
