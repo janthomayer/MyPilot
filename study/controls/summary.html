@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#091522">
+  <title>Rychlý souhrn · Základy řízení letadla | MyPilot</title>
+  <link rel="icon" href="../../icon.svg">
+  <link rel="stylesheet" href="controls.css?v=3">
+  <style>
+    main.wrap{max-width:1080px;padding-block:clamp(20px,3vh,36px) 40px}
+    h1{margin-top:5px}
+    table{width:100%;border-spacing:0;font-size:15px}
+    caption{text-align:left;font-size:19px;font-weight:700;letter-spacing:-.02em;padding:16px 20px 13px}
+    .card{margin-top:18px}
+    thead{background:#0b1c2f;color:var(--muted);font-size:13px}
+    th,td{padding:10px 20px;border-top:1px solid var(--line);text-align:left;vertical-align:middle}
+    th{font-weight:600}
+    tbody th{color:var(--axis)}
+    .roll{--axis:#ff9292}
+    .pitch{--axis:#6ce5a5}
+    .yaw{--axis:#81cdff}
+    .axes tbody th::before{content:"";display:inline-block;width:9px;height:9px;margin-right:9px;border-radius:50%;background:currentColor}
+    .actions tbody td{color:#c6d9eb}
+    .actions strong{color:var(--text);font-weight:600;white-space:nowrap}
+    .arrow{display:inline-block;margin:0 10px;color:var(--axis);font-weight:700}
+    @media(max-width:760px){
+      table{font-size:14px}
+      caption{padding:12px;font-size:17px}
+      th,td{padding:9px 12px}
+      .actions tbody th{width:29%}
+      .actions strong{display:block;color:var(--text)}
+      .arrow{margin:0 6px 0 0}
+    }
+    @media(max-width:550px){
+      main.wrap{padding-top:16px}
+      h1{font-size:22px}
+      .card{margin-top:14px}
+      table{font-size:13px;line-height:1.4}
+      th,td{padding:9px 7px}
+      thead{font-size:12px}
+      .axes tbody th::before{display:none}
+      .axes td:last-child{width:30%}
+      .actions tbody th{width:32%}
+      .actions td,.actions th{padding-inline:10px}
+    }
+    @media(max-width:390px){
+      .axes{font-size:12px}
+      .axes th,.axes td{padding:8px 4px}
+      .axes td:last-child{width:auto}
+      .axes thead{font-size:11px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../../?v=controls4#study" aria-label="MyPilot · Study"><img src="../../icon.svg" width="36" height="36" alt="">My<span>Pilot</span></a>
+      <a class="back" href="../../?v=controls4#study-general-flying">← Zpět na Všeobecné létání</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="eyebrow">Rychlý souhrn</div>
+    <h1>Základy řízení letadla</h1>
+    <div class="card">
+      <table class="axes">
+        <caption>Osy a řízení letadla</caption>
+        <thead>
+          <tr><th scope="col">Osa</th><th scope="col">Pohyb</th><th scope="col">Řídicí plocha</th><th scope="col">Ovládání</th></tr>
+        </thead>
+        <tbody>
+          <tr class="roll"><th scope="row">Podélná</th><td>Klonění</td><td>Křidélka</td><td>Knipl doleva nebo doprava</td></tr>
+          <tr class="pitch"><th scope="row">Příčná</th><td>Klopení</td><td>Výškovka</td><td>Přitažení nebo potlačení kniplu</td></tr>
+          <tr class="yaw"><th scope="row">Svislá</th><td>Bočení</td><td>Směrovka</td><td>Pedály</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <table class="actions">
+        <caption>Co udělá zásah do řízení</caption>
+        <thead>
+          <tr><th scope="col">Zásah</th><th scope="col">Reakce</th></tr>
+        </thead>
+        <tbody>
+          <tr class="pitch"><th scope="row">Přitažení</th><td>Výškovka nahoru <strong><span class="arrow">→</span>příď nahoru</strong></td></tr>
+          <tr class="pitch"><th scope="row">Potlačení</th><td>Výškovka dolů <strong><span class="arrow">→</span>příď dolů</strong></td></tr>
+          <tr class="roll"><th scope="row">Knipl doprava</th><td>Pravé křidélko nahoru, levé dolů <strong><span class="arrow">→</span>pravý náklon</strong></td></tr>
+          <tr class="roll"><th scope="row">Knipl doleva</th><td>Levé křidélko nahoru, pravé dolů <strong><span class="arrow">→</span>levý náklon</strong></td></tr>
+          <tr class="yaw"><th scope="row">Pravý pedál</th><td>Směrovka doprava <strong><span class="arrow">→</span>příď doprava</strong></td></tr>
+          <tr class="yaw"><th scope="row">Levý pedál</th><td>Směrovka doleva <strong><span class="arrow">→</span>příď doleva</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

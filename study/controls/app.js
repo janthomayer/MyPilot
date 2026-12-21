@@ -47,7 +47,8 @@ function lesson(){
   for(const key of ['title','task','what','why','tip','question'])$(key).textContent=l[key];
   document.title=l.title+' · Základy řízení letadla | MyPilot';
   $('prev').disabled=$('previous').disabled=idx===0;$('next').disabled=idx===lessons.length-1;
-  $('continue').href=lessons[idx+1]?'#'+lessons[idx+1].id:'../../?v=controls1#study-general-flying';
+  $('fly').hidden=l.id==='sim';
+  $('continue').href=lessons[idx+1]?'#'+lessons[idx+1].id:$('exitLesson').href;
   $('continue').textContent=lessons[idx+1]?lessons[idx+1].title+'  ›':'Dokončit lekci  ✓';
   $('choices').replaceChildren();$('feedback').textContent='';
   l.answers.forEach((answer,i)=>{
