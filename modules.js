@@ -20,7 +20,7 @@ const pplTextbookSubjects=[
   ['AGK','Všeobecné znalosti o letadle'],
   ['NAV','Letecká navigace']
 ].map(([code,title])=>({id:'TEXTBOOK_PPL:'+code,title,parentId:'TEXTBOOK_PPL'}));
-const bookLinks=new Map([['study-ppl-pof','TEXTBOOK_PPL:POF'],['study-ppl-opr','TEXTBOOK_PPL:OPR'],['study-ppl-pfp','TEXTBOOK_PPL:PFP'],['study-ppl-agk','TEXTBOOK_PPL:AGK'],['study-ppl-alw','TEXTBOOK_PPL:ALW'],['study-ppl-hpl','TEXTBOOK_PPL:HPL'],['study-ppl-com','TEXTBOOK_PPL:COM'],['study-ppl-met','TEXTBOOK_PPL:MET']]);
+const bookLinks=new Map([['study-ppl-pof','TEXTBOOK_PPL:POF'],['study-ppl-opr','TEXTBOOK_PPL:OPR'],['study-ppl-pfp','TEXTBOOK_PPL:PFP'],['study-ppl-agk','TEXTBOOK_PPL:AGK'],['study-ppl-alw','TEXTBOOK_PPL:ALW'],['study-ppl-hpl','TEXTBOOK_PPL:HPL'],['study-ppl-com','TEXTBOOK_PPL:COM'],['study-ppl-met','TEXTBOOK_PPL:MET'],['study-ppl-nav','TEXTBOOK_PPL:NAV']]);
 const isLinkedBook=scope=>[...bookLinks.values()].includes(scope);
 // Only explicitly selected topics belong here, independent of the Q&A library.
 const generalFlying={

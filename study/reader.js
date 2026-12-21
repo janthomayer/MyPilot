@@ -2019,7 +2019,372 @@ function weatherDemo(el,kind){
   }
 }
 
+// Interactive PPL navigation exercises. Bearings are clockwise from north.
+const navNames={
+ nvDms:'Co se stane při přechodu přes rovník?',
+ nvParallel:'Jak rychle se poledníky přibližují?',
+ nvArc:'Dvě cesty na Mercatorově mapě',
+ nvTime:'Kolik je právě UTC?',
+ nvLight:'Čas příletu vůči západu Slunce a konci soumraku',
+ nvNorth:'Tři severy na jedné růžici',
+ nvCourse:'Od trati přes vítr ke kompasu',
+ nvScale:'Pravítko na třech různých mapách',
+ nvTas:'Stejný tlak na rychloměru, jiná TAS',
+ nvTrip:'Přílet při větru v ose trati',
+ nvFuel:'Kolik paliva zbude po úseku?',
+ nvHeight:'Vliv teploty na skutečnou výšku',
+ nvWind:'Předsazení přídě proti větru',
+ nvReverse:'Co určíš z vektorového rozdílu?',
+ nvCorrection:'Proč potřebuješ dvě úhlové opravy?',
+ nvEta:'Přílet po měření skutečné GS',
+ nvDescent:'Kdy začít klesat?',
+ nvLog:'Doplň poslední řádek štítku',
+ nvVisual:'Poznáš svůj kontrolní bod?',
+ nvWave:'Vlnová délka, fáze a Dopplerův jev',
+ nvHorizon:'Jak vysoko musí být obě antény?',
+ nvQ:'Od stanice, nebo ke stanici?',
+ nvAdf:'Z pevné stupnice k magnetickému zaměření',
+ nvVor:'Změň radiál nebo otoč voličem OBS',
+ nvFix:'Jak úhel křížení ovlivní přesnost?',
+ nvDme:'Co bude ukazovat DME při přeletu?',
+ nvRadar:'Kde vznikne druhý signál?',
+ nvSat:'Kdy je možné chybu i vyloučit?',
+ nvCdi:'Stejná vzdálenost při jiné citlivosti GPS'
+};
+function navigationDemo(el,kind){
+ const {g,line,arrow,label,dot,controls,white,light,slate,dark,reset,center,rect,poly,report,plane,options}=trainingFigure(el,navNames[kind]);
+ const r=Math.PI/180,rad=a=>a*r,sin=a=>Math.sin(rad(a)),cos=a=>Math.cos(rad(a));
+ const wrap=a=>(a%360+360)%360,delta=a=>wrap(a+180)-180,deg=a=>String(wrap(Math.round(a))).padStart(3,'0')+'°';
+ const signed=(a,s=1)=>(a>0?'+':'')+fmt(a,s)+'°',bearing=(x,y)=>wrap(Math.atan2(x,y)/r);
+ const two=n=>('0'+n).slice(-2),clock=(m,sec=false)=>{const s=(Math.round(m*60)%86400+86400)%86400;return two(Math.floor(s/3600))+':'+two(Math.floor(s/60)%60)+(sec?':'+two(s%60):'')};
+ const pos=(x,y,len,a)=>[x+len*sin(a),y-len*cos(a)];
+ const ring=(x,y,R,c=slate,w=2)=>{g.beginPath();g.arc(x,y,R,0,Math.PI*2);g.strokeStyle=c;g.lineWidth=w;g.stroke()};
+ const dial=(x,y,R,top=0)=>{
+   ring(x,y,R);
+   for(let j=0;j<360;j+=5){
+     const a=j-top;
+     line(...pos(x,y,R-1,a),...pos(x,y,R-(j%30===0?13:6),a),j%30===0?light:slate,2);
+     if(j%30===0){const t=({0:'N',90:'E',180:'S',270:'W'})[j]||String(j/10);
+       const [u,v]=pos(x,y,R-27,a);center(t,u,v+6,white,17)}
+   }
+ };
+ const jet=(x,y,a,k=1)=>{g.save();g.translate(x,y);g.rotate(a*r);g.scale(k,k);poly([[0,-30],[4,-23],[5,-5],[29,7],[29,12],[4,6],[3,21],[12,26],[12,29],[0,26],[-12,29],[-12,26],[-3,21],[-4,6],[-29,12],[-29,7],[-5,-5],[-4,-23]],white);g.restore()};
+ const card=(x,y,k,v,c=mint)=>{label(k,x,y,light,'left',18);label(v,x,y+34,c,'left',Math.min(28,Math.floor((575-x)*1.48/Math.max(1,v.length))))};
+ const stack=rows=>rows.forEach(([k,v,c],i)=>card(320,48+94*i,k,v,c));
+ const row=(y,k,v,c=mint)=>{label(k,28,y,light,'left',19);label(v,574,y,c,'right',24)};
+ const choose=(names,draw,start=0)=>options(names,j=>{reset();draw(j)},start);
+ function sliders(spec,draw,presets=[]){
+   const paint=()=>{reset();draw(...inputs.map(o=>o.value))};
+   const bar=presets.length?add(controls,'div','tb-presets'):null;
+   const inputs=spec.map(v=>control(controls,...v,paint));
+   for(const [name,...vals] of presets)button(bar,name,()=>{inputs.forEach((v,i)=>{v.value=vals[i]});paint()});
+   paint();
+ }
+ const scale=(x,y,w,t,c)=>{rect(x,y,w,12,slate);rect(x,y,w*Math.max(0,Math.min(1,t)),12,c)};
+ const north=(x,y)=>{arrow(x,y+47,x,y,light);center('N',x,y-8,light,16)};
+ const dash=[7,7];
+ if(kind==='nvDms'){
+   choose(['Přes rovník','Oba na severu','240 NM na sever'],i=>{
+     const a=i===2?47+50/60+27/3600:12+53.5/60,b=i===2?a+4:(i?1:-1)*(7+34.5/60);
+     const d=Math.round(Math.abs(a-b)*60),y=t=>i===2?260-(t-a)*48:175-t*10;
+     const val=t=>{const s=Math.round(Math.abs(t)*3600);return Math.floor(s/3600)+'°'+two(Math.floor(s/60)%60)+'′'+two(s%60)+'″ '+(t<0?'S':'N')};
+     line(120,25,120,294,slate,4);
+     if(i!==2){line(18,175,288,175,light,2,dash);label('0°',30,163,light)}
+     for(const [t,k,c] of [[a,'A',blue],[b,'B',gold]]){line(50,y(t),229,y(t),c,3);dot(120,y(t),c);label(k,246,y(t)+7,c)}
+     arrow(178,y(a),178,y(b),mint,4);
+     stack([['Bod A',val(a),blue],['Bod B',val(b),gold],['Rozdíl šířek',Math.floor(d/60)+'°'+two(d%60)+'′']]);
+     report((i===0?'Přecházíš rovník, velikosti sečti. ':'Na stejné polokouli ber rozdíl. ')+'Po poledníku je to přibližně '+fmt(d)+' NM.');
+   });
+ }else if(kind==='nvParallel'){
+   sliders([['Zeměpisná šířka',0,90,1,50,'° N'],['Rozdíl délek',1,30,1,10,'°']],(a,b)=>{
+     const x=150,y=159,R=125,d=60*b*cos(a),h=y-R*sin(a),w=R*cos(a);
+     ring(x,y,R,light);
+     for(const s of [-.8,-.4,0,.4,.8]){let prev;for(let j=-90;j<=90;j+=3){const p=[x+R*s*cos(j),y-R*sin(j)];if(prev)line(...prev,...p,slate,1.5);prev=p}}
+     line(x-R,y,x+R,y,gray,2);line(x-w,h,x+w,h,gold,4);dot(x,h,gold);
+     stack([['Na rovníku',fmt(60*b)+' NM',blue],['V šířce '+a+'° N',fmt(d)+' NM',gold],['Jedna minuta délky',fmt(1852*cos(a),0)+' m']]);
+     report('Žlutá čára vyznačuje rovnoběžku. Pro rozdíl '+b+'° je vzdálenost podél ní '+fmt(d)+' NM. Minuta šířky přitom zůstává přibližně jedna NM.');
+   });
+ }else if(kind==='nvArc'){
+   sliders([['Šířka obou bodů',0,70,1,50,'° N'],['Rozdíl délek',20,120,5,80,'°']],(a,b)=>{
+     const maxLat=Math.atan(Math.tan(a*r)/cos(b/2))/r,M=t=>Math.asinh(Math.tan(t*r));
+     const k=Math.min(500/(b*r),154/Math.max(.001,M(maxLat)-M(a))),dx=k*b*r/2,y=t=>206-(M(t)-M(a))*k;
+     for(let i=0;i<=8;i++)line(300-dx+2*dx*i/8,34,300-dx+2*dx*i/8,225,slate,1);
+     for(let j=0;j<=4;j++)line(300-dx,206-40*j,300+dx,206-40*j,slate,1);
+     line(300-dx,206,300+dx,206,gold,5);
+     let p;
+     for(let j=-60;j<=60;j++){const lon=b*j/120,z=Math.atan(Math.tan(a*r)*cos(lon)/cos(b/2))/r,q=[300+lon*k*r,y(z)];if(p)line(...p,...q,mint,3);p=q}
+     dot(300-dx,206,white);dot(300+dx,206,white);
+     const gc=120*Math.asin(cos(a)*sin(b/2))/r,rh=b*60*cos(a);
+     center('Nejsevernější bod '+fmt(maxLat)+'° N',300,24,white,18);
+     center('Loxodroma',150,258,gold);center('Ortodroma',450,258,mint);center(fmt(rh,0)+' NM',150,292,gold,24);center(fmt(gc,0)+' NM',450,292,mint,24);
+     report('Na kulovém modelu je rozdíl '+fmt(Math.max(0,rh-gc))+' NM. Nastav nulovou šířku. Obě trasy splynou na rovníku.');
+   });
+ }else if(kind==='nvTime'){
+   sliders([['Místní čas v celých hodinách',0,23,1,16,' h'],['Posun vůči UTC',1,2,1,2,' h'],['Rozdíl délek na východ',0,30,1,10,'°']],(h,t,d)=>{
+     row(56,'Čas '+(t===2?'CEST':'CET'),clock(h*60),white);
+     row(110,h<t?'UTC • předchozí den':'UTC',clock((h-t)*60),blue);
+     line(24,147,576,147,slate);
+     center('Východnější místo • náskok LMT',300,185,light,18);
+     scale(44,211,512,d/30,gold);center(d+'° = '+d*4+' min',300,272,gold,27);
+     report('Pásmový čas a poloha Slunce jsou dvě různé věci. '+clock(h*60)+' místního času je '+clock((h-t)*60)+' UTC. Rozdíl délek ovlivňuje LMT, ne společný údaj UTC.');
+   },[['Léto',16,2,10],['Zima',17,1,20],['Přes půlnoc',1,2,0]]);
+ }else if(kind==='nvLight'){
+   sliders([['Minuty od 19:00 UTC',0,75,1,40,' min']],t=>{
+     const x=m=>41+6.9*m;
+     rect(41,104,13*6.9,57,'#87633c');rect(x(13),104,43*6.9,57,'#385977');rect(x(56),104,19*6.9,57,'#192e47');
+     center('SS 19:13',x(13),75,gold);center('TE 19:56',x(56),75,blue);
+     for(const m of [13,56])line(x(m),85,x(m),167,white,2);
+     line(x(t),95,x(t),184,mint,5);dot(x(t),182,mint,7);
+     center('Přílet '+clock(1140+t)+' UTC',300,221,white,23);
+     const msg=t<56?'Do TE zbývá '+(56-t)+' min':t===56?'Právě končí soumrak':'Po TE o '+(t-56)+' min';
+     center(msg,300,269,t<56?mint:red,26);
+     report(msg+'. Jde o časový rozdíl podle cvičné tabulky. O použitelnosti letiště, kvalifikaci pilota ani rezervě na opakování přiblížení nerozhoduje.');
+   });
+ }else if(kind==='nvNorth'){
+   sliders([['Deklinace VAR • východ +',-20,20,1,10,'°'],['Deviace DEV • východ +',-15,15,1,-6,'°']],(v,d)=>{
+     dial(150,160,132);
+     for(const [a,c,k] of [[0,white,89],[v,blue,67],[v+d,gold,45]])arrow(150,160,...pos(150,160,k,a),c,4);
+     dot(150,160,light);stack([['Zeměpisný sever','000°',white],['Magnetický sever',deg(v),blue],['Kompasový sever',deg(v+d),gold]]);
+     report('Růžice je vztažená k zeměpisnému severu. Modrá šipka přidává VAR, žlutá ještě DEV. Pro zeměpisný kurz 090° bys na kompasu četl '+deg(90-v-d)+'.');
+   });
+ }else if(kind==='nvCourse'){
+   sliders([['Zeměpisná trať TC',0,359,1,183,'°'],['Oprava WCA • doprava +',-30,30,1,11,'°'],['VAR • východ +',-20,20,1,-4,'°'],['DEV • východ +',-12,12,1,-2,'°']],(t,w,v,d)=>{
+     const h=t+w,m=h-v;
+     dial(150,160,128);arrow(150,160,...pos(150,160,87,t),gold,4);arrow(150,160,...pos(150,160,63,h),mint,4);jet(150,160,h,.78);
+     stack([['TH • příď',deg(h)],['MH • magnetický',deg(m),blue],['CH • kompasový',deg(m-d),white]]);
+     report('Žlutá trať '+deg(t)+' a zelený kurz '+deg(h)+' se liší o WCA '+signed(w)+'. Magnetická trať je '+deg(t-v)+'. Na kompasu držíš '+deg(m-d)+'.');
+   },[['Úloha 23',137,-12,-2,2],['Úloha 24',179,-12,4,2],['Úlohy 29–31',183,11,-4,-2]]);
+ }else if(kind==='nvScale'){
+   sliders([['Délka na mapě',1,45,.1,5.7,' cm'],['Jmenovatel v tisících',500,1500,500,500,' tis.']],(d,m)=>{
+     const km=d*m/100;
+     center('1 : '+fmt(m*1000),300,44,white,27);
+     line(44,150,557,150,light);for(let i=0;i<=45;i++){const x=44+i*11.4;line(x,150,x,i%5?139:124,light);if(i%5===0)center(String(i),x,112,light,16)}
+     line(44,167,44+d*11.4,167,gold,6);dot(44+d*11.4,167,gold);
+     center(fmt(d)+' cm',300,212,gold);center(fmt(km,2)+' km  =  '+fmt(km/1.852,2)+' NM',300,270,mint,28);
+     report('Každý centimetr zde zastupuje '+fmt(m/100)+' km. Pravítko na displeji je schéma. Délku zadáváš posuvníkem.');
+   },[['Vodňany',5.7,500],['Úloha 48',40.7,1000],['Úloha 51',7.5,1500]]);
+ }else if(kind==='nvTas'){
+   sliders([['CAS',60,180,1,155,' kt'],['Tlaková výška',0,15000,500,8000,' ft'],['OAT',-35,40,1,15,' °C']],(c,h,t)=>{
+     const rho=(1-6.87535e-6*h)**5.256*288.15/(t+273.15),v=c/Math.sqrt(rho);
+     row(54,'CAS',c+' kt',blue);scale(28,73,544,c/300,blue);
+     row(154,'Odhad TAS',fmt(v)+' kt');scale(28,173,544,v/300,mint);
+     row(266,'Hustota vůči ISA u moře',fmt(100*rho)+' %',gold);
+     report('Při zanedbání stlačitelnosti vychází TAS asi '+fmt(v)+' kt. Sleduj změnu při vyšší teplotě a stejné CAS. Pro přesné údaje použij letovou příručku a předepsaný postup.');
+   },[['FL 80',155,8000,15],['12 000 ft',120,12000,-9],['ISA u moře',95,0,15]]);
+ }else if(kind==='nvTrip'){
+   sliders([['Délka',10,300,1,210,' NM'],['TAS',60,200,1,130,' kt'],['Zadní vítr +, čelní −',-40,40,1,-15,' kt'],['Odlet v minutách od 00:00 UTC',0,1439,1,555,' min']],(d,v,w,t)=>{
+     const gs=v+w,m=60*d/gs;
+     row(46,'Odlet UTC',clock(t),white);row(98,'GS',gs+' kt',blue);
+     line(38,155,556,155,slate,4);plane(300,152,.9);if(w)arrow(300,190,300+w*5,190,gold,4);
+     row(249,'Doba letu',fmt(m,1)+' min',gold);row(292,'Přílet UTC'+(t+m>=1440?' (+1 den)':''),clock(t+m,true));
+     report('Čas počítáš z GS. '+d+' NM při '+gs+' kt vychází na '+fmt(m,2)+' min. Na celé minuty zaokrouhli až výsledek.');
+   },[['Úloha 54',210,130,-15,555],['Úloha 55',75,105,-12,762],['Úloha 56',100,107,0,573],['Úloha 75',100,100,25,600]]);
+ }else if(kind==='nvFuel'){
+   sliders([['Použitelné palivo',15,100,1,38,' l'],['Průměrná spotřeba',10,35,1,22,' l/h'],['Doba úseku',10,180,1,58,' min'],['Vyhrazená rezerva',0,60,5,45,' min']],(l,f,t,b)=>{
+     const trip=f*t/60,res=f*b/60,left=l-trip-res,z=540/Math.max(l,trip+res);
+     row(46,'Palivo na palubě',l+' l',white);
+     rect(30,91,z*l,48,slate);rect(30,91,z*trip,48,blue);rect(30+z*trip,91,z*res,48,gold);line(30+z*l,78,30+z*l,153,white,3);
+     row(193,'Úsek',fmt(trip,2)+' l',blue);row(233,'Rezerva',fmt(res,2)+' l',gold);row(283,left>=0?'Po odečtení obou zbývá':'Chybí',fmt(Math.abs(left),2)+' l',left>=0?mint:red);
+     report('Bílá čárka je množství na palubě. Před vyčerpáním zvolené rezervy vychází při stálé spotřebě nejvýše '+fmt(Math.max(0,l/f*60-b))+' minut. Model nezahrnuje další fáze letu.');
+   });
+ }else if(kind==='nvHeight'){
+   sliders([['Tlaková výška',3000,10000,500,7500,' ft'],['Výška na QNH',3000,10000,500,6500,' ft'],['Teplota',-30,30,1,-9,' °C']],(p,h,t)=>{
+     const isa=15-p/500,d=t-isa,z=h*(1+.004*d);
+     line(25,278,575,278,slate,3);
+     for(const [x,v,k,c] of [[40,p,'Tlaková',blue],[225,h,'Na QNH',gold],[410,z,'Skutečná',mint]]){
+       rect(x,278-v*.019,148,v*.019,slate);line(x,278-v*.019,x+148,278-v*.019,c,4);
+       center(fmt(v,0)+' ft',x+74,264-v*.019,c,21);center(k,x+74,306,light,18)}
+     report('ISA je asi '+fmt(isa)+' °C. Odchylka '+(d>0?'+':'')+fmt(d)+' °C mění výšku v tomto školním odhadu o '+fmt(z-h,0)+' ft na přibližně '+fmt(z,0)+' ft. Reference je na hladině moře.');
+   },[['Úloha 64',7500,6500,-9],['Úloha 66',7000,6500,11],['Úloha 67',7000,6500,21]]);
+
+ }else if(kind==='nvWind'){
+   sliders([['Trať TC',0,359,1,100,'°'],['TAS',60,240,1,70,' kt'],['Odkud fouká',0,359,1,60,'°'],['Síla větru',0,55,1,16,' kt'],['Vzdálenost',10,240,1,82,' NM']],(t,v,a,w,d)=>{
+     const u=w*sin(a-t),h=w*cos(a-t),z=Math.asin(u/v)/r,gs=v*cos(z)-h;
+     const k=Math.min(213/Math.max(gs,v),120/Math.max(1,Math.abs(u))),x=139,y=267,b=x+k*u,c=y-k*v*cos(z);
+     line(x,34,x,284,slate,2,dash);arrow(x,y,x,y-k*gs,mint,5);
+     arrow(x,y,b,c,blue,3);if(w)arrow(b,c,x,y-k*gs,gold,4);
+     jet(x,y,z,.67);center('Trať '+deg(t)+' ↑',143,24,white,18);
+     center('TAS',54,307,blue,17);center('Vítr',139,307,gold,17);center('GS',226,307,mint,17);
+     stack([['Kurz TH',deg(t+z),blue],['Oprava WCA',signed(z,2),gold],['GS',fmt(gs)+' kt']]);
+     report('Trať míří nahoru. Vítr '+(w?deg(a)+' / '+w+' kt':'je nulový')+'. '+(Math.abs(u)<.01?'Bez boční složky. ':'Boční složka '+fmt(Math.abs(u))+' kt '+(u>0?'zprava. ':'zleva. '))+(h<0?'Zadní vítr ':'Protivítr ')+fmt(Math.abs(h))+' kt. '+d+' NM uletíš za '+fmt(60*d/gs,2)+' min.');
+   },[['Počítadlo',100,70,60,16,82],['Úloha 68',255,100,200,10,82],['Úloha 69',165,90,130,20,153],['Úloha 71',220,220,270,50,82],['Úlohy 72 a 73',40,180,350,30,82],['Úloha 77',120,120,150,12,82],['B23',40,95,350,15,20]]);
+ }else if(kind==='nvReverse'){
+   choose(['Hledám vítr','Hledám kurz','Bezvětří'],j=>{
+     const [t,s,v,a]=[[110,100,115,95],[177,160,20,140],[40,100,100,40]][j];
+     const x=v*sin(a-t),y=v*cos(a-t),vx=j===1?x:-x,vy=j===1?s+y:s-y;
+     const dir=wrap(t+bearing(vx,vy)+(j===1?0:180)),speed=Math.hypot(vx,vy);
+     const z=225/Math.max(s,v,speed),A=[161,273],B=[161,273-z*s],D=j===1?[161+vx*z,273-vy*z]:[161+x*z,273-y*z];
+     arrow(...A,...B,mint,5);arrow(...A,...D,blue,3);if(j!==2)arrow(...D,...B,gold,4);
+     center('TC '+deg(t)+' ↑',154,26,white,18);
+     stack([['GS',s+' kt'],['TAS',(j===1?fmt(speed):v)+' kt',blue],[j===1?'Hledaný TH':'Vítr od',j===2?'Bezvětří':j===1?deg(dir):deg(dir)+' / '+fmt(speed)+' kt',gold]]);
+     report(['Zelená minus modrá dá pohyb vzduchu. Opačný směr udává, odkud fouká. Vstupem je TH 095°, TAS 115 kt, TC 110° a GS 100 kt.','Od zelené GS odečti vítr 140°/20 kt. Získáš modrou TAS a zeměpisný kurz '+deg(dir)+'. Žlutá šipka ukazuje pohyb vzduchu.','V bezvětří se modrá a zelená překrývají. Příď i pohyb nad zemí mají stejný směr a TAS se rovná GS.'][j]);
+   });
+ }else if(kind==='nvCorrection'){
+   sliders([['Uletěno od posledního bodu',10,100,1,55,' NM'],['Do cíle',8,100,1,65,' NM'],['Odchylka • vpravo +',-8,8,.5,7,' NM']],(a,b,d)=>{
+     const A=42,B=558,x=A+(B-A)*a/(a+b),y=153+d*11,u=60*d/a,v=60*d/b;
+     line(A,153,B,153,gray,3,dash);line(A,153,x,y,blue,4);line(x,y,B,y,gold,3,dash);arrow(x,y,B,153,mint,4);
+     line(x,153,x,y,white,2,dash);dot(A,153,blue);dot(x,y,white);dot(B,153,mint);
+     center('A',A,132,blue);center('B',B,132,mint);
+     center('Otevření '+fmt(Math.abs(u))+'°',151,33,blue,21);center('Zavření '+fmt(Math.abs(v))+'°',445,33,gold,21);
+     center('Oprava '+fmt(Math.abs(u+v))+'° '+(d>0?'vlevo':d<0?'vpravo':''),300,283,mint,25);
+     report('Plánovaná trať vede zleva doprava. Žlutá je pouhé srovnání rovnoběžně, zelená cesta do B. Boční měřítko je zvětšené. '+(Math.max(Math.abs(u),Math.abs(v))>15?'Při tak velkém úhlu je pomůcka nepřesná. Přepočítej trať.':'Sečti oba příspěvky a oprav směrem k trati.'));
+   },[['Úloha 78',55,65,7],['Úloha 79',45,45,-4.5],['Příklad z Wordu',12,8,2]]);
+ }else if(kind==='nvEta'){
+   sliders([['Čas na prvních 70 NM',25,55,1,30,' min']],m=>{
+     const v=4200/m,t=m+150*60/v;
+     center('Odlet 12:00 UTC',300,36,white,22);
+     line(46,125,555,125,slate,5);line(46,125,208,125,blue,5);plane(208,120,.72);
+     center('A',46,94,white);center('70 NM',208,84,blue);center('220 NM',526,92,mint);
+     row(189,'Skutečná GS',fmt(v)+' kt',blue);row(239,'Zbývá 150 NM',fmt(t-m)+' min',gold);row(289,'Nová ETA',clock(720+t,true));
+     report('Přelet bodu v '+clock(720+m)+'. Při stejné skutečné GS doletíš v '+clock(720+t,true)+' UTC. Plán při 120 kt původně počítal s příletem ve 13:50.');
+   });
+ }else if(kind==='nvDescent'){
+   sliders([['Výška ke ztracení',500,9000,100,7500,' ft'],['Rychlost klesání',300,1500,50,1200,' ft/min'],['Průměrná GS',55,160,1,105,' kt']],(h,s,v)=>{
+     const m=h/s,d=v*m/60;
+     const x=522-425*Math.sqrt(d/80),y=239-h/58;
+     line(27,239,566,239,slate,3);line(35,y,x,y,blue);arrow(x,y,522,239,mint,4);
+     plane(x,y,.67,Math.atan2(239-y,522-x));line(x,y,x,239,light,2,dash);
+     center('Ztráta '+fmt(h)+' ft',302,31,light,20);
+     center(clock(m,true).slice(3)+' min : s',152,289,gold,22);center(fmt(d,2)+' NM',451,289,mint,25);
+     report('Klesání trvá '+fmt(m,3)+' min. Začni přibližně '+fmt(d,2)+' NM před bodem, navíc počítej s rezervou pro zpomalení. Sklon na obrázku je ilustrativní.');
+   },[['Úloha 82',7500,1200,105],['Úloha 83',6300,800,105],['Cvičný návrat',2500,500,96]]);
+ }else if(kind==='nvLog'){
+   choose(['Zadání','Doplň TH','Doplň MH','Doplň MC'],j=>{
+     const names=['TC','WCA','TH','VAR','MH','MC'],values=['179°','+6°','185°','1° E','184°','178°'],step=[0,0,1,0,2,3];
+     for(let i=0;i<6;i++){const x=18+94*i,c=step[i]&&step[i]<=j?mint:white;
+       rect(x,77,91,55,slate);rect(x,135,91,66,'#19324c');center(names[i],x+45,111,light,21);center(step[i]>j?'?':values[i],x+45,176,c,22)}
+     center('Kurz a trať ve štítku',300,38,white,23);center(['Která čísla chybí?','179° + 6° = 185°','185° − 1° = 184°','179° − 1° = 178°'][j],300,265,gold,26);
+     report(['Začni sloupcem TC. Nejdřív si zkus všechny hodnoty určit na papíře.','K zeměpisné trati přičti opravu snosu. Získáš zeměpisný kurz TH.','Odečti východní deklinaci od TH. Dostaneš magnetický kurz MH.','Pro magnetickou trať MC vyjdi z TC. Zde se oprava větru nepoužije.'][j]);
+   });
+ }else if(kind==='nvVisual'){
+   choose(['Najdi křížení','A • obec','B • most','C • les'],j=>{
+     rect(18,18,564,284,'#163637');
+     for(let n=0;n<40;n++)dot(464+53*sin(37*n),106+47*cos(43*n),'#275448',14);
+     for(let n=0;n<18;n++)rect(76+24*(n%5),69+24*Math.floor(n/5),14,13,'#b89979');
+     const road=(x,y,u,v)=>{line(x,y,u,v,white,9);line(x,y,u,v,gray,4)};
+     const river=[[18,236],[128,231],[230,197],[306,169],[375,162],[499,205],[582,190]];
+     river.slice(1).forEach((p,i)=>line(...river[i],...p,blue,13));
+     road(155,20,306,169);road(306,169,480,302);
+     line(24,279,545,76,gold,2,dash);
+     for(const [i,[x,y,k]] of [[130,104,'A'],[306,169,'B'],[468,106,'C']].entries()){
+       if(j===i+1)ring(x,y,39,j===2?mint:red,4);dot(x,y,dark,20);center(k,x,y+7,white,21)}
+     north(548,52);
+     report(['Žlutá je plánovaná trať. Hledáš bod přeletu silnice přes řeku mezi obcí na západě a lesem na severovýchodě. Který to je?','Obec ověří okolí, ale nesedí poloha silnice vůči vodě. Vyber jiný bod.','Správně. Most je průsečík dvou linií, obec i les potvrzují správné místo. Porovnej ještě čas.','Plocha lesa nemusí mít ve všech ročních obdobích stejný kontrast. Hledej most.'][j]);
+   });
+ }else if(kind==='nvWave'){
+   sliders([['Frekvence',1,150,1,110,' MHz'],['Fázový posun',0,360,15,90,'°'],['Přibližování +, vzdalování −',-100,100,5,50,' m/s']],(f,p,v)=>{
+     line(26,132,573,132,slate);const n=1+f/66;
+     for(const [offset,c] of [[0,blue],[p,gold]]){
+       let y=132-56*sin(offset);
+       for(let i=1;i<=270;i++){const z=132-56*sin(offset+i*n*360/270);line(26+2*i-2,y,26+2*i,z,c,3);y=z}}
+     center('Referenční signál',152,36,blue);center('Posun '+p+'°',448,36,gold);
+     row(246,'Vlnová délka',fmt(300/f,2)+' m');row(292,'Dopplerův posun',fmt(v*f/300,2)+' Hz',gold);
+     report('Křivky ukazují relativní fázi. Při posunu 360° se kryjí. Při pohybu k vysílači frekvence stoupne. Posun v Hz je odhad pro jednosměrný příjem, graf nemá pevnou časovou stupnici.');
+   });
+ }else if(kind==='nvHorizon'){
+   sliders([['Výška letadla',500,15000,100,9000,' ft'],['Výška antény',0,2500,1,364,' ft']],(h,p)=>{
+     const a=1.23*Math.sqrt(h),b=1.23*Math.sqrt(p),x=550-480*(a+b)/215;
+     const z=x+(550-x)*b/(a+b),y=t=>113+.00072*(t-z)**2;
+     for(let k=5;k<596;k+=3)line(k,y(k),k,283,'#214844',3.3);
+     line(x,y(x),x,113,light,5);dot(x,113,blue,6);plane(550,110,.63);
+     line(x,113,550,113,mint,3,dash);dot(z,113,gold,6);
+     line(550,124,550,y(550),gray,2,dash);
+     center('Příspěvky k rádiovému obzoru',300,32,white,20);
+     center(fmt(b)+' NM  +  '+fmt(a)+' NM',300,68,light,21);
+     center('Odhad '+fmt(a+b)+' NM',300,304,mint,24);
+     report('Zlatý bod je společný obzor. Odhad '+fmt(a+b)+' NM je idealizovaný pro hladký povrch. Výšky jsou vztažené ke stejnému povrchu. Překážku mezi anténami výpočet neodhalí.');
+   },[['Zaměření',9000,364],['Vysoký let',14000,380],['Nízký let',1500,150]]);
+ }else if(kind==='nvQ'){
+   sliders([['QDR • poloha od stanice',0,359,1,239,'°'],['Deklinace VAR • východ +',-20,20,1,-10,'°']],(q,v)=>{
+     dial(147,154,129);const end=pos(147,154,77,q);
+     arrow(147,154,...end,gold,4);dot(147,154,mint,7);jet(...end,wrap(q+180),.47);
+     for(const [j,[k,x,c]] of [['QDR',q,gold],['QDM',q+180,mint],['QTE',q+v,gold],['QUJ',q+v+180,mint]].entries()){
+       label(k,310,78+j*59,light);label(deg(x),568,78+j*59,c,'right',26)}
+     center('Magnetický sever ↑',149,309,light,17);
+     report('Žlutá čísla míří od stanice, zelená k ní. Nahoře jsou magnetické směry, dole zeměpisné. Mezi QDR a QDM je vždy půl otáčky.');
+   },[['Úloha 93',239,-10],['Úloha 97',152,-5],['JZ',225,0],['JV',135,0],['SZ',315,0]]);
+ }else if(kind==='nvAdf'){
+   sliders([['Magnetický kurz MH',0,359,1,30,'°'],['Relativní směrník RB',0,359,1,230,'°']],(h,b)=>{
+     dial(145,145,124,h);dial(455,145,124);
+     jet(145,145,0,1);jet(455,145,0,.66);
+     poly([[136,14],[154,14],[145,28]],gold);
+     arrow(...pos(455,145,-79,b),...pos(455,145,84,b),gold,5);
+     center('MH '+deg(h),145,299,white);center('RB '+deg(b),455,299,gold);
+     report('QDM = '+deg(h)+' + '+deg(b)+' po převodu do jedné otáčky dává '+deg(h+b)+'. Maják je '+(b===0?'před přídí':b===180?'za letadlem':b<180?'vpravo':'vlevo')+'. QDR je '+deg(h+b+180)+'.');
+   },[['Příloha',30,230],['Před změnou',95,355],['Po změně',95,358]]);
+
+ }else if(kind==='nvVor'){
+   sliders([['Radiál od stanice',0,359,1,234,'°'],['Zvolený směr OBS',0,359,1,60,'°'],['Kurz letadla',0,359,1,60,'°']],(a,o,h)=>{
+     const diff=delta(a-o),off=Math.abs(diff)===90,to=Math.abs(diff)>90;
+     const dev=to?delta(a-o-180):-diff,x=442+Math.max(-10,Math.min(10,dev))*7;
+     const X=144,Y=144;
+     dial(X,Y,124);line(...pos(X,Y,-117,o),...pos(X,Y,117,o),blue,2,dash);
+     arrow(X,Y,...pos(X,Y,67,a),gold,3);dot(X,Y,mint,7);jet(...pos(X,Y,68,a),h,.58);
+     dial(442,144,124,o);poly([[433,12],[451,12],[442,25]],gold);
+     for(let j=-5;j<=5;j++)if(j)dot(442+j*14,144,white,3);
+     ring(442,144,9,white);
+     if(!off)line(x,102,x,202,gold,4);
+     center(off?'—':to?'TO':'FROM',442,94,off?red:mint,17);
+     center('R-'+deg(a).slice(0,3),X,299,gold);center('OBS '+deg(o),442,299,blue);
+     const msg=off?'Na hranici sektorů TO/FROM není směr jednoznačný.':Math.abs(dev)<.001?'Břevno je ve středu.':(Math.abs(dev)>=10?'Plná výchylka':fmt(Math.abs(dev)/2)+' '+(Math.abs(dev)%2?'dílku':Math.abs(dev)===2?'dílek':'dílky'))+(dev<0?' vlevo.':' vpravo.');
+     report('Radiál '+deg(a)+', OBS '+deg(o)+' • '+(off?'hranice':to?'TO':'FROM')+'. '+msg+' Otoč jen příď. Při stejné poloze a volbě OBS zůstane konvenční CDI beze změny. Modrá je zvolená osa, žlutá skutečný radiál.');
+   },[['Úloha 121',30,210,210],['Úloha 122',234,60,60],['Opačný OBS',234,240,60],['Odlet',246,240,75]]);
+ }else if(kind==='nvFix'){
+   sliders([['Úhel křížení',10,90,1,25,'°'],['Chyba směru z B',-5,5,1,3,'°']],(a,e)=>{
+     const x=300,y=152,u=pos(x,y,139,270-a),t=-139*sin(e)/sin(a+e);
+     line(46,y,551,y,blue,3);
+     line(...u,...pos(x,y,130,90-a),light,2,dash);
+     const hit=x+t;
+     line(...u,...pos(hit,y,113,90-a-e),gold,3);dot(46,y,blue,7);dot(...u,gold,7);dot(x,y,white,6);dot(hit,y,mint,6);
+     center('A',46,130,blue);center('B',u[0]-19,u[1]+18,gold);
+     label('Posun průsečíku',26,37,white,'left',19);
+     center(fmt(Math.abs(t)*30/139,2)+' NM',461,280,mint,24);
+     report('Bílá je skutečná poloha, zelená odhad. Stanice B je 30 NM od skutečné polohy. Jediné zaměření s chybou '+signed(e)+' posune výsledek o '+fmt(Math.abs(t)*30/139,2)+' NM. Vyzkoušej úhel blízký 90°.');
+   });
+ }else if(kind==='nvDme'){
+   sliders([['Vodorovná vzdálenost',0,20,.1,3,' NM'],['Výška nad anténou',0,15000,50,9550,' ft']],(x,h)=>{
+     const v=h*.3048/1852,s=Math.hypot(x,v),k=Math.min(136/Math.max(.15,v),407/Math.max(.1,x));
+     const X=80+x*k,Y=239-v*k;
+     line(20,239,566,239,slate,5);line(80,239,X,239,blue,4);line(X,239,X,Y,white,2,dash);line(80,239,X,Y,gold,4);dot(80,239,mint,6);plane(X,Y,.68);
+     label('DME '+fmt(s,2)+' NM',25,49,gold,'left',24);label('Navíc '+fmt(s-x,2)+' NM',575,49,mint,'right',21);
+     center('Vodorovně '+fmt(x)+' NM',300,293,blue,22);
+     report('Výškový rozdíl '+fmt(v,2)+' NM a vodorovná vzdálenost '+fmt(x)+' NM dávají šikmou vzdálenost '+fmt(s,2)+' NM. Měřítko se přizpůsobuje. Uvažujeme ideální geometrii bez omezení příjmu.');
+   },[['Nad stanicí',0,9550],['Blízko',3,9550],['Daleko',20,9550]]);
+ }else if(kind==='nvRadar'){
+   choose(['Primární','Sekundární A','Sekundární C','Mód S'],i=>{
+     const title=['Odraz od cíle','Kód odpovídače','Tlaková výška','Selektivní dotaz'][i];
+     rect(54,118,58,70,slate);line(83,116,83,82,light,4);line(61,74,102,90,blue,7);
+     plane(506,133,.95);
+     arrow(129,109,435,109,blue,4);arrow(435,171,129,171,gold,4);
+     center(i?'Dotaz':'Impuls',285,88,blue,19);center(i?'Odpověď':'Odraz',285,204,gold,19);
+     center(title,300,261,mint,26);
+     report(['Čas návratu a orientace svazku dávají vzdálenost a směr. Palubní odpovídač není k samotnému odrazu potřeba.','Mód A umožňuje odeslat přidělený čtyřmístný kód. Tlačítko IDENT má odlišnou funkci.','Mód C poskytuje tlakovou výšku vzhledem k 1 013,25 hPa. Nejde o výšku nad terénem.','Mód S umožňuje oslovit konkrétní letadlo pomocí jeho adresy a přenášet také další informace.'][i]);
+   });
+ }else if(kind==='nvSat'){
+   choose(['3 družice','4 družice','5 družic','6 družic','Ve shluku'],j=>{
+     const n=j===4?6:3+j;
+     for(let i=0;i<n;i++){
+       const a=j===4?-35+i*12:-67+i*134/(n-1),[x,y]=pos(300,238,205,a);
+       line(300,238,x,y,slate,2);rect(x-18,y-5,36,10,blue);rect(x-7,y-10,14,20,(j===3&&i===2)?red:white)
+     }
+     jet(300,238,0,.62);line(35,257,565,257,gray);
+     center(['Chybí měření','Základní 3D řešení','Detekce chyby','Možnost vyloučení','Nevhodná geometrie'][j],300,298,mint,23);
+     report(['Bez dalšího zdroje potřebuješ řešit i chybu hodin. Tři měření běžně na plnou 3D polohu nestačí.','Za vhodné geometrie lze vyřešit tři souřadnice a chybu hodin. To samo nezajišťuje kontrolu integrity.','V klasickém RAIM bez barometrické podpory může páté měření umožnit detekci chyby.','Šest vhodných měření může umožnit i vyloučení chybné družice a pokračování s kontrolou integrity.','Přestože je družic šest, přicházejí z podobných směrů. Nepříznivá geometrie zvyšuje nejistotu polohy.'][j]+' Jde o schéma bez barometrické podpory.');
+   },1);
+ }else if(kind==='nvCdi'){
+   sliders([['Poloha vůči trati • vpravo +',-1,1,.05,.2,' NM']],d=>{
+     for(const [j,v] of [5,1,.3].entries()){
+       const y=70+j*92,x=371-161*Math.max(-1,Math.min(1,d/v));
+       label('±'+fmt(v)+' NM',22,y+6,white,'left',21);
+       line(210,y,532,y,slate,2);for(let n=-5;n<=5;n++)if(n)dot(371+n*32.2,y,light,3);
+       ring(371,y,9,white);line(x,y-26,x,y+26,Math.abs(d)>v?red:gold,5);
+     }
+     report('Letadlo je '+(d===0?'na trati':fmt(Math.abs(d),2)+' NM '+(d>0?'vpravo':'vlevo')+' od trati')+'. Červená znamená odchylku mimo stupnici. Změna citlivosti může pohnout ručkou i při nezměněné poloze.');
+   });
+ }
+}
 function demo(el,kind,data){
+  if(Object.prototype.hasOwnProperty.call(navNames,kind))return navigationDemo(el,kind);
   if(Object.prototype.hasOwnProperty.call(wxNames,kind))return weatherDemo(el,kind);
   if(Object.prototype.hasOwnProperty.call(radioNames,kind))return radioDemo(el,kind);
   if(Object.prototype.hasOwnProperty.call(humanNames,kind))return humanDemo(el,kind);
@@ -2191,7 +2556,14 @@ window.MyPilotIllustratedReader=function(root,book){
         const extra=add(topic,'details','tb-reading tb-gallery');
         add(extra,'summary','',it.s+' ('+it.pics.length+')');
         if(it.desc)prose(add(extra,'p'),it.desc);
-        for(const pic of it.pics)illustration(extra,pic);
+        const showPictures=()=>{for(const pic of it.pics)illustration(extra,pic)};
+        if(book.lazyGalleries){
+          extra.ontoggle=()=>{
+            if(!extra.open)return;
+            extra.ontoggle=null;
+            showPictures();
+          };
+        }else showPictures();
       }else if(['note','formula','example'].includes(it.kind)){
         const box=add(topic,'div','tb-callout tb-'+it.kind);prose(add(box,'b'),it.label);prose(add(box,'p'),it.s);
       }else if(it.kind==='p')prose(add(topic,'p'),it.s);
