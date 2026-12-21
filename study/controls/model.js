@@ -43,7 +43,8 @@ const MPFlight = (() => {
   function schedule(f,bank,dir){
     const a=clamp(f/.3,0,1),b=clamp((f-.7)/.3,0,1);
     const phi=dir*bank*(smooth(a)-smooth(b));
-    const x=dir*bank/50*(4*a*(1-a)-4*b*(1-b));
+    // Normalize to the maximum selectable bank so full input stays within the stops.
+    const x=dir*bank/60*(4*a*(1-a)-4*b*(1-b));
     return {phi,x,phase:f<.3?'Uvedení':f<=.7?'Ustálená zatáčka':f<1?'Vybrání':'Přímý let'};
   }
   function integrate(s,dt){
@@ -63,11 +64,18 @@ const MPFlight = (() => {
     let {x,y,p,phi,theta,heading,rate}=s,psi=0,err=0,phase='',ball=0;
     const adverse=diff?.21:.50;
     if(id==='phases'||(type==='sim'&&s.auto)){
-      const a=schedule(s.time,bank,dir);phi=a.phi;x=a.x;phase=a.phase;rate=x*50*1.5/(.3*16);
+      const a=schedule(s.time,bank,dir);phi=a.phi;x=a.x;phase=a.phase;rate=x*60*1.5/(.3*16);
       p=x*adverse;y=.46*(reference(phi,v).n-1);theta=7*y;
-      // Integrate course along the demonstration timeline even during scrubbing.
+      // Integrate on a fixed time grid so the course never reverses near roll-out.
       heading=0;
-      for(let i=0;i<60;i++)heading+=reference(schedule(s.time*(i+.5)/60,bank,dir).phi,v).omega*s.time*16/60;
+      let previous=0;
+      const end=100*s.time;
+      for(let i=1;i<=Math.ceil(end);i++){
+        const next=reference(schedule(i/100,bank,dir).phi,v).omega;
+        const fraction=Math.min(1,end-i+1);
+        heading+=mix(previous,next,.5*fraction)*fraction*.16;
+        previous=next;
+      }
     }else if(type==='turn'){
       phi=dir*bank;err=p;y=.46*(reference(phi,v).n-1);theta=7*y;psi=err*13;
     }else if(type==='roll'){
