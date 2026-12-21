@@ -15,7 +15,7 @@ const MPFlight = (() => {
       inspector:"flight",anti:true,coupled:true,time:0,phi:0,theta:0,heading:0,coord:0,rate:0,travel:0,auto:false,
       camera:id==='adverse'?'top':id==='coupling'?'oblique':type==='yaw'?'top':type==='pitch'?'side':type==='turn'?'back':'oblique',
       ...({slip:{p:-.56},skid:{p:.56},trim:{y:.52},diff:{x:.8},adverse:{x:.62},coupling:{p:.5},
-        ailerons:{x:.6},elevator:{y:.6},rudder:{p:.6}}[id]||{})};
+        ailerons:{x:.6},elevator:{y:.6}}[id]||{})};
   }
   function example(s,f){
     const wave=Math.sin(2*Math.PI*f);
