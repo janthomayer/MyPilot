@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#091522">
+  <title>Základy řízení letadla · MyPilot</title>
+  <link rel="icon" href="../../icon.svg">
+  <link rel="stylesheet" href="controls.css?v=1">
+  <script defer src="model.js?v=1"></script>
+  <script defer src="airframe.js?v=1"></script>
+  <script defer src="draw.js?v=1"></script>
+  <script defer src="instruments.js?v=1"></script>
+  <script defer src="lessons.js?v=1"></script>
+  <script defer src="app.js?v=1"></script>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+   <a class="brand" href="../../#study"><img src="../../icon.svg" width="36" height="36" alt="">My<span>Pilot</span></a>
+   <a class="back" href="../../?v=controls1#study-general-flying">‹ &nbsp;Všeobecné létání</a>
+   <a id="fly" href="#sim">Simulátor <span>↗</span></a>
+ </div>
+</header>
+<div class="wrap">
+ <div class="intro"><h1>Základy řízení letadla</h1><span>Interaktivní lekce &nbsp; / &nbsp; ULL(A) · PPL(A)</span></div>
+ <div class="columns">
+   <aside>
+    <div class="railHead"><strong>Obsah lekce</strong><small id="count"></small></div>
+    <nav id="menu" aria-label="Části lekce"></nav>
+   </aside>
+   <main>
+    <div class="mobileMenu"><select aria-label="Vybrat ukázku" id="picker"></select></div>
+    <div class="titleRow">
+     <div><div class="eyebrow" id="eyebrow"></div><h2 id="title"></h2></div>
+     <div class="stepNav"><button id="prev" aria-label="Předchozí ukázka">‹</button><button id="next" aria-label="Další ukázka">›</button></div>
+    </div>
+    <div class="studio">
+     <section class="scene card" aria-label="Interaktivní model letadla">
+       <div class="camrow">
+        <select id="camera" aria-label="Pohled na letadlo">
+         <option value="oblique">3D pohled</option><option value="back">Zezadu</option>
+         <option value="front">Zepředu</option><option value="side">Z boku</option><option value="top">Shora</option>
+         <option value="cockpit">Z kabiny</option><option value="custom" disabled>Vlastní</option>
+        </select>
+        <div class="switches">
+         <button id="axes">Osy</button><button id="forces">Síly</button><button id="ghost">Neutrál</button><button id="zoom">Detail</button>
+        </div>
+       </div>
+       <div id="viewport">
+        <canvas id="air" aria-label="Model letadla. Tažením otáčej, dvojitým klepnutím obnov pohled."></canvas>
+        <span id="orbit">↔ &nbsp; Tažením otáčej</span>
+       </div>
+       <div id="key"></div>
+       <div id="simView" hidden></div>
+       <canvas id="detail" aria-label="Zvětšené pohyby řízení a přístroje"></canvas>
+       <div class="transport">
+         <div class="buttons">
+           <button id="play" class="primary">▶ Ukázka</button>
+           <button id="step" title="Krok vpřed" aria-label="Krok vpřed">Krok ›</button>
+           <button id="slow" aria-pressed="false" title="Čtvrtinová rychlost">0,25×</button>
+           <button id="reset" title="Výchozí stav ukázky">↺ <span>Reset</span></button>
+         </div>
+         <input type="range" min="0" max="1000" value="0" id="scrub" aria-label="Časová osa ukázky">
+       </div>
+     </section>
+     <section class="console card">
+       <div class="railHead"><strong>Řízení</strong><button class="link" id="center">Na střed</button></div>
+       <div id="inputs"></div>
+       <div id="effort" hidden><div class="ends"><span>Tlačit</span><span>Vyváženo</span><span>Táhnout</span></div><div class="scale"><i id="effortMark"></i></div></div>
+       <div id="readings"></div>
+       <div class="response"><span class="eyebrow" id="stateLabel">Co se děje</span><p id="response" aria-live="off"></p></div>
+     </section>
+    </div>
+    <div class="exercise"><b>Vyzkoušej si</b> <span id="task"></span></div>
+    <div class="cards">
+     <section class="card copy"><h3>Co to je?</h3><p id="what"></p><h3>Proč se to děje?</h3><p id="why"></p></section>
+     <section class="card copy"><h3>Ke zkoušce PPL</h3><p id="tip"></p>
+       <div id="quiz"><strong id="question"></strong><div id="choices"></div><p role="status" id="feedback"></p></div>
+     </section>
+    </div>
+    <div class="footerNav"><button id="previous">‹ Zpět</button><a id="continue"></a></div>
+    <footer>
+      <p>Výukový model inspirovaný Bristellem B23. Reakce, síly a přístroje jsou zjednodušené. Pro skutečný let platí příručka tvého letadla a pokyny instruktora.</p>
+      <details><summary>Jak číst model, výpočty a zdroje</summary>
+       <p>Strany L a P platí z pohledu pilota. Žlutá zvýrazňuje sledovanou plochu, tyrkysová malou vyvažovací plošku. Úhly ploch jsou vůči pevné části, u plošky vůči výškovce. Řezy jsou zvětšené. Čárkovaná poloha označuje neutrál.</p>
+       <p>První ukázky zobrazují vybraný okamžik reakce, nikoli celý let v čase. Výchylka kniplu zde nastavuje rozsah ukázky. Jen v režimu Volný let se klonění sčítá v čase. Pohled z kabiny je schematický umělý horizont. Vnější kamera sleduje směr dráhy. Otáčením 3D pohledu měníš pouze polohu kamery.</p>
+       <p>Základem uspořádání je BRISTELL B23-912 iS, AFM, vydání 1 z 12. 5. 2025, oddíly 7.2.3 a 7.3. Rozsahy pro vizualizaci vycházejí ze staršího B23 AMM, tabulky 3 v oddílu 20-50-01. Křidélka 24° nahoru a 16° dolů, výškovka 19° nahoru a 15° dolů, směrovka 30° na obě strany. Převody mezi krajními polohami, symetrická ukázka ±20°, účinek trimu, úhly postoje i velikosti šipek jsou ilustrativní. Tyto údaje neslouží k seřizování ani jako limity konkrétního letadla.</p>
+       <p>Pro ustálenou koordinovanou vodorovnou zatáčku bez větru platí n = 1 / cos φ, R = V² / (g · tan |φ|), rychlost zatáčení ω = g · tan φ / V a poměr pádových rychlostí Vₛφ / Vₛ₀° = √n při stejné hmotnosti a konfiguraci. V je pravá vzdušná rychlost v m/s, φ náklon. Při skluzu, výkluzu, přechodových stavech a ve volném letu jde jen o srovnání s koordinovanou zatáčkou při daném náklonu a rychlosti. Tvar dráhy je schematický, kulička ukazuje směr odchylky.</p>
+       <ul>
+        <li><a href="https://www.b23.fr/wp-content/uploads/2021/03/B23-Maintenance-Manual-ADxC-73-001-AMM_1_0.pdf" target="_blank" rel="noopener">BRM Aero · B23 AMM, kapitola 20</a></li>
+        <li><a href="https://www.faa.gov/sites/faa.gov/files/2022-03/pilot_handbook.pdf#page=153" target="_blank" rel="noopener">FAA · Pilot’s Handbook of Aeronautical Knowledge, kap. 5 a 6</a></li>
+        <li><a href="https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/04_afh_ch3.pdf#page=13" target="_blank" rel="noopener">FAA · Airplane Flying Handbook, kap. 3</a></li>
+        <li><a href="https://www.aviation.govt.nz/assets/licensing-and-certification/flight-instructor-guide/CAA-Flight-Instructor-Guide-web.pdf#page=72" target="_blank" rel="noopener">CAA New Zealand · Effects of controls</a></li>
+       </ul>
+      </details>
+    </footer>
+   </main>
+ </div>
+</div>
+<noscript>Pro interaktivní model zapni v prohlížeči JavaScript.</noscript>
+</body>
+</html>

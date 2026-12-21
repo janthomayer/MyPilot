@@ -25,7 +25,11 @@ const isLinkedBook=scope=>[...bookLinks.values()].includes(scope);
 // Only explicitly selected topics belong here, independent of the Q&A library.
 const generalFlying={
   id:'GENERAL_FLYING',link:'study-general-flying',title:'Všeobecné létání',
-  topics:[]
+  topics:[{
+    title:'Základy řízení letadla',href:'study/controls/',sim:'#sim',
+    count:'14 interaktivních ukázek · Simulátor',
+    description:'Pohni kniplem nebo pedály a sleduj řídicí plochy na 3D modelu. Vyzkoušej si klonění, klopení, vybočení, koordinaci zatáčky i vyvážení.'
+  }]
 };
 const studyLinks=new Map([...bookLinks,[generalFlying.link,generalFlying.id]]);
 const pplUnassigned={id:'TEXTBOOK_PPL:OTHER',title:'Nezařazené podklady',parentId:'TEXTBOOK_PPL'};
@@ -149,6 +153,15 @@ style.textContent+=`
 .mp-shell .mp-study-wide p{margin-top:4px}
 .mp-shell .mp-study-wide .mp-choice-count{font-size:20px}
 .mp-shell .mp-study-topics p{margin:6px 0 0;color:#b9cee4;line-height:1.55}
+.mp-shell .mp-flight-topic{display:flex;align-items:center;gap:14px 26px;flex-wrap:wrap;margin-top:18px;padding:clamp(16px,2.2vw,30px);border:1px solid #305777;border-radius:18px;background:linear-gradient(112deg,#12324f,#0b2036)}
+.mp-shell .mp-flight-topic a{display:block;color:#e4f2ff;text-decoration:none}
+.mp-shell .mp-flight-topic a:hover,.mp-shell .mp-flight-topic a:focus-visible{filter:brightness(1.2)}
+.mp-shell .mp-flight-topic a:first-child{flex:1 1 420px}
+.mp-shell .mp-flight-topic small{color:#8ed7ff;font-size:13px;font-weight:650}
+.mp-shell .mp-flight-topic h3{margin:8px 0;font-size:clamp(21px,2vw,27px);color:white}
+.mp-shell .mp-flight-topic p{max-width:72ch;font-size:15px}
+.mp-shell .mp-flight-topic strong{color:#8ee4da;font-size:15px;display:inline-block;margin-top:14px}
+.mp-shell .mp-flight-topic a.mp-flight-sim{font-size:14px;font-weight:650;padding:12px 16px;border:1px solid #427199;background:#193e60;border-radius:12px}
 .mp-shell .mp-study-topics details{margin-top:16px;border-top:1px solid var(--mp-line);padding-top:16px}
 .mp-shell .mp-study-summary{font-size:17px;color:#b9cee4;margin-top:16px}
 .mp-shell .mp-study-metrics .mp-kpi:first-child{grid-column:auto}
@@ -226,6 +239,17 @@ function renderGeneralFlying(d){
   back.onclick=()=>{location.hash='study'};
   if(!generalFlying.topics.length)make('p','Zatím tu nejsou žádná témata.',panel);
   for(const topic of generalFlying.topics){
+    if(topic.href){
+      const item=make('div','',panel);item.className='mp-flight-topic';
+      const link=make('a','',item);link.href=topic.href;
+      make('small',topic.count,link);make('h3',topic.title,link);
+      make('p',topic.description,link);make('strong','Otevřít lekci →',link);
+      if(topic.sim){
+        const sim=make('a','Spustit simulátor ↗',item);sim.className='mp-flight-sim';
+        sim.href=topic.href+topic.sim;
+      }
+      continue;
+    }
     const item=make('details','',panel);item.className='mp-study-chapter';
     make('summary',topic.title,item);
     topic.render(item);
