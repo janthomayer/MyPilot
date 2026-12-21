@@ -202,7 +202,7 @@ function renderStudyMenu(d,textbooks,tracks){
   }
   const n=generalFlying.topics.length;
   wideChoice(group('general',generalFlying.title,'mp-study-general'),'✈︎','Základy létání',
-    'Nejdůležitější pojmy a principy létání pro ULL(A) i PPL(A).',
+    'Nejdůležitější pojmy a principy létání.',
     n+(n===1?' téma':n>=2&&n<=4?' témata':' témat'),'Otevřít témata →',()=>{
       if(!location.hash)history.replaceState(history.state,'','#study');
       location.hash=generalFlying.link;
