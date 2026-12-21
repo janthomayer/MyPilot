@@ -237,7 +237,7 @@ function renderStudyMenu(d,textbooks,tracks){
     'Otevřít testy →',()=>{location.href='study/ppl-tests/index.html'});
 }
 function renderGeneralFlying(d){
-  hero(d,generalFlying.title,'Základy létání pro ULL(A) i PPL(A)');
+  hero(d,generalFlying.title,'Základy létání');
   const panel=block(d,'mp-study-topics');
   const header=make('div','',panel);header.className='mp-study-header';
   make('h3','Vybraná témata',header);
