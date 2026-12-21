@@ -6,8 +6,8 @@ function card(t,s){const e=make('article','',root);make('h3',t,e);make('p',s,e);
 let activePage='Home',studyScope=null;
 const trackInfo=[['ULL','ULL(A) · Q&A','Ultralight Aviation','ULL(A) / '],['GA','PPL(A) / GA · Q&A','General Aviation','PPL(A) / GA / '],['COM','Letecká komunikace · Q&A','Radiotelefonie · OFL · VFL · ICAO','Letecká komunikace / ']];
 const textbookInfo=[
-  ['TEXTBOOK_ULL','Učebnice ULL','Teoretická výuka ULL(A) podle kapitol','Učebnice ULL / '],
-  ['TEXTBOOK_PPL','Učebnice PPL(A)','Teoretická výuka PPL(A) podle kapitol','Učebnice PPL(A) / ']
+  ['TEXTBOOK_ULL','Učebnice ULL','Teoretická výuka ULL(A)','Učebnice ULL / '],
+  ['TEXTBOOK_PPL','Učebnice PPL(A)','Teoretická výuka PPL(A)','Učebnice PPL(A) / ']
 ];
 const pplTextbookSubjects=[
   ['ALW','Letecký zákon a postupy ATC'],
@@ -74,13 +74,19 @@ function studyRows(){
   return new Promise((resolve,reject)=>{const req=indexedDB.open('mypilot-vault',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('documents'))req.result.createObjectStore('documents',{keyPath:'id'})};req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result,q=db.transaction('documents').objectStore('documents').getAll();q.onsuccess=()=>{resolve(q.result.filter(x=>x.kind==='study'));db.close()};q.onerror=()=>{reject(q.error);db.close()}}})}
 const studyCards=d=>(d.files||[]).filter(f=>f.type==='study_cards'&&Array.isArray(f.cards)).flatMap(f=>f.cards);
 function measure(rows){const cards=rows.flatMap(studyCards);return {docs:rows.length,cards:cards.length,subjects:new Set(rows.map(d=>String(d.category||'').trim())).size,keys:cards.filter(c=>['pdf_visual_check','word_green_highlight_matched'].includes(c.source_key_status)||Array.isArray(c.options)&&Number.isInteger(c.correct_index)&&c.options[c.correct_index]===c.answer).length}}
-function stat(parent,label,value,caption){const c=block(parent,'mp-kpi');const l=make('span',label,c);l.className='mp-kpi-label';make('strong',String(value),c);const n=make('small',caption,c);n.className='mp-muted'}
+function stat(parent,label,value,caption){const c=block(parent,'mp-kpi');const l=make('span',label,c);l.className='mp-kpi-label';make('strong',String(value),c);if(caption)make('small',caption,c).className='mp-muted'}
 function bars(parent,items){const wrap=make('div','',parent);wrap.className='mp-study-bars';const max=Math.max(1,...items.map(x=>x[1]));for(const [label,value] of items){const row=make('div','',wrap);row.className='mp-study-bar';const text=make('div','',row);text.className='mp-study-bar-label';make('span',label,text);make('b',String(value),text);const track=make('div','',row);track.className='mp-study-bar-track';const fill=make('div','',track);fill.className='mp-study-bar-fill';fill.style.width=100*value/max+'%';track.setAttribute('aria-label',label+': '+value+' položek')}}
 function studyDonut(parent,segments){const total=segments.reduce((n,x)=>n+x[1],0),wrap=make('div','',parent);wrap.className='mp-study-donut-area';const ring=make('div','',wrap);ring.className='mp-donut mp-study-donut';let at=0;const stops=segments.filter(x=>x[1]>0).map(([label,n,color])=>{const start=at;at+=100*n/total;return color+' '+start+'% '+at+'%'});ring.style.background=total?'conic-gradient('+stops.join(',')+')':'#304157';ring.setAttribute('role','img');ring.setAttribute('aria-label',segments.map(x=>x[0]+': '+x[1]).join(', '));const hole=make('div','',ring);hole.className='mp-donut-hole';make('strong',total.toLocaleString('cs-CZ'),hole);make('small','položek',hole);const legend=make('div','',wrap);legend.className='mp-legend';for(const [label,n,color] of segments){const row=make('div','',legend);row.className='mp-legend-row';const sw=make('span','',row);sw.className='mp-color';sw.style.background=color;const copy=make('div','',row);make('b',label,copy);const m=make('small',n.toLocaleString('cs-CZ')+' · '+(total?Math.round(n/total*100):0)+' %',copy);m.className='mp-muted'}}
+function ullBookCount(rows){
+  // Different attachments or nested categories can belong to the same subject.
+  const subjects=rows.map(row=>String(row.category||'').split('/')[1]?.trim().toLocaleLowerCase('cs'));
+  return new Set(subjects.filter(Boolean)).size;
+}
+function renderBookCount(d,count){
+  stat(make('div','',d),'Učebnice',count);
+}
 function renderPplTextbooks(d,books,unassigned){
-  const stats=make('div','',d);stats.className='mp-mode-choice';
-  stat(stats,'Učebnice',books.length,'Předměty PPL(A)');
-  stat(stats,'Kapitoly',books.length,'Jedna souvislá učebnice pro každý předmět');
+  renderBookCount(d,books.length);
   const choices=make('div','',d);choices.className='mp-study-choice';
   for(const book of books){
     const button=make('button','',choices);button.className='mp-choice';button.type='button';
@@ -131,18 +137,7 @@ function renderPplChapter(d,selected){
   };
 }
 function renderTextbookArea(d,selected){
-  const stats=make('div','',d);stats.className='mp-mode-choice';
-  const groups=new Map();
-  for(const record of selected.rows){
-    const category=String(record.category||'').split('/').slice(selected.parentId&&selected.id!==pplUnassigned.id?2:1).join('/').trim()||'Obecné materiály';
-    groups.set(category,(groups.get(category)||0)+1);
-  }
-  stat(stats,selected.parentId?'Skupiny kapitol':'Předměty / kategorie',groups.size,'Studijní okruhy učebnice');
-  stat(stats,'Kapitoly a podklady',selected.rows.length,'Uložené materiály');
-  const overview=block(d);
-  make('h3','Obsah učebnice',overview);
-  if(groups.size)bars(overview,[...groups].sort((a,b)=>a[0].localeCompare(b[0],'cs')));
-  else make('p','Učebnice zatím nemá žádné kapitoly. Obsah bude doplněn samostatně.',overview);
+  if(selected.id==='TEXTBOOK_ULL')renderBookCount(d,ullBookCount(selected.rows));
   const library=make('section','',d);library.className='mp-study-library';
   window.documentVault(library,'study',selected.id);
 }
@@ -203,9 +198,9 @@ function renderStudyMenu(d,textbooks,tracks){
   for(const t of textbooks){
     const b=choice(books,'▤',()=>openArea(t.id));
     make('h3',t.title,b);make('p',t.sub,b);
-    const ppl=t.id==='TEXTBOOK_PPL';
-    make('span',String(ppl?pplTextbookSubjects.length:t.rows.length),b).className='mp-choice-count';
-    make('p',ppl?'učebnic':'kapitol a podkladů',b);
+    const count=t.id==='TEXTBOOK_PPL'?pplTextbookSubjects.length:ullBookCount(t.rows);
+    make('span',String(count),b).className='mp-choice-count';
+    make('p',count>=1&&count<=4?'učebnice':'učebnic',b);
     make('span','Otevřít učebnici →',b).className='mp-choice-bottom';
   }
   const practice=group('practice','Procvičování','mp-study-choice');
