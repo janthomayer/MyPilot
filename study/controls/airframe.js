@@ -5,7 +5,13 @@ const MPAirframe=(()=>{
    const faces=[],points=[],colors={};
    const pearl='#e5edf5',dark='#122b48',ink='#294b70',trim='#0e97aa',light='#69edec',metal='#617c99',rubber='#142134',glass='#4496b3';
    let part='';
-   function vertex(v){points.push({v,part});return points.length-1}
+   // Adjacent faces reuse vertices within the same part, including curved surfaces.
+   const vertices=new Map();
+   function vertex(v){
+     let i=vertices.get(v);
+     if(i!==undefined&&points[i].part===part)return i;
+     i=points.length;points.push({v,part});vertices.set(v,i);return i;
+   }
    function tri(a,b,c,col){
      const u=b.map((n,i)=>n-a[i]),v=c.map((n,i)=>n-a[i]);
      const x=u[1]*v[2]-u[2]*v[1],y=u[2]*v[0]-u[0]*v[2],z=u[0]*v[1]-u[1]*v[0];

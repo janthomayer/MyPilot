@@ -63,8 +63,16 @@ input[type=range]{display:block;margin:0;width:100%;height:28px;accent-color:#83
 .knob{position:absolute;transform:translate(-50%,-50%);width:35px;height:35px;border-radius:50%;border:3px solid #88dcff;box-shadow:0 4px 10px #0006,0 0 15px #71cfff55;background:radial-gradient(circle at 42% 33%,#638eac,#142a42 72%);z-index:2;pointer-events:none}
 .knob:before{content:'';display:block;margin:10px;width:9px;height:9px;background:var(--gold);border-radius:50%}
 .segment{gap:5px;width:100%}.segment button{flex:1;padding:7px 5px;font-size:12px;line-height:1.2;min-height:35px}
-.pedals button{min-height:44px;border-bottom-width:4px;background:repeating-linear-gradient(0deg,#172e47 0 4px,#213952 4px 6px);font-size:12px}
-.pedals button[aria-pressed=true]{border-bottom-width:1px;border-top-width:4px;background:#225780}
+.pedals button,.pedals button[aria-pressed=true]{padding:0 3px;height:68px;border-color:#263e55;background:linear-gradient(to bottom,transparent 49%,#799dbb 49% 51%,transparent 51%),#091c2f}
+.pedals button span,.miniPedals span{display:flex;align-items:center;justify-content:center;gap:4px;height:36px;border-radius:7px;border:1px solid #42607d;border-bottom-width:4px;background:repeating-linear-gradient(0deg,#172e47 0 4px,#213952 4px 6px);font-size:12px;box-shadow:0 3px 4px #04142266;pointer-events:none}
+.pedals button span:after{content:attr(data-move);font-size:15px;line-height:1}
+.pedals button[aria-pressed=true] span{border-color:#6cb8ef;color:#e4faff;background:repeating-linear-gradient(0deg,#184165 0 4px,#225780 4px 6px)}
+.phaseInputs,.miniPedals,.miniStick{display:flex;align-items:center;justify-content:center;gap:6px}
+.phaseInputs{justify-content:space-around;padding:4px;background:#091c2f;border-radius:9px;color:#c2d8e9;font-size:13px}
+.miniStick{height:56px;width:56px;border-radius:50%;border:1px solid #46769d;background:linear-gradient(transparent 49%,#3b5f7c 49% 51%,transparent 51%),linear-gradient(90deg,transparent 49%,#3b5f7c 49% 51%,transparent 51%)}
+.miniStick span{width:13px;height:13px;border:2px solid #7ddcff;border-radius:50%;background:#102e48;box-shadow:0 0 9px #459cccbb}
+.miniPedals span{width:23px;height:25px;font-size:10px}
+@media(min-width:581px) and (max-width:660px){.pedals button span{font-size:11px}}
 .railHead strong{font-size:16px}
 .setting,.row{font-size:13px;color:#d4e5f4}
 .setting b,.row b,.ends b{font-size:13px;color:#a2defc;text-align:right;font-variant-numeric:tabular-nums}

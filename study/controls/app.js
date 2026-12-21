@@ -131,6 +131,7 @@ function segment(options,selected,onchange,classes='',parent=$('inputs')){
     const b=button(bar,name,()=>onchange(key));
     watch.push(a=>toggle(b,selected(a,key)));
   }
+  return bar;
 }
 function stick(horizontal,vertical){
   const holder=make($('inputs'),'div',undefined,'stickWrap');
@@ -169,7 +170,18 @@ function stick(horizontal,vertical){
 }
 function pedals(){
   const turn=s.type==='turn';
-  segment([[-1,'L · levý pedál'],[1,'P · pravý pedál']],(a,k)=>a.p*k>.01,k=>change('p',s.p*k>.01?0:k*.65),'pedals');
+  const bar=segment([[-1,'L · levý pedál'],[1,'P · pravý pedál']],(a,k)=>a.p*k>.01,k=>change('p',s.p*k>.01?0:k*.65),'pedals');
+  // Fixed hit areas let a second tap return to neutral even after a large deflection.
+  for(const [i,d] of [[0,-1],[1,1]]){
+    const button=bar.children[i],label=button.textContent;
+    button.textContent='';
+    const face=make(button,'span',label);
+    watch.push(a=>{
+      const travel=d*a.p;
+      face.style.transform='translateY('+(-travel*14)+'px)';
+      face.dataset.move=Math.abs(travel)<.01?'':travel>0?'↑':'↓';
+    });
+  }
   range('p',turn?'Odchylka od souhry':'Pedály',-1,1,.01,p=>tell(p,'L ','P ','')+signed(Math.abs(p)));
 }
 function buildInputs(){
@@ -210,6 +222,18 @@ function buildInputs(){
       pedals();
       segment([[-1,'Skluz'],[0,'Souhra'],[1,'Výkluz']],(a,k)=>Math.sign(Math.abs(a.p)<.04?0:a.p*a.dir)===k,k=>change('p',s.dir*k*.56));
     }else{
+      const panel=make(inputs,'div',undefined,'phaseInputs');
+      const pad=make(panel,'div','', 'miniStick');
+      const head=make(pad,'span');
+      make(panel,'small','Knipl');
+      const feet=make(panel,'div','','miniPedals');
+      const left=make(feet,'span','L'),right=make(feet,'span','P');
+      make(panel,'small','Pedály');
+      watch.push(a=>{
+        head.style.transform='translate('+a.x*23+'px,'+a.y*22+'px)';
+        left.style.transform='translateY('+a.p*34+'px)';
+        right.style.transform='translateY('+(-a.p*34)+'px)';
+      });
       segment([[.15,'Uvedení'],[.5,'Ustálení'],[.85,'Vybrání']],(a,k)=>k===.15?a.time<.3:k===.5?a.time>=.3&&a.time<=.7:a.time>.7,
         k=>{playing=false;example(s,k);update()});
     }
