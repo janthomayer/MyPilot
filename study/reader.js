@@ -3096,7 +3096,199 @@ function structureScan(root,row,q,src){
     dlg.onclose=()=>dlg.remove();dlg.showModal();close.focus();
   });
 }
+// ULL air law. Questions and feedback stay in the private textbook record.
+function ullRules(el,key,data){
+ const titles={
+   urAge:'Do které věkové skupiny patří pilot?', urMass:'Co musí zůstat na zemi?', urClimb:'Kolik metrů urazíš při stoupání?',
+   urField:'Která vzdálenost nevyhovuje?', urShelf:'Podletíš obě části TMA?', urCall:'Kolik mil jsou tři minuty?',
+   urAtz:'Jsi uvnitř modelové ATZ?', urCircuit:'Kde leží poloha po větru?', urAxes:'Kolem které osy se otáčíš?',
+   urClosing:'Za jak dlouho by se letadla setkala?', urCloud:'Stačí spočítat osminy?'
+ };
+ const name=data?.title||titles[key];
+ if(!name)return;
+ const {out,g,line,arrow,label,dot,controls,white,light,slate,dark,reset,center,rect,poly,report,plane,options}=trainingFigure(el,name);
+ const rad=Math.PI/180;
+ const stat=(x,y,t,v,c=mint)=>{center(t,x,y,light,18);center(v,x,y+34,c,24)};
+ function slide(defs,draw,presets=[]){
+   const paint=()=>{reset();draw(...ls.map(e=>e.value))};
+   const row=presets.length?add(controls,'div','tb-presets'):null;
+   const ls=defs.map(v=>control(controls,...v,paint));
+   for(const [s,...values] of presets)button(row,s,()=>{ls.forEach((v,j)=>v.value=values[j]);paint()});
+   paint();
+ }
+ function top(x,y,deg,c,k=1,glider=false){
+   g.save();g.translate(x,y);g.rotate(deg*rad);g.scale(k,k);
+   const t=glider?61:38;
+   poly([[0,-37],[5,-29],[6,-8],[t,-1],[t,5],[5,4],[3,25],[14,29],[14,34],[-14,34],[-14,29],[-3,25],[-5,4],[-t,5],[-t,-1],[-6,-8],[-5,-29]],c);g.restore();
+ }
+ const ring=(x,y,r,c)=>{g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.lineWidth=3;g.strokeStyle=c;g.stroke()};
+ const fit=(s,x,y,limit,sz=22,col=white)=>{g.fillStyle=col;g.textAlign='center';g.font='600 '+sz+'px system-ui';g.fillText(s,x,y,limit)};
+ if(data?.tasks?.length){
+   const tasks=data.tasks;
+   out.setAttribute('aria-live','polite');
+   let j=0;
+   const prompt=add(controls,'b'),row=add(controls,'div','tb-presets');
+   prompt.setAttribute('aria-live','polite');
+   const choices=[0,1].map(i=>button(row,'',()=>paint(i)));
+   const next=button(controls,'',()=>{j=(j+1)%tasks.length;paint()});
+   prompt.style.gridColumn=row.style.gridColumn=next.style.gridColumn='1 / -1';
+   const marks={jump:'Čtyři oranžové díly s mezerou',bars:'Činka se dvěma pruhy',plain:'Čistě bílá činka',sail:'Dvojitý bílý kříž',single:'Jedna žlutá úhlopříčka',cross:'Dvě žluté úhlopříčky',g0:'Stálá zelená',g1:'Zelené záblesky',r0:'Stálá červená',r1:'Červené záblesky',w1:'Bílé záblesky'};
+   function paint(answer){
+     reset();
+     const [q,a,b,right,reason,code]=tasks[j],done=answer!==undefined,good=answer===right;
+     const state=done?(good?'Správně':'Zkus si projít důvod'):'Vyber odpověď';
+     const color=done?(good?mint:gold):light;
+     next.textContent=j===tasks.length-1?'Znovu od začátku':'Další situace →';
+     prompt.textContent=q;
+     choices.forEach((v,i)=>{v.textContent=i?b:a;v.setAttribute('aria-pressed',String(i===answer))});
+     const n=tasks.length;
+     for(let i=0;i<n;i++)rect(32+i*540/n,18,540/n-6,6,i===j?blue:slate);
+     center((j+1)+' / '+n,300,58,light,18);
+     if(key==='urSigns'){
+       if(code==='jump')for(let t of [-1,1]){rect(281,153+t*55-27,38,54,'#ff8026');rect(300+t*55-27,134,54,38,'#ff8026')}
+       else if(code==='sail'){rect(178,140,244,26,white);rect(241,86,26,134,white);rect(331,86,26,134,white)}
+       else if(code==='bars'||code==='plain'){rect(205,136,190,34,white);for(const x of [205,395]){dot(x,153,white,56);if(code==='bars')rect(x-9,98,18,110,dark)}}
+       else{rect(226,79,148,148,'#cf2834');line(235,219,365,88,'#ffdd45',16);if(code==='cross')line(235,88,365,219,'#ffdd45',16)}
+     }else if(key==='urLights'){
+       const col=code[0]==='g'?'#65f59b':code[0]==='r'?'#ff665c':white;
+       if(code[1]==='1')for(let i=0;i<5;i++)dot(142+i*79,132,col,21);
+       else line(145,132,455,132,col,30);
+       center(marks[code],300,207,col,23);
+     }else if(key==='urRight'){
+       top(379,221,0,mint,.79);arrow(379,184,379,102,mint);
+       top(205,110,90,gold,.78,code==='glider');arrow(248,110,416,110,gold,3);
+       if(code==='tow'){top(63,110,90,gold,.67,true);line(89,110,177,110,white,2)}
+       center('Ty',480,226,mint);center('Pohled shora',154,221,light,18);
+     }else{
+       const f=key==='urFlight';
+       if(f){line(66,153,534,153,slate,6);for(let i=0;i<5;i++)dot(66+117*i,153,i===j?gold:light,i===j?13:7);plane(66+j*117,120,.72)}
+       else{plane(300,126,1.35);line(169,162,431,162,slate,3)}
+       fit(q,300,213,548);
+     }
+     center(state,300,273,color,22);
+     if(done)fit(right?b:a,300,306,549,19,mint);
+     const desc=(marks[code]?marks[code]+'. ':'')+q;
+     report(desc+' '+(done?state+'. '+reason:'Zvol odpověď pod obrázkem a přečti si vysvětlení.'));
+   }
+   paint();return;
+ }
+ if(key==='urAge'){
+   slide([['Věk v modelovém příkladu',18,90,1,39,' let']],age=>{
+     const i=age<40?0:age<75?1:2;
+     for(let j=0;j<3;j++){
+       const t=79+j*78,col=i===j?mint:gray;
+       label(['Do 40 let','40 až 74 let','Od 75 let'][j],21,t,white);
+       rect(201,t-24,[250,100,50][j],29,col);label([60,24,12][j]+' měs.',577,t,col,'right');
+     }
+     center('Věk při posouzení  ·  '+age+' let',300,292,blue);
+     report('Posudek pilota ULL podle § 84c. Pro danou věkovou skupinu je to '+[60,24,12][i]+' měsíců. Lékař může určit kratší dobu. Vždy čti vystavený posudek.');
+   },[['39 let',39],['40 let',40],['75 let',75]]);
+ }else if(key==='urMass'){
+   slide([['Zavazadlo',0,15,1,8,' kg'],['Palivo při vzletu',10,35,1,20,' l']],(bag,fuel)=>{
+     const fuelKg=fuel*.74,total=403+bag+fuelKg,d=420-total;
+     stat(146,46,'Palivo',fmt(fuelKg,2)+' kg',blue);stat(454,46,'Celkem',fmt(total,2)+' kg',d<0?red:mint);
+     const X=m=>36+(m-400)*10.4;rect(36,136,520,36,slate);rect(36,136,X(total)-36,36,d<0?red:mint);
+     line(X(420),113,X(420),189,gold,4);center('420 kg',X(420),217,gold);
+     center((d<0?'Nad mezí ':'Zbývá ')+fmt(Math.abs(d),2)+' kg',300,282,d<0?red:mint,26);
+     report('Modelová hmotnost bez zavazadla a využitelného paliva je 403 kg. Přičti '+bag+' kg a '+fuel+' l × 0,74 kg/l. '+(d<0?'Limit je překročen.':'Hmotnost vychází, ještě ověř centráž, palivo a výkony.'));
+   },[['S taškou',8,20],['Bez tašky',0,20]]);
+ }else if(key==='urClimb'){
+   slide([['Stoupavost',1,5,.25,2,' m/s'],['Rychlost vůči zemi',15,40,1,25,' m/s']],(v,gs)=>{
+     const t=15/v,d=gs*t,x=55+d*.78;
+     stat(143,37,'Čas do 15 m',fmt(t,2)+' s');stat(453,37,'Vzdálenost',fmt(d,1)+' m',blue);
+     line(55,255,560,255,gray,3);line(55,255,x,116,mint,4);line(x,116,x,255,light,2,[6,6]);plane(x,112,.66,-Math.atan(v/gs));
+     center('15 m',29,183,gold,17);center('Pouze ustálené stoupání',300,298,light,20);
+     report('Při '+fmt(v,2)+' m/s trvá získání 15 m výšky '+fmt(t,2)+' s. GS je '+fmt(gs*1.944,0)+' kt. Chybí rozjezd a přechod do stoupání. Obrázek má zvětšenou svislou stupnici.');
+   },[['25 m/s',2,25],['35 m/s',2,35]]);
+ }else if(key==='urField'){
+   slide([['Plocha od obytného domu',25,180,5,120,' m'],['Nezúčastněná osoba od SLZ',5,100,5,45,' m']],(h,p)=>{
+     for(const [i,t,v,lo] of [[0,'Plocha od domu',h,100],[1,'Člověk od SLZ',p,50]]){
+       const y=43+i*107,c=v>=lo?mint:red;
+       label(t,32,y,light);label(v+' m',563,y,c,'right');rect(32,y+18,530,23,slate);rect(32,y+18,250*v/lo,23,c);
+       line(282,y+10,282,y+49,gold,3);center(lo+' m',282,y+70,gold,18);
+     }
+     fit(h<100||p<50?'Nedostatečná vzdálenost':'Obě vzdálenosti vyhovují',300,290,551,24,h<100||p<50?red:mint);
+     report('Pro další plochu při nepravidelném provozu motorového SLZ. '+(h<100?'Plocha je blízko domu. ':'')+(p<50?'Divák je příliš blízko letadla. ':'')+'Zbývá souhlas vlastníka, poloha mimo obytné území, ochrana přírody a vody i provozní podmínky.');
+   },[['Příliš blízko',90,45],['Na mezích',100,50]]);
+ }else if(key==='urShelf'){
+   slide([['Nadmořská výška letu',1700,4200,100,2800,' ft']],h=>{
+     const y=a=>280-(a-1000)*.065;
+     for(let i=0;i<2;i++){
+       let x=20+280*i,b=i?2500:3500;
+       rect(x,16,280,y(b)-16,slate);center('TMA od '+fmt(b)+' ft',x+140,49,blue,20);
+       line(x,y(b),x+280,y(b),gold,3);
+       center(h<b?'Pod základnou':'Na mezi či výše',x+140,254,h<b?mint:red,19);
+     }
+     line(18,y(h),582,y(h),white,2,[6,6]);plane(90,y(h),.65);plane(390,y(h),.65);center('Výšky v ft AMSL',300,301,light,19);
+     report('Modelové sektory. '+(h<2500?'Jsi níže než obě základny.':h<3500?'Druhému sektoru se v této výšce bez povolení vyhni.':'Jsi u obou sektorů na hranici nebo výše.')+' Nezapomeň na terén, další prostory, počasí a rezervu.');
+   },[['2 200 ft',2200],['2 800 ft',2800]]);
+ }else if(key==='urCall'){
+   slide([['Rychlost vůči zemi',45,150,5,95,' kt'],['Čas k hranici',1,7,.5,3,' min']],(gs,t)=>{
+     const d=gs*t/60,x=527-d*26;
+     rect(527,23,68,205,slate);center('CTR',560,60,blue,19);line(527,23,527,236,gold,3);
+     plane(x,158,Math.min(.74,(527-x)/52));arrow(x+3,206,525,206,light);center(fmt(d,2)+' NM',283,72,white,28);
+     center(fmt(d*1.852,1)+' km',283,107,blue);
+     center(t<3?'Do hranice už méně než 3 min':t===3?'Právě 3 minuty':'Více než 3 minuty',300,284,t<3?red:mint);
+     report('GS × minuty / 60 = '+fmt(d,2)+' NM. Model běžného příletu k CTR. Ověř místní postup, předávej údaje s rezervou a bez povolení nevstupuj.');
+   },[['95 kt',95,3],['120 kt',120,3]]);
+ }else if(key==='urAtz'){
+   slide([['Od vztažného bodu',0,5,.25,2,' NM'],['Nadmořská výška',1800,5000,100,3400,' ft']],(d,h)=>{
+     const inside=d<3&&h<4000,edge=(d===3&&h<=4000)||(d<=3&&h===4000);
+     dot(138,151,slate,88);ring(138,151,88,blue);dot(138,151,white,4);top(138+88*d/3,151,90,mint,.47);center('3 NM',138,265,light);
+     const y=a=>235-(a-1300)*.048;
+     rect(334,y(4000),137,235-y(4000),slate);line(334,y(4000),471,y(4000),blue,3);line(323,235,577,235,gray,4);
+     center('4 000 ft AMSL',402,67,light,18);plane(334+d*137/3,y(h),.54);center('1 300 ft AMSL',442,265,light,17);
+     center(edge?'Na hranici':inside?'Uvnitř modelové ATZ':'Mimo modelovou ATZ',300,307,edge?gold:mint);
+     report('Nad modelem letiště jsi '+fmt(h-1300)+' ft. Zkontroluj poloměr i horní mez. Hranice mohou být upraveny a za nimi může začínat jiný prostor.');
+   },[['Uvnitř',2,3400],['Nad zónou',2,4300],['Za okrajem',4,2800]]);
+ }
+ else if(key==='urCircuit'){
+   options(['Vzlet na sever · levý','Vzlet na sever · pravý','Vzlet na jih · levý','Vzlet na jih · pravý'],i=>{
+     reset();const south=i>1,right=i%2>0,dx=right!==south?1:-1,x=300+dx*192;
+     center('Sever ↑',300,25,light,17);
+     rect(282,81,36,163,slate);line(300,94,300,234,white,2,[7,7]);
+     const up=south?264:55,dn=south?55:264;
+     arrow(300,dn,300,up,blue);arrow(300,up,x,up,blue);arrow(x,up,x,dn,mint);arrow(x,dn,300,dn,blue);
+     top(300,160,south?180:0,white,.7);top(x,160,south?0:180,mint,.75);
+     center('Po větru',x-dx*76,218,mint,17);center((right?'Pravý':'Levý')+' okruh',300,306,white);
+     report('Po vzletu míříš na '+(south?'jih':'sever')+'. Zatáčíš '+(right?'doprava':'doleva')+'. Poloha po větru leží '+(dx>0?'východně':'západně')+' od dráhy. Model nemá vazbu na konkrétní letiště.');
+   });
+ }else if(key==='urAxes'){
+   slide([['Náklon',-65,65,5,30,'°'],['Podélný sklon',-35,35,5,10,'°']],(bank,pitch)=>{
+     const a=Math.abs(bank)>60,b=Math.abs(pitch)>30;
+     stat(146,41,'Podélná osa',bank+'°',a?red:mint);stat(452,41,'Příčná osa',pitch+'°',b?red:mint);
+     for(const x of [146,452])line(x-126,182,x+126,182,gray,2,[6,6]);
+     g.save();g.translate(146,182);g.rotate(bank*rad);line(-102,0,102,0,blue,9);dot(0,0,white,15);line(0,0,0,-38,white,6);g.restore();
+     plane(452,182,2.1,-pitch*rad);
+     center(a||b?'Za úhlovou mezí UL 1':'Zkontroluj i příručku a druh obratu',300,307,a||b?red:gold,20);
+     report('Vlevo pohled zezadu, vpravo z boku. '+(a?'Náklon přes 60°. ':'')+(b?'Sklon přes 30°. ':'')+'Úhlové hranice samy nepotvrzují bezpečnost manévru. Toto je názorná ukázka na zemi.');
+   },[['Rovně',0,0],['Náklon',45,0],['Příď nahoru',0,20]]);
+ }else if(key==='urClosing'){
+   slide([['Počáteční vzdálenost',500,6000,250,1500,' m'],['GS každého letadla',50,140,5,90,' kt']],(d,v)=>{
+     const gs=v*2*1852/3600,t=d/gs;
+     stat(155,35,'Rychlost sbližování',fmt(gs)+' m/s',blue);stat(440,35,'Zbývající čas',fmt(t)+' s',gold);
+     line(35,178,566,178,slate,2,[5,6]);
+     for(const dir of [-1,1]){const x=300+dir*d/26;top(x,178,-dir*90,dir>0?gold:mint,.45)}
+     center(fmt(d)+' m',300,239,light);center('Model čelního setkání',300,297,white);
+     report('Sečti obě protisměrné rychlosti. '+fmt(d)+' m / '+fmt(gs,2)+' m/s = '+fmt(t,1)+' s. Čas počítáme do setkání při nezměněných tratích. Ve skutečnosti začni řešit střet ihned.');
+   },[['1,5 km',1500,90],['5 km',5000,90]]);
+ }else if(key==='urCloud'){
+   options(['3/8 · výhled','4/8 · mezera','4/8 · zakrytý cíl','6/8 · vrstva'],j=>{
+     reset();const count=[3,4,4,6][j];
+     for(let i=0;i<8;i++)rect(32+i*68,31,60,28,i<count?white:slate);
+     plane(285,113,.83);rect(21,253,558,23,'#2d685c');rect(418,239,67,13,gold);
+     line(285,121,450,243,j===2?red:mint,3,[4,5]);
+     for(const x of [[108,188],[77,151,226],[202,278,360],[90,172,251,330,410,489]][j]){
+       dot(x,187,light,27);dot(x+26,187,light,18);dot(x-26,187,light,18);rect(x-25,187,50,18,light);
+     }
+     center(count+'/8  ·  '+(count>4?'přes polovinu oblohy':j===2?'cíl za oblakem':'cíl v dohledu'),300,306,count>4||j===2?red:mint);
+     report('Horní řada znázorňuje celkové pokrytí v osminách, řez dole jen místní pohled. '+(j===2?'Čtyři osminy samy nestačí, pokud nelze bezpečně pokračovat podle země a klesat.':count>4?'Překročena mez pro probíraný let nad oblaky.':'Prověř i srovnávací navigaci, odstupy, viditelnost země a možnost nouzového přistání.'));
+   });
+ }
+}
+
 window.MyPilotIllustratedReader=function(root,book){
+  const ullLaw=book.track==='ULL'&&book.subject==='ULL_RULES';
   const structure=book.track==='ULL'&&book.subject==='ULL_STRUCTURE';
   root.classList.add('tb-reader');
   const controls=add(root,'aside','tb-toc');
@@ -3171,6 +3363,7 @@ window.MyPilotIllustratedReader=function(root,book){
     for(const it of s.items){
       if(it.kind==='heading')add(topic,'h4','',it.s);
       else if(structure&&it.kind==='demo'&&it.key?.startsWith('us'))structureDemo(topic,it.key);
+      else if(ullLaw&&it.kind==='demo'&&it.key?.startsWith('ur'))ullRules(topic,it.key,it.data);
       else if(it.kind==='demo')demo(topic,it.key,it.data);
       else if(it.kind==='radio')radioPair(topic,it.data);
       else if(it.kind==='image')illustration(topic,it);
