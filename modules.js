@@ -416,6 +416,148 @@ style.textContent+=`
 .mp-hangar .mh-check-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 @media print{body.mh-print-checklist *{visibility:hidden!important}body.mh-print-checklist .mh-check-print,body.mh-print-checklist .mh-check-print *{visibility:visible!important}body.mh-print-checklist .mh-check-print{position:absolute;left:0;top:0;width:100%;background:#fff!important;color:#000!important;padding:0!important;box-shadow:none!important;border:0!important}body.mh-print-checklist .mh-check-print .mh-check-actions,body.mh-print-checklist .mh-check-print .mh-pdf-actions,body.mh-print-checklist .mh-check-print .mh-pdf-status{display:none!important}body.mh-print-checklist .mh-check-print .mh-checklist-grid{display:block}body.mh-print-checklist .mh-check-print .mh-check-group{background:white!important;color:black!important;break-inside:avoid;margin-bottom:12px}body.mh-print-checklist .mh-check-print .mh-check-row{color:black!important;border-bottom:1px solid #bbb}body.mh-print-checklist .mh-check-print .mp-muted{color:#333!important}body.mh-print-checklist .mh-check-print .mh-check-footer{color:black!important;background:#ddd!important}}
 `;
+/* Private checklist PDFs: quick access from By Type, without changing type procedures. */
+style.textContent+=`
+.mh-pdf-viewer{position:fixed;inset:0;z-index:50000;display:flex;flex-direction:column;background:#0a111e;color:#eef5ff;overflow:hidden;font:16px system-ui}
+.mh-pdf-viewer .mh-pdf-toolbar{flex:0 0 auto;display:grid;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px));background:#142235;border-bottom:1px solid #40536a}
+.mh-pdf-toolbar .mh-pdf-top,.mh-pdf-toolbar .mh-pdf-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mh-pdf-toolbar .mh-pdf-title{flex:1;min-width:120px;overflow-wrap:anywhere;font-weight:700;font-size:16px}
+.mh-pdf-toolbar button,.mh-pdf-toolbar a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 12px;color:#eef5ff;background:#193a5b;border:1px solid #416b93;border-radius:9px;font:600 13px system-ui;text-decoration:none;box-sizing:border-box;cursor:pointer}
+.mh-pdf-toolbar button:disabled{opacity:.45;cursor:default}
+.mh-pdf-toolbar a[hidden],.mh-pdf-toolbar button[hidden]{display:none}
+.mh-pdf-toolbar .mh-pdf-zoom{min-width:40px;padding:8px;font-size:18px}
+.mh-pdf-toolbar .mh-pdf-meta{font-size:12px;color:#b9cde0;line-height:1.45;overflow-wrap:anywhere}
+.mh-pdf-viewer .mh-pdf-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+.mh-pdf-viewer .mh-pdf-pages{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;margin:0 auto}
+.mh-pdf-viewer .mh-pdf-sheet{display:block;width:100%;height:auto;max-width:none;background:#fff;box-shadow:0 2px 15px #0007;border-radius:2px}
+.mh-pdf-viewer .mh-pdf-frame{width:100%;min-height:100%;border:0;background:#fff}
+.mh-pdf-viewer .mh-pdf-message{padding:18px;color:#b9cde0;line-height:1.55}
+.mh-pdf-viewer .mh-pdf-message button{display:block;margin:10px 0}
+.mp-hangar .mh-quick-pdf-note{color:#a8bdd1;font-size:12px;line-height:1.4;margin-top:-7px}
+@media(min-width:850px){.mh-pdf-viewer .mh-pdf-toolbar{padding-left:24px;padding-right:24px}.mh-pdf-viewer .mh-pdf-scroll{padding:22px}}
+@media print{
+ body.mh-pdf-printing> :not(.mh-pdf-viewer){display:none!important}
+ body.mh-pdf-printing{margin:0!important;padding:0!important;background:white!important;overflow:visible!important}
+ body.mh-pdf-printing .mh-pdf-viewer{position:static!important;display:block!important;overflow:visible!important;background:white!important;color:black!important}
+ body.mh-pdf-printing .mh-pdf-toolbar{display:none!important}
+ body.mh-pdf-printing .mh-pdf-scroll{display:block!important;overflow:visible!important;padding:0!important}
+ body.mh-pdf-printing .mh-pdf-pages{display:block!important;width:100%!important;margin:0!important}
+ body.mh-pdf-printing .mh-pdf-sheet{display:block!important;width:100%!important;height:auto!important;max-width:100%!important;box-shadow:none!important;border-radius:0!important;break-inside:avoid;break-after:page;page-break-after:always}
+ body.mh-pdf-printing .mh-pdf-sheet:last-child{break-after:auto;page-break-after:auto}
+}
+`;
+const quickPDFMeta='type_key,filename,title,applicability,note,sha256,page_format';
+function safeChecklistPath(path,uid){return typeof path==='string'&&path.startsWith(uid+'/')&&/\.pdf$/i.test(path)&&!path.split('/').some(x=>x==='.'||x==='..')}
+let closeHangarPDF=null;
+function openHangarPDF(type,options,uid,client,returnFocus){
+ if(!uid||!client||window.MyPilotCloud?.user?.id!==uid)return;
+ if(closeHangarPDF)closeHangarPDF();
+ const viewer=make('section','',document.body);viewer.className='mh-pdf-viewer';viewer.setAttribute('role','dialog');viewer.setAttribute('aria-modal','true');viewer.setAttribute('aria-label','Checklist PDF – '+type);
+ const originalOverflow=document.body.style.overflow,oldInert=shell.inert;
+ document.body.style.overflow='hidden';shell.inert=true;
+ const bar=make('div','',viewer);bar.className='mh-pdf-toolbar';
+ const top=make('div','',bar);top.className='mh-pdf-top';
+ const back=make('button','← Zpět',top);back.type='button';
+ const title=make('div',type,top);title.className='mh-pdf-title';
+ const controls=make('div','',bar);controls.className='mh-pdf-controls';
+ const minus=make('button','−',controls);minus.type='button';minus.className='mh-pdf-zoom';minus.setAttribute('aria-label','Oddálit');
+ const fit=make('button','100 %',controls);fit.type='button';fit.setAttribute('aria-label','Přizpůsobit šířce');
+ const plus=make('button','+',controls);plus.type='button';plus.className='mh-pdf-zoom';plus.setAttribute('aria-label','Přiblížit');
+ const download=make('a','↓ Stáhnout PDF',controls);download.hidden=true;
+ const print=make('button','Vytisknout',controls);print.type='button';print.disabled=true;
+ const native=make('a','Otevřít originál ↗',controls);native.hidden=true;native.target='_blank';native.rel='noopener noreferrer';
+ const meta=make('div','Checklist PDF',bar);meta.className='mh-pdf-meta';
+ const scroll=make('div','',viewer);scroll.className='mh-pdf-scroll';scroll.tabIndex=0;
+ const status=make('p','Načítám checklist…',scroll);status.className='mh-pdf-message';status.setAttribute('role','status');
+ let objectUrl=null,stamp=0,zoom=100,pages=null,printStyle=null,closed=false,printCleanup=null;
+ const valid=()=>!closed&&viewer.isConnected&&window.MyPilotCloud?.user?.id===uid;
+ function clearPrint(){document.body.classList.remove('mh-pdf-printing');printStyle?.remove();printStyle=null;if(printCleanup){window.removeEventListener('afterprint',printCleanup);printCleanup=null}}
+ function release(){if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null}download.hidden=native.hidden=true;download.removeAttribute('href');native.removeAttribute('href');print.disabled=true;minus.disabled=fit.disabled=plus.disabled=true;pages=null}
+ function close(){
+  if(closed)return;closed=true;stamp++;clearPrint();release();viewer.remove();document.body.style.overflow=originalOverflow;shell.inert=oldInert;
+  window.removeEventListener('resize',resize);document.removeEventListener('keydown',keys);window.removeEventListener('mypilot-cloud-ready',authChanged);window.removeEventListener('mypilot:flights-changed',authChanged);
+  if(closeHangarPDF===close)closeHangarPDF=null;if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});
+ }
+ function authChanged(){if(!valid())close()}
+ function keys(e){if(e.key==='Escape'){e.preventDefault();close()}if(e.key==='Tab'){const focusable=[...viewer.querySelectorAll('button:not(:disabled),a[href],select,[tabindex="0"]')].filter(el=>!el.hidden&&el.getClientRects().length);if(!focusable.length)return;const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}}
+ closeHangarPDF=close;back.onclick=close;document.addEventListener('keydown',keys);window.addEventListener('mypilot-cloud-ready',authChanged);window.addEventListener('mypilot:flights-changed',authChanged);
+ back.focus({preventScroll:true});minus.disabled=fit.disabled=plus.disabled=true;
+ function syncZoom(){if(!pages)return;pages.style.width=Math.round(Math.max(100,Math.min(scroll.clientWidth-24,900))*zoom/100)+'px';fit.textContent=zoom+' %';minus.disabled=zoom<=100;plus.disabled=zoom>=300;fit.disabled=false}
+ minus.onclick=()=>{zoom=Math.max(100,zoom-25);syncZoom()};plus.onclick=()=>{zoom=Math.min(300,zoom+25);syncZoom()};fit.onclick=()=>{zoom=100;syncZoom();scroll.scrollLeft=0};
+ const resize=()=>{if(valid())syncZoom()};window.addEventListener('resize',resize);
+ // The original file is always delivered as a PDF blob; page images are exact rendered previews for mobile.
+ function showPDF(blob,filename){
+  objectUrl=URL.createObjectURL(blob);download.href=objectUrl;download.download=filename||'Checklist.pdf';download.hidden=false;native.href=objectUrl;native.hidden=false;
+ }
+ function showFrame(url){
+  scroll.replaceChildren();const frame=make('iframe','',scroll);frame.className='mh-pdf-frame';frame.title=type+' – Checklist PDF';frame.src=url;frame.style.height=Math.max(380,scroll.clientHeight-24)+'px';
+  const fallback=make('p','Pokud prohlížeč nezobrazí všechny strany, použij Otevřít originál nebo Stáhnout PDF.',scroll);fallback.className='mh-pdf-message';
+ }
+ async function load(option){
+  const token=++stamp;release();scroll.replaceChildren();const loading=make('p','Načítám checklist…',scroll);loading.className='mh-pdf-message';loading.setAttribute('role','status');
+  title.textContent=option.title||type;meta.textContent=[option.applicability,option.note].filter(Boolean).join(' · ');
+  try{
+   if(option.stored){
+    const {data,error}=await client.from('mypilot_checklist_pdfs').select(quickPDFMeta+',pdf_base64,preview_pages').eq('user_id',uid).eq('type_key',hangarTypeKey(type)).maybeSingle();
+    if(error)throw error;if(!valid()||stamp!==token)return;if(!data||data.sha256!==option.sha256)throw Error('Checklist se změnil. Vrať se zpět a otevři jej znovu.');
+    const bytes=Uint8Array.from(atob(data.pdf_base64),x=>x.charCodeAt(0));
+    if(bytes.length<5||String.fromCharCode(...bytes.slice(0,5))!=='%PDF-')throw Error('Soubor není platné PDF.');
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+    if(hash!==data.sha256)throw Error('Soubor neodpovídá uloženému originálu.');
+    if(!valid()||stamp!==token)return;
+    showPDF(new Blob([bytes],{type:'application/pdf'}),data.filename);
+    const previews=Array.isArray(data.preview_pages)?data.preview_pages:[];
+    if(!previews.length){showFrame(objectUrl);print.disabled=false;print.textContent='Tisk v originálu ↗';print.onclick=()=>native.click();return}
+    scroll.replaceChildren();pages=make('div','',scroll);pages.className='mh-pdf-pages';
+    const images=previews.map((base64,i)=>{const img=make('img','',pages);img.className='mh-pdf-sheet';img.alt='Checklist – strana '+(i+1)+' z '+previews.length;img.src='data:image/webp;base64,'+base64;return img});
+    zoom=100;syncZoom();
+    try{await Promise.all(images.map(img=>img.decode()))}catch{if(valid()&&stamp===token){pages=null;showFrame(objectUrl);minus.disabled=fit.disabled=plus.disabled=true;print.disabled=false;print.onclick=()=>native.click()}return}
+    if(!valid()||stamp!==token)return;
+    print.disabled=false;print.textContent='Vytisknout';print.onclick=()=>{
+     clearPrint();printStyle=make('style','',document.head);printStyle.textContent='@page{size:'+(data.page_format==='A5'?'A5':'A4')+' portrait;margin:4mm}';document.body.classList.add('mh-pdf-printing');
+     printCleanup=clearPrint;window.addEventListener('afterprint',printCleanup,{once:true});try{window.print()}catch(e){clearPrint();throw e}
+    };
+   }else{
+    if(!safeChecklistPath(option.pdf_path,uid))throw Error('PDF zatím nebylo připojeno.');
+    const {data,error}=await client.storage.from('mypilot-private').download(option.pdf_path);
+    if(error)throw Error('Originální PDF zatím není dostupné. Připoj jej v dashboardu typu.');
+    if(!valid()||stamp!==token)return;
+    showPDF(new Blob([data],{type:'application/pdf'}),option.filename||'Checklist.pdf');showFrame(objectUrl);print.disabled=false;print.textContent='Tisk v originálu ↗';print.onclick=()=>native.click();
+   }
+  }catch(e){if(valid()&&stamp===token){release();scroll.replaceChildren();const message=make('p','PDF nelze otevřít: '+(e.message||e),scroll);message.className='mh-pdf-message';message.setAttribute('role','alert')}}
+ }
+ if(options.length===1){load(options[0])}else{
+  status.textContent='Vyber checklist odpovídající konkrétnímu letadlu a konfiguraci.';
+  for(const option of options){const btn=make('button',[option.title||type,option.applicability].filter(Boolean).join(' · '),status);btn.type='button';btn.onclick=()=>load(option)}
+ }
+}
+async function loadHangarPDFLinks(widgets,uid,client,d){
+ if(!widgets.length||!uid||!client)return;
+ const valid=()=>d.isConnected&&window.MyPilotCloud?.user?.id===uid;
+ try{
+  const [stored,existing]=await Promise.all([
+   client.from('mypilot_checklist_pdfs').select(quickPDFMeta).eq('user_id',uid),
+   client.from('mypilot_aircraft_type_manuals').select('type_key,variant,source').eq('user_id',uid).eq('source->>kind','checklist')
+  ]);
+  if(!valid())return;
+  for(const {type,button,note} of widgets){
+   const key=hangarTypeKey(type);
+   const item=(stored.data||[]).find(x=>x.type_key===key);
+   const old=(existing.data||[]).filter(x=>x.type_key===key&&safeChecklistPath(x.source?.pdf_path,uid)).map(x=>({...x.source,filename:x.source.pdf_filename||x.variant+'.pdf'}));
+   const available=item?[]:(await Promise.all(old.map(async option=>{
+    try{const result=await client.storage.from('mypilot-private').createSignedUrl(option.pdf_path,60);return !result.error&&result.data?.signedUrl?option:null}catch{return null}
+   }))).filter(Boolean);
+   if(!valid())return;
+   const options=item?[{...item,stored:true}]:available;
+   button.disabled=!options.length;
+   button.textContent=options.length?'▤ Otevřít checklist (PDF) ↗':'Checklist (PDF) zatím nepřipojen';
+   note.textContent=item?.applicability||(available.length===1?available[0].title||'':available.length>1?'Vyber z dostupných verzí':'');
+   if(!options.length&&(stored.error||existing.error)){button.textContent='Checklist (PDF) – načtení selhalo';note.textContent='Obnov aplikaci a zkus znovu.'}
+   if(options.length)button.onclick=e=>{e.stopPropagation();openHangarPDF(type,options,uid,client,button)};
+  }
+ }catch(e){if(valid())for(const w of widgets)w.button.textContent='Checklist (PDF) – načtení selhalo'}
+}
+
 function renderTypeChecklist(parent,p,uid,client,current){
  const info=block(parent,'mh-checklist mh-check-print'),meta=p.source||{};
  make('h3',String(meta.title||'Aircraft Checklists'),info);
@@ -501,6 +643,16 @@ function renderTypeChecklist(parent,p,uid,client,current){
     };
 
  pdfStatus.classList.add('mh-pdf-status');
+ // A directly attached PDF with matching SHA is the exact original for this interactive checklist.
+ if(meta.pdf_sha256&&hangarType){
+  const type=hangarType;
+  client.from('mypilot_checklist_pdfs').select(quickPDFMeta).eq('user_id',uid).eq('type_key',hangarTypeKey(type)).eq('sha256',meta.pdf_sha256).maybeSingle().then(({data,error})=>{
+   if(error||!data||!current()||!info.isConnected||hangarType!==type)return;
+   pdfActions.replaceChildren();pdfActions.append(pdf);pdf.disabled=false;
+   pdfStatus.textContent='Originální PDF je připojeno.';
+   pdf.onclick=()=>openHangarPDF(type,[{...data,stored:true}],uid,client,pdf);
+  }).catch(()=>{});
+ }
 }
 
 
@@ -695,7 +847,7 @@ function renderHangar(){
   }
  }
  const cloud=window.MyPilotCloud,uid=cloud?.user?.id,client=cloud?.client;
- const photoWidgets=new Map(),planningWidgets=[];
+ const photoWidgets=new Map(),planningWidgets=[],quickPDFWidgets=[];
  for(const [label,sub,groups,isRegistration] of [['By Registration','Podle imatrikulace · malá fotografie každého letadla',registrations,true],['By Type','Podle typu letadla',types,false]]){
   const h=make('div','',d);h.className='mh-heading';make('h2',label,h);const note=make('span',sub,h);note.className='mp-muted';
   const list=make('div','',d);list.className='mh-list';
@@ -715,6 +867,10 @@ function renderHangar(){
      c.classList.add('mh-type-link');
      const openType=()=>{hangarVariant=null;renderHangarType(g.name);d.isConnected||window.scrollTo(0,0)};
      const go=make('button','Otevřít dashboard typu →',c);go.type='button';go.className='mh-open-type';go.setAttribute('aria-label','Otevřít dashboard typu '+g.name);go.onclick=openType;
+     const quick=make('button',uid?'Načítám checklist (PDF)…':'Checklist (PDF) – přihlas se',c);quick.type='button';quick.className='mh-open-type';quick.disabled=true;
+     quick.setAttribute('aria-label','Otevřít checklist (PDF) – '+g.name);
+     const quickNote=make('small','',c);quickNote.className='mh-quick-pdf-note';
+     quickPDFWidgets.push({type:g.name,button:quick,note:quickNote});
      c.onclick=e=>{if(!e.target.closest('button'))openType()};
     }
     continue;
@@ -753,6 +909,7 @@ function renderHangar(){
    };
   }
  }
+ loadHangarPDFLinks(quickPDFWidgets,uid,client,d);
  if(uid&&client&&planningWidgets.length&&window.MyPilotPlanning){(async()=>{try{const {data,error}=await client.from('mypilot_aircraft_type_manuals').select('type_key,source,sections').eq('user_id',uid);if(error||!d.isConnected||window.MyPilotCloud?.user?.id!==uid)return;for(const w of planningWidgets){let profiles=w.types.map(t=>window.MyPilotPlanning.profile(t,data)).filter(Boolean);if(profiles.length!==1||w.types.length!==1)continue;let p=profiles[0];w.slot.textContent='Flight Planning · '+[p.cruiseKias?p.cruiseKias+' KIAS / '+(p.cruiseKias*1.852).toLocaleString('cs-CZ',{maximumFractionDigits:1})+' km/h IAS':'',p.rpm?p.rpm+' RPM':'',p.burnLph+' l/h'].filter(Boolean).join(' · ');w.slot.hidden=false}}catch{}})()}
  if(uid&&client&&photoWidgets.size){
   setTimeout(async()=>{
