@@ -23,11 +23,13 @@ const pplTextbookSubjects=[
 const ullTextbookSubjects=[
   {id:'TEXTBOOK_ULL:AERO',title:'Aerodynamika a mechanika letu',parentId:'TEXTBOOK_ULL'},
   {id:'TEXTBOOK_ULL:STRUCTURE',title:'Stavba a konstrukce ULL',parentId:'TEXTBOOK_ULL'},
-  {id:'TEXTBOOK_ULL:RULES',title:'Letecké předpisy a postupy',parentId:'TEXTBOOK_ULL'}
+  {id:'TEXTBOOK_ULL:RULES',title:'Letecké předpisy a postupy',parentId:'TEXTBOOK_ULL'},
+  {id:'TEXTBOOK_ULL:NAV',title:'Letecká navigace',parentId:'TEXTBOOK_ULL'}
 ];
 const bookLinks=new Map([['study-ull-aero','TEXTBOOK_ULL:AERO'],['study-ppl-pof','TEXTBOOK_PPL:POF'],['study-ppl-opr','TEXTBOOK_PPL:OPR'],['study-ppl-pfp','TEXTBOOK_PPL:PFP'],['study-ppl-agk','TEXTBOOK_PPL:AGK'],['study-ppl-alw','TEXTBOOK_PPL:ALW'],['study-ppl-hpl','TEXTBOOK_PPL:HPL'],['study-ppl-com','TEXTBOOK_PPL:COM'],['study-ppl-met','TEXTBOOK_PPL:MET'],['study-ppl-nav','TEXTBOOK_PPL:NAV']]);
 bookLinks.set('study-ull-stavba','TEXTBOOK_ULL:STRUCTURE');
 bookLinks.set('study-ull-predpisy','TEXTBOOK_ULL:RULES');
+bookLinks.set('study-ull-navigace','TEXTBOOK_ULL:NAV');
 const isLinkedBook=scope=>[...bookLinks.values()].includes(scope);
 // Only explicitly selected topics belong here, independent of the Q&A library.
 const generalFlying={

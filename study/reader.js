@@ -3287,7 +3287,166 @@ function ullRules(el,key,data){
  }
 }
 
+// The navigation labs are available only in the ULL navigation book.
+// All toy models and presets are for ground study, not operational data.
+function ullNavigation(el,key,data){
+ if(key==='unQuiz')return ullRules(el,'urFlight',data);
+ const names={
+  unScale:'Kolik kilometrů znamená čára na mapě?',
+  unTurn:'Ze směru 150° na západ',
+  unCompass:'Co uvidíš na přímém magnetickém kompasu?',
+  unLeg:'Větrný trojúhelník ze skript',
+  unEtp:'Kde je stejně daleko v minutách?',
+  unGlide:'Jak vítr posune tečnu k poláře?',
+  unFuel:'Kolik litrů zbude po příletu?',
+  unHeight:'Co udělá přestavení výškoměru?',
+  unContours:'Kde je kopec nejstrmější?',
+  unCatch:'Jak se dostaneš z odchylky do cíle?'
+ };
+ if(!names[key])return;
+ const {g,line,arrow,label,dot,controls,white,light,slate,dark,reset,center,rect,poly,report,plane,options}=trainingFigure(el,names[key]);
+ const r=Math.PI/180,deg=a=>String((Math.round(a)%360+360)%360).padStart(3,'0')+'°';
+ const stat=(x,y,t,v,c=mint)=>{center(t,x,y,light,18);center(v,x,y+34,c,24)};
+ const slide=(spec,presets,draw)=>{
+   const row=add(controls,'div','tb-presets');
+   const paint=()=>{reset();draw(...ls.map(e=>e.value))};
+   const ls=spec.map(v=>control(controls,...v,paint));
+   for(const [s,...values] of presets)button(row,s,()=>{ls.forEach((v,j)=>v.value=values[j]);paint()});
+   paint();
+ };
+ const point=(a,d)=>[157+d*Math.sin(a*r),160-d*Math.cos(a*r)];
+ function dial(){
+   for(let j=0;j<360;j+=5){
+     line(...point(j,j%30?114:105),...point(j,120),j%30?slate:light,2);
+     if(j%90===0)center('NESW'[j/90],point(j,136)[0],point(j,136)[1]+7,white,20);
+   }
+   dot(157,160,white);
+ }
+ if(key==='unScale'){
+   slide([['Délka na mapě',1,25,.5,9,' cm'],['Jmenovatel v tisících',100,1000,50,500,' tis.']],
+   [['Otázka 2',10,200],['Otázka 61',9,500],['Most → Mnichovo Hradiště',18.5,500]],(d,m)=>{
+     const km=d*m/100;
+     center('1 : '+fmt(m*1000),300,44,white,28);
+     line(35,132,560,132,light);
+     for(let i=0;i<=25;i++){const x=35+21*i;line(x,132,x,i%5?119:105,light);if(i%5===0)center(String(i),x,94,light,18)}
+     line(35,151,35+d*21,151,gold,5);dot(35+d*21,151,gold);
+     center(fmt(d)+' cm',300,193,gold);stat(151,245,'Kilometry',fmt(km,2)+' km');stat(442,245,'Námořní míle',fmt(km/1.852,2)+' NM',blue);
+     report('Každý cm představuje '+fmt(m/100,2)+' km. Vynásob délkou '+fmt(d)+' cm a výsledek v km vyděl číslem 1,852 pro převod na NM. Pravítko na displeji je schematické.');
+   });
+ }else if(key==='unTurn'){
+   slide([['Výchozí kurz',0,355,5,150,'°'],['Cílový kurz',0,355,5,270,'°']],
+   [['Zadání 20',150,270],['Přes sever',315,45],['Opačný směr',45,225]],(a,b)=>{
+     const right=(b-a+360)%360,left=(360-right)%360;
+     dial();arrow(157,160,...point(a,89),blue);arrow(157,160,...point(b,98),mint);
+     g.beginPath();g.arc(157,160,74,(a-90)*r,(a+right-90)*r);g.strokeStyle=gold;g.lineWidth=4;g.stroke();
+     stat(444,53,'Výchozí kurz',deg(a),blue);stat(444,141,'Cílový kurz',deg(b));stat(444,229,'Doprava',right+'°',gold);
+     report('Od '+deg(a)+' do '+deg(b)+' doprava o '+right+'°, doleva o '+left+'°. Žlutý oblouk měří pravou změnu kurzu. Náklon mění dobu zatáčky při stejné rychlosti.');
+   });
+ }else if(key==='unCompass'){
+   options(['Na sever','Na jih','E · zrychlení','W · zrychlení','E · zpomalení','W · zpomalení','Ustálený let'],j=>{
+     reset();dial();
+     const hdg=[0,180,90,270,90,270,90][j],offset=[-21,21,-21,21,21,-21,0][j];
+     arrow(157,160,...point(hdg,104),mint,5);arrow(157,160,...point(hdg+offset,78),gold,4);
+     stat(441,56,'Skutečný směr',deg(hdg));stat(441,153,'Údaj kompasu',['Zaostává','Předbíhá','K severu','K severu','K jihu','K jihu','Ustálený'][j],gold);
+     center(j<2?'Pravá zatáčka':'Přímý let',441,278,white,21);
+     const msg=['Při pravé zatáčce na sever údaj zaostává. Na stupnici skončíš před severem.','Při pravé zatáčce na jih údaj předbíhá. Na stupnici přejdeš přes jih.','Při zrychlení na východ údaj klesá k severu.','Při zrychlení na západ údaj roste k severu.','Při zpomalení na východ údaj roste k jihu.','Při zpomalení na západ údaj klesá k jihu.','V ustáleném letu přechodná chyba mizí.'][j];
+     report(msg+' Severní polokoule, bez deviace. Žlutá ukazuje smysl chyby ve zvětšeném měřítku. Velikost výchylky nepoužívej jako opravu.');
+   });
+ }else if(key==='unLeg'){
+   slide([['Trať',0,359,1,89,'°'],['Vítr od',0,359,1,45,'°'],['Rychlost větru',0,60,1,40,' km/h'],['TAS',80,240,5,120,' km/h']],
+   [['Nákres 088°',88,45,40,120],['Počítadlo 089°',89,45,40,120],['V zádech',265,85,20,120],['Zprava',90,180,30,120],['Bezvětří',89,45,0,120]],(t,a,w,v)=>{
+     const cross=w*Math.sin((a-t)*r),against=w*Math.cos((a-t)*r),corr=Math.asin(cross/v),gs=v*Math.cos(corr)-against;
+     const k=Math.min(190/v,234/gs,98/Math.max(1,Math.abs(cross))),x=158+k*v*Math.cos(corr),y=153+k*cross,z=158+k*gs;
+     center('Trať '+deg(t)+' směřuje vpravo →',300,26,white,19);
+     line(40,153,565,153,slate,2,[5,6]);
+     arrow(158,153,x,y,blue,5);if(w)arrow(x,y,z,153,gold,4);arrow(158,153,z,153,mint,3);
+     dot(158,153,white);dot(z,153,mint);if(w)dot(x,y,gold);
+     stat(102,269,'Kurz',deg(t+corr/r),blue);stat(300,269,'Oprava WCA',(corr>0?'+':'')+fmt(corr/r,2)+'°',gold);stat(494,269,'GS',fmt(gs,2)+' km/h');
+     report('Modrá je TAS, žlutá pohyb vzduchu a zelená GS. '+(Math.abs(cross)<.001?'Bez boční složky. ':'Vítr '+(cross>0?'zprava':'zleva')+' má boční složku '+fmt(Math.abs(cross))+' km/h. ')+'Kurz '+fmt((t+corr/r+360)%360,2)+'°. Na 92,5 km vychází '+fmt(92.5/gs*60,2)+' min a při 11 l/h spotřeba '+fmt(92.5/gs*11,2)+' l bez rezerv.');
+   });
+ }else if(key==='unEtp'){
+   slide([['Celá trať',50,300,5,120,' km'],['GS k cíli',60,240,5,150,' km/h'],['GS zpět',60,240,5,90,' km/h']],
+   [['S větrem k cíli',120,150,90],['Bezvětří',120,120,120],['S větrem domů',120,90,150]],(d,out,back)=>{
+     const x=d*back/(out+back),s=40+520*x/d,m=60*d/(out+back);
+     center('A',40,93,blue);center('B',560,93,mint);
+     line(40,128,560,128,slate,6);line(300,106,300,160,gray,2,[5,6]);
+     arrow(s,128,40,128,blue,4);arrow(s,128,560,128,mint,4);
+     dot(s,128,gold,9);center('ETP',s,92,gold);center('Obě možnosti za '+fmt(m,2)+' min',300,36,white,22);
+     stat(145,207,'Zpět do A',fmt(x)+' km',blue);stat(455,207,'Dál do B',fmt(d-x)+' km');
+     center('Polovina vzdálenosti je na '+fmt(d/2)+'. km',300,300,light,18);
+     report('Zpět '+fmt(x,2)+' km při '+back+' km/h. Dál '+fmt(d-x,2)+' km při '+out+' km/h. '+(out===back?'Oba úseky jsou stejně dlouhé.':'K pomalejší straně zbývá kratší vzdálenost.')+' Výpočet předpokládá přímou trať a stálé rychlosti.');
+   });
+ }else if(key==='unGlide'){
+   slide([['Vítr v ose (+ proti, − do zad)',-30,40,5,20,' km/h'],['Vodorovná rychlost vůči vzduchu',70,145,1,100,' km/h']],
+   [['Bezvětří',0,100],['Protivítr',30,100],['Zadní vítr',-20,100]],(w,v)=>{
+     // Positive downward. Tangency when f'(u) = f(u)/(u-w).
+     const f=u=>1.35+.00052*(u-78)**2,b=w+Math.sqrt((78-w)**2+1.35/.00052);
+     const x=u=>125+2.9*u,y=u=>55+42*u,ratio=u=>(u-w)/3.6/f(u);
+     line(28,55,572,55,gray);line(125,44,125,230,gray);
+     for(let i=65;i<150;i++)line(x(i),y(f(i)),x(i+1),y(f(i+1)),blue,3);
+     line(x(w),55,x(v),y(f(v)),gold,2,[4,4]);
+     line(x(w),55,x(149),y((149-w)*f(b)/(b-w)),mint,3);
+     dot(x(w),55,mint);dot(x(b),y(f(b)),mint,7);dot(x(v),y(f(v)),gold,5);
+     center('Vítr '+w,x(w)+23,35,mint,18);label('km/h →',566,36,light,'right',18);label('↓ m/s',35,96,light,'left',18);
+     stat(144,265,'Klouzavost k zemi',fmt(ratio(v))+' : 1',gold);stat(451,265,'Optimální rychlost',fmt(b)+' km/h');
+     report('Modrá křivka je smyšlená rychlostní polára. Při '+v+' km/h klesáš '+fmt(f(v),2)+' m/s. GS je '+(v-w)+' km/h. Zelená tečna dává nejdelší dolet, asi '+fmt(ratio(b),2)+' km na 1 000 m výšky. Hodnoty nepatří žádnému typu ULL.');
+   });
+ }else if(key==='unFuel'){
+   slide([['Použitelné palivo',1,70,.5,10,' l'],['Průměrná spotřeba',5,30,1,15,' l/h'],['Zbývající let',0,180,5,45,' min'],['Zvolená rezerva',0,60,5,30,' min']],
+   [['N83',10,15,45,30],['N84',17,11,90,30],['N85 · plán',15,8,90,30],['N85 · vítr',15,8,120,30]],(l,h,m,p)=>{
+     const need=m*h/60,keep=p*h/60,balance=l-need,free=balance-keep,k=520/Math.max(l,need+keep);
+     stat(151,38,'Spotřeba na úsek',fmt(need,2)+' l',blue);stat(449,38,'Zvolená rezerva',fmt(keep,2)+' l',gold);
+     rect(40,124,520,39,slate);rect(40,124,need*k,39,blue);rect(40+k*need,124,k*keep,39,gold);
+     line(40+k*l,108,40+k*l,179,white,4);
+     center('Na palubě '+fmt(l)+' l',300,209,white,21);
+     center(balance<0?'Na úsek chybí '+fmt(-balance,2)+' l':free<0?'Do rezervy chybí '+fmt(-free,2)+' l':'Nad rezervu '+fmt(free,2)+' l',300,274,free<0?red:mint,26);
+     report('Bílá čárka značí použitelné množství. Teoretická výdrž '+fmt(l/h*60,2)+' min do vyčerpání. '+(balance<0?'Palivo nevyjde ani na úsek.':'Po úseku zbude '+fmt(balance,2)+' l.')+' Zadaná rezerva slouží jen ke cvičení. Další fáze letu a mimořádnosti se zde nepočítají.');
+   });
+ }else if(key==='unHeight'){
+   slide([['Výchozí QNH',980,1040,1,1023,' hPa'],['Výchozí údaj na QNH',1000,7000,100,5000,' ft']],
+   [['Otázka 36',1023,5000],['Nízké QNH',995,5000]],(p,h)=>{
+     const delta=(1013.25-p)*27;
+     stat(151,57,'QNH '+p,fmt(h,0)+' ft',blue);stat(449,57,'STD 1013,25',fmt(h+delta,0)+' ft',gold);
+     line(41,174,560,174,gray,2,[4,6]);line(65,174,233,174,blue,6);
+     line(367,174-delta*.072,535,174-delta*.072,gold,6);
+     plane(305,174,.85);
+     center('Rozdíl asi '+(delta>0?'+':'')+fmt(delta,0)+' ft',300,292,white,24);
+     report('Letoun se nepohnul. Změnilo se nastavení o '+fmt(1013.25-p,2)+' hPa. Pro představu počítáme 27 ft na hPa. Model nevybírá použitelnou hladinu ani okamžik přestavení.');
+   });
+ }else if(key==='unContours'){
+   slide([['Poloha vrcholu od západu',20,80,5,70,' %'],['Výška letadla AMSL',700,1300,50,900,' m']],
+   [['Strmý západ',20,900],['Uprostřed',50,900],['Strmý východ',80,900]],(p,h)=>{
+     center('Mapa',146,28,white);center('Profil W → E',445,28,white);
+     const dx=(p-50)*2.1;
+     for(let i=0;i<5;i++){
+       g.beginPath();g.ellipse(145+dx*i/4,156,111-22*i,103-21*i,0,0,2*Math.PI);
+       g.strokeStyle=i===4?gold:mint;g.lineWidth=2;g.stroke();
+     }
+     line(28,156,264,156,light,2,[5,5]);dot(145+dx,156,gold);
+     const peak=444+dx*1.22;
+     poly([[313,255],[peak,162],[575,255]],'#325f5d');
+     const y=255-(h-100)*.155;
+     line(315,y,574,y,blue,2,[5,6]);plane(peak,y,.56);
+     center('700 m',peak,204,gold,17);
+     center(p===50?'Stejný sklon':p<50?'Strmější západ':'Strmější východ',145,298,mint,19);
+     center('AGL '+(h-700)+' m',445,298,h===700?red:blue,21);
+     report('Vrchol má 700 m AMSL. Přímo nad ním při '+h+' m AMSL zbývá '+(h-700)+' m nad terénem. Hustší vrstevnice znamenají kratší vodorovnou vzdálenost na stejný výškový rozdíl. Schéma bez bezpečnostních odstupů.');
+   });
+ }else if(key==='unCatch'){
+   slide([['Uletěno podél trati',20,80,5,30,' km'],['Do cíle podél trati',20,100,5,60,' km'],['Odchylka (+ vpravo)',-4,4,.5,2,' km']],
+   [['Vpravo',30,60,2],['Vlevo',40,40,-2],['Na čáře',30,60,0]],(a,b,d)=>{
+     const x=42+516*a/(a+b),y=158+d*22,u=60*d/a,v=60*d/b;
+     line(42,158,558,158,light,2,[6,6]);line(42,158,x,y,blue,4);line(x,y,558,y,gold,2,[6,6]);arrow(x,y,558,158,mint,4);
+     dot(x,y,white);line(x,158,x,y,gray,2);center('A',42,139,white);center('B',558,139,white);
+     center('Odchýlení '+fmt(Math.abs(u))+'°',149,33,blue,20);center('Návrat '+fmt(Math.abs(v))+'°',448,33,mint,20);
+     center('Celkem '+fmt(Math.abs(u+v))+'° '+(d>0?'vlevo':d<0?'vpravo':''),300,294,white,24);
+     report('Přibližná změna směru postupu podle pravidla 1 ku 60. Samotné srovnání rovnoběžně se žlutou čárou neodstraní boční odchylku. Zelená míří do B. Boční měřítko je zvětšené. Pro kurz ještě zohledni vítr.');
+   });
+ }
+}
+
 window.MyPilotIllustratedReader=function(root,book){
+  const ullNav=book.track==='ULL'&&book.subject==='ULL_NAV';
   const ullLaw=book.track==='ULL'&&book.subject==='ULL_RULES';
   const structure=book.track==='ULL'&&book.subject==='ULL_STRUCTURE';
   root.classList.add('tb-reader');
@@ -3296,6 +3455,10 @@ window.MyPilotIllustratedReader=function(root,book){
   const select=add(head,'select');select.setAttribute('aria-label','Přejít na téma');
   const find=add(head,'div','tb-find'),input=add(find,'input');
   input.placeholder='Č. otázky';input.inputMode='numeric';input.type='text';input.maxLength=4;input.setAttribute('aria-label',book.questionSource==='ÚCL'?'Číslo otázky ÚCL':book.track==='ULL'?'Číslo otázky v učebnici ULL':'Číslo otázky z Wordu');
+  if(ullNav){
+    input.inputMode='text';input.placeholder='Č. / N';input.autocomplete='off';
+    input.setAttribute('aria-label','Číslo otázky 1 až 148 nebo N1 až N86');
+  }
   if(structure){
     input.inputMode='text';input.placeholder='Č. / A / B';input.autocomplete='off';
     input.setAttribute('aria-label','Číslo otázky 1 až 157, A1 až A46 nebo B1 až B50');
@@ -3312,7 +3475,8 @@ window.MyPilotIllustratedReader=function(root,book){
     window.scrollBy({top:elem.getBoundingClientRect().top-nav-bar-18,behavior:'auto'});
   }
   function lookup(){
-    const match=structure?content.get(String(input.value).trim().toUpperCase().replace(/\s+/g,''))||content.get(Number(input.value)):content.get(Number(input.value));
+    const match=(structure||ullNav)?content.get(String(input.value).trim().toUpperCase().replace(/\s+/g,''))||content.get(Number(input.value)):content.get(Number(input.value));
+    if(ullNav&&!match){info.textContent='Zadej 1–148 nebo N1–N86.';return}
     if(structure&&!match){info.textContent='Zadej 1–157, A1–A46 nebo B1–B50.';return}
     if(!match){
       const last=Math.max(0,...content.keys()),n=Number(input.value);
@@ -3362,6 +3526,7 @@ window.MyPilotIllustratedReader=function(root,book){
     const title=add(topic,'h3','',s.title);anchor(s.title,title);
     for(const it of s.items){
       if(it.kind==='heading')add(topic,'h4','',it.s);
+      else if(ullNav&&it.kind==='demo'&&it.key?.startsWith('un'))ullNavigation(topic,it.key,it.data);
       else if(structure&&it.kind==='demo'&&it.key?.startsWith('us'))structureDemo(topic,it.key);
       else if(ullLaw&&it.kind==='demo'&&it.key?.startsWith('ur'))ullRules(topic,it.key,it.data);
       else if(it.kind==='demo')demo(topic,it.key,it.data);
@@ -3399,9 +3564,13 @@ window.MyPilotIllustratedReader=function(root,book){
       const row=add(details,'div','tb-question');content.set(q.n,[details,row,title,index]);
       add(row,'b','',q.n+'. '+q.q);
       if(q.origin)add(row,'small','tb-info',q.origin);
-      if(structure&&q.code&&q.scan){
+      if((structure||ullNav)&&q.code&&q.scan){
         content.set(q.code,content.get(q.n));
         structureScan(root,row,q,book.figures?.[q.scan]);
+        const solution=add(row,'details');
+        add(solution,'summary','','Řešení a vysvětlení');
+        add(solution,'p','',q.a);
+      }else if(ullNav){
         const solution=add(row,'details');
         add(solution,'summary','','Řešení a vysvětlení');
         add(solution,'p','',q.a);
