@@ -3578,7 +3578,259 @@ function ullWeather(el,key,data){
  }
 }
 
+// ULL · Motory, vrtule a přístroje. All exercise values are illustrative.
+function ullEngines(el,key,data){
+  if(key==='ueQuiz')return ullRules(el,'urFlight',data);
+  if(key==='ueCompass')return ullNavigation(el,'unCompass');
+  const shared={ueCam:'usCam',ueLayout:'usProp',ueFuel:'usFuel'};
+  if(shared[key])return structureDemo(el,shared[key]);
+  const names={
+    ueCrank:'Stejná poloha kliky, jiná pracovní doba',ueTwo:'Co se při dvoutaktu děje pod pístem?',
+    ueCool:'Dvě cesty tepla do okolí',ueCarb:'Od plovákové komory ke škrticí klapce',
+    ueGear:'Jak rychle se pohybuje konec listu?',ueStress:'Jak roste odstředivé zatížení listu?',
+    ueTwist:'Jak se liší kořen a konec listu?',ueModes:'Co se stane s pevnou vrtulí při stejném plynu?',
+    ueGov:'Kdy regulátor udrží otáčky?',ueBlades:'Kolikrát za sekundu tudy projde list?',
+    ueAlt:'Přečti všechny tři ručičky',ueVsi:'Jak rychle se ustálí ručička variometru?',
+    ueVenturi:'K čemu slouží podtlak v hrdle?',ueAtt:'Přečti polohu letadla podle horizontu'
+  };
+  if(!names[key])return;
+  const {g,line,arrow,label,dot,controls,white,light,slate,dark,reset,center,rect,poly,report,plane,options}=trainingFigure(el,names[key]);
+  const r=Math.PI/180;
+  const stat=(x,y,t,v,c=mint)=>{center(t,x,y,light,18);center(v,x,y+34,c,24)};
+  const slide=(spec,presets,draw)=>{
+    const row=add(controls,'div','tb-presets');
+    const paint=()=>{reset();draw(...ls.map(e=>e.value))};
+    const ls=spec.map(v=>control(controls,...v,paint));
+    for(const [s,...values] of presets)button(row,s,()=>{ls.forEach((v,j)=>v.value=values[j]);paint()});
+    paint();
+  };
+  const pick=(ls,draw,start=0)=>options(ls,j=>{reset();draw(j)},start);
+  function circle(x,y,radius,c,w=2){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.arc(x,y,radius,0,Math.PI*2);g.stroke()}
+  function pipe(y){
+    poly([[35,y-65],[137,y-65],[211,y-29],[263,y-29],[365,y-65],[562,y-65],[562,y+65],[365,y+65],[263,y+29],[211,y+29],[137,y+65],[35,y+65]],slate);
+    for(const d of [-1,1]){
+      const nodes=[[35,65],[137,65],[211,29],[263,29],[365,65],[562,65]];
+      nodes.slice(1).forEach(([x,v],i)=>line(nodes[i][0],y+d*nodes[i][1],x,y+d*v,light,4));
+    }
+  }
+  if(key==='ueCrank'){
+    slide([['Úhel otočení kliky',0,720,5,90,'°']],[['Sání',90],['Komprese',270],['Expanze',450],['Výfuk',630],['Horní úvrať',360],['Dolní úvrať',540]],a=>{
+      const j=Math.floor(a/180)%4,x=150+40*Math.sin(a*r),y=221-40*Math.cos(a*r),p=y-Math.sqrt(112**2-(x-150)**2);
+      const c=[blue,gold,red,gray][j],title=['Sání','Komprese','Expanze','Výfuk'][j];
+      rect(95,32,110,p-44,c+'68');
+      line(95,32,95,170,light,6);line(205,32,205,170,light,6);line(95,32,205,32,light,6);
+      if(j===0)arrow(119,8,119,51,blue,5);if(j===3)arrow(181,51,181,8,gray,5);
+      rect(99,p-12,102,24,white);rect(99,p-7,102,3,slate);
+      circle(150,221,40,slate,4);line(x,y,150,p,light,10);line(150,221,x,y,gold,13);dot(150,p,dark,6);dot(x,y,blue,7);dot(150,221,white,7);
+      if(a%180)arrow(239,p+(j%2?25:-25),239,p+(j%2?-25:25),c,5);
+      stat(427,43,'Otočení kliky',a+'°',gold);stat(427,138,a%180?'Fáze cyklu':'Začíná další doba',title,c);
+      const move=a%180?(j%2?'Nahoru':'Dolů'):(a%360?'Dolní úvrať':'Horní úvrať');
+      stat(427,231,'Píst',move,white);center('Kliková hřídel',150,302,light,18);
+      report(a+'° · '+title+'. '+[ 'Čerstvá náplň proudí do válce.','Zmenšující se prostor stlačuje náplň.','Rozpínající se plyny přes ojnici roztáčejí kliku.','Píst vytlačuje spaliny z válce.'][j]+' Zjednodušené časování po 180°. V úvrati je rychlost pístu nulová.');
+    });
+  }else if(key==='ueTwo'){
+    pick(['Nahoru','Dolů','Výměna náplně'],j=>{
+      const p=[72,95,177][j];
+      rect(117,29,146,224,'#13314d');rect(117,29,146,p-29,j===0?'#846331':'#904d39');
+      line(117,29,263,29,white,5);line(117,29,117,146,white,5);line(263,29,263,117,white,5);
+      line(117,176,117,231,white,5);line(263,148,263,253,white,5);line(117,253,263,253,white,5);
+      for(const y of [117,148])line(263,y,348,y,gray,3);
+      for(const [x,y,z] of [[52,146,228],[82,176,200]]){line(117,y,x,y,light);line(x,y,x,z,light);line(x,z,117,z,light)}
+      rect(116,p,148,29,white);dot(190,p+14,slate,7);
+      if(j===2){
+        arrow(137,214,67,214,blue,5);arrow(67,211,67,162,blue,5);arrow(70,161,158,161,blue,5);arrow(158,161,173,81,blue,5);
+        arrow(211,132,333,132,red,5);
+      }else{
+        rect(116,p+29,6,74,light);rect(258,p+29,6,74,light);
+        arrow(190,p+(j?13:45),190,p+(j?48:13),gold,5);
+        if(!j)arrow(40,243,156,243,blue,5);
+      }
+      center('Kliková skříň',190,292,blue,20);
+      stat(457,53,'Nad pístem',['Komprese','Expanze','Výplach'][j],j?red:gold);
+      stat(457,176,'Pod pístem',['Sání','Stlačování','Přepouštění'][j],blue);
+      report(['Píst stoupá. Ve válci stlačuje náplň a dole nasává další dávku.','Po zapálení píst klesá. Pod ním se nová dávka stlačuje. Výfuk se začne otevírat jako první.','Výfuk vpravo už je otevřený. Modrá šipka ukazuje čerstvou náplň z přepouštěcího kanálu vlevo.'][j]+' Schéma toku bez klikového mechanismu.');
+    });
+  }else if(key==='ueCool'){
+    pick(['Za letu','Slabý proud vzduchu','Bez oběhu kapaliny'],j=>{
+      rect(120,51,143,69,j===2?'#8f4036':'#6d4237');center('Hlavy',192,94,white);
+      rect(140,126,102,117,slate);
+      for(let y=133;y<245;y+=12)line(120,y,264,y,light,5);
+      for(const y of [157,190,223]){
+        arrow(20,y,j===1?73:111,y,blue,4);arrow(272,y,j===1?318:380,y,j===1?red:gold,4);
+      }
+      rect(411,48,93,175,slate);for(let x=422;x<504;x+=10)line(x,55,x,215,light,4);
+      line(262,65,412,65,red,5);line(412,108,262,108,blue,5);
+      if(j!==2){arrow(304,65,372,65,red,5);arrow(372,108,304,108,blue,5)}
+      else{line(321,44,352,122,gold,6);line(352,44,321,122,gold,6)}
+      for(const y of [145,180,215])arrow(387,y,j===1?439:568,y,blue,4);
+      center('Kapalina',331,30,light,18);center('Válce a žebra',190,283,white);center('Chladič',458,283,white);
+      report(['Teplo válců přebírá vzduch přímo. Z hlav proudí ohřátá kapalina k chladiči a ochlazená se vrací.','Při slabém proudění je omezen odvod tepla ze žeber i z chladiče, přestože kapalina obíhá.','Teplo hlav se k chladiči nepřenáší běžným oběhem. Samotné proudění přes žebra válců tuto závadu nevyřeší.'][j]+' Ukázka kombinovaného chlazení bez olejového okruhu.');
+    });
+  }else if(key==='ueCarb'){
+    pick(['Otevřeno','Přivřeno','Námraza'],j=>{
+      pipe(121);arrow(38,121,146,121,blue,5);arrow(163,108,304,108,blue,4);
+      center('Vzduch',89,34,blue);center('Hrdlo',234,66,light,19);center('Klapka',442,35,white);
+      rect(130,203,159,78,slate);rect(134,233,151,44,'#846331');rect(152,226,48,14,gold);
+      line(237,262,237,131,gold,8);arrow(237,141,273,120,gold,4);
+      for(let i=0;i<6;i++)dot(276+i*12,113+(i%3)*10,gold,3);
+      const a=(j===0?0:64)*r,dx=63*Math.cos(a),dy=63*Math.sin(a);
+      line(442-dx,121-dy,442+dx,121+dy,white,8);dot(442,121,dark,6);
+      if(j===2){line(442-dx,121-dy,442+dx,121+dy,blue,17);line(442-dx,121-dy,442+dx,121+dy,white,6);line(383,61,439,61,blue,10);line(444,181,504,181,blue,10)}
+      arrow(500,98,j===2?519:564,98,j===2?red:mint,4);
+      center('Plováková komora',209,306,gold,18);
+      stat(445,234,'Průchod směsi',['Volný','Omezený','Zúžený ledem'][j],j===2?red:mint);
+      report(['Nižší statický tlak v hrdle umožní přívod paliva tryskou. Plovák udržuje hladinu.','Klapka omezuje plnění. I tenká vrstva ledu pak může zabrat velkou část volného průřezu.','Led na klapce a stěnách dále škrtí proudění. Zhoršení bývá pozvolné.'][j]+' Schéma hlavní trysky, bez volnoběžného okruhu.');
+    });
+  }
+  else if(key==='ueGear'){
+    slide([['Motor',3000,5500,100,4800,' ot/min'],['Převod',2,3,0.01,2.43,''],['Průměr vrtule',140,190,5,170,' cm']],[['2,43',4800,2.43,170],['2,27',4800,2.27,170],['Delší listy',4800,2.43,185]],(n,i,d)=>{
+      const rpm=n/i,v=Math.PI*d/100*rpm/60;
+      const wheel=(cx,R,c)=>{
+        dot(cx,141,slate,R-4);circle(cx,141,R-3,c,4);
+        for(let j=0;j<Math.round(R*.55);j++){
+          const a=j*2*Math.PI/Math.round(R*.55);
+          line(cx+(R-4)*Math.cos(a),141+(R-4)*Math.sin(a),cx+(R+2)*Math.cos(a),141+(R+2)*Math.sin(a),c,3);
+        }
+        dot(cx,141,dark,12);dot(cx,141,c,6)
+      };
+      wheel(60,33,gold);wheel(93+33*i,33*i,blue);
+      center('Motor',60,71,gold,18);center('Převod '+fmt(i,2),164,282,light);
+      stat(448,40,'Motor',fmt(n,0)+' ot/min',gold);
+      stat(448,137,'Vrtule',fmt(rpm,0)+' ot/min',blue);
+      stat(448,235,'Obvodová rychlost',fmt(v,1)+' m/s');
+      report(fmt(n,0)+' ÷ '+fmt(i,2)+' = '+fmt(rpm,0)+' ot/min po zaokrouhlení. Špička urazí za otáčku '+fmt(Math.PI*d/100,2)+' m. Výpočet nezahrnuje dopřednou rychlost letadla.');
+    });
+  }else if(key==='ueStress'){
+    slide([['Relativní otáčky',80,110,1,110,' %']],[['−10 %',90],['Výchozí',100],['+10 %',110]],n=>{
+      const load=n*n/100;
+      for(const [j,t,v,c] of [[0,'Otáčky',n,blue],[1,'Odstředivé zatížení',load,gold]]){
+        const y=76+j*121;label(t,51,y,c);line(51,y+38,451,y+38,slate,23);line(51,y+38,51+3.2*v,y+38,c,23);center(fmt(v,2)+' %',525,y+45,c,21);
+      }
+      line(371,63,371,262,white,2,[5,6]);center('Základ 100 %',371,295,white,18);
+      report('Při '+n+' % otáček je odstředivé zatížení '+fmt(load,2)+' % původní hodnoty. Počítáme se stejnou hmotností a poloměrem. Jde o poměr k výchozím otáčkám, nikoli k povolené mezi.');
+    });
+  }else if(key==='ueTwist'){
+    slide([['Vzdálenost od osy',30,100,1,60,' % R']],[['Blíž k náboji',30],['Polovina',50],['Tři čtvrtiny',75],['Konec',100]],f=>{
+      const u=2*Math.PI*.85*(f/100)*2000/60,a=Math.atan2(40,u),b=a+5*r,x=35+3.1*f;
+      poly([[35,42],[110,26],[300,32],[345,44],[345,64],[110,89],[35,68]],slate);dot(35,55,gray,20);line(x,20,x,93,gold,5);
+      const ox=47,oy=263;
+      line(ox,oy,362,oy,light,2,[4,5]);arrow(ox,oy,ox+u*1.65,oy,blue,4);arrow(ox+u*1.65,oy,ox+u*1.65,oy-66,mint,4);
+      arrow(ox,oy,ox+u*1.65,oy-66,white,3);
+      line(ox,oy,ox+203*Math.cos(b),oy-203*Math.sin(b),gold,5);
+      center('Obvodová složka',183,297,blue,18);
+      stat(479,38,'Obvodová rychlost',fmt(u,1)+' m/s',blue);stat(479,136,'Úhel přítoku',fmt(a/r,1)+'°',white);stat(479,232,'Nastavení listu',fmt(b/r,1)+'°',gold);
+      report('Řez v '+f+' % poloměru, 2 000 ot/min, poloměr 0,85 m. Zelená je osová složka 40 m/s. Bílá ukazuje směr výsledného pohybu řezu vůči vzduchu. Žlutá tětiva má o 5° větší úhel. Protékající vzduch míří proti směru pohybu.');
+    });
+  }else if(key==='ueModes'){
+    pick(['Zpomalení','Ustálený let','Zrychlení'],j=>{
+      const a=[-16,0,16][j]*r,dy=125*Math.tan(a);
+      line(25,145,331,145,slate,2,[5,7]);arrow(32,145-dy,322,145+dy,blue,3);plane(164,145,1.73,a);
+      center('Pevné nastavení listu',176,246,white,19);
+      stat(452,43,'Rychlost letu',['Klesá','Stálá','Roste'][j],blue);
+      stat(452,139,'Zatížení vrtule',['Roste','Stálé','Klesá'][j],gold);
+      stat(452,235,'Otáčky',['Mohou klesat','Stálé','Mohou růst'][j]);
+      report(['Při zpomalení ve stoupání nejprve roste náběh listu. Vrtule vyžaduje vyšší moment.','Při ustáleném režimu jsou moment motoru a odporový moment vrtule v rovnováze.','Při zrychlení v klesání se náběh listu nejprve zmenší. Vrtule se může roztočit rychleji.'][j]+' Typická tendence v běžném pracovním rozsahu. Předpokládáme stejnou přípusť a malou změnu výšky.');
+    },1);
+  }else if(key==='ueGov'){
+    pick(['Nad zvolenými','Pod zvolenými','Na dorazu'],j=>{
+      const b=[39,16,45][j],a=j===2?45:27;
+      for(const [i,t,c] of [[0,a,light],[1,b,gold]]){
+        const dx=141*Math.cos(t*r),dy=141*Math.sin(t*r);
+        line(178-dx,158+dy,178+dx,158-dy,c,i?10:4,i?[]:[6,6]);
+      }
+      line(26,158,324,158,slate,2,[4,5]);dot(178,158,white,8);center('Původní tětiva',171,32,light,18);center('Nová poloha',172,300,gold,19);
+      stat(452,44,'Úhel listu',['Větší','Menší','Už se nezvětší'][j],gold);
+      stat(452,140,'Zatížení',['Vzroste','Klesne','Omezené'][j],white);
+      stat(452,234,'Otáčky',['Klesají k cíli','Rostou k cíli','Mohou růst'][j],j===2?red:mint);
+      report(['Otáčky mají tendenci růst. Regulátor zvětší nastavení listu, aby vrtule pohltila větší moment.','Otáčky mají tendenci klesat. Regulátor zmenší nastavení a odlehčí vrtuli.','Na dorazu velkého úhlu už regulátor nedokáže dalším přestavením růst otáček zastavit. Obě čáry se překrývají.'][j]+' Schéma normálního letového rozsahu.');
+    });
+  }else if(key==='ueBlades'){
+    pick(['Dva listy','Tři listy','Čtyři listy'],j=>{
+      const n=j+2;circle(160,160,130,slate,3);
+      for(let i=0;i<n;i++){
+        g.save();g.translate(160,160);g.rotate(i*2*Math.PI/n);poly([[-8,0],[-21,-75],[-13,-125],[3,-129],[14,-83],[8,0]],blue);g.restore()
+      }
+      line(160,13,160,87,gold,4);dot(160,160,white,21);dot(160,160,slate,12);
+      stat(448,45,'Otáčky','2 000 ot/min',blue);stat(448,142,'Listů za otáčku',n,gold);stat(448,237,'Frekvence průchodu',fmt(n*2000/60,1)+' Hz');
+      report('Žlutá čára značí sledované místo. '+n+' × 2 000 ÷ 60 = '+fmt(n*2000/60,1)+' průchodů za sekundu. Rychlost špiček při stejném průměru a otáčkách zůstává stejná.');
+    });
+  }
+  else if(key==='ueAlt'){
+    slide([['Výška na stupnici',0,15000,20,2500,' ft']],[['2 500 ft',2500],['3 500 ft',3500],['12 500 ft',12500],['Těsně před',2980],['Těsně za',3020]],h=>{
+      circle(161,159,141,slate,6);
+      const pt=(a,d)=>[161+Math.sin(a)*d,159-Math.cos(a)*d];
+      for(let i=0;i<50;i++){
+        const a=i/50*2*Math.PI;
+        line(...pt(a,133),...pt(a,i%5?126:119),light,i%5?1:3);
+        if(i%5===0){const [x,y]=pt(a,101);center(String(i/5),x,y+7,white,22)}
+      }
+      const parts=[[100000,44,gold,12],[10000,76,blue,8],[1000,117,white,4]];
+      for(const [i,[div,len,c,w]] of Array.from(parts.entries()).reverse()){
+        const a=h/div*2*Math.PI;
+        line(...pt(a,-9),...pt(a,len),c,w);
+        const t=Math.floor(h/(div/10))%10;
+        label(['Desetitisíce','Tisíce','Stovky a dílky'][i],338,48+56*i,c,'left',18);
+        center(fmt(i===2?h%1000:t*(div/10),0),526,49+56*i,c,21);
+      }
+      dot(161,159,dark,11);dot(161,159,white,5);stat(451,221,'Celkem',fmt(h,0)+' ft');center('≈ '+fmt(h*.3048,0)+' m',451,289,light,19);
+      report(fmt(h,0)+' ft. Zlatá ukazuje desetitisíce, modrá tisíce a bílá stovky. Malý dílek dlouhé ručičky je 20 ft. U pomalejších ručiček čti poslední dosaženou číslici ve směru hodinových ručiček.');
+    });
+  }else if(key==='ueVsi'){
+    slide([['Čas od začátku',0,35,1,16,' s'],['Svislá rychlost do 15. sekundy',-1000,1000,100,500,' ft/min']],[['Začátek',1,500],['Stoupání',12,500],['Srovnání',16,500],['Po ustálení',32,500],['Klesání',12,-800]],(t,v)=>{
+      const shown=s=>v*(1-Math.exp(-Math.min(s,15)/3))*Math.exp(-Math.max(0,s-15)/3);
+      const x=s=>48+s*14.5,y=a=>179-a*.09,actual=t<15?v:0;
+      stat(145,24,'Skutečný průběh',fmt(actual,0)+' ft/min',blue);stat(453,24,'Údaj přístroje',fmt(shown(t),0)+' ft/min',gold);
+      line(48,80,48,276,slate);line(48,179,560,179,light,2,[4,5]);
+      for(let i=0;i<=35;i+=5){line(x(i),79,x(i),276,slate,1);center(i+' s',x(i),301,light,16)}
+      line(x(0),y(v),x(15),y(v),blue,4);line(x(15),y(v),x(15),y(0),blue,4);line(x(15),y(0),x(35),y(0),blue,4);
+      for(let k=1;k<=140;k++)line(x((k-1)/4),y(shown((k-1)/4)),x(k/4),y(shown(k/4)),gold,3);
+      line(x(t),82,x(t),273,white,2);dot(x(t),y(actual),blue,8);dot(x(t),y(shown(t)),gold,6);
+      report('V čase '+t+' s je skutečná svislá rychlost '+actual+' ft/min, přístroj ukazuje asi '+fmt(shown(t),0)+' ft/min. Po 15 sekundách letadlo přechází do vodorovného letu. Model s časovou konstantou 3 s ukazuje princip zpoždění. Skutečná odezva závisí na přístroji.');
+    });
+  }else if(key==='ueVenturi'){
+    pick(['Bez proudění','Za letu','Ucpané vedení'],j=>{
+      pipe(105);
+      line(240,136,240,244,light,9);line(240,244,335,244,light,9);
+      circle(384,244,46,light,4);dot(384,244,blue,8);
+      for(let i=0;i<6;i++)line(384,244,384+34*Math.cos(i*r*60),244+34*Math.sin(i*r*60),j===1?mint:gray,6);
+      if(j){arrow(60,106,135,106,blue,4);arrow(161,106,311,106,blue,4);arrow(404,106,530,106,blue,4)}
+      if(j===1){arrow(529,244,438,244,mint,4);arrow(322,244,255,244,mint,4);arrow(240,221,240,128,mint,4)}
+      if(j===2){line(219,180,261,218,red,7);line(261,180,219,218,red,7)}
+      center(j?'Nižší tlak':'Okolní tlak',238,51,gold,19);center('Rotor',501,216,light,19);
+      stat(116,218,'Pohon',j===1?'Funguje':'Chybí',j===1?mint:red);
+      report(['Bez proudu v hrdle není tlakový rozdíl, který by poháněl rotor.','Vzduch proudí z okolí přes přístroj do hrdla s nižším tlakem. Zelené šipky ukazují směr proudění přes rotor.','I při proudu vzduchu v hrdle může být přívod podtlaku k přístroji neúčinný. Rotor postupně ztrácí otáčky.'][j]);
+    });
+  }else if(key==='ueAtt'){
+    slide([['Náklon (− vlevo, + vpravo)',-60,60,5,30,'°'],['Podélný sklon',-20,20,1,0,'°']],[['A',0,0],['B',0,8],['C',0,-6],['D',-30,0],['E',30,0],['F',-30,8],['G',60,8],['H',-20,-6]],(b,p)=>{
+      g.save();g.translate(160,161);g.beginPath();g.arc(0,0,131,0,Math.PI*2);g.clip();
+      g.rotate(-b*r);g.translate(0,p*3);
+      rect(-205,-210,410,210,'#246f9b');rect(-205,0,410,210,'#8b5336');
+      line(-160,0,160,0,white,4);
+      for(let j=-30;j<=30;j+=5)if(j){
+        const w=j%10?14:33;line(-w,j*3,w,j*3,white,2);if(w>14)center(Math.abs(j),w+20,j*3+5,white,14)
+      }
+      g.restore();
+      circle(160,161,134,slate,6);
+      for(const a of [-60,-45,-30,-20,-10,0,10,20,30,45,60]){
+        const v=a%30===0?114:122;line(160+131*Math.sin(a*r),161-131*Math.cos(a*r),160+v*Math.sin(a*r),161-v*Math.cos(a*r),white,3);
+      }
+      const mx=160+146*Math.sin(b*r),my=161-146*Math.cos(b*r);
+      line(mx,my,160+133*Math.sin(b*r),161-133*Math.cos(b*r),gold,6);
+      for(const c of [dark,gold])for(const d of [-1,1]){
+        const w=c===dark?11:6;
+        line(160+92*d,161,160+35*d,161,c,w);line(160+35*d,161,160+35*d,174,c,w);
+      }
+      dot(160,161,dark,8);dot(160,161,gold,5);
+      const bank=b?Math.abs(b)+'° '+(b<0?'vlevo':'vpravo'):'0°',pitch=p?Math.abs(p)+'° '+(p>0?'nahoru':'dolů'):'0°';
+      stat(448,49,'Náklon',bank,gold);stat(448,144,'Příď',pitch,white);
+      center('Sleduj žlutá křídla',448,261,light,19);center('vůči bílé čáře.',448,285,light,19);
+      report('Náklon '+bank+', podélný sklon '+pitch+'. '+(b?'Níže je '+(b<0?'levé':'pravé')+' křídlo. ':'Křídla jsou vodorovně. ')+(p?'Střed symbolu leží '+(p>0?'nad':'pod')+' čárou horizontu.':'Střed symbolu leží na horizontu.')+' Samotný sklon neurčuje svislou rychlost.');
+    });
+  }
+}
+
 window.MyPilotIllustratedReader=function(root,book){
+  const ullEngine=book.track==='ULL'&&book.subject==='ULL_MVP';
   const ullMet=book.track==='ULL'&&book.subject==='ULL_MET';
   const ullNav=book.track==='ULL'&&book.subject==='ULL_NAV';
   const ullLaw=book.track==='ULL'&&book.subject==='ULL_RULES';
@@ -3589,6 +3841,10 @@ window.MyPilotIllustratedReader=function(root,book){
   const select=add(head,'select');select.setAttribute('aria-label','Přejít na téma');
   const find=add(head,'div','tb-find'),input=add(find,'input');
   input.placeholder='Č. otázky';input.inputMode='numeric';input.type='text';input.maxLength=4;input.setAttribute('aria-label',book.questionSource==='ÚCL'?'Číslo otázky ÚCL':book.track==='ULL'?'Číslo otázky v učebnici ULL':'Číslo otázky z Wordu');
+  if(ullEngine){
+    input.inputMode='text';input.placeholder='Č. / K';input.autocomplete='off';
+    input.setAttribute('aria-label','Číslo otázky 1 až 84 nebo K1 až K10');
+  }
   if(ullMet){
     input.inputMode='text';input.placeholder='Č. / M';input.autocomplete='off';
     input.setAttribute('aria-label','Číslo otázky 1 až 184 nebo M1 až M100');
@@ -3613,7 +3869,8 @@ window.MyPilotIllustratedReader=function(root,book){
     window.scrollBy({top:elem.getBoundingClientRect().top-nav-bar-18,behavior:'auto'});
   }
   function lookup(){
-    const match=(structure||ullNav||ullMet)?content.get(String(input.value).trim().toUpperCase().replace(/\s+/g,''))||content.get(Number(input.value)):content.get(Number(input.value));
+    const match=(structure||ullNav||ullMet||ullEngine)?content.get(String(input.value).trim().toUpperCase().replace(/\s+/g,''))||content.get(Number(input.value)):content.get(Number(input.value));
+    if(ullEngine&&!match){info.textContent='Zadej 1–84 nebo K1–K10.';return}
     if(ullMet&&!match){info.textContent='Zadej 1–184 nebo M1–M100.';return}
     if(ullNav&&!match){info.textContent='Zadej 1–148 nebo N1–N86.';return}
     if(structure&&!match){info.textContent='Zadej 1–157, A1–A46 nebo B1–B50.';return}
@@ -3665,6 +3922,7 @@ window.MyPilotIllustratedReader=function(root,book){
     const title=add(topic,'h3','',s.title);anchor(s.title,title);
     for(const it of s.items){
       if(it.kind==='heading')add(topic,'h4','',it.s);
+      else if(ullEngine&&it.kind==='demo'&&it.key?.startsWith('ue'))ullEngines(topic,it.key,it.data);
       else if(ullMet&&it.kind==='demo'&&it.key?.startsWith('uw'))ullWeather(topic,it.key,it.data);
       else if(ullNav&&it.kind==='demo'&&it.key?.startsWith('un'))ullNavigation(topic,it.key,it.data);
       else if(structure&&it.kind==='demo'&&it.key?.startsWith('us'))structureDemo(topic,it.key);
@@ -3704,13 +3962,13 @@ window.MyPilotIllustratedReader=function(root,book){
       const row=add(details,'div','tb-question');content.set(q.n,[details,row,title,index]);
       add(row,'b','',q.n+'. '+q.q);
       if(q.origin)add(row,'small','tb-info',q.origin);
-      if((structure||ullNav||ullMet)&&q.code&&q.scan){
+      if((structure||ullNav||ullMet||ullEngine)&&q.code&&q.scan){
         content.set(q.code,content.get(q.n));
         structureScan(root,row,q,book.figures?.[q.scan]);
         const solution=add(row,'details');
         add(solution,'summary','','Řešení a vysvětlení');
         add(solution,'p','',q.a);
-      }else if(ullNav||ullMet){
+      }else if(ullNav||ullMet||ullEngine){
         const solution=add(row,'details');
         add(solution,'summary','','Řešení a vysvětlení');
         add(solution,'p','',q.a);
