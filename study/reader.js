@@ -3445,7 +3445,141 @@ function ullNavigation(el,key,data){
  }
 }
 
+// Private ULL meteorology lesson. Illustrations are schematic, not live weather.
+function ullWeather(el,key,data){
+ if(key==='uwQuiz')return ullRules(el,'urFlight',data);
+ const names={
+  uwBarb:'Odkud vane a kolik má uzlů?',
+  uwWave:'Co se skrývá pod horskou vlnou?',
+  uwBurst:'Přelet výtoku v řezu · proč se oblasti vyhnout',
+  uwRead:'Vyber zprávu a potom skupinu kódu',
+  uwTaf:'Která část TAFu platí při příletu?'
+ };
+ if(!names[key])return;
+ const {out,g,line,arrow,label,dot,controls,white,light,slate,dark,reset,center,rect,poly,report,plane,options}=trainingFigure(el,names[key]);
+ out.setAttribute('aria-live','polite');
+ const fit=(s,y,c=white,sz=23)=>{g.fillStyle=c;g.textAlign='center';g.font='600 '+sz+'px system-ui';g.fillText(s,300,y,556)};
+ const oval=(x,y,w,h,c)=>{g.beginPath();g.ellipse(x,y,w,h,0,0,2*Math.PI);g.fillStyle=c;g.fill()};
+ if(key==='uwRead'){
+  if(!Array.isArray(data)||!data.length)return;
+  const tokens=document.createElement('div');tokens.className='tb-presets';
+  tokens.style.gridColumn='1 / -1';
+  tokens.style.flexWrap='wrap';
+  tokens.setAttribute('role','group');tokens.setAttribute('aria-label','Skupiny zprávy');
+  options(data.map(d=>d[0]),i=>{
+   const [title,list]=data[i];
+   tokens.replaceChildren();
+   const select=j=>{
+    const [code,meaning,why]=list[j];
+    buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(j===k)));
+    reset();fit(title+'   ·   '+(j+1)+' / '+list.length,36,light,19);
+    const step=536/list.length;
+    list.forEach((_,k)=>rect(32+k*step,59,step-4,6,j===k?gold:slate));
+    rect(23,94,554,87,'#183951');fit(code,150,mint,35);
+    fit(meaning,232,white,26);
+    fit(j===list.length-1?'Konec zprávy':'Další skupina    '+list[j+1][0],290,gold,18);
+    report(title+' · '+code+' · '+meaning+'. '+why);
+   };
+   const buttons=list.map(([code],j)=>button(tokens,code,()=>select(j)));
+   select(0);
+  });
+  controls.append(tokens);
+  return;
+ }
+ if(key==='uwBarb'){
+  const d=control(controls,'Směr odkud',0,355,5,315,'°',paint);
+  const v=control(controls,'Rychlost',0,95,5,25,' kt',paint);
+  function paint(){
+   const a=d.value*Math.PI/180,u=v.value;
+   reset();
+   for(let j=0;j<8;j++){
+    const t=j*Math.PI/4;
+    center(['N','NE','E','SE','S','SW','W','NW'][j],155+130*Math.sin(t),165-130*Math.cos(t),gray,17);
+   }
+   oval(155,160,6,6,white);oval(155,160,4,4,dark);
+   const p=Math.floor(u/50),b=Math.floor(u%50/10),h=u%10===5?1:0;
+   if(u){
+    g.save();g.translate(155,160);g.rotate(a);
+    line(0,-6,0,-94,white,3);
+    let y=-94;
+    if(p){poly([[0,y],[34,y-12],[0,y+18]],gold);y+=25}
+    for(let i=0;i<b;i++,y+=12)line(0,y,32,y-12,mint,3);
+    if(h){if(!b&&!p)y+=12;line(0,y,16,y-6,blue,3)}
+    g.restore();
+   }else{oval(155,160,14,14,white);oval(155,160,11,11,dark);oval(155,160,5,5,white)}
+   const from=String(d.value||360).padStart(3,'0')+'°';
+   center(u?'Od '+from:'Bezvětří',444,62,white,25);
+   center(p+' × 50 kt',444,106,gold);center(b+' × 10 kt',444,145,mint);
+   center(h+' × 5 kt',444,184,blue);line(351,208,537,208,slate,3);
+   center(u+' kt',444,249,white,30);center(fmt(u*1.852,1)+' km/h',444,285,light,18);
+   report(u?'Od '+from+' rychlostí '+u+' kt. Od stanice ve středu sleduj tyčku k opeření. Proud vzduchu míří opačně.':'Dvojitý kroužek značí bezvětří, takže směr nemá význam.');
+  }
+  paint();return;
+ }
+ if(key==='uwWave'){
+  options(['Vlna','S rotorem','Suchý vzduch'],i=>{
+   reset();
+   poly([[0,268],[62,217],[148,144],[238,251],[322,267],[600,248],[600,320],[0,320]],'#275653');
+   const y=(x,k)=>105+k*31-44*Math.cos((x-148)*Math.PI/108);
+   for(let k=0;k<3;k++){
+    for(let x=14;x<575;x+=4)line(x,y(x,k),x+4,y(x+4,k),k===1?blue:slate,2.7);
+    for(let x of [70,192,305,412,529])arrow(x,y(x,k),x+9,y(x+9,k),k===1?blue:slate,2.6);
+   }
+   if(i!==2){oval(362,65,57,9,light);oval(362,59,40,9,white);fit('Čočka na hřebeni vlny',27,white,18)}
+   else fit('Vlnění bez viditelné čočky',27,gold,18);
+   if(i){
+    for(let j=0;j<27;j++){
+     const a=j*.215,b=a+.22;
+     line(350+69*Math.cos(a),200+32*Math.sin(a),350+69*Math.cos(b),200+32*Math.sin(b),red,3);
+    }
+    arrow(417,191,419,199,red,4);center('Rotor',350,207,red,20);
+   }else center('Závětří',350,209,gold);
+   center('Návětří',97,283,white,18);center('Vítr',468,284,white,18);arrow(503,277,569,277,mint,4);
+   report(['Stabilní vzduch kmitá za hřebenem. Ve výstupu může vzniknout čočka, v sestupu se opět vypaří.','Rotující vzduch pod první závětrnou vlnou může způsobit mimořádně silnou turbulenci.','Stejný profil proudění bez oblaků. Při posuzování rizika zkontroluj i výškový vítr a stabilitu vrstvy.'][i]);
+  },1);return;
+ }
+ if(key==='uwBurst'){
+  options(['Před čelem','Pod sestupem','Za jádrem'],i=>{
+   reset();oval(302,42,198,28,gray);oval(292,33,138,27,light);
+   for(let j=0;j<13;j++)line(221+14*j,74,201+14*j,205,'#325673',2);
+   for(let x of [235,300,365])arrow(x,83,x,211,blue,5);
+   line(12,265,588,265,'#507768',8);
+   arrow(283,239,42,239,blue,5);arrow(317,239,560,239,blue,5);
+   arrow(27,95,145,95,gold,3);center('Směr letu',86,79,gold,16);
+   plane([107,300,501][i],[166,155,204][i],.91);
+   fit(['Protivítr může krátce zesílit','Sestup strhává letadlo dolů','Zadní vítr snižuje rychlost vůči vzduchu'][i],302,red,20);
+   report(['Pilot může nejdřív zaznamenat nečekaný přírůstek rychlosti. Výtok se šíří proti němu.','Silný sestup může překonat schopnost letadla stoupat. Jde o výukový řez nebezpečím, průlet neplánuj.','Při přechodu do zadního větru může rychlost vůči vzduchu rychle klesat. Skutečný průběh závisí na poloze a stáří výtoku.'][i]);
+  });return;
+ }
+ if(key==='uwTaf'){
+  const time=control(controls,'Přílet 25. dne',12,21,.5,14,' UTC',paint);
+  const clock=t=>Math.floor(t)+(t%1?'.30':'.00');
+  const x=t=>166+44*(t-12);
+  function paint(){
+   reset();const t=time.value;
+   fit('Přílet v '+clock(t)+' UTC',33,white,23);
+   for(let h=12;h<=21;h++)center(String(h),x(h),77,light,16);
+   const rows=[['Platnost',12,21],['Přeháňky',13,16],['Změna větru',16,18],['Bouřka 30 %',18,21]];
+   rows.forEach(([s,a,b],j)=>{
+    const y=108+j*40,c=t>=a&&t<b?(j===3?red:mint):gray;
+    label(s,16,y+6,c,'left',18);rect(x(12),y-6,396,12,slate);rect(x(a),y-7,x(b)-x(a),14,c);
+   });
+   line(x(t),86,x(t),250,gold,3);
+   fit(t===21?'Konec platnosti':t<16?'240° / 8 kt':t<18?'Přechod na 310° / 14 G 24 kt':'310° / 14 G 24 kt',291,gold,22);
+   const why=t===21?'Platnost právě skončila. Potřebuješ předpověď pro další období.':t<13?'Výchozí stav. Dohlednost alespoň 10 km, SCT ve 3 000 ft.':t<16?'Dočasně mohou přijít přeháňky se 4 km a BKN ve 1 400 ft s Cb.':t<18?'V tomto okně se má změnit vítr. Není určeno, v které minutě se stočí a zesílí.':'Změna větru má být dokončená. S pravděpodobností 30 % může přechodně nastat bouřka s deštěm, 3 km a BKN ve 1 000 ft s Cb.';
+   report(clock(t)+' UTC. '+why);sync();
+  }
+  function sync(){
+   const t=clock(time.value)+' UTC';
+   controls.children[0].children[1].textContent=t;
+   controls.children[0].children[2].setAttribute('aria-valuetext',t);
+  }
+  paint();
+ }
+}
+
 window.MyPilotIllustratedReader=function(root,book){
+  const ullMet=book.track==='ULL'&&book.subject==='ULL_MET';
   const ullNav=book.track==='ULL'&&book.subject==='ULL_NAV';
   const ullLaw=book.track==='ULL'&&book.subject==='ULL_RULES';
   const structure=book.track==='ULL'&&book.subject==='ULL_STRUCTURE';
@@ -3455,6 +3589,10 @@ window.MyPilotIllustratedReader=function(root,book){
   const select=add(head,'select');select.setAttribute('aria-label','Přejít na téma');
   const find=add(head,'div','tb-find'),input=add(find,'input');
   input.placeholder='Č. otázky';input.inputMode='numeric';input.type='text';input.maxLength=4;input.setAttribute('aria-label',book.questionSource==='ÚCL'?'Číslo otázky ÚCL':book.track==='ULL'?'Číslo otázky v učebnici ULL':'Číslo otázky z Wordu');
+  if(ullMet){
+    input.inputMode='text';input.placeholder='Č. / M';input.autocomplete='off';
+    input.setAttribute('aria-label','Číslo otázky 1 až 184 nebo M1 až M100');
+  }
   if(ullNav){
     input.inputMode='text';input.placeholder='Č. / N';input.autocomplete='off';
     input.setAttribute('aria-label','Číslo otázky 1 až 148 nebo N1 až N86');
@@ -3475,7 +3613,8 @@ window.MyPilotIllustratedReader=function(root,book){
     window.scrollBy({top:elem.getBoundingClientRect().top-nav-bar-18,behavior:'auto'});
   }
   function lookup(){
-    const match=(structure||ullNav)?content.get(String(input.value).trim().toUpperCase().replace(/\s+/g,''))||content.get(Number(input.value)):content.get(Number(input.value));
+    const match=(structure||ullNav||ullMet)?content.get(String(input.value).trim().toUpperCase().replace(/\s+/g,''))||content.get(Number(input.value)):content.get(Number(input.value));
+    if(ullMet&&!match){info.textContent='Zadej 1–184 nebo M1–M100.';return}
     if(ullNav&&!match){info.textContent='Zadej 1–148 nebo N1–N86.';return}
     if(structure&&!match){info.textContent='Zadej 1–157, A1–A46 nebo B1–B50.';return}
     if(!match){
@@ -3526,6 +3665,7 @@ window.MyPilotIllustratedReader=function(root,book){
     const title=add(topic,'h3','',s.title);anchor(s.title,title);
     for(const it of s.items){
       if(it.kind==='heading')add(topic,'h4','',it.s);
+      else if(ullMet&&it.kind==='demo'&&it.key?.startsWith('uw'))ullWeather(topic,it.key,it.data);
       else if(ullNav&&it.kind==='demo'&&it.key?.startsWith('un'))ullNavigation(topic,it.key,it.data);
       else if(structure&&it.kind==='demo'&&it.key?.startsWith('us'))structureDemo(topic,it.key);
       else if(ullLaw&&it.kind==='demo'&&it.key?.startsWith('ur'))ullRules(topic,it.key,it.data);
@@ -3564,13 +3704,13 @@ window.MyPilotIllustratedReader=function(root,book){
       const row=add(details,'div','tb-question');content.set(q.n,[details,row,title,index]);
       add(row,'b','',q.n+'. '+q.q);
       if(q.origin)add(row,'small','tb-info',q.origin);
-      if((structure||ullNav)&&q.code&&q.scan){
+      if((structure||ullNav||ullMet)&&q.code&&q.scan){
         content.set(q.code,content.get(q.n));
         structureScan(root,row,q,book.figures?.[q.scan]);
         const solution=add(row,'details');
         add(solution,'summary','','Řešení a vysvětlení');
         add(solution,'p','',q.a);
-      }else if(ullNav){
+      }else if(ullNav||ullMet){
         const solution=add(row,'details');
         add(solution,'summary','','Řešení a vysvětlení');
         add(solution,'p','',q.a);
