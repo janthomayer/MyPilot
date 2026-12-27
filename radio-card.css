@@ -1,0 +1,65 @@
+/* New communication lesson and its matching A5 editor. */
+.rc-area,.rc-area *{box-sizing:border-box}
+.rc-area{--rc-dim:#b7cde0;--rc-sky:#95d8ff;--rc-line:#314c68;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-width:0;color:#eaf3ff}
+.rc-area [hidden]{display:none!important}
+.rc-area h3,.rc-area h4,.rc-area p{margin:0}
+.rc-area h3,.mp-dashboard .rc-area h3{font-size:clamp(20px,2.1vw,27px);letter-spacing:-.4px;line-height:1.2}
+.rc-area h4{font-size:16px;line-height:1.35;color:#eaf6ff}
+.rc-area p{color:#c7daea;line-height:1.58;font-size:15px;overflow-wrap:anywhere}
+.rc-area .rc-sub,.ft-shell .rc-area .rc-sub{font-size:13px;color:var(--rc-dim);line-height:1.55}
+.rc-area button,.mp-shell .rc-area button{border:1px solid #416282;min-height:42px;padding:10px 14px;border-radius:11px;background:#1a3753;color:#e4f3ff;font-size:14px;cursor:pointer;line-height:1.35;white-space:normal;text-align:center;max-width:100%}
+.rc-area button:disabled,.mp-shell .rc-area button:disabled{opacity:.5;cursor:default}
+.rc-area button.rc-primary,.mp-shell .rc-area button.rc-primary,.rc-area .rc-tabs button[aria-pressed=true]{background:#98d9fc;border-color:#98d9fc;color:#09273d;font-weight:700}
+.rc-area button:focus-visible,.rc-area input:focus-visible,.rc-area select:focus-visible,.rc-area textarea:focus-visible{outline:2px solid #ffcc70;outline-offset:3px}
+.rc-area>button,.rc-editor>button,.rc-lesson>button{justify-self:start}
+.rc-kicker{display:block;color:var(--rc-sky);font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;line-height:1.45}
+.rc-bar,.rc-actions,.rc-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.rc-bar{justify-content:space-between}
+.rc-opening,.rc-lesson,.rc-reference,.rc-source{padding:clamp(15px,2vw,28px);background:linear-gradient(135deg,#142c45,#102136 80%);border-radius:17px;border:1px solid var(--rc-line);min-width:0}
+.rc-opening{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.rc-opening>div{flex:1 1 540px;display:grid;gap:10px}
+.rc-opening p{max-width:78ch}
+.rc-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:clamp(14px,2vw,28px);min-width:0}
+.rc-side,.rc-editor,.rc-lesson,.rc-view,.rc-answer,.rc-paragraph,.rc-reference,.rc-reference>div,.rc-line{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;min-width:0}
+.rc-view{gap:9px}
+.rc-paragraph,.rc-reference>div,.rc-line{gap:5px}
+.rc-reference{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:18px}
+.rc-reference h3{grid-column:1/-1}
+.rc-reference p{font-size:14px}
+.rc-source summary{color:var(--rc-sky);cursor:pointer;font-weight:600}
+.rc-source a,.rc-area a{color:var(--rc-sky)}
+.rc-source a{display:block;line-height:1.45;margin-top:12px;font-size:14px}
+.rc-view .rc-bar button{min-height:36px;font-size:13px;padding:7px 12px}
+.rc-sheet{display:block;overflow:auto;min-width:0;width:100%;border-radius:9px;background:#fff;box-shadow:0 12px 30px #030c1640;scrollbar-color:#718ba0 #e7edf2}
+.rc-sheet canvas{width:100%;height:auto;max-width:none;display:block}
+.rc-sheet.rc-zoom canvas{width:max(145%,840px)}
+.rc-book .rc-split>.rc-view,.rc-side{position:sticky;top:102px}
+.rc-lesson select{min-width:0;max-width:100%;font-size:15px;background:#0d1d30}
+.rc-lesson progress{display:block;width:100%;height:6px;accent-color:#7fdacc}
+.rc-line{border-left:3px solid #71bdf0;padding:13px 15px;border-radius:0 10px 10px 0;background:#091b2d}
+.rc-line p{white-space:pre-line;color:#eef6ff}
+.rc-pilot{border-color:#69ddbc;background:#102e36}
+.rc-pilot .rc-kicker,.rc-pilot p{color:#acfae5}
+.rc-formgroup{min-width:0;display:grid;gap:10px;border-top:1px solid var(--rc-line);padding:16px 0 3px}
+.rc-fields{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+.rc-wide{grid-column:1/-1}
+.ft-shell .rc-area input,.ft-shell .rc-area select,.ft-shell .rc-area textarea{font-size:16px;line-height:1.35;max-width:100%;scroll-margin-top:118px}
+.ft-shell .rc-area [aria-invalid=true]{border-color:#ffb3a5}
+.ft-shell .rc-alert{color:#ffc7ab;background:#3d2933;padding:10px 12px;border-radius:8px;font-size:14px}
+.ft-shell .ft-panel:has(.rc-area){grid-template-columns:minmax(0,1fr)}
+@media(max-width:980px){
+  .rc-split,.rc-reference{grid-template-columns:minmax(0,1fr)}
+  .rc-book .rc-split>.rc-view,.rc-side{position:static}
+  .rc-view{width:100%;max-width:685px;justify-self:center}
+}
+@media(max-width:580px){
+  .rc-area,.rc-lesson{gap:13px}
+  .rc-area p{font-size:15px}
+  .rc-area button,.mp-shell .rc-area button,.rc-area .rc-tabs button[aria-pressed=true]{padding:10px;font-size:14px}
+  .rc-actions>button,.rc-tabs>button{flex:1 1 auto}
+  .rc-tabs>button:last-child{flex-basis:100%}
+  .rc-fields{gap:10px;align-items:end}
+  .rc-bar select{width:100%;font-size:16px}
+}
+@media(max-width:380px){.rc-fields{grid-template-columns:minmax(0,1fr)}}
+

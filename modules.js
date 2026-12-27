@@ -47,6 +47,9 @@ const generalFlying={
   }]
 };
 const studyLinks=new Map([...bookLinks,[generalFlying.link,generalFlying.id]]);
+const comLinks=window.MyPilotComms?.links||[];
+for(const key of comLinks)studyLinks.set(key,key);
+const radioToolLink=window.MyPilotRadioCard?.toolLink;
 const pplUnassigned={id:'TEXTBOOK_PPL:OTHER',title:'Nezařazené podklady',parentId:'TEXTBOOK_PPL'};
 const ullUnassigned={...pplUnassigned,id:'TEXTBOOK_ULL:OTHER',parentId:'TEXTBOOK_ULL'};
 const bookSubjects=[...pplTextbookSubjects,...ullTextbookSubjects];
@@ -230,7 +233,7 @@ function renderStudyMenu(d,textbooks,tracks){
       if(!location.hash)history.replaceState(history.state,'','#study');
       location.hash=generalFlying.link;
     });
-  const books=group('books','Učebnice','mp-mode-choice');
+  const books=group('books','Učebnice','mp-study-choice');
   for(const t of textbooks){
     const b=choice(books,'▤',()=>openArea(t.id));
     make('h3',t.title,b);make('p',t.sub,b);
@@ -239,6 +242,7 @@ function renderStudyMenu(d,textbooks,tracks){
     make('p',count>=1&&count<=4?'učebnice':'učebnic',b);
     make('span','Otevřít učebnici →',b).className='mp-choice-bottom';
   }
+  window.MyPilotComms?.menu(books);
   const practice=group('practice','Procvičování','mp-study-choice');
   for(const t of tracks){
     const other=t.id==='OTHER';
@@ -286,6 +290,7 @@ function renderStudy(){
   shell.classList.add('mp-shell');root.replaceChildren();
   const d=make('div','',root);d.className='mp-dashboard';
   if(studyScope===generalFlying.id){renderGeneralFlying(d);return}
+  if(comLinks.includes(studyScope)){window.MyPilotComms.render(d,studyScope,{hero,block,renderBookCount});return}
   if(!isLinkedBook(studyScope))hero(d,'MyPilot Study',generalFlying.title+' · Učebnice · Procvičování Q&A · Testy PPL(A)');
 const loading=make('p','Načítám přehled studijních materiálů…',d);loading.className='mp-muted';
 const renderData=rows=>{if(!d.isConnected)return;loading.remove();const tracks=trackInfo.map(([id,title,sub])=>({id,title,sub,rows:rows.filter(x=>window.MyPilotStudyTrack(x.category)===id)}));const other=rows.filter(x=>window.MyPilotStudyTrack(x.category)==='OTHER');if(other.length)tracks.push({id:'OTHER',title:'Nezařazené podklady',sub:'Starší materiály bez přiřazené studijní oblasti',rows:other});const textbooks=textbookInfo.map(([id,title,sub])=>({id,title,sub,rows:rows.filter(x=>window.MyPilotStudyTrack(x.category)===id)}));const books=bookSubjects.map(book=>({...book,rows:rows.filter(x=>window.MyPilotStudyMatchesScope(x.category,book.id))}));
@@ -937,6 +942,10 @@ function renderHangar(){
 }
 
 function open(name,plannedEvent){
+const currentLink=location.hash.slice(1);
+if((comLinks.includes(currentLink)||currentLink===radioToolLink)&&currentLink!==plannedEvent){
+  history.replaceState(history.state,'',name==='Study'?'#study':location.pathname+location.search);
+}
 if(location.hash==='#'+generalFlying.link&&(name!=='Study'||plannedEvent!==generalFlying.link)){
   history.replaceState(history.state,'',name==='Study'?'#study':location.pathname+location.search);
 }
@@ -945,13 +954,15 @@ if(name==='Home'){window.renderMyPilotDashboard(root,{flights,navigate:open});}
 if(name==='MyHangar'){hangarType=null;hangarVariant=null;renderHangar();}
 if(name==='Study'){studyScope=studyLinks.get(plannedEvent)||null;renderStudy();}
 if(name==='Preflight Briefing'){shell.classList.add('mp-shell');window.renderMyPilotPreflight(root,flights,plannedEvent);}
-if(name==='Flight Tools'){const e=card('Flight Time Calculator','Zadej každý čas HH:MM na samostatný řádek.');const t=make('textarea','',e);t.placeholder='1:25\n0:48';t.rows=6;const out=make('strong','0:00',e);t.oninput=()=>{let sum=0;for(const l of t.value.split(/\n/).map(x=>x.trim()).filter(Boolean)){const m=l.match(/^(\d+):([0-5]\d)$/);if(!m){out.textContent='Neplatný čas: '+l;return}sum+=Number(m[1])*60+Number(m[2]);}out.textContent=Number.isSafeInteger(sum)?fmt(sum):'Příliš velký součet';};const durationCard=card('Flight Duration Calculator','Rozdíl mezi vzletem a přistáním v HH:MM a desetinných hodinách.');const times=document.createElement('div');times.className='grid';durationCard.append(times);const timeField=label=>{const l=make('label',label,times),i=make('input','',l);i.type='time';return i};const takeoff=timeField('Takeoff time'),landing=timeField('Landing time');const result=make('strong','—',durationCard),decimal=make('p','',durationCard),note=make('small','',durationCard);const calc=()=>{if(!takeoff.value||!landing.value){result.textContent='—';decimal.textContent='';note.textContent='';return}const minutes=v=>{const [h,m]=v.split(':').map(Number);return h*60+m};const a=minutes(takeoff.value),b=minutes(landing.value),n=(b-a+1440)%1440;result.textContent=fmt(n)+' h';decimal.textContent=(n/60).toLocaleString('cs-CZ',{maximumFractionDigits:4})+' h (desetinné)';note.textContent=b<a?'Přistání následující den; výsledek je zaokrouhlen na nejvýše 4 desetinná místa.':'Desetinný výsledek zaokrouhlen na nejvýše 4 desetinná místa.'};takeoff.oninput=landing.oninput=calc;const clear=make('button','Reset',durationCard);clear.onclick=()=>{takeoff.value=landing.value='';calc()};window.ullAssistant(root);if(typeof window.renderMyPilotFlightTools==='function'){const ull=[...root.children].filter(n=>n!==e&&n!==durationCard&&n.tagName!=='H2');window.renderMyPilotFlightTools(root,{time:e,duration:durationCard,ull});}}
+if(name==='Flight Tools'){const e=card('Flight Time Calculator','Zadej každý čas HH:MM na samostatný řádek.');const t=make('textarea','',e);t.placeholder='1:25\n0:48';t.rows=6;const out=make('strong','0:00',e);t.oninput=()=>{let sum=0;for(const l of t.value.split(/\n/).map(x=>x.trim()).filter(Boolean)){const m=l.match(/^(\d+):([0-5]\d)$/);if(!m){out.textContent='Neplatný čas: '+l;return}sum+=Number(m[1])*60+Number(m[2]);}out.textContent=Number.isSafeInteger(sum)?fmt(sum):'Příliš velký součet';};const durationCard=card('Flight Duration Calculator','Rozdíl mezi vzletem a přistáním v HH:MM a desetinných hodinách.');const times=document.createElement('div');times.className='grid';durationCard.append(times);const timeField=label=>{const l=make('label',label,times),i=make('input','',l);i.type='time';return i};const takeoff=timeField('Takeoff time'),landing=timeField('Landing time');const result=make('strong','—',durationCard),decimal=make('p','',durationCard),note=make('small','',durationCard);const calc=()=>{if(!takeoff.value||!landing.value){result.textContent='—';decimal.textContent='';note.textContent='';return}const minutes=v=>{const [h,m]=v.split(':').map(Number);return h*60+m};const a=minutes(takeoff.value),b=minutes(landing.value),n=(b-a+1440)%1440;result.textContent=fmt(n)+' h';decimal.textContent=(n/60).toLocaleString('cs-CZ',{maximumFractionDigits:4})+' h (desetinné)';note.textContent=b<a?'Přistání následující den; výsledek je zaokrouhlen na nejvýše 4 desetinná místa.':'Desetinný výsledek zaokrouhlen na nejvýše 4 desetinná místa.'};takeoff.oninput=landing.oninput=calc;const clear=make('button','Reset',durationCard);clear.onclick=()=>{takeoff.value=landing.value='';calc()};window.ullAssistant(root);if(typeof window.renderMyPilotFlightTools==='function'){const ull=[...root.children].filter(n=>n!==e&&n!==durationCard&&n.tagName!=='H2');window.renderMyPilotFlightTools(root,{time:e,duration:durationCard,ull,getFlights:()=>flights,radio:!!radioToolLink&&plannedEvent===radioToolLink});}}
 if(name==='Licences & Documents')window.documentVault(root,'licences');
 if(name==='My Profile'){shell.classList.add('mp-shell');window.renderMyPilotProfile(root,{getFlights:()=>flights,navigate:open});}
 if(name==='Settings'){card('Lokální data','Import a export jsou v sekci Logbook. Data se nesynchronizují mezi zařízeními.');}
 }
-for(const n of ['Home','Logbook','Study','MyHangar','Preflight Briefing','Flight Tools','Licences & Documents','My Profile','Settings']){const b=make('button',n,nav);b.onclick=()=>open(n)}window.MyPilotNavigate=open;window.addEventListener('mypilot:flights-changed',()=>{if(activePage==='Home')open('Home');else if(activePage==='MyHangar')refreshHangar();else if(activePage==='My Profile')window.MyPilotRefreshProfile?.()});window.addEventListener('mypilot-cloud-ready',()=>{if(activePage==='Home')open('Home');else if(activePage==='My Profile')setTimeout(()=>{if(activePage==='My Profile')open('My Profile')},0);else if(activePage==='Study')renderStudy();else if(activePage==='MyHangar')refreshHangar();else if(activePage==='Preflight Briefing')open('Preflight Briefing');else if(activePage==='Flight Tools')setTimeout(()=>{if(activePage==='Flight Tools')open('Flight Tools')},0)});
-const openStudyLink=()=>{const key=location.hash.slice(1);if(key==='study'||studyLinks.has(key)){open('Study',key);window.scrollTo(0,0);return true}return false};
+for(const n of ['Home','Logbook','Study','MyHangar','Preflight Briefing','Flight Tools','Licences & Documents','My Profile','Settings']){const b=make('button',n,nav);b.onclick=()=>open(n)}window.MyPilotNavigate=open;window.addEventListener('mypilot:flights-changed',()=>{if(activePage==='Home')open('Home');else if(activePage==='MyHangar')refreshHangar();else if(activePage==='My Profile')window.MyPilotRefreshProfile?.()});window.addEventListener('mypilot-cloud-ready',()=>{if(activePage==='Home')open('Home');else if(activePage==='My Profile')setTimeout(()=>{if(activePage==='My Profile')open('My Profile')},0);else if(activePage==='Study'&&!comLinks.includes(studyScope))renderStudy();else if(activePage==='MyHangar')refreshHangar();else if(activePage==='Preflight Briefing')open('Preflight Briefing');else if(activePage==='Flight Tools')setTimeout(()=>{if(activePage==='Flight Tools')open('Flight Tools',location.hash.slice(1)===radioToolLink?radioToolLink:undefined)},0)});
+const openStudyLink=()=>{const key=location.hash.slice(1);
+if(key&&key===radioToolLink){open('Flight Tools',key);window.scrollTo(0,0);return true}
+if(key==='study'||studyLinks.has(key)){open('Study',key);window.scrollTo(0,0);return true}return false};
 window.addEventListener('hashchange',openStudyLink);
 if(!openStudyLink())open('Home');
 })();
