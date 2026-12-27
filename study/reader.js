@@ -3829,7 +3829,273 @@ function ullEngines(el,key,data){
   }
 }
 
+// ULL radio procedures. Scans, choices and solutions come from the user's textbook.
+function ullComScan(root,row,q,src){
+  if(!/^data:image\/jpeg;base64,/.test(src||''))return;
+  button(row,'Původní zadání '+q.code,()=>{
+    const dlg=add(root,'dialog','tb-zoom');
+    dlg.setAttribute('aria-label','Zadání '+q.code);
+    const bar=add(dlg,'div','tb-presets');
+    Object.assign(bar.style,{alignItems:'center',padding:'8px 12px',color:'#e6f4ff'});
+    add(bar,'b','',q.code);
+    let enlarged=false;
+    const zoom=button(bar,'Zvětšit',()=>{
+      enlarged=!enlarged;
+      img.style.width=enlarged?'max(760px, 145%)':'100%';
+      zoom.textContent=enlarged?'Celý obrázek':'Zvětšit';
+      zoom.setAttribute('aria-pressed',String(enlarged));
+      wrap.scrollLeft=0;
+    });
+    zoom.style.margin='0 0 0 auto';zoom.setAttribute('aria-pressed','false');
+    const close=button(bar,'Zavřít',()=>dlg.close());close.style.margin='0';
+    const wrap=add(dlg,'div');wrap.style.width='min(95vw, 950px)';wrap.style.overflowX='auto';
+    const img=add(wrap,'img');img.src=src;img.alt=q.code+' · '+q.q;
+    Object.assign(img.style,{width:'100%',maxWidth:'none',maxHeight:'none',touchAction:'auto'});
+    const form=add(dlg,'div','tb-presets');form.style.padding='12px 14px';form.style.alignItems='center';
+    const msg=add(dlg,'div');msg.setAttribute('role','status');
+    Object.assign(msg.style,{margin:'0 16px',color:'#b8d7f0',lineHeight:'1.45'});
+    const answer=add(dlg,'p','tb-practice',q.a);
+    Object.assign(answer.style,{margin:'12px 16px 18px',lineHeight:'1.6'});
+    const selectable=['A','B','C'].includes(q.choice);
+    const choices=selectable?['A','B','C'].map(letter=>{
+      const b=button(form,letter,()=>paint(true,letter));
+      b.style.margin='0';b.style.minWidth='46px';b.style.minHeight='44px';
+      b.setAttribute('aria-label','Odpověď '+letter);return b;
+    }):[];
+    const reveal=button(form,'Ukázat řešení',()=>paint(answer.hidden));
+    reveal.style.margin='0 0 0 auto';
+    function paint(show,selected){
+      for(const b of choices)b.setAttribute('aria-pressed',String(selected===b.textContent));
+      answer.hidden=!show;
+      reveal.setAttribute('aria-expanded',String(show));
+      reveal.textContent=show?'Skrýt řešení':'Ukázat řešení';
+      msg.textContent=selected?(selected===q.choice?'Správně.':'Tvoje volba je '+selected+'. Správně je '+q.choice+'.'):
+        show?'Vysvětlení ke skenu '+q.code:selectable?'Vyber A, B nebo C podle skenu.':'Bez hodnocení. Porovnej zadání s vysvětlením a současným postupem.';
+      msg.style.color=selected?(selected===q.choice?mint:gold):'#b8d7f0';
+      if(show)answer.scrollIntoView?.({block:'nearest'});
+    }
+    paint(false);
+    dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+    dlg.onclose=()=>dlg.remove();dlg.showModal();close.focus();
+  });
+}
+function ullComDemo(el,key,data){
+  if(key==='ucQuiz')return ullRules(el,'urFlight',data);
+  const title={
+    ucPress:'Co se opravdu dostane do éteru?',
+    ucZone:'Letíš ve třídě G. Co ještě potřebuješ zjistit?',
+    ucDigits:'Stejné číslice, jiná výslovnost',
+    ucWords:'Co máš udělat po posledním slově?',
+    ucGround:'Kde je letadlo vůči vyčkávacímu místu?',
+    ucCircuit:'Dráha 27 · kde právě hlásíš polohu?',
+    ucTransit:'Dvě hlášení popisují jedinou trať',
+    ucEmergency:'Sestav zprávu pro stanoviště na zemi',
+    ucIntercept:'Následovat, nebo pokračovat ve vlastním letu?'
+  }[key];
+  if(!title)return;
+  const {out,g,line,arrow,label,dot,controls,white,light,slate,dark,reset,center,rect,poly,report,options}=trainingFigure(el,title);
+  out.setAttribute('aria-live','polite');
+  const r=Math.PI/180;
+  const pick=(ls,draw,start=0)=>options(ls,j=>{reset();draw(j)},start);
+  const fit=(s,x,y,limit,c=white,sz=22)=>{
+    g.font='600 '+sz+'px system-ui';g.fillStyle=c;g.textAlign='center';g.fillText(s,x,y,limit);
+  };
+  function circle(x,y,radius,c,w=2,dashes=[]){
+    g.strokeStyle=c;g.lineWidth=w;g.setLineDash(dashes);g.beginPath();g.arc(x,y,radius,0,Math.PI*2);g.stroke();g.setLineDash([]);
+  }
+  function top(x,y,hdg,c=mint,k=.65){
+    g.save();g.translate(x,y);g.rotate(hdg*r);g.scale(k,k);
+    poly([[0,-40],[5,-34],[6,-10],[39,-5],[39,4],[5,4],[3,26],[14,29],[14,34],[-14,34],[-14,29],[-3,26],[-5,4],[-39,4],[-39,-5],[-6,-10],[-5,-34]],c);
+    poly([[-4,-13],[0,-17],[4,-13],[4,-6],[-4,-6]],slate);
+    g.restore();
+  }
+  function runway(x,y,w=182){
+    rect(x-w/2,y-14,w,28,slate);
+    line(x-w/2+30,y,x+w/2-30,y,light,2,[10,7]);
+    line(x-w/2,y-14,x+w/2,y-14,gray);line(x-w/2,y+14,x+w/2,y+14,gray);
+    center('09',x-w/2+16,y+6,white,16);center('27',x+w/2-16,y+6,white,16);
+  }
+  function north(x,y){arrow(x,y+24,x,y-6,light,2);center('N',x,y-12,light,17)}
+  if(key==='ucPress'){
+    pick(['Pozdní stisk','Celá zpráva','Předčasné puštění','Zaseknuté PTT'],j=>{
+      const from=[181,26,26,26][j],to=[526,526,375,590][j];
+      center('Co říkáš do mikrofonu',300,29,light,19);
+      const parts=['Delta RADIO','OK-EUI21','finále','dráhy 27'];
+      const blocks=[55,185,305,392,506];
+      parts.forEach((s,i)=>{
+        const x=blocks[i],w=blocks[i+1]-x-6,heard=x>=from&&x+w<=to;
+        rect(x,49,w,56,slate);fit(s,x+w/2,85,w-10,white,19);
+        rect(x,199,w,54,heard?'#164b49':'#542e38');fit(heard?s:'…',x+w/2,233,w-9,heard?mint:red,19);
+      });
+      line(15,152,585,152,slate,3);
+      rect(from,134,to-from,36,j===3?'#793a3b':'#1f5477');center('PTT  ·  vysílání',(from+to)/2,159,j===3?red:blue,18);
+      for(const x of [from,to])line(x,42,x,261,gold,2,[5,6]);
+      center(['Chybí oslovení','Zpráva je celá','Chybí označení dráhy','Kanál zůstává obsazený'][j],300,296,j===1?mint:gold,21);
+      report(['Stanice uslyší značku a polohu, ale chybí jí oslovení. Stiskni PTT ještě před prvním slovem.','Obě žluté čáry leží mimo řeč. Po posledním slově tlačítko pusť a přejdi na poslech.','Slova „dráhy 27“ se ztratila. Na letišti s více dráhami může být taková zpráva matoucí.','Indikace vysílání nepřestala ani po domluvení. Vysílač může bránit vysílání ostatních a ty je nemusíš slyšet.'][j]+' Časová osa je schematická.');
+    },1);
+  }else if(key==='ucZone'){
+    const rows=[
+      ['G','Volný úsek VFR','Bez dalšího požadavku','Samotná třída G v tomto příkladu spojení nevyžaduje. Dál sleduj hranice prostorů a provoz.'],
+      ['ATZ','Neřízené letiště','Před vstupem ohlas polohu','U ULL s rádiem se představ a předej typ, výšku i záměr. Prověř další podmínky, vysílej a poslouchej i mimo dobu služby.'],
+      ['RMZ','Povinné rádio','Volej už před hranicí','Počáteční volání zahrnuje volanou stanici, značku, druh letadla, polohu, hladinu, úmysly a další předepsané informace. Dodrž požadavek na poslech a spojení.'],
+      ['D','Řízený prostor','Vyžaduje povolení ATC','Přechod z G do D. Zůstaň mimo D, dokud nemáš výslovné povolení. Naplánuj změnu směru s předstihem.']
+    ];
+    pick(['Jen G','G a ATZ','G a RMZ','Z G do D'],j=>{
+      const [id,name,action,s]=rows[j],c=[mint,blue,gold,red][j];
+      center(name,300,38,white,24);line(30,231,565,231,slate,3);
+      if(j){rect(285,63,269,165,c+'16');line(285,64,285,229,c,3,[7,5]);center('hranice',286,254,light,16)}
+      center('G',98,107,gray,32);center(id,417,161,c,46);
+      top(94,168,90);arrow(139,168,j?255:340,168,c,4);
+      if(j===1)runway(420,198,130);
+      center(action,300,300,c,23);report(s+' Schéma nerozhoduje o skutečných hranicích ani výškách.');
+    },1);
+  }else if(key==='ucDigits'){
+    const rows=[
+      ['Kurz','200°','DVA NULA NULA','TWO ZERO ZERO','U kurzu odděl každou ze tří číslic.'],
+      ['Výška','200 ft','DVA STA STOP','TWO HUNDRED FEET','Zde jde o počet celých stovek stop.'],
+      ['Kód SSR','2400','DVA ČTYRY NULA NULA','TWO FOUR ZERO ZERO','Kód netvoří celý tisíc. Zachovej každou číslici včetně obou nul.'],
+      ['Výška','2 400 ft','DVA TISÍCE ČTYRY STA STOP','TWO THOUSAND FOUR HUNDRED FEET','Stejné číslice jako u sousedního kódu. Výšku vyslovíš po skupinách.'],
+      ['QNH','1000 hPa','QNH JEDEN TISÍC','QNH ONE THOUSAND','Zvláštní případ nastavení 1 000 hPa.'],
+      ['QNH','1009 hPa','QNH JEDNA NULA NULA DEVĚT','QNH ONE ZERO ZERO NINER','Nejde o rovný tisíc. Přečti i obě nuly.'],
+      ['Čas UTC','10.04','JEDNA NULA NULA ČTYRY','ONE ZERO ZERO FOUR','Při možné záměně přidej i hodinu. Tečka odděluje hodiny a minuty.']
+    ];
+    pick(['Kurz 200','200 ft','SSR 2400','2 400 ft','QNH 1000','QNH 1009','Čas'],j=>{
+      const [name,v,cs,en,why]=rows[j];
+      center(name,300,34,light,20);center(v,300,111,gold,61);
+      for(const [i,t] of [cs,en].entries()){
+        const y=147+i*87;
+        rect(14,y,572,73,slate+'80');center(i?'ENGLISH':'ČESKY',300,y+22,light,15);fit(t,300,y+55,549,i?blue:mint,25)
+      }
+      report(name+' '+v+' · '+cs+' / '+en+'. '+why);
+    });
+  }else if(key==='ucWords'){
+    const pairs=[
+      ['ČEKEJTE','STANDBY','Zůstaň na příjmu','Zavolá tě druhá stanice. Nezačínej požadovaný manévr jen na základě této odpovědi.'],
+      ['OPAKUJTE','SAY AGAIN','Vyslov svou zprávu znovu','Druhé straně něco uniklo. Zopakuj požadovanou část svého vysílání.'],
+      ['OPAKUJTE ZPRÁVU','READ BACK','Zopakuj, co jsi přijal','Druhá strana chce slyšet, jak jsi přijal její zprávu. Zopakuj ji v požadovaném rozsahu.'],
+      ['OHLASTE FINÁLE','REPORT FINAL','Potvrď a ohlas ve správné chvíli','Potvrď požadavek. Finále ohlas, až na něm skutečně budeš.'],
+      ['PŘEJDĚTE','CONTACT','Navaž další spojení','Zopakuj předaný kanál, ověř naladění a zavolej určenou stanici úplnou značkou.'],
+      ['MONITORUJTE','MONITOR','Poslouchej','Zahaj poslech na určeném kanálu. Samotné MONITOR nevyžaduje úvodní zavolání.']
+    ];
+    pick(['Standby','Say again','Read back','Report','Contact','Monitor'],j=>{
+      const [cs,en,act,s]=pairs[j];
+      center('Slyšíš',300,34,light,21);
+      rect(34,56,532,111,slate);center(cs,300,101,white,27);center(en,300,143,blue,24);
+      arrow(300,178,300,222,gold,4);fit(act,300,275,565,mint,26);
+      report(cs+' / '+en+'. '+s);
+    },2);
+  }
+  else if(key==='ucGround'){
+    pick(['Vyčkávám','Vstupuji','Vyjíždím','Uvolněno'],j=>{
+      const y=[227,113,188,225][j],c=j===2?gold:mint;
+      rect(155,57,90,201,slate);line(200,62,200,257,gold,2);
+      runway(160,55,286);
+      for(let i=0;i<4;i++)line(155,152+6*i,245,152+6*i,gold,3,i<2?[9,5]:[]);
+      line(252,161,308,161,gold,2);
+      label('Vyčkávací místo',320,167,gold,'left',20);
+      label('K dráze',320,72,white,'left',22);arrow(280,124,280,84,light,2);
+      label('Od dráhy',320,245,white,'left',22);arrow(280,191,280,239,light,2);
+      top(200,y,j<2?0:180,c,.86);
+      if(j===2)circle(200,y-26,21,red,3);
+      fit(['Stojíš před čarou','Vstup už byl ohlášen','Ocas je ještě na hranici','Celé letadlo minulo čáru'][j],300,296,575,c,24);
+      report(['Připraven k odletu. Před vstupem zkontroluj provoz. Stojíš na ploše neřízeného letiště Delta.','„Delta RADIO, OK-EUI21, vstupuji na dráhu 27.“ Ohlášení zaznělo před překročením čáry, po kontrole prostoru.','Po přistání vyjíždíš z dráhy. Uvolnění dráhy ještě nehlas. Ocas není venku.','Cessna je na finále, celé tvoje letadlo je nyní za příslušným vyčkávacím místem. „Delta RADIO, OK-EUI21, dráha 27 uvolněna.“'][j]);
+    });
+  }else if(key==='ucCircuit'){
+    let right=0,pos=0;
+    function draw(){
+      reset();
+      const side=right?'pravého':'levého',sgn=right?-1:1,dy=150+95*sgn;
+      north(42,45);runway(209,150);
+      if(pos!==3){
+        const path=[[102,150],[81,150],[81,dy],[473,dy],[473,150],[306,150]];
+        for(let i=1;i<path.length;i++)line(...path[i-1],...path[i],blue,3,[9,5]);
+        arrow(160,dy,211,dy,blue,3);arrow(414,150,389,150,blue,3);
+        if(!pos)line(300,150+17*sgn,300,dy, gold,2,[5,6]);
+        if(pos===4){rect(166,141,32,18,red);arrow(210,119,112,119,gold,3)}
+      }else arrow(571,150,309,150,blue,3);
+      const [x,y,h]=[[300,dy,90],[473,150+sgn*54,right?180:0],[349,150,270],[512,150,270],[262,119,270]][pos];
+      top(x,y,h);
+      center(pos===3?'Přímé přiblížení':(right?'Pravý':'Levý')+' okruh',310,right?248:67,light,22);
+      fit(['Po větru','Před poslední zatáčkou','Finále','V prodloužené ose','Průlet · dráha obsazena'][pos],300,305,565,mint,24);
+      const msg=['po větru '+side+' okruhu dráhy 27','před poslední zatáčkou '+side+' okruhu dráhy 27','finále dráhy 27, úplné přistání','přímé přiblížení na dráhu 27','provádím průlet, pokračuji na další '+(right?'pravý':'levý')+' okruh dráhy 27'][pos];
+      report('„Delta RADIO, OK-EUI21, '+msg+'.“ '+['Žlutá kolmice ukazuje úroveň praporků u začátku dráhy.','Do směru přistání budeš teprve zatáčet.','Teď už míříš přímo k prahu dráhy.','Polohy po větru a před poslední zatáčkou neletíš. Ohlas také finále.','Červeně je vyznačen jiný provoz. Oznam svůj záměr, jakmile to vedení letadla dovolí.'][pos]+' Schéma poloh, bez měřítka.');
+    }
+    options(['Levý okruh','Pravý okruh'],i=>{right=i;draw()});
+    options(['Po větru','Před 4. zatáčkou','Finále','Přímé přiblížení','Průlet'],i=>{pos=i;draw()});
+  }else if(key==='ucTransit'){
+    pick(['Vstup a výstup','Poloha a trať'],j=>{
+      const c=j?light:mint;
+      circle(316,164,119,blue,2,[7,5]);runway(316,164,132);
+      center('ATZ',316,249,blue,21);north(558,49);
+      line(48,106,206,106,j?mint:light,2,[8,5]);
+      arrow(209,106,423,106,mint,3);
+      top(109,106,90);center('8 km SZ',97,65,j?mint:light,20);
+      if(j)line(109,119,243,154,mint,2,[5,5]);
+      dot(212,106,c,7);dot(420,106,c,7);
+      center('Rybník',200,81,c,18);center('Most',439,81,c,18);
+      if(!j){center('2 500 ft',193,138,c,18);center('2 500 ft',447,138,c,18)}
+      else center('2 500 ft',316,96,mint,20);
+      fit(j?'Severně od letiště k východu':'Rybník → most',300,313,570,mint,21);
+      report('„Delta RADIO, OK-EUI21, ultralehké letadlo, 8 kilometrů severozápadně od letiště, 2 500 stop, průlet ATZ, '+(j?'severně od letiště po trati na východ, 2 500 stop.':'vstup u rybníka ve 2 500 stopách, výstup u mostu ve 2 500 stopách.')+'“ Body na hranici i trať jsou v obou případech stejné. Cvičné schéma bez měřítka.');
+    });
+  }else if(key==='ucEmergency'){
+    let urgent=0,stage=0;
+    const cases=[
+      ['MAYDAY, MAYDAY, MAYDAY','Praha INFORMATION, OK-EUI21','vysazení motoru','nouzově přistávám do pole','4 km jižně od letiště Delta, 2 000 stop, kurz 270','dvě osoby na palubě'],
+      ['PAN PAN, PAN PAN, PAN PAN','Praha INFORMATION, OK-EUI21','nevolnost cestujícího','odkláním na letiště Delta','6 km západně od letiště Delta, 2 500 stop, kurz 090','žádám zdravotnickou pomoc po přistání']
+    ];
+    const prompts=['Signál','Stanice a značka','Co se stalo','Co udělám','Poloha, výška a kurz','Další údaje'];
+    const hints=['Už jsi na spojení s Praha INFORMATION. Kdo volá?','Popiš problém několika slovy.','Jaké je tvoje rozhodnutí?','Odkud voláš a kam směřuješ?','Co dalšího potřebuje stanice vědět?','Zkus zprávu říct znovu zpaměti. Přednost má vždy řízení letadla.'];
+    function paint(){
+      reset();
+      const c=urgent?gold:red,parts=cases[urgent];
+      parts.forEach((s,i)=>{
+        const y=8+51*i,shown=i<=stage;
+        rect(15,y,570,45,i===stage?slate:'#142a40');
+        center(String(i+1),39,y+30,i===stage?mint:light,18);
+        fit(shown?s:prompts[i],318,y+30,517,!shown?gray:i===0?c:i===stage?mint:white,21);
+      });
+      report(parts.slice(0,stage+1).join(', ')+'. '+hints[stage]);
+    }
+    options(['Tíseň · motor vysadil','Pilnost · stabilní cestující'],i=>{urgent=i;paint()});
+    options(prompts,i=>{stage=i;paint()});
+  }else if(key==='ucIntercept'){
+    pick(['Výzva','Potvrzení','Následování','Uvolnění'],j=>{
+      const rocking=(x,y,c)=>{
+        for(const sign of [-1,1]){
+          const a=x+sign*37;
+          line(a-7,y+6,a,y+15,c,2);line(a,y+15,a+7,y+6,c,2);
+          for(const d of [-1,0,1])line(a+sign*4,y-8,a+sign*12,y-8+d*8,c,2);
+        }
+      };
+      center('Pohled shora',150,31,light,18);line(291,18,291,265,slate,2);
+      if(j===3){
+        line(142,149,142,100,gold,3);line(142,100,69,100,gold,3);
+        arrow(209,167,209,59,mint,2);top(60,100,270,gold,.78);
+      }else if(j===2){
+        arrow(190,189,111,112,mint,3);arrow(107,108,58,66,gold,3);
+        top(104,106,311,gold,.74);
+      }else{
+        top(109,99,0,gold,.8);if(j===0)rocking(109,99,gold);
+      }
+      top(209,211,j===2?317:0,mint,.8);if(j===1)rocking(209,211,mint);
+      if(j===3){line(165,208,173,218,mint,3);line(245,207,253,197,mint,3)}
+      const rows=[
+        ['Kývá křídly','a nepravidelně bliká','Rozpoznej výzvu','k následování'],
+        ['Čeká na potvrzení','mírně výše a vlevo','Kývej, nepravidelně','blikej a následuj'],
+        ['Po potvrzení','mírně zatáčí','Následuj jej','v novém směru'],
+        ['Ostře se odpoutá','ve stoupavé zatáčce','Zakývej křídly','a můžeš pokračovat']
+      ][j];
+      center('Zakročující letadlo',442,50,gold,21);center('Tvoje ULL',442,174,mint,21);
+      rows.forEach((s,i)=>fit(s,442,[84,110,208,234][i],275,white,21));
+      fit(['Následujte mě','Rozumím, provedu','Změna směru','Můžete pokračovat'][j],300,300,550,white,24);
+      report(['Zakročující letadlo je obvykle mírně nad tebou, vpředu a vlevo. Sleduj kývání a nepravidelné blikání polohovými světly.','Tvoje odpověď zahrnuje kývání z křídla na křídlo, nepravidelné blikání polohovými světly a následování.','Po potvrzení přejde zakročující letadlo do mírné zatáčky. Stále platí výzva k následování.','Ostrá stoupavá zatáčka o 90° nebo více bez křižování tvého směru znamená uvolnění. Odpověz kýváním z křídla na křídlo.'][j]);
+    });
+  }
+}
+
 window.MyPilotIllustratedReader=function(root,book){
+  const ullRadio=book.track==='ULL'&&book.subject==='ULL_COM';
   const ullEngine=book.track==='ULL'&&book.subject==='ULL_MVP';
   const ullMet=book.track==='ULL'&&book.subject==='ULL_MET';
   const ullNav=book.track==='ULL'&&book.subject==='ULL_NAV';
@@ -3841,6 +4107,10 @@ window.MyPilotIllustratedReader=function(root,book){
   const select=add(head,'select');select.setAttribute('aria-label','Přejít na téma');
   const find=add(head,'div','tb-find'),input=add(find,'input');
   input.placeholder='Č. otázky';input.inputMode='numeric';input.type='text';input.maxLength=4;input.setAttribute('aria-label',book.questionSource==='ÚCL'?'Číslo otázky ÚCL':book.track==='ULL'?'Číslo otázky v učebnici ULL':'Číslo otázky z Wordu');
+  if(ullRadio){
+    input.inputMode='text';input.placeholder='Č. / K';input.autocomplete='off';
+    input.setAttribute('aria-label','Číslo otázky 1 až 68 nebo K1 až K64');
+  }
   if(ullEngine){
     input.inputMode='text';input.placeholder='Č. / K';input.autocomplete='off';
     input.setAttribute('aria-label','Číslo otázky 1 až 84 nebo K1 až K10');
@@ -3869,7 +4139,8 @@ window.MyPilotIllustratedReader=function(root,book){
     window.scrollBy({top:elem.getBoundingClientRect().top-nav-bar-18,behavior:'auto'});
   }
   function lookup(){
-    const match=(structure||ullNav||ullMet||ullEngine)?content.get(String(input.value).trim().toUpperCase().replace(/\s+/g,''))||content.get(Number(input.value)):content.get(Number(input.value));
+    const match=(structure||ullNav||ullMet||ullEngine||ullRadio)?content.get(String(input.value).trim().toUpperCase().replace(/\s+/g,''))||content.get(Number(input.value)):content.get(Number(input.value));
+    if(ullRadio&&!match){info.textContent='Zadej 1–68 nebo K1–K64.';return}
     if(ullEngine&&!match){info.textContent='Zadej 1–84 nebo K1–K10.';return}
     if(ullMet&&!match){info.textContent='Zadej 1–184 nebo M1–M100.';return}
     if(ullNav&&!match){info.textContent='Zadej 1–148 nebo N1–N86.';return}
@@ -3922,6 +4193,7 @@ window.MyPilotIllustratedReader=function(root,book){
     const title=add(topic,'h3','',s.title);anchor(s.title,title);
     for(const it of s.items){
       if(it.kind==='heading')add(topic,'h4','',it.s);
+      else if(ullRadio&&it.kind==='demo'&&it.key?.startsWith('uc'))ullComDemo(topic,it.key,it.data);
       else if(ullEngine&&it.kind==='demo'&&it.key?.startsWith('ue'))ullEngines(topic,it.key,it.data);
       else if(ullMet&&it.kind==='demo'&&it.key?.startsWith('uw'))ullWeather(topic,it.key,it.data);
       else if(ullNav&&it.kind==='demo'&&it.key?.startsWith('un'))ullNavigation(topic,it.key,it.data);
@@ -3962,13 +4234,13 @@ window.MyPilotIllustratedReader=function(root,book){
       const row=add(details,'div','tb-question');content.set(q.n,[details,row,title,index]);
       add(row,'b','',q.n+'. '+q.q);
       if(q.origin)add(row,'small','tb-info',q.origin);
-      if((structure||ullNav||ullMet||ullEngine)&&q.code&&q.scan){
+      if((structure||ullNav||ullMet||ullEngine||ullRadio)&&q.code&&q.scan){
         content.set(q.code,content.get(q.n));
-        structureScan(root,row,q,book.figures?.[q.scan]);
+        (ullRadio?ullComScan:structureScan)(root,row,q,book.figures?.[q.scan]);
         const solution=add(row,'details');
         add(solution,'summary','','Řešení a vysvětlení');
         add(solution,'p','',q.a);
-      }else if(ullNav||ullMet||ullEngine){
+      }else if(ullNav||ullMet||ullEngine||ullRadio){
         const solution=add(row,'details');
         add(solution,'summary','','Řešení a vysvětlení');
         add(solution,'p','',q.a);
