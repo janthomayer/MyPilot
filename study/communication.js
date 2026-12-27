@@ -4,7 +4,8 @@
 const {preview,toolLink,lessonLink,add,button}=window.MyPilotRadioCard;
 const rootLink='study-komunikace',czLink='study-komunikace-cs',enLink='study-komunikace-en';
 const title='Učebnice letecké komunikace',cs='Komunikace v češtině',en='Komunikace v angličtině';
-const links=[rootLink,czLink,enLink,lessonLink];
+const communicationLink=lessonLink+'-komunikace',cardLink=lessonLink+'-tahak';
+const links=[rootLink,czLink,enLink,lessonLink,communicationLink,cardLink];
 function open(link){
   if(!location.hash&&link===rootLink)history.replaceState(history.state,'','#study');
   location.hash=link;
@@ -23,22 +24,34 @@ function menu(grid){
   tile(grid,'◉',title,'Komunikace v češtině a angličtině',1,'Vybrat jazyk →',rootLink);
 }
 function render(host,key,{hero,block,renderBookCount}){
+  if(key===communicationLink||key===cardLink){
+    const card=key===cardLink;
+    const bar=add(host,'div','','mp-study-header');
+    add(bar,'h2',card?'Tahák do nákoleníku':'Komunikace');
+    button(bar,'← Řízená letiště',()=>open(lessonLink));
+    if(card)lesson(host);
+    else add(block(host),'p','Zatím bez obsahu.','mp-muted');
+    return;
+  }
   const main=key===rootLink,book=key===lessonLink,czech=key===czLink;
   const name=main?title:book?'Řízená letiště':czech?cs:en;
   const parent=main?'study':book?czLink:rootLink;
   const back='← '+(main?'Přehled Study':book?cs:title);
-  if(!book)hero(host,name,main?'Vyber jazyk komunikace':title);
+  hero(host,name,main?'Vyber jazyk komunikace':book?cs:title);
   const bar=add(host,'div','','mp-study-header');
-  add(bar,'h2',main?'Jazyky':book?name:'Učebnice');
+  add(bar,'h2',main?'Jazyky':book?'Obsah učebnice':'Učebnice');
   button(bar,back,()=>open(parent));
   if(main){
     const grid=add(host,'div',null,'mp-mode-choice');
     tile(grid,'CZ',cs,'Česká frazeologie a nácvik rozhovorů',1,'Otevřít přehled →',czLink);
     tile(grid,'EN',en,'Anglická frazeologie',0,'Otevřít přehled →',enLink);
-  }else if(book)lesson(host);
-  else{
+  }else if(book){
+    const grid=add(host,'div',null,'mp-mode-choice');
+    tile(grid,'◉','Komunikace','Zatím bez obsahu.',null,'Otevřít →',communicationLink);
+    tile(grid,'▤','Tahák do nákoleníku','Prázdný a vyplněný vzor A5 · nácvik krok za krokem',null,'Otevřít tahák →',cardLink);
+  }else{
     renderBookCount(host,czech?1:0);
-    if(czech)tile(add(host,'div',null,'mp-study-choice'),'▤','Řízená letiště','ATIS, přílet a odlet VFR · vzor karty A5',null,'Otevřít učebnici →',lessonLink);
+    if(czech)tile(add(host,'div',null,'mp-study-choice'),'▤','Řízená letiště','Komunikace a tahák do nákoleníku',null,'Otevřít přehled →',lessonLink);
     else add(block(host),'p','V angličtině zatím není žádná učebnice.','mp-muted');
   }
 }
