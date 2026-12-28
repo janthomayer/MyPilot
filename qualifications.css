@@ -42,3 +42,13 @@
 .mp-qual-page button:focus-visible,.mp-qual-entry:focus-visible{outline:2px solid #a7d8ff;outline-offset:3px}
 @media(max-width:850px){.mp-qual-page .mp-qual-categories{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.mp-qual-page .mp-qual-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mp-qual-page .mp-qual-kpi.total{grid-column:1/-1}.mp-qual-page .mp-qual-kpi{min-height:92px;padding:13px}.mp-qual-page .mp-qual-fields,.mp-qual-page .mp-qual-filters{grid-template-columns:1fr}.mp-qual-page .mp-qual-category{padding:10px}.mp-qual-page .mp-qual-category-top{flex-wrap:wrap}.mp-qual-page .mp-qual-record{padding:13px}.mp-qual-entry{padding:14px;gap:10px}.mp-qual-page .mp-qual-hero h2{font-size:26px}}
+/* Persistent category selection: each card opens only its own evidence. */
+.mp-record-switcher{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 16px;scroll-margin-top:85px}
+.mp-record-switcher .mp-qual-entry{min-width:0;margin:0;align-items:center;background:#142a42;border-color:#35516d}
+.mp-record-switcher .mp-qual-entry[aria-pressed=true]{background:linear-gradient(115deg,#20527b,#183b5d);border-color:#69b7ff;box-shadow:inset 0 0 0 1px #69b7ff}
+.mp-record-switcher .mp-qual-entry-copy{overflow-wrap:anywhere;line-height:1.35}
+.mp-record-switcher .mp-qual-entry-copy small{color:#a6c4df}
+.mp-record-switcher .mp-qual-entry[aria-pressed=true] .mp-qual-entry-icon{background:#286d9f;color:#e3f5ff}
+.mp-record-switcher .mp-qual-entry-arrow{flex-shrink:0}
+.mp-licence-archive[hidden]{display:none!important}
+@media(max-width:640px){.mp-record-switcher{grid-template-columns:1fr;gap:8px}.mp-record-switcher .mp-qual-entry{padding:12px 14px;gap:10px}.mp-record-switcher .mp-qual-entry-icon{width:37px;height:37px;font-size:20px}.mp-record-switcher .mp-qual-entry-copy b{font-size:15px}.mp-record-switcher .mp-qual-entry-copy small{font-size:12px}}

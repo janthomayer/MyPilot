@@ -29,20 +29,31 @@
   const original=window.documentVault;
   window.documentVault=function(root,kind,scope,options={}){
     if(kind!=='licences') return original(root,kind,scope,options);
-    const entry=element('button',root,undefined,'mp-qual-entry');
-    entry.type='button';
-    const icon=element('span',entry,'✦','mp-qual-entry-icon');icon.setAttribute('aria-hidden','true');
-    const copy=element('span',entry,undefined,'mp-qual-entry-copy');
-    element('b',copy,'Kvalifikace a osvědčení');
-    element('small',copy,'Výcvik, zkoušky, typy letadel a certifikáty');
-    const arrow=element('span',entry,'›','mp-qual-entry-arrow');arrow.setAttribute('aria-hidden','true');
-    const archive=element('div',root),page=element('section',root,undefined,'mp-qual-page mp-dashboard');
-    page.hidden=true;page.setAttribute('aria-label','Kvalifikace a osvědčení');
-    const state={root,archive,page,entry,uid:window.MyPilotCloud?.user?.id};
+    // Two distinct evidence categories, with independent views and storage.
+    const switcher=element('nav',root,undefined,'mp-record-switcher');
+    switcher.setAttribute('aria-label','Kategorie pilotní evidence');
+    function choice(title,description,symbol,controls){
+      const entry=element('button',switcher,undefined,'mp-qual-entry');
+      entry.type='button';entry.setAttribute('aria-controls',controls);
+      const icon=element('span',entry,symbol,'mp-qual-entry-icon');icon.setAttribute('aria-hidden','true');
+      const copy=element('span',entry,undefined,'mp-qual-entry-copy');
+      element('b',copy,title);element('small',copy,description);
+      const arrow=element('span',entry,'›','mp-qual-entry-arrow');arrow.setAttribute('aria-hidden','true');
+      return entry;
+    }
+    const licenceEntry=choice('Licence a dokumenty','Průkazy, zdravotní osvědčení, pojištění a platnost dokladů','▤','mp-licence-records');
+    const entry=choice('Kvalifikace a osvědčení','Výcviky, zkoušky, typy letadel a certifikáty','✦','mp-qualification-records');
+    const archive=element('div',root,undefined,'mp-licence-archive'),page=element('section',root,undefined,'mp-qual-page mp-dashboard');
+    archive.id='mp-licence-records';archive.setAttribute('aria-label','Licence a dokumenty');
+    page.id='mp-qualification-records';page.hidden=true;page.setAttribute('aria-label','Kvalifikace a osvědčení');
+    const state={root,archive,page,entry,licenceEntry,uid:window.MyPilotCloud?.user?.id};
     mounted=state;
-    const showArchive=()=>{page.hidden=true;page.replaceChildren();entry.hidden=false;archive.hidden=false;entry.focus();jump(entry);};
-    state.open=()=>{entry.hidden=true;archive.hidden=true;page.hidden=false;render(page,showArchive);jump(page);};
-    entry.onclick=state.open;
+    const setActive=qualifications=>{licenceEntry.setAttribute('aria-pressed',String(!qualifications));entry.setAttribute('aria-pressed',String(qualifications));};
+    const showArchive=()=>{page.hidden=true;page.replaceChildren();archive.hidden=false;setActive(false);licenceEntry.focus({preventScroll:true});jump(switcher);};
+    state.open=()=>{archive.hidden=true;page.hidden=false;setActive(true);render(page,showArchive);jump(switcher);};
+    licenceEntry.onclick=()=>{if(!page.hidden)showArchive();};
+    entry.onclick=()=>{if(page.hidden)state.open();};
+    setActive(false);
     return original(archive,kind,scope,options);
   };
   // Direct navigation from the profile after the licence module is mounted.
@@ -63,7 +74,7 @@
     button(page,'← Zpět na Licence a dokumenty',back,'mp-qual-back');
     const hero=element('div',page,undefined,'mp-hero mp-qual-hero'),copy=element('div',hero,undefined,'mp-hero-copy');
     element('h2',copy,'Kvalifikace a osvědčení');
-    element('p',copy,'Přehled absolvovaného výcviku, zkoušek a získaných oprávnění.');
+    element('p',copy,'Výcviky, zkoušky, kvalifikace na typy letadel a získaná osvědčení.');
     const ctx=window.MyPilotCloud,uid=ctx?.user?.id,db=ctx?.client;
     if(!uid||!db){element('p',page,'Přihlas se k MyPilot Cloud, abys mohl bezpečně zobrazit a spravovat svou evidenci.','mp-card');return;}
     const valid=()=>hero.isConnected&&!page.hidden&&window.MyPilotCloud?.user?.id===uid;

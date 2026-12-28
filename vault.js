@@ -33,7 +33,7 @@ window.MyPilotLicenceDashboard=function renderLicenceDashboard(host,records,loca
   const hero=node('div','mp-hero mp-lic-hero',host),copy=node('div','mp-hero-copy',hero);
   node('div','mp-lic-eyebrow',copy,'MYPILOT  /  PILOT RECORDS');
   node('h2','',copy,'Licence a dokumenty');
-  node('p','',copy,'Tvoje průkazy, osvědčení a jejich platnost na jednom místě.');
+  node('p','',copy,'Pilotní a radiotelefonní průkazy, zdravotní osvědčení, pojištění a jejich platnost.');
   node('small','mp-lic-source',copy,local?'Lokální archiv tohoto zařízení':'Soukromý cloudový archiv');
   const actions=node('div','mp-lic-actions',copy);
   const action=(txt,target)=>{const b=node('button','',actions,txt);b.type='button';b.onclick=()=>jump(target)};
