@@ -45,6 +45,12 @@
     entry.onclick=state.open;
     return original(archive,kind,scope,options);
   };
+  // Direct navigation from the profile after the licence module is mounted.
+  window.MyPilotOpenQualifications=()=>{
+    if(!mounted?.page.isConnected)return false;
+    if(mounted.page.hidden)mounted.open();
+    return true;
+  };
   window.addEventListener('mypilot-cloud-ready',()=>{
     const s=mounted;if(!s?.page.isConnected)return;
     const uid=window.MyPilotCloud?.user?.id;

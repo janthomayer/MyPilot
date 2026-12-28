@@ -16,3 +16,14 @@
 @media(max-width:1050px){.pp-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.pp-main,.pp-analytics{grid-template-columns:1fr}.pp-hero{padding:18px;flex-wrap:wrap}.pp-avatar{flex-basis:57px;height:57px;font-size:23px;border-radius:15px}.pp-identity{gap:12px}.pp-metrics{gap:8px}.mp-profile .pp-metrics .mp-kpi{padding:12px;min-height:80px}}
 @media(max-width:450px){.pp-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-calendar{gap:3px}.pp-day{min-height:41px}.pp-form-grid,.pp-flight-fields{grid-template-columns:1fr}.pp-recent>div{padding:8px}.pp-recent strong{font-size:18px}.pp-event{padding:8px}.pp-date{min-width:39px;padding:6px}.mp-dashboard .pp-card{padding:14px}}
+/* Compact, read-only qualification preview; full management remains in Licences & Documents. */
+.mp-profile .pp-certificates{gap:10px;min-width:0}
+.mp-profile .pp-certificates>.pp-row{align-items:flex-start}
+.mp-profile .pp-certificates h3{margin:0;min-width:0;overflow-wrap:anywhere;flex:1}
+.mp-profile .pp-cert-group{min-width:0;display:grid;gap:7px;padding:11px 12px;border:1px solid #2d4863;border-radius:11px;background:#102338}
+.mp-profile .pp-cert-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mp-profile .pp-cert-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:4px 10px;padding:6px 0;border-top:1px solid #29445e}
+.mp-profile .pp-cert-row b{font-size:13px;font-weight:650;line-height:1.45;overflow-wrap:anywhere}
+.mp-profile .pp-cert-row small{font-size:11px;white-space:nowrap;line-height:1.8}
+.mp-profile .pp-cert-row>.pp-pill{justify-self:start;grid-column:1/-1}
+@media(max-width:450px){.mp-profile .pp-cert-row{grid-template-columns:1fr;gap:2px}.mp-profile .pp-cert-row small{white-space:normal}}
