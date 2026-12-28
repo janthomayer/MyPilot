@@ -27,3 +27,7 @@
 .mp-profile .pp-cert-row small{font-size:11px;white-space:nowrap;line-height:1.8}
 .mp-profile .pp-cert-row>.pp-pill{justify-self:start;grid-column:1/-1}
 @media(max-width:450px){.mp-profile .pp-cert-row{grid-template-columns:1fr;gap:2px}.mp-profile .pp-cert-row small{white-space:normal}}
+/* Keep airport visits compact until the pilot opens the full list. */
+.mp-profile .pp-airport-list{display:grid;gap:4px;min-width:0}
+.mp-profile .pp-airport-list .pp-airport:last-child{border-bottom:0}
+.mp-profile .pp-airport-toggle{width:100%;text-align:center;font-size:13px;font-weight:650;padding:9px 12px;border:1px solid #426783;border-radius:9px;background:#1b3956;color:#c5e8ff}

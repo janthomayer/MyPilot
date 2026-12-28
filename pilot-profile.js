@@ -51,16 +51,16 @@ global.renderMyPilotProfile=async function(root,context){
  const {navigate}=context,getFlights=()=>context.getFlights?context.getFlights():context.flights||[];
  const ctx=global.MyPilotCloud,uid=ctx?.user?.id,db=ctx?.client;
  const host=el('div',root,'mp-dashboard mp-profile'),alive=()=>host.isConnected&&global.MyPilotCloud?.user?.id===uid;
- let profile={...defaultProfile},events=[],airports=[],docs=[],certificates=[],certState=uid&&db?'loading':'signedout',certRequest=0,examCount=null,ready=false,month=today().slice(0,7),selectedDay='',editOpen=false,working=false;
+ let profile={...defaultProfile},events=[],airports=[],docs=[],certificates=[],certState=uid&&db?'loading':'signedout',certRequest=0,airportsExpanded=false,ready=false,month=today().slice(0,7),selectedDay='',editOpen=false,working=false;
  const banner=el('section',host,'pp-hero'),intro=el('div',banner,'pp-identity'),avatar=el('div',intro,'pp-avatar','✈'),identity=el('div',intro,'pp-id'),action=el('div',banner,'pp-actions');
  const status=el('p',host,'mp-muted pp-status','Načítám profil…');status.setAttribute('role','status');
- const metrics=el('section',host,'pp-metrics'),main=el('section',host,'pp-main'),schedule=card(main,'Flight Schedule'),side=el('div',main,'pp-stack'),qual=card(side,'Licence & kvalifikace'),cert=card(side,'Kvalifikace a osvědčení'),training=card(side,'Study & výcvik'),visited=card(side,'Navštívená letiště'),analytics=el('section',host,'pp-analytics'),activity=card(analytics,'Flight Activity'),experience=card(analytics,'Pilot experience');
+ const metrics=el('section',host,'pp-metrics'),main=el('section',host,'pp-main'),schedule=card(main,'Flight Schedule'),side=el('div',main,'pp-stack'),qual=card(side,'Licence & kvalifikace'),cert=card(side,'Kvalifikace a osvědčení'),visited=card(side,'Navštívená letiště'),analytics=el('section',host,'pp-analytics'),activity=card(analytics,'Flight Activity'),experience=card(analytics,'Pilot experience');
  cert.classList.add('pp-certificates');cert.setAttribute('aria-label','Souhrn kvalifikací a osvědčení');
  const modal=el('section',host,'pp-editor');modal.hidden=true;
  const setStatus=t=>{if(alive())status.textContent=t};
  const refreshBtn=btn(action,'↻ Obnovit',()=>load());
  const profileBtn=btn(action,'Upravit profil',()=>editProfile());
- function update(){if(!alive())return;paintIdentity();paintStats();paintSchedule();paintQualifications();paintTraining();paintAirports();paintAnalytics()}
+ function update(){if(!alive())return;paintIdentity();paintStats();paintSchedule();paintQualifications();paintAirports();paintAnalytics()}
  async function load(){if(working)return;void loadCertificates();refreshBtn.disabled=true;ready=false;profileBtn.disabled=true;setStatus(uid?'Načítám soukromá data ze Supabase…':'Pro plánování a soukromý profil se přihlas v MyPilot Cloud.');if(!uid||!db){refreshBtn.disabled=false;update();return}
  try{let records=[];for(let offset=0;;offset+=200){const {data,error}=await db.from('mypilot_flight_tools').select('tool_key,value').eq('user_id',uid).like('tool_key','profile.%').order('tool_key').range(offset,offset+199);if(error)throw error;records.push(...(data||[]));if(!data||data.length<200)break}
  if(!alive())return;
@@ -68,9 +68,9 @@ global.renderMyPilotProfile=async function(root,context){
  events=records.filter(x=>x.tool_key.startsWith('profile.event.')&&x.value?.id&&Number.isFinite(Date.parse(x.value.end))&&Number.isFinite(Date.parse(x.value.start))).map(x=>x.value);
  airports=records.filter(x=>x.tool_key.startsWith(airportPrefix)&&validCode(code(x.value?.code))).map(x=>x.value);
  ready=true;profileBtn.disabled=false;setStatus('✓ Soukromý profil synchronizován se Supabase · časy Europe/Prague');
- const [d,ex]=await Promise.all([db.from('mypilot_documents').select('id,title,category,issued_at,expiry,unlimited').eq('user_id',uid).eq('kind','licences').order('title'),db.from('mypilot_ppl_exam_records').select('payload').eq('user_id',uid)]);
- if(!alive())return;if(!d.error)docs=d.data||[];if(!ex.error)examCount=(ex.data||[]).filter(x=>x.payload?.finished||x.payload?.ended).length;
- if(d.error||ex.error)setStatus('Profil načten · některé studijní nebo licenční údaje nejsou dostupné.');
+ const d=await db.from('mypilot_documents').select('id,title,category,issued_at,expiry,unlimited').eq('user_id',uid).eq('kind','licences').order('title');
+ if(!alive())return;if(!d.error)docs=d.data||[];
+ if(d.error)setStatus('Profil načten · některé licenční údaje nejsou dostupné.');
  }catch(e){if(!alive())return;setStatus('Cloud nelze načíst: '+(e.message||e)+'. Změny jsou vypnuté.')}finally{if(alive()){refreshBtn.disabled=false;update()}}}
  async function write(key,value){if(!ready||working||!alive())throw Error('Nejprve připoj cloud.');working=true;try{const {error}=await db.from('mypilot_flight_tools').upsert({user_id:uid,tool_key:key,value,updated_at:new Date().toISOString()},{onConflict:'user_id,tool_key'});if(error)throw error;if(!alive())return false;return true}finally{working=false}}
  async function remove(key){if(!ready||working||!alive())throw Error('Cloud nedostupný.');working=true;try{const {error}=await db.from('mypilot_flight_tools').delete().eq('user_id',uid).eq('tool_key',key);if(error)throw error;return alive()}finally{working=false}}
@@ -134,12 +134,31 @@ global.renderMyPilotProfile=async function(root,context){
    if(g.count>g.items.length)muted(group,'+'+(g.count-g.items.length)+' v kompletní evidenci');
   }
  }
- function paintTraining(){training.replaceChildren();el('h3',training,'','Study & výcvik');let s=summary(getFlights(),airports);el('strong',training,'',hours(s.ga)+' h GA');muted(training,'Evidovaný GA nálet · není výpočet plnění výcvikových požadavků.');if(examCount!==null)muted(training,examCount+' dokončených evidovaných cvičných testů PPL');btn(training,'Otevřít Study →',()=>navigate('Study'))}
- function paintAirports(){visited.replaceChildren();let h=el('div',visited,'pp-row');el('h3',h,'','Navštívená letiště');const b=btn(h,'+ Přidat',()=>editAirport());b.disabled=!ready;const list=summary(getFlights(),airports).airports;for(const a of list){let r=el('div',visited,'pp-airport');el('b',r,'',a.code);el('span',r,'',a.name||'');el('small',r,'mp-muted',[a.country,a.count?a.count+' záznamů':'Ručně přidáno'].filter(Boolean).join(' · '));if(a.manual&&ready){btn(r,'Upravit',()=>editAirport(a));btn(r,'Odebrat',async()=>{if(!confirm('Odebrat ruční záznam letiště? Záznamy Logbooku zůstanou.'))return;try{if(await remove(airportPrefix+a.code)){airports=airports.filter(x=>x.code!==a.code);update()}}catch(err){setStatus(err.message)}})}}if(!list.length)muted(visited,'Zatím bez potvrzených letišť.');muted(visited,'Odlety/přílety z Logbooku + ručně potvrzené návštěvy. Pouhé průlety se nezapočítávají.')}
- function editAirport(a){const ed=openEditor('Navštívené letiště');let c=field(ed.grid,'ICAO / identifikátor','code','text',a?.code||'');c.required=true;if(a)c.readOnly=true;field(ed.grid,'Název letiště','name','text',a?.name||'');field(ed.grid,'Stát','country','text',a?.country||'');submit(ed,async()=>{let x=Object.fromEntries(new FormData(ed.f));let v={code:code(x.code),name:x.name.trim(),country:x.country.trim()};if(!validCode(v.code))throw Error('Zadej platný identifikátor letiště.');if(await write(airportPrefix+v.code,v))airports=[v,...airports.filter(x=>x.code!==v.code)]})}
+ function paintAirports(){
+  visited.replaceChildren();
+  const h=el('div',visited,'pp-row');el('h3',h,'','Navštívená letiště');const b=btn(h,'+ Přidat',()=>editAirport());b.disabled=!ready;
+  const list=summary(getFlights(),airports).airports;
+  if(list.length<=1)airportsExpanded=false;
+  if(!list.length){muted(visited,'Zatím bez potvrzených letišť.');return}
+  const items=el('div',visited,'pp-airport-list');items.id='pp-visited-airports-list';
+  for(const a of airportsExpanded?list:list.slice(0,1)){
+   const r=el('div',items,'pp-airport');el('b',r,'',a.code);el('span',r,'',a.name||'');el('small',r,'mp-muted',[a.country,a.count?a.count+' záznamů':'Ručně přidáno'].filter(Boolean).join(' · '));
+   if(a.manual&&ready){
+    btn(r,'Upravit',()=>editAirport(a));
+    btn(r,'Odebrat',async()=>{if(!confirm('Odebrat ruční záznam letiště? Záznamy Logbooku zůstanou.'))return;try{if(await remove(airportPrefix+a.code)){airports=airports.filter(x=>x.code!==a.code);update()}}catch(err){setStatus(err.message)}});
+   }
+  }
+  if(list.length>1){
+   const toggle=btn(visited,airportsExpanded?'Sbalit seznam ↑':'Zobrazit všech '+list.length+' letišť ↓',()=>{airportsExpanded=!airportsExpanded;paintAirports()?.focus({preventScroll:true})},'pp-airport-toggle');
+   toggle.setAttribute('aria-expanded',String(airportsExpanded));toggle.setAttribute('aria-controls',items.id);
+   if(airportsExpanded)muted(visited,'Odlety/přílety z Logbooku + ručně potvrzené návštěvy. Pouhé průlety se nezapočítávají.');
+   return toggle;
+  }
+ }
+ function editAirport(a){const ed=openEditor('Navštívené letiště');let c=field(ed.grid,'ICAO / identifikátor','code','text',a?.code||'');c.required=true;if(a)c.readOnly=true;field(ed.grid,'Název letiště','name','text',a?.name||'');field(ed.grid,'Stát','country','text',a?.country||'');submit(ed,async()=>{let x=Object.fromEntries(new FormData(ed.f));let v={code:code(x.code),name:x.name.trim(),country:x.country.trim()};if(!validCode(v.code))throw Error('Zadej platný identifikátor letiště.');if(await write(airportPrefix+v.code,v)){airports=[v,...airports.filter(x=>x.code!==v.code)];airportsExpanded=true}})}
  function paintAnalytics(){let s=summary(getFlights(),airports);activity.replaceChildren();el('h3',activity,'','Flight Activity');muted(activity,'Nálet za posledních šest kalendářních měsíců · HH:MM');let chart=el('div',activity,'pp-chart'),max=Math.max(1,...s.months.map(m=>m.ga+m.ull));for(const m of s.months){let c=el('div',chart,'pp-col');el('small',c,'',hours(m.ga+m.ull));let track=el('div',c,'pp-track');let bar=el('div',track,'pp-bar');bar.style.height=(m.ga+m.ull)/max*100+'%';if(m.ga+m.ull){let ga=el('div',bar,'pp-ga');ga.style.flex=m.ga;let ull=el('div',bar,'pp-ull');ull.style.flex=m.ull}track.setAttribute('aria-label',m.label+' GA '+hours(m.ga)+' ULL '+hours(m.ull));el('small',c,'',m.label)}let legend=el('div',activity,'pp-actions');badge(legend,'GA');badge(legend,'ULL','good');let recent=el('div',activity,'pp-recent');for(const [days,mins] of s.recent){let r=el('div',recent);el('small',r,'mp-muted',days+' dní');el('strong',r,'',hours(mins)+' h')}
  experience.replaceChildren();el('h3',experience,'','Pilot experience');muted(experience,'Nálet podle typu letadla');for(const [name,v] of s.types){let t=el('div',experience,'pp-row');el('span',t,'',name);el('b',t,'',hours(v)+' h');let track=el('div',experience,'pp-horizontal');let fill=el('div',track);fill.style.width=(s.total?v/s.total*100:0)+'%'}let target=[10,25,50,100,150,200,250,500,1000].find(x=>x*60>s.total);if(target){el('h3',experience,'pp-subhead','Další milník · '+target+' h');let track=el('div',experience,'pp-horizontal');el('div',track).style.width=Math.min(100,s.total/(target*60)*100)+'%';muted(experience,hours(s.total)+' / '+target+':00 h')}muted(experience,'GA + ULL = osobní zkušenost, nikoli automaticky uznatelný nálet Part-FCL.')}
- global.MyPilotRefreshProfile=()=>{if(alive()){paintStats();paintAnalytics();paintTraining();paintAirports();if(!editOpen&&!working)paintSchedule()}};paintIdentity();paintStats();paintSchedule();paintQualifications();paintCertificates();paintTraining();paintAirports();paintAnalytics();await load();
+ global.MyPilotRefreshProfile=()=>{if(alive()){paintStats();paintAnalytics();paintAirports();if(!editOpen&&!working)paintSchedule()}};paintIdentity();paintStats();paintSchedule();paintQualifications();paintCertificates();paintAirports();paintAnalytics();await load();
  const interval=setInterval(()=>{if(!alive()){clearInterval(interval);return}if(!editOpen&&!working){paintStats();paintSchedule();paintAnalytics()}},30000);
 };
 })(typeof window==='undefined'?globalThis:window);
