@@ -1,5 +1,5 @@
 /* Signed-in cloud document vault; keeps legacy IndexedDB intact. */
-window.cloudVault=async function(root,kind,scope){
+window.cloudVault=async function(root,kind,scope,options={}){
 const ctx=window.MyPilotCloud,db=ctx.client,user=ctx.user;
 const add=(tag,text,parent=root)=>{const a=document.createElement(tag);a.textContent=text||'';parent.append(a);return a};
 const dash=kind==='licences'?add('section',''):null;
@@ -7,7 +7,7 @@ const isTextbook=kind==='study'&&window.MyPilotStudyIsTextbook?.(scope),isPplCha
 const article=add('article','');add('h3',kind==='study'?(isPplChapter?'Podklady učebnice · Cloud':isTextbook?'Podklady učebnic · Cloud':'Study · Cloud'):'Licences & Documents · Cloud',article);
 const msg=add('p','Načítám dokumenty…',article),items=add('section','',article);
 const backup=add('button','Zobrazit lokální archív na tomto zařízení',article);
-backup.onclick=()=>{root.replaceChildren();window.localDocumentVault(root,kind,scope)};
+backup.onclick=()=>{root.replaceChildren();window.localDocumentVault(root,kind,scope,options)};
 const form=add('form','',article);
 const field=(label,type,required=false)=>{const l=add('label',label,form),v=add('input','',l);v.type=type;v.required=required;return v};
 const title=field('Název','text',true),category=field(kind==='study'?'Kategorie / předmět':'Druh dokladu','text',true);
@@ -88,6 +88,7 @@ function renderPplAcademy(records){
         const payload={user_id:user.id,kind:'study',category:d.category,title:d.title,files:[copy],updated_at:new Date().toISOString()};
         if(existingDoc)payload.id=existingDoc.id;
         const {error}=await db.from('mypilot_documents').upsert(payload);if(error)throw error;
+        window.MyPilotStudyData.invalidate();
         importStatus.textContent='Studijní dokumenty: '+(i+1)+' / '+pack.documents.length;
       }
       importStatus.textContent='Import dokončen: '+pack.documents.length+' dokumentů, '+assetEntries.length+' obrázků.';await refresh();
@@ -299,14 +300,32 @@ function renderPplAcademy(records){
   if(selected){const a=entries(selected);mode=a.some(e=>e.mode==='questions')?'questions':a.some(e=>e.mode==='explanations')?'explanations':'lessons';}draw();
 }
 
-async function refresh(){const docs=db.from('mypilot_documents').select('*').eq('kind',kind);
-if(kind==='study')docs.not('files','cs','[{"type":"textbook_content"}]');
-const result=await docs.order('updated_at',{ascending:false});const error=result.error;const data=(result.data||[]).filter(d=>kind!=='study'||(!window.MyPilotIsTextbookContentRecord?.(d)&&(!scope||window.MyPilotStudyMatchesScope?.(d.category,scope))));
-if(error){msg.textContent='Nelze načíst: '+error.message;return}
+let refreshNumber=0;
+async function refresh(){
+const current=++refreshNumber;
+let data;
+if(kind==='study'){
+  msg.textContent='Načítám dokumenty…';
+  try{
+    data=[...await window.MyPilotStudyData.documents(scope,options.exclude)];
+  }catch{
+    if(current!==refreshNumber||!article.isConnected)return;
+    msg.textContent='Studijní materiály se nepodařilo načíst. ';
+    const retry=add('button','Zkusit znovu',msg);retry.type='button';
+    retry.onclick=()=>{window.MyPilotStudyData.invalidate();refresh()};
+    return;
+  }
+  if(current!==refreshNumber||!article.isConnected||window.MyPilotCloud?.user?.id!==user.id)return;
+  options.onRows?.(data);
+}else{
+  const result=await db.from('mypilot_documents').select('*').eq('kind',kind).order('updated_at',{ascending:false});
+  if(result.error){msg.textContent='Nelze načíst: '+result.error.message;return}
+  data=result.data||[];
+}
 msg.textContent='✓ Uloženo soukromě v cloudu · '+data.length+' položek';items.replaceChildren();
 if(dash)window.MyPilotLicenceDashboard?.(dash,data,false,form,items);
-if(kind==='study')data.sort((a,b)=>a.category.localeCompare(b.category,'cs'));
-const ppl=kind==='study'?data.filter(d=>d.category.startsWith('PPL(A) / GA / ')&&(d.files||[]).some(f=>f.type==='study_cards')):[];
+if(kind==='study')data.sort((a,b)=>String(a.category||'').localeCompare(String(b.category||''),'cs'));
+const ppl=kind==='study'?data.filter(d=>d.category?.startsWith('PPL(A) / GA / ')&&(d.files||[]).some(f=>f.type==='study_cards')):[];
 if(ppl.length)renderPplAcademy(ppl);
 const pplIds=new Set(ppl.map(d=>d.id));
 for(const d of data){if(pplIds.has(d.id))continue;const study=(d.files||[]).find(f=>f.type==='study_cards');if(kind==='study'&&study){const chapter=add('details','',items);chapter.className='mp-study-chapter';chapter.style.cssText='padding:16px;margin:12px 0;border:1px solid rgba(151,192,233,.16);border-radius:14px;background:linear-gradient(150deg,#14283f,#102035)';const heading=add('summary',d.title+' · '+study.cards.length+' položek',chapter);heading.style.cursor='pointer';add('small',d.category,chapter);add('p','Zdroj: '+(study.source||'Dodaný studijní materiál'),chapter);add('small','Převzato z podkladů; odborná správnost a aktuálnost předpisů zatím neověřena.',chapter);const search=add('input','',chapter);search.placeholder='Hledat v kapitole';search.style.width='100%';const toggle=add('button','Režim: procvičování',chapter);toggle.type='button';const count=add('p','',chapter),body=add('section','',chapter);let reveal=false;function draw(){body.replaceChildren();const term=search.value.toLocaleLowerCase('cs');const cards=study.cards.filter(c=>[c.question,c.answer,c.explanation].join(' ').toLocaleLowerCase('cs').includes(term));count.textContent=cards.length+' / '+study.cards.length+' otázek';for(const c of cards){const item=add('article','',body);add('h3',c.question,item);const detail=add('details','',item);detail.open=reveal;add('summary','Zobrazit odpověď',detail);add('p',c.answer,detail);add('p',c.explanation,detail)}}search.oninput=draw;toggle.onclick=()=>{reveal=!reveal;toggle.textContent=reveal?'Režim: výuka':'Režim: procvičování';draw()};let loaded=false;chapter.ontoggle=()=>{if(chapter.open&&!loaded){loaded=true;draw()}};continue}const box=add('article','',items);add('h3',d.title,box);add('p',d.category,box);
@@ -315,6 +334,7 @@ for(const f of d.files||[]){const btn=add('button',f.name,box);btn.onclick=async
 const edit=add('button','Upravit',box);edit.onclick=()=>{edited=d;oldFiles=d.files||[];title.value=d.title;category.value=d.category;if(expiry){issued.value=d.issued_at||'';expiry.value=d.expiry||'';unlimited.checked=d.unlimited}form.scrollIntoView()};
 const del=add('button','Smazat',box);del.onclick=async()=>{if(!confirm('Smazat dokument i jeho cloudové přílohy?'))return;
 const {error}=await db.from('mypilot_documents').delete().eq('id',d.id);if(error){alert(error.message);return}
+if(kind==='study')window.MyPilotStudyData.invalidate();
 if(d.files?.length){const rm=await db.storage.from('mypilot-private').remove(d.files.map(x=>x.path));if(rm.error)alert('Metadata smazána, ale soubory se nepodařilo odstranit: '+rm.error.message)}refresh()}
 }}
 form.onsubmit=async ev=>{ev.preventDefault();submit.disabled=true;msg.textContent='Nahrávám do soukromého úložiště…';
@@ -327,9 +347,10 @@ files.push({name:blob.name,size:blob.size,path,type:types[ext]})}
 const payload={user_id:user.id,kind,title:title.value,category:category.value,issued_at:issued?.value||null,expiry:unlimited?.checked?null:(expiry?.value||null),unlimited:!!unlimited?.checked,files,updated_at:new Date().toISOString()};
 if(edited)payload.id=edited.id;
 const {error}=await db.from('mypilot_documents').upsert(payload);if(error)throw error;
+if(kind==='study')window.MyPilotStudyData.invalidate();
 edited=null;oldFiles=[];form.reset();if(kind==='study'&&scope)category.value=window.MyPilotStudyPrefix(scope);await refresh();
 }catch(e){msg.textContent='Uložení selhalo: '+e.message}finally{submit.disabled=false}};
 await refresh();
 };
 window.localDocumentVault=window.documentVault;
-window.documentVault=function(root,kind,scope){return window.MyPilotCloud?.user?window.cloudVault(root,kind,scope):window.localDocumentVault(root,kind,scope)};
+window.documentVault=function(root,kind,scope,options={}){return window.MyPilotCloud?.user?window.cloudVault(root,kind,scope,options):window.localDocumentVault(root,kind,scope,options)};

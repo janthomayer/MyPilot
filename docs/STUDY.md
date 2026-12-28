@@ -33,3 +33,13 @@ Repository is public. Do not commit private, copyrighted or restricted learning 
 
 ## Acceptance criteria
 Browse and search by licence and subject; open authorized materials; add private notes; track progress; link interactive trainers; verify access controls, backups and curriculum accuracy before release.
+
+## Change log
+
+### 2026-12-28 · Study loading
+
+- Render the menu and subject buttons synchronously. An authenticated summary RPC supplies Q&A counts and charts independently. Loading errors have a local retry action.
+- Apply the study_lazy_reads migration before publishing the web client. Both read functions run under the caller’s RLS permissions. Neither changes stored documents. The summary skips the Učebnice ULL and Učebnice PPL(A) namespaces before inspecting any attachments.
+- The private catalogue requests IDs, categories and revisions only. The existing final category segment “Učebnice” indicates a published textbook in the list. The reader chooses the latest matching content record and retrieves text and picture keys first. The reader requests illustrations near the viewport and question scans on demand, in batches of at most 16 keys for the same revision.
+- The selected Q&A area and its charts share one set of documents. In-memory reads expire after two minutes and are invalidated after edits and authentication changes. Private attachments remain behind the source panel. The local archive stays in IndexedDB.
+- Run the regression tests with `node --test tests/study.test.mjs`.

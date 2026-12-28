@@ -3076,9 +3076,25 @@ function structureDemo(el,kind){
  }
 }
 
-function structureScan(root,row,q,src){
-  if(!/^data:image\/jpeg;base64,/.test(src||''))return;
-  button(row,'Původní zadání '+q.code,()=>{
+function scanButton(root,row,q,src,pictures,open){
+  if(!src&&!pictures?.has(q.scan))return;
+  const label='Původní zadání '+q.code;
+  const trigger=button(row,label,async()=>{
+    if(!src){
+      trigger.disabled=true;trigger.textContent='Načítám zadání…';
+      try{
+        src=await pictures.get(q.scan);
+        trigger.textContent=label;
+      }catch{
+        trigger.textContent='Zkusit znovu · '+label;
+        return;
+      }finally{trigger.disabled=false}
+    }
+    if(root.isConnected&&/^data:image\/(jpeg|png|webp);base64,/.test(src))open(src);
+  });
+}
+function structureScan(root,row,q,source,pictures){
+  scanButton(root,row,q,source,pictures,src=>{
     const dlg=add(root,'dialog','tb-zoom');
     dlg.setAttribute('aria-label','Zadání '+q.code);
     const close=button(dlg,'Zavřít',()=>dlg.close());
@@ -3830,9 +3846,8 @@ function ullEngines(el,key,data){
 }
 
 // ULL radio procedures. Scans, choices and solutions come from the user's textbook.
-function ullComScan(root,row,q,src){
-  if(!/^data:image\/jpeg;base64,/.test(src||''))return;
-  button(row,'Původní zadání '+q.code,()=>{
+function ullComScan(root,row,q,source,pictures){
+  scanButton(root,row,q,source,pictures,src=>{
     const dlg=add(root,'dialog','tb-zoom');
     dlg.setAttribute('aria-label','Zadání '+q.code);
     const bar=add(dlg,'div','tb-presets');
@@ -4094,7 +4109,7 @@ function ullComDemo(el,key,data){
   }
 }
 
-window.MyPilotIllustratedReader=function(root,book){
+window.MyPilotIllustratedReader=function(root,book,remotePictures){
   const ullRadio=book.track==='ULL'&&book.subject==='ULL_COM';
   const ullEngine=book.track==='ULL'&&book.subject==='ULL_MVP';
   const ullMet=book.track==='ULL'&&book.subject==='ULL_MET';
@@ -4164,9 +4179,53 @@ window.MyPilotIllustratedReader=function(root,book){
     const opt=add(select,'option','',name);opt.value=String(i);
     links.push(button(list,name,()=>{info.textContent='';select.selectedIndex=i;navigate(elem)}));
   }
+  // Keep the caption and target in the document even before the bitmap arrives.
+  const deferred=new WeakMap();
+  const near=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(entry.isIntersecting)deferred.get(entry.target)?.();
+    }
+  },{rootMargin:'650px 0px'}):null;
   function illustration(parent,it){
-    const src=book.figures?.[it.key];if(!/^data:image\/(jpeg|png|webp);base64,/.test(src||''))return;
-    const fig=add(parent,'figure','tb-original');const picture={fig};pictures.set(it.key,picture);
+    const src=book.figures?.[it.key];
+    if(!src&&!remotePictures?.has(it.key))return;
+    const fig=add(parent,'figure','tb-original');
+    const picture={fig};pictures.set(it.key,picture);
+    if(src){
+      if(/^data:image\/(jpeg|png|webp);base64,/.test(src))drawIllustration(picture,it,src);
+      return;
+    }
+    const preview=button(fig,'Načítám obrázek…',()=>load());
+    preview.style.color='#234160';
+    preview.style.alignItems='center';
+    const dim=it.dim||(it.guide?[it.guide.w,it.guide.h]:null);
+    if(dim?.[0]>0&&dim[1]>0){
+      preview.style.aspectRatio=dim[0]+' / '+dim[1];
+      preview.style.maxHeight='450px';
+    }else preview.style.minHeight='180px';
+    const caption=add(fig,'figcaption','',it.s);
+    let loading=false,focus;
+    picture.focusQuestion=n=>{focus=n;load()};
+    async function load(){
+      if(loading||!root.isConnected)return;
+      near?.unobserve(fig);
+      loading=true;preview.disabled=true;preview.textContent='Načítám obrázek…';
+      try{
+        const data=await remotePictures.get(it.key);
+        if(!root.isConnected)return;
+        preview.remove();caption.remove();
+        delete picture.focusQuestion;
+        drawIllustration(picture,it,data);
+        if(focus!=null)picture.focusQuestion?.(focus);
+      }catch{
+        preview.textContent='Načíst obrázek znovu';preview.disabled=false;loading=false;
+      }
+    }
+    if(near){deferred.set(fig,load);near.observe(fig)}
+    else load();
+  }
+  function drawIllustration(picture,it,src){
+    const {fig}=picture;
     let selectedPath=null;
     const guide=it.guide?.paths?.length?it.guide:null;
     const zoom=button(fig,'',()=>{const dialog=add(root,'dialog','tb-zoom');
@@ -4178,9 +4237,8 @@ window.MyPilotIllustratedReader=function(root,book){
       const draw=guidedChart(zoom,src,it.s,guide);
       picture.focusQuestion=chartSwitches(fig,guide,path=>{selectedPath=path;draw(path);zoom.setAttribute('aria-label','Zvětšit obrázek. '+it.s+' '+(path?.desc||''))});
     }else{
-      const img=add(zoom,'img');
+      const img=add(zoom,'img');img.loading='lazy';img.decoding='async';
       if(it.dim){
-        img.loading='lazy';img.decoding='async';
         img.style.aspectRatio=it.dim[0]+' / '+it.dim[1];
         img.style.width='min(100%, '+Math.round(Math.min(it.dim[0],430*it.dim[0]/it.dim[1]))+'px)';
       }
@@ -4236,7 +4294,7 @@ window.MyPilotIllustratedReader=function(root,book){
       if(q.origin)add(row,'small','tb-info',q.origin);
       if((structure||ullNav||ullMet||ullEngine||ullRadio)&&q.code&&q.scan){
         content.set(q.code,content.get(q.n));
-        (ullRadio?ullComScan:structureScan)(root,row,q,book.figures?.[q.scan]);
+        (ullRadio?ullComScan:structureScan)(root,row,q,book.figures?.[q.scan],remotePictures);
         const solution=add(row,'details');
         add(solution,'summary','','Řešení a vysvětlení');
         add(solution,'p','',q.a);
@@ -4280,7 +4338,7 @@ window.MyPilotIllustratedReader=function(root,book){
   const resize=()=>{root.style.setProperty('--tb-nav',(nav?.offsetHeight||0)+8+'px');track()};
   const observer=typeof ResizeObserver==='function'?new ResizeObserver(resize):null;
   if(nav)observer?.observe(nav);
-  const watch=new MutationObserver(()=>{if(!root.isConnected){window.removeEventListener('scroll',track);observer?.disconnect();watch.disconnect()}});
+  const watch=new MutationObserver(()=>{if(!root.isConnected){window.removeEventListener('scroll',track);near?.disconnect();observer?.disconnect();watch.disconnect()}});
   watch.observe(document.getElementById('module'),{childList:true});
   window.addEventListener('scroll',track,{passive:true});resize();
 };
