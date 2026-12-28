@@ -63,3 +63,8 @@
 }
 @media(max-width:380px){.rc-fields{grid-template-columns:minmax(0,1fr)}}
 
+
+.rc-area .rc-jump{display:none}
+@media(max-width:980px){
+  .rc-area .rc-jump{display:block;justify-self:start}
+}

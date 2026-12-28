@@ -48,7 +48,7 @@ function render(host,key,{hero,block,renderBookCount}){
   }else if(book){
     const grid=add(host,'div',null,'mp-mode-choice');
     tile(grid,'◉','Komunikace','Zatím bez obsahu.',null,'Otevřít →',communicationLink);
-    tile(grid,'▤','Tahák do nákoleníku','Prázdný a vyplněný vzor A5 · nácvik krok za krokem',null,'Otevřít tahák →',cardLink);
+    tile(grid,'▤','Tahák do nákoleníku','Vzor A5 · ATIS, přílet, odlet a průlet CTR',null,'Otevřít tahák →',cardLink);
   }else{
     renderBookCount(host,czech?1:0);
     if(czech)tile(add(host,'div',null,'mp-study-choice'),'▤','Řízená letiště','Komunikace a tahák do nákoleníku',null,'Otevřít přehled →',lessonLink);
@@ -59,10 +59,10 @@ function render(host,key,{hero,block,renderBookCount}){
 const steps=[
   {
     title:'Co patří na kartu před letem',
-    intro:'Bristell přiletí z Lípy na řízené letiště Javor. Po krátké zastávce se vrátí přes bod SIERRA. Oba lety jsou VFR bez podaného letového plánu. Jak oddělíš přání od povolení?',
+    intro:'Piper PA-28 přiletí z Lípy na řízené letiště Javor. Po krátké zastávce se vrátí přes bod SIERRA. Oba lety jsou VFR bez podaného letového plánu. Jak oddělíš přání od povolení?',
     reply:'Předem si připravím volací znak, stanoviště, kanály, místa odletu a určení, navržené body a požadovanou výšku. Části označené „Povolení ATC“ zatím nechám prázdné.',
     note:'V tomto modelu zajišťuje vše věž. Na jiném letišti může přílet převzít APP a na zemi můžeš pracovat s GROUND nebo DELIVERY. Ověř v AIP, koho volat a kdy. Chybějící stanoviště nevyplňuj.',
-    values:{icao:'VZOR',station:'Javor věž',type:'Bristell B23',call:'OK-ABC',atis:'123,805',twr:'118,505',from:'Lípa',viaIn:'Rybník',entry:'BRAVO',fplIn:'bez FPL',to:'Lípa',viaOut:'Jezero',fplOut:'bez FPL',leave:'SIERRA',request:'2 000 ft'}
+    values:{icao:'VZOR',station:'Javor Věž',type:'Piper PA-28',call:'OK-ABC',atis:'123,805',twr:'118,505',from:'Lípy',toIn:'Javoru',viaIn:'Rybník',entry:'BRAVO',fplIn:'VFR bez letového plánu',fromOut:'Javoru',to:'Lípy',viaOut:'Jezero',fplOut:'VFR bez letového plánu',leave:'SIERRA',request:'2 000 ft'}
   },
   {
     title:'Nejdřív poslechni ATIS',
@@ -71,14 +71,14 @@ const steps=[
     heard:'Javor, informace HOTEL, čas 09.00 UTC. Dráha v užívání 27, převodní hladina 60. Vítr 260 stupňů 6 uzlů, dohlednost 10 kilometrů nebo více, polojasno ve 4 000 stopách. Teplota 16, rosný bod 8, QNH 1016. Dráha suchá.',
     reply:'Zapíšu H, 09.00, dráhu 27, TRL 60 a QNH 1016. Doplním vítr 260°/6 kt, dohlednost alespoň 10 km, SCT 040, teplotu 16 °C a rosný bod 8 °C.',
     note:'ATIS je vysílání letištních informací. Na tomto kanálu neposíláš odpověď. H je kód konkrétní zprávy. TRL je převodní hladina. SCT 040 zde znamená pokrytí tří až čtyř osmin oblohy se základnou 4 000 ft nad úrovní letiště. Dráhu a QNH si porovnej s tím, co později řekne řídící.',
-    values:{letter:'H',time:'09.00',rwy:'27',trl:'60',wind:'260° / 6',vis:'≥ 10 km',cloud:'SCT 040',temp:'16',dew:'8',qnh:'1016',surface:'suchá'}
+    values:{letter:'H',time:'09.00',rwy:'27',trl:'60',windDir:'260',windKt:'6',vis:'≥ 10 km',cloud:'SCT 040',temp:'16',dew:'8',qnh:'1016',notes:'RWY 27 suchá.'}
   },
   {
     title:'První volání před CTR',
     intro:'Je 09.13 UTC. Jsi nad Rybníkem ve 2 000 stopách na QNH. Vstupní bod BRAVO očekáváš v 09.18. Už jsi ověřil, že pro tento přílet kontaktuješ věž. Co řekneš?',
-    reply:'Javor Věž, OK-ABC, Bristell B23, VFR bez letového plánu z Lípy do Javoru, nad Rybníkem, altitude 2 000 stop, BRAVO vypočítaný čas 09.18, informace HOTEL, QNH 1016, převodní hladina 60, žádám vstup do CTR.',
+    reply:'Javor Věž, OK-ABC, Piper PA-28, VFR bez letového plánu z Lípy do Javoru, nad Rybníkem, altitude 2 000 stop, BRAVO vypočítaný čas 09.18, informace HOTEL, QNH 1016, převodní hladina 60, žádám vstup do CTR.',
     note:'K prvnímu kontaktu patří celý volací znak. Značku OK-ABC vyslov Oscar Kilo Alfa Bravo Charlie. Záznam 09.18 označuje odhad času nad bodem v UTC. Poloha a skutečná výška popisují současný stav. Údaj o povolené výšce v CTR je stále prázdný.',
-    values:{position:'Rybník',altIn:'2 000 ft',eta:'09.18',inInfo:'H / 1016'}
+    values:{eta:'09.18',infoIn:'H',incomingQnh:'1016'}
   },
   {
     title:'Kdy smíš překročit hranici',
@@ -94,7 +94,7 @@ const steps=[
     heard:'OK-ABC, povolen vstup do řízeného okrsku přes BRAVO v altitude 2 000 stop nebo níže, QNH 1016, odpovídač 4213, ohlaste BRAVO.',
     reply:'Povolen vstup do řízeného okrsku přes BRAVO, altitude 2 000 stop nebo níže, QNH 1016, odpovídač 4213, ohlásím BRAVO, OK-ABC.',
     note:'„Nebo níže“ určuje horní mez. Na kartu si napiš nejvýše 2 000 ft. Nejasný údaj nech zopakovat, například „Opakujte kód odpovídače, OK-ABC“. Předchozí pokyn zůstat mimo CTR po přijetí vstupního povolení škrtni.',
-    values:{routeIn:'BRAVO',limitIn:'≤ 2 000 ft',qnhIn:'1016',ssrIn:'4213',circuit:'hl. BRAVO',notes:'09.16  ·  Vstup povolen přes BRAVO. Ohlásit bod.'}
+    values:{routeIn:'BRAVO',limitIn:'≤ 2 000',qnhIn:'1016',ssrIn:'4213',reportIn:'BRAVO',notes:'09.16  ·  Vstup povolen přes BRAVO. Ohlásit bod.'}
   },
   {
     title:'Od vstupního bodu na okruh',
@@ -102,7 +102,7 @@ const steps=[
     heard:'OK-ABC, pokračujte do levého okruhu dráhy 27, ohlaste polohu po větru.',
     reply:'Pokračuji do levého okruhu dráhy 27, ohlásím polohu po větru, OK-ABC.',
     note:'Do políčka pro okruh si poznamenej stranu a následující hlášení. Jakmile jsi ve skutečné poloze, zavolej „OK-ABC, po větru levého okruhu dráhy 27“. Samotné potvrzení pokynu ještě není hlášení polohy.',
-    values:{circuit:'L / po větru',notes:'09.18  ·  BRAVO ohlášeno.'}
+    values:{pattern:'levého okruhu',side:'levý',circuitRwy:'27',reportIn:'po větru',notes:'09.18  ·  BRAVO ohlášeno.'}
   },
   {
     title:'Pořadí a finále',
@@ -110,7 +110,7 @@ const steps=[
     heard:'OK-ABC, pořadí dvě, následujte Cessnu na finále dráhy 27, ohlaste finále.',
     reply:'Pořadí dvě, Cessnu v dohledu, následuji, ohlásím finále dráhy 27, OK-ABC.',
     note:'Potvrď jen provoz, který opravdu vidíš. Jinak sděl „Provoz nevidím, OK-ABC“ a vyžádej si upřesnění. Na finále pak hlásíš „OK-ABC, finále dráhy 27“. Číslo dvě vyjadřuje pořadí v provozu.',
-    values:{order:'2 / Cessna',circuit:'L / finále'}
+    values:{order:'2',traffic:'vidím',reportIn:'finále'}
   },
   {
     title:'Pokračování v přiblížení',
@@ -126,7 +126,7 @@ const steps=[
     heard:'OK-ABC, dráha 27, přistání povoleno, vítr 260 stupňů 6 uzlů.',
     reply:'Dráha 27, přistání povoleno, OK-ABC.',
     note:'Zopakuj označení dráhy i povolení. Číslo 27 vyslov DVA SEDUM. Kartu vyplňuj jen tehdy, dovolí-li to pracovní zatížení. Krátce před dosednutím máš oči venku.',
-    values:{land:'27 ✓',notes:'09.24  ·  Přistání RWY 27.'}
+    values:{land:'27',notes:'09.24  ·  Přistání RWY 27.'}
   },
   {
     title:'Uvolnění dráhy a cesta na stání',
@@ -139,9 +139,9 @@ const steps=[
   {
     title:'Odlet po krátké zastávce',
     intro:'Před návratem sis znovu poslechl ATIS. Platí informace INDIA, dráha 27, QNH 1015, převodní hladina 60. Připrav žádost o letové povolení ze stání 3.',
-    reply:'Javor Věž, OK-ABC, Bristell B23, stání 3, VFR bez letového plánu do Lípy přes SIERRA, požaduji altitude 2 000 stop, informace INDIA, QNH 1015, převodní hladina 60, žádám letové povolení.',
+    reply:'Javor Věž, OK-ABC, Piper PA-28, stání 3, VFR bez letového plánu do Lípy přes SIERRA, požaduji altitude 2 000 stop, informace INDIA, QNH 1015, převodní hladina 60, žádám letové povolení.',
     note:'Aktualizuj i počasí a omezení. QNH se změnilo. Původní H a 1016 už pro odlet neplatí. Máš-li podaný letový plán, vycházej z něj a z místního postupu. Struktura hlášení se tím zkrátí.',
-    values:{update:'I / 09.30',updatedQnh:'1015',outInfo:'I / 1015',notes:'Odlet  ·  INDIA, RWY 27, TRL 60. Nové QNH 1015.'}
+    values:{infoOut:'I',outgoingQnh:'1015',notes:'Odlet  ·  INDIA, RWY 27, TRL 60. Nové QNH 1015.'}
   },
   {
     title:'Odletová trať a spouštění',
@@ -149,7 +149,7 @@ const steps=[
     heard:'OK-ABC, povolen let VFR do Lípy, po vzletu z dráhy 27 točte doleva, opusťte řízený okrsek přes SIERRA ne výše než altitude 2 000 stop, QNH 1015, odpovídač 4231.',
     reply:'Povolen let VFR do Lípy, po vzletu z dráhy 27 doleva, opustím řízený okrsek přes SIERRA ne výše než altitude 2 000 stop, QNH 1015, odpovídač 4231, OK-ABC.\n\nDalší volání „OK-ABC, stání 3, žádám spouštění.“',
     note:'Odletové povolení popisuje trať a podmínky letu. Následující úkony mají vlastní povolení. Postup při spouštění ověř v místních podmínkách. Všimni si také změny posledních dvou číslic kódu odpovídače.',
-    values:{routeOut:'SIERRA',turn:'27 / vlevo',limitOut:'≤ 2 000 ft',qnhOut:'1015',ssrOut:'4231'}
+    values:{clearedFrom:'Javoru',clearedTo:'Lípy',clearedVia:'SIERRA',routeOut:'SIERRA',departureRwy:'27',turn:'vlevo',turnTo:'SIERRA',limitOut:'≤ 2 000',qnhOut:'1015',ssrOut:'4231'}
   },
   {
     title:'Pojíždění k dráze',
@@ -157,15 +157,15 @@ const steps=[
     heard:'OK-ABC, pojíždějte po ALFA na vyčkávací místo dráhy 27, vyčkávejte v blízkosti dráhy 27.',
     reply:'Po ALFA na vyčkávací místo dráhy 27, vyčkávám v blízkosti dráhy 27, OK-ABC.',
     note:'Ujasni si trasu na letištní mapě a zastav před vyčkávacím značením. Pokyn k pojíždění k dráze neumožňuje na ni vstoupit. Křižování jakékoliv dráhy vyžaduje výslovné povolení.',
-    values:{start:'schváleno',taxiOut:'A',hold:'A / 27'}
+    values:{start:'Spouštění schváleno',taxiOut:'A',hold:'27'}
   },
   {
     title:'Na dráhu a čekat',
     intro:'Po dokončení úkonů hlásíš „OK-ABC, vyčkávací místo dráhy 27, připraven k odletu“. Co právě povolila věž?',
     heard:'OK-ABC, vstupte na dráhu 27 a čekejte.',
     reply:'Vstoupit na dráhu 27 a čekat, OK-ABC.',
-    note:'Po ověření situace smíš na dráhu a vyčkáš. Rozjezd ke vzletu stále povolený není. Právě proto mají vstup a vzlet na kartě samostatné řádky.',
-    values:{lineup:'27 / čekat'}
+    note:'Po ověření situace smíš na dráhu a vyčkáš. Rozjezd ke vzletu stále povolený není. Vstup na dráhu a vzlet jsou dvě různá povolení. Pokyn k vyčkávání si můžeš zapsat do poznámek.',
+    values:{notes:'Dráha 27 · vstoupit a čekat. Vzlet zatím nepovolen.'}
   },
   {
     title:'Vzlet a opuštění CTR',
@@ -173,7 +173,7 @@ const steps=[
     heard:'OK-ABC, dráha 27, vzlet povolen, vítr 260 stupňů 6 uzlů, ohlaste SIERRA.',
     reply:'Dráha 27, vzlet povolen, ohlásím SIERRA, OK-ABC.\n\nNad bodem „OK-ABC, SIERRA, altitude 2 000 stop.“',
     note:'Po vzletu platí přijatá trať a výškové omezení, pokud je řídící nezměnil. Před změnou kanálu dodrž pokyny ATC. Pokud tě předá jinému stanovišti, zopakuj jeho kanál a navaž spojení podle instrukce.',
-    values:{lineup:'27 ✓',takeoff:'27 ✓',next:'hl. SIERRA',notes:'Odlet  ·  INDIA, RWY 27, TRL 60. QNH 1015.\nPo vzletu vlevo přes SIERRA, nejvýše 2 000 ft. SIERRA ohlásit.'}
+    values:{notes:'Vzlet povolen z dráhy 27. Po vzletu vlevo přes SIERRA.\nNejvýše 2 000 ft. Ohlásit SIERRA.'}
   }
 ];
 
@@ -182,8 +182,8 @@ function lesson(host){
   const intro=add(area,'div',null,'rc-opening');
   const copy=add(intro,'div');
   add(copy,'span','Komunikace v češtině  /  VFR','rc-kicker');
-  add(copy,'h3','Od poslechu ATIS po odlet z CTR');
-  add(copy,'p','Přiletíš na řízené letiště, zaparkuješ a po krátké zastávce poletíš zpět. Zkus si každé hlášení říct nahlas. Potom porovnej svou odpověď se vzorem a sleduj, co přibylo na kartě.');
+  add(copy,'h3','ATIS, přílet, odlet a průlet CTR');
+  add(copy,'p','Prohlédni si prázdný tahák nebo si vyzkoušej přílet a odlet na cvičném příkladu. Vlastní kartu s letadlem z My Hangar si připravíš ve Flight Tools.');
   button(intro,'Připravit tahák ve Flight Tools →',()=>open(toolLink),'rc-primary');
   const tabs=add(area,'div',null,'rc-tabs');
   const split=add(area,'div',null,'rc-split');
@@ -205,6 +205,7 @@ function lesson(host){
   const base='https://aim.rlp.cz/',rules=base+'predpisy/predpisy/dokumenty/L/';
   for(const [name,url] of [
     ['VFR příručka ČR · 2.3.3 a 2.3.4 · vstup do řízeného prostoru a údaje o letu',base+'vfrmanual/actual/enr_2_cz.html'],
+    ['VFR příručka ČR · kmitočty a sektory FIC',base+'vfrmanual/actual/enr_7_cz.html'],
     ['VFR příručka ČR · spojovací postupy a příklady hlášení pilotů',base+'vfrmanual/actual/enr_6_cz.html'],
     ['L Frazeologie · I. Spojovací postupy',rules+'L-Frazeologie/data/effective/cast_I.pdf'],
     ['L Frazeologie · II. Řízený provoz',rules+'L-Frazeologie/data/effective/cast_II.pdf'],
@@ -233,13 +234,14 @@ function lesson(host){
         explanation('ATIS se změnil','Po příletu vidíš HOTEL a QNH 1016. Při odletu už platí INDIA a QNH 1015. Pro každou fázi porovnej čas, nové počasí a platnou informaci.');
         explanation('BRAVO při příletu','Vstupní bod BRAVO se objevil v žádosti i v povolení. Kód 4213 patřil příletu. Značka ≤ u 2 000 ft znamená nejvýše. L označuje levý okruh.');
         explanation('SIERRA při odletu','Stání 3, výstup přes SIERRA, levá zatáčka a kód 4231. Údaj o stání si můžeš přenést z předchozího příletu. Kód odpovídače si vždy ověř z nového povolení.');
-        explanation('Co znamenají prázdná místa','V modelu není samostatný GROUND ani APP. Podmínky nevyžadovaly zápis další oblačné vrstvy. Fajfky v tomto příkladu označují jednotlivá přijatá povolení.');
+        explanation('Co znamenají prázdná místa','V modelu není samostatný GROUND ani APP. Podmínky nevyžadovaly zápis další oblačné vrstvy. V tomto letu neaktivujeme letový plán ani nežádáme samostatný průlet CTR, proto tyto části nevyplňujeme.');
       }else{
-        explanation('Záhlaví','Pro jedno letiště připrav jeho označení ICAO, jméno stanice, typ letadla a volací znak. Do řádku kanálů patří ATIS, pozemní řízení GND, věž TWR a přibližovací řízení APP podle místní publikace.');
-        explanation('ATIS','Poznamenej si písmeno informace a čas UTC. Zachyť dráhu, převodní hladinu, vítr, dohlednost, jevy, oblačnost, teplotu, rosný bod, QNH a stav dráhy. Před odletem ověř, zda zpráva stále platí.');
-        explanation('Přílet','Připrav si směr příletu, stav letového plánu (FPL), vstupní bod a jeho odhadovaný čas. Polohu a výšku doplň podle skutečnosti. Trať, omezení a přidělený kód patří pod povolení ATC. Níže máš okruh, pořadí, přistání, výjezd a stání.');
-        explanation('Odlet','Ze stání žádáš o letové povolení. Odděl požadovanou výšku od skutečně povolené. Zapiš směr po vzletu, kód odpovídače, trasu pojíždění i vyčkávací místo. Vstup na dráhu a vzlet potvrzuj odděleně podle přijatých instrukcí.');
-        explanation('Poznámky','Pět řádků přes celou šířku slouží pro změny, časy a delší pokyny, které se do jednotlivých polí nevejdou.');
+        explanation('Záhlaví','Přerušovaná linka označuje volací znak. Ve Flight Tools vyber konkrétní letadlo z My Hangar. Typ a volací znak se doplní do všech hlášení včetně volání na Praha INFORMATION.');
+        explanation('ATIS','Zapiš písmeno, čas UTC, dráhu, převodní hladinu, počasí a QNH. Pod počasím je vzor pro aktivaci podaného letového plánu. Kanál 126,100 patří sektoru Čechy West. Před použitím ověř sektor i místní postup.');
+        explanation('Přílet','Zvol plné přistání nebo nízké přiblížení. Při hlášení doplň polohu a hladinu letu, u nízkého přiblížení také důvod. Zakroužkuj MAX, jen pokud řídící stanovil horní mez.');
+        explanation('Odlet','Řídící může povolení ohlásit předem nebo ho předat rovnou. Spouštění zakroužkuj až po schválení. Přerušení poslechu předem koordinuj s ATC. Vstup na dráhu a vzlet vyžadují zvláštní povolení.');
+        explanation('Průlet CTR','Ohlas také polohu a hladinu letu. Výstupní bod je v závěru žádosti. Na dlouhou linku zapiš skutečně povolenou trať a pod ni omezení, QNH, kód odpovídače a další hlášení podle pokynů ATC.');
+        explanation('Poznámky','Tři řádky dole slouží pro změny, časy a delší pokyny.');
       }
       button(left,'Procvičit celý let →',()=>{step=0;show(2);focusStep()},'rc-primary');
       return;
