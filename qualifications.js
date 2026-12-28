@@ -9,6 +9,12 @@
     ['rating','Kvalifikace a oprávnění','NIGHT, IR, BIR, SEP, MEP','#bba6ff'],
     ['other','Další osvědčení','Jazyková a další potvrzení','#9fb4ca']
   ];
+  const aviationGroups = [
+    ['ga','GA / PPL','Všeobecné letectví','#8dccff'],
+    ['ull','ULL','Ultralehké létání','#75d8be'],
+    ['general','Společné / ostatní','Doklady bez konkrétní kategorie létání','#bba6ff']
+  ];
+  const aviationGroup = row => aviationGroups.some(([key])=>key===row?.aviation_group) ? row.aviation_group : 'general';
   const types = {pdf:'application/pdf',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'};
   const dateLabel = value => value ? value.split('-').reverse().join('.') : 'Nezadáno';
   const today = () => {const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
@@ -56,14 +62,15 @@
     if(!uid||!db){element('p',page,'Přihlas se k MyPilot Cloud, abys mohl bezpečně zobrazit a spravovat svou evidenci.','mp-card');return;}
     const valid=()=>hero.isConnected&&!page.hidden&&window.MyPilotCloud?.user?.id===uid;
     const metadata=()=>db.from(TABLE);
-    let rows=[],filter='',status='',editing=null,oldFiles=[],busy=false,request=0,loaded=false;
+    let rows=[],aviationFilter='',filter='',status='',editing=null,oldFiles=[],busy=false,request=0,loaded=false;
     const actions=element('div',copy,undefined,'mp-qual-actions');
     const openForm=button(actions,'+ Přidat záznam',()=>edit(null),'mp-qual-primary');openForm.disabled=true;
     element('small',copy,'Soukromá evidence v MyPilot Cloud','mp-qual-source');
     const feedback=element('p',page,'Načítám kvalifikace a osvědčení…','mp-qual-feedback');feedback.setAttribute('role','status');
     const metrics=element('div',page,undefined,'mp-qual-kpis'),chart=element('div',page,undefined,'mp-card mp-qual-chart');
     metrics.hidden=chart.hidden=true;
-    element('h3',chart,'Kategorie');
+    metrics.setAttribute('role','group');metrics.setAttribute('aria-label','Výběr druhu létání a celkový souhrn');
+    element('h3',chart,'Typy kvalifikací a osvědčení');
     const categoriesGrid=element('div',chart,undefined,'mp-qual-categories');
     const form=element('form',page,undefined,'mp-qual-form');form.hidden=true;
     const formTitle=element('h3',form,'Přidat záznam');
@@ -74,6 +81,9 @@
     }
     const addOption=(s,v,t)=>{const o=element('option',s,t);o.value=v;return o;};
     const title=field(form,'Název','text',true);title.maxLength=250;form.insertBefore(title.parentElement,fields);
+    const aviation=field(fields,'Druh létání','select',true);
+    addOption(aviation,'','Vyber druh létání');
+    aviationGroups.forEach(([key,name])=>addOption(aviation,key,name));
     const category=field(fields,'Kategorie','select',true);
     categories.forEach(([key,name])=>addOption(category,key,name));
     const state=field(fields,'Stav','select',true);addOption(state,'completed','Absolvováno / získáno');addOption(state,'planned','Plánováno');
@@ -99,12 +109,13 @@
     function edit(row){
       if(busy)return;editing=row;oldFiles=[...(row?.files||[])];form.reset();
       formTitle.textContent=row?'Upravit záznam':'Přidat záznam';
-      title.value=row?.title||'';category.value=row?.category||filter||'aircraft';state.value=row?.status||'completed';
+      title.value=row?.title||'';aviation.value=row?aviationGroup(row):aviationFilter;
+      category.value=row?.category||filter||'aircraft';state.value=row?.status||'completed';
       date.value=row?.event_date||today();expiry.value=row?.expires_on||'';hours.value=row?.training_hours??'';
       issuer.value=row?.issuer||'';notes.value=row?.notes||'';setDateLabel();drawOld();formMessage.textContent='';form.hidden=false;jump(form);title.focus({preventScroll:true});
     }
     const library=element('section',page,undefined,'mp-card mp-qual-library');library.hidden=true;
-    const heading=element('div',library,undefined,'mp-qual-list-head');element('h3',heading,'Moje záznamy');
+    const heading=element('div',library,undefined,'mp-qual-list-head');const listTitle=element('h3',heading,'Moje záznamy');
     const count=element('small',heading,'');
     const controls=element('div',library,undefined,'mp-qual-filters');
     const search=field(controls,'Hledat','search');search.placeholder='Název, organizace…';
@@ -117,26 +128,46 @@
       try{const res=await db.storage.from(BUCKET).download(f.path);if(res.error)throw res.error;if(!valid())return;const a=document.createElement('a'),url=URL.createObjectURL(res.data);a.href=url;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);}
       catch(e){if(valid())feedback.textContent='Přílohu nelze stáhnout: '+e.message;}finally{btn.disabled=false;}
     }
+    const scopeRows = () => rows.filter(r=>!aviationFilter||aviationGroup(r)===aviationFilter);
     function drawDashboard(){
       metrics.replaceChildren();categoriesGrid.replaceChildren();
-      const completed=rows.filter(r=>r.status==='completed'),planned=rows.length-completed.length,theory=completed.filter(r=>r.category==='theory').reduce((n,r)=>n+Number(r.training_hours||0),0);
-      [[rows.length,'Celkem záznamů','total'],[completed.length,'Absolvováno / získáno','done'],[planned,'Plánováno','planned'],[hoursLabel(theory),'Hodiny teorie','theory']].forEach(([value,label,cls])=>{const c=element('div',metrics,undefined,'mp-card mp-qual-kpi '+cls);element('small',c,label);element('strong',c,String(value));});
+      const scoped=scopeRows();
+      const generalCount=rows.filter(r=>aviationGroup(r)==='general').length;
+      const groupCards=[['','Všechny záznamy','Celkový souhrn','#eef5ff'],...aviationGroups.filter(([key])=>key!=='general'||generalCount>0||aviationFilter==='general')];
+      // The summary always includes all areas; the selected area filters the detail below.
+      for(const [key,label,desc,color] of groupCards){
+        const n=key?rows.filter(r=>aviationGroup(r)===key).length:rows.length;
+        const c=button(metrics,'',()=>{
+          aviationFilter=key;filter='';drawDashboard();drawList();
+          const active=Array.from(metrics.children).find(b=>b.getAttribute('aria-pressed')==='true');active?.focus({preventScroll:true});
+        },'mp-card mp-qual-kpi '+(key||'total'));
+        c.setAttribute('aria-pressed',String(aviationFilter===key));
+        element('small',c,label);element('strong',c,String(n)).style.color=color;
+        element('span',c,desc,'mp-qual-kpi-caption');
+      }
       function card(key,name,desc,color,n){
         const b=button(categoriesGrid,'',()=>{filter=key;drawDashboard();drawList();},'mp-qual-category');
         b.setAttribute('aria-pressed',String(filter===key));
         const top=element('span',b,undefined,'mp-qual-category-top');element('b',top,name);element('strong',top,String(n)).style.color=color;
         element('small',b,desc);
-        const track=element('span',b,undefined,'mp-qual-track');const fill=element('span',track);fill.style.width=(rows.length?n/rows.length*100:0)+'%';fill.style.background=color;
+        const track=element('span',b,undefined,'mp-qual-track');const fill=element('span',track);fill.style.width=(scoped.length?n/scoped.length*100:0)+'%';fill.style.background=color;
       }
-      card('','Všechny záznamy','Kompletní evidence','#69b7ff',rows.length);
-      categories.forEach(([key,name,desc,color])=>card(key,name,desc,color,rows.filter(r=>r.category===key).length));
+      card('','Všechny typy','Bez dalšího filtrování','#69b7ff',scoped.length);
+      categories.forEach(([key,name,desc,color])=>card(key,name,desc,color,scoped.filter(r=>r.category===key).length));
     }
     function drawList(){
-      list.replaceChildren();const q=search.value.trim().toLocaleLowerCase('cs');
-      const shown=rows.filter(r=>(!filter||r.category===filter)&&(!status||r.status===status)&&(!q||[r.title,r.issuer,r.notes].join(' ').toLocaleLowerCase('cs').includes(q)));
-      count.textContent=shown.length+' z '+rows.length;
+      list.replaceChildren();const q=search.value.trim().toLocaleLowerCase('cs'),scoped=scopeRows();
+      const shown=scoped.filter(r=>(!filter||r.category===filter)&&(!status||r.status===status)&&(!q||[r.title,r.issuer,r.notes].join(' ').toLocaleLowerCase('cs').includes(q)));
+      listTitle.textContent=aviationFilter?'Moje záznamy · '+aviationGroups.find(([key])=>key===aviationFilter)[1]:'Moje záznamy';
+      count.textContent=shown.length+' z '+scoped.length;
       if(!shown.length){element('p',list,'Žádné záznamy v tomto výběru.','mp-muted');return;}
-      for(const row of shown){
+      // In the overview, keep aviation areas visually separate rather than mixing them by date.
+      const groups=aviationGroups.filter(([key])=>!aviationFilter||key===aviationFilter);
+      for(const [key,label] of groups){
+        const groupRows=shown.filter(r=>aviationGroup(r)===key);
+        if(!groupRows.length)continue;
+        if(!aviationFilter)element('h4',list,label,'mp-qual-group-heading');
+        for(const row of groupRows){
         const item=element('div',list,undefined,'mp-qual-record'),head=element('div',item,undefined,'mp-qual-record-head'),name=element('div',head);
         element('small',name,categories.find(x=>x[0]===row.category)?.[1]||row.category);
         element('h4',name,row.title);
@@ -151,6 +182,7 @@
         const tools=element('div',item,undefined,'mp-qual-actions');
         for(const f of row.files||[]){const b=button(tools,'↓ '+f.name,()=>download(f,b));b.disabled=!owned(f);}
         button(tools,'Upravit',()=>edit(row));button(tools,'Smazat',()=>remove(row),'mp-qual-delete');
+        }
       }
     }
     async function refresh(message){
@@ -170,12 +202,13 @@
     form.onsubmit=async ev=>{
       ev.preventDefault();if(busy||!valid())return;
       const name=title.value.trim();if(!name){formMessage.textContent='Vyplň název.';return;}
+      if(!aviationGroups.some(([key])=>key===aviation.value)){formMessage.textContent='Vyber druh létání.';return;}
       if(expiry.value&&expiry.value<date.value){formMessage.textContent='Platnost nesmí předcházet zadanému datu.';return;}
       const blobs=Array.from(file.files),uploads=[];
       for(const blob of blobs){const ext=blob.name.split('.').pop().toLowerCase();if(!types[ext]||blob.size>25*1024*1024){formMessage.textContent='Nepodporovaný nebo příliš velký soubor: '+blob.name;return;}}
       busy=true;save.disabled=cancel.disabled=openForm.disabled=true;formMessage.textContent='Ukládám…';
       const previous=editing,keep=[...oldFiles];
-      const payload={user_id:uid,title:name,category:category.value,status:state.value,event_date:date.value,expires_on:expiry.value||null,training_hours:hours.value===''?null:Number(hours.value),issuer:issuer.value.trim(),notes:notes.value.trim(),updated_at:new Date().toISOString()};
+      const payload={user_id:uid,title:name,category:category.value,aviation_group:aviation.value,status:state.value,event_date:date.value,expires_on:expiry.value||null,training_hours:hours.value===''?null:Number(hours.value),issuer:issuer.value.trim(),notes:notes.value.trim(),updated_at:new Date().toISOString()};
       let persisted=false;
       try{
         for(const blob of blobs){
@@ -189,7 +222,11 @@
         const query=previous?metadata().update(payload).eq('id',previous.id).eq('user_id',uid):metadata().insert(payload);
         const {error}=await query.select('id').single();if(error)throw error;persisted=true;
         const warning=await cleanup((previous?.files||[]).filter(f=>!keep.some(k=>k.path===f.path)));
-        if(valid()){form.hidden=true;editing=null;oldFiles=[];await refresh('✓ Záznam uložen.'+warning);}
+        if(valid()){
+          if(aviationFilter&&aviationFilter!==payload.aviation_group)aviationFilter=payload.aviation_group;
+          if(filter&&filter!==payload.category)filter='';
+          form.hidden=true;editing=null;oldFiles=[];await refresh('✓ Záznam uložen.'+warning);
+        }
       }catch(e){const warning=persisted?'':await cleanup(uploads);if(valid())formMessage.textContent='Uložení selhalo: '+e.message+warning;}
       finally{busy=false;save.disabled=cancel.disabled=false;openForm.disabled=!loaded;}
     };
