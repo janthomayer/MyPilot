@@ -70,7 +70,7 @@ else{const wrap=node('div',recent,'mp-table-wrap'),table=node('table',wrap,'mp-f
 for(const label of ['Datum','Letadlo','Trasa','Čas','Režim'])node('th',tr,'',label);
 const tbody=node('tbody',table);
 for(const f of latest){const line=node('tr',tbody);node('td',line,'',dateText(f.date));node('td',line,'',f.registration||'—');node('td',line,'',String(f.dep||'—')+' – '+String(f.arr||'—'));node('td',line,'',time(num(f.total))+' h');const td=node('td',line);let role=num(f.pic)>0&&num(f.dual)===0?'PIC':num(f.dual)>0&&num(f.pic)===0?'DUAL':f.category||'—';node('span',td,'mp-pill '+(role==='PIC'?'pic':''),role)}}
-const docs=card(bottom);heading(docs,'Doklady','Licences & Documents',go);documentPanel(docs);
+const docs=card(bottom);heading(docs,'Doklady','Pilot Records',go);documentPanel(docs);
 }
 window.renderMyPilotDashboard=render;
 
