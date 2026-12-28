@@ -43,3 +43,11 @@ Browse and search by licence and subject; open authorized materials; add private
 - The private catalogue requests IDs, categories and revisions only. The existing final category segment “Učebnice” indicates a published textbook in the list. The reader chooses the latest matching content record and retrieves text and picture keys first. The reader requests illustrations near the viewport and question scans on demand, in batches of at most 16 keys for the same revision.
 - The selected Q&A area and its charts share one set of documents. In-memory reads expire after two minutes and are invalidated after edits and authentication changes. Private attachments remain behind the source panel. The local archive stays in IndexedDB.
 - Run the regression tests with `node --test tests/study.test.mjs`.
+
+### 2026-12-28 · General flying, weather fronts
+
+- The separate study/meteo/ dashboard is available from Všeobecné létání. It has no authentication or database dependency and loads the interactive player only on subject selection.
+- Four cards group six deterministic scenarios. Both cold-front types and the two occlusion types share their own category and retain the playback position when switched.
+- The section, surface chart, runway view, graphs and measurements use one clock at a stationary fictional airfield. Sample data illustrate midlatitude Northern Hemisphere patterns. Winds are from true north in degrees, heights AGL, QNH in hPa. The horizontal span varies by scenario. Vertical scale is exaggerated.
+- Weather and hazard locations are educational approximations. The cockpit is an illustration of a parked aircraft. The occlusion follows the classical catch-up model. Source links and limitations are included on the page. No content or stored progress of the private textbooks is modified.
+- Run the regression suite with `node --test tests/*.mjs`.

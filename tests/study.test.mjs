@@ -175,3 +175,11 @@ test('a direct communication lesson link does not request textbook data',async()
   assert.match(root.textContent,/Řízená letiště/);
   assert.equal(calls.filter(q=>q.name!=='mypilot_study_summary').length,0);
 });
+test('meteorology has its own entry without starting a book or practice read',async()=>{
+  const {win,button,click,calls}=app();
+  assert.ok(button('Základy létání'));
+  click('Základy meteorologie');
+  assert.equal(win.location.href,'study/meteo/');
+  await tick();
+  assert.equal(calls.filter(q=>q.name!=='mypilot_study_summary').length,0);
+});
