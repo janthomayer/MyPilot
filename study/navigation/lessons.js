@@ -31,7 +31,7 @@ export const lessons=[
  lesson('První otočení','45 NM při 90 kt · doba letu',[
   ['Najdi červenou šedesátku','Vnější kruh stojí. Vnitřní se otáčí. Na něm najdi červenou značku 60. Zelené pravítko teď ukazuje na stejné místo. Jeden uzel znamená jednu námořní míli za hodinu.'],
   rate(90),
-  find(45,'Přesuň pravítko na 45','Rychlost už neměň. Nastav zelené pravítko na vnější vzdálenost 45 NM. Na stejném paprsku čti vnitřní čas. Mezi 44 a 46 je 45.'),
+  find(45,'Přesuň pravítko na 45','Rychlost už neměň. Nastav zelené pravítko na vnější vzdálenost 45 NM. Na stejném paprsku čti vnitřní čas. Hledej 45 v polovině mezi 40 a 50.'),
   ['Výsledek je 30 minut','Na vnitřním kruhu je 30. Za hodinu uletíš 90 NM, takže na polovinu vzdálenosti potřebuješ půl hodiny. Takto si vždy zkontroluj řád výsledku.']
  ]),
  lesson('Stupnice a desetinná čárka','Jeden dílek může znamenat 1, 10 i 100',[

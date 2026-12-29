@@ -15,10 +15,10 @@ function tickRing(g,inner){
  const sign=inner?-1:1;
  for(let i=100;i<1000;i++){
   if(i>=600?i%5:i>=300?i%2:0)continue;
-  const n=i/10,major=i%10===0,show=major&&(n<=30||n<=50&&n%2===0||n%5===0);
+  const n=i/10,major=i%10===0,show=major&&(n<=30||(n<40?n%2===0:n%5===0));
   const a=logAngle(n);
   line(g,[point(a,inner?227:230),point(a,(inner?227:230)+sign*(show?16:major?11:(i%5===0?8:5)))],ink,show?1.4:.82);
-  if(show)rotate(g,a,()=>label(g,String(n),0,inner?-200:-258,inner&&n===60?red:ink,inner?14:15,700));
+  if(show)rotate(g,a,()=>label(g,String(n),0,inner?-200:-258,inner&&n===60?red:ink,inner?13:15,700));
  }
 }
 function atmosphereWindow(g,o){
@@ -30,10 +30,12 @@ function atmosphereWindow(g,o){
  for(let p=-3000;p<=23000;p+=500){
   const x=(paAngle(p)-mid)*px;
   if(Math.abs(x)>150)continue;
-  const hot=p===o.pa,col=hot?colors.orange:colors.white;
-  if(hot||p%2000===0&&Math.abs(p-o.pa)>1300)label(g,String(p),x,-94,col,12,700);
-  line(g,[[x,-79],[x,hot?-89:-85]],col,hot?3:1.2);
+  if(p%2000===0&&Math.abs(x)>46)label(g,String(p),x,-94,colors.white,12,700);
+  line(g,[[x,-79],[x,-85]],colors.white,1.2);
  }
+ // A computed pressure altitude need not coincide with a printed tick.
+ label(g,String(o.pa),0,-94,colors.orange,12,700);
+ line(g,[[0,-79],[0,-89]],colors.orange,3);
  line(g,[[-133,-77],[133,-77]],colors.muted);
  for(let t=-85;t<=90;t++){
   const x=(oatAngle(t)+delta(o.rot)-mid)*px;
@@ -134,8 +136,9 @@ function wind(g,o){
   line(g,[[0,0],[x,y]],red,2,[4,4]);
   circle(g,x,y,6,'#de452c',cream,2);circle(g,x,y,9,'',red,1.5);
   g.restore();
-  box(g,-83,133,166,35,navy,7);
-  label(g,tas>.01?'WCA   '+(wca>0?'+':'')+num(wca)+'°':'TAS 0 kt',0,151,colors.white,16,700);
+  const baseline=y>116&&Math.abs(x)<96?-151:151;
+  box(g,-83,baseline-18,166,35,navy,7);
+  label(g,tas>.01?'WCA   '+(wca>0?'+':'')+num(wca)+'°':'TAS 0 kt',0,baseline,colors.white,16,700);
  }
 }
 export function wheel(canvas,o,zoom=1,center=[0,0]){
