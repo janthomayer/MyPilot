@@ -236,11 +236,11 @@ style.textContent+=`
   .mp-shell .mp-study-group .mp-study-wide{gap:10px 13px}
   .mp-shell .mp-study-wide .mp-choice-count{grid-column:2}
 }
-.mp-shell .mp-study-general-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--mp-gap)}
-.mp-shell .mp-study-general-pair .mp-study-wide{grid-template-columns:auto minmax(0,1fr);gap:10px 16px}
-.mp-shell .mp-study-general-pair .mp-choice-count{grid-column:2;font-size:15px}
-.mp-shell .mp-study-general-pair .mp-choice-bottom{grid-column:2}
-@media(max-width:850px){.mp-shell .mp-study-general-pair{grid-template-columns:1fr}}
+.mp-shell .mp-study-general-topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--mp-gap)}
+.mp-shell .mp-study-general-topics .mp-study-wide{grid-template-columns:auto minmax(0,1fr);gap:10px 16px}
+.mp-shell .mp-study-general-topics .mp-choice-count{grid-column:2;font-size:15px}
+.mp-shell .mp-study-general-topics .mp-choice-bottom{grid-column:2}
+@media(max-width:930px){.mp-shell .mp-study-general-topics{grid-template-columns:1fr}}
 
 `;
 function renderStudyMenu(d,textbooks,tracks){
@@ -269,7 +269,7 @@ function renderStudyMenu(d,textbooks,tracks){
     make('span',label,b).className='mp-choice-bottom';
   }
   const n=generalFlying.topics.length;
-  const general=group('general',generalFlying.title,'mp-study-general mp-study-general-pair');
+  const general=group('general',generalFlying.title,'mp-study-general mp-study-general-topics');
   wideChoice(general,'✈︎','Základy létání',
     'Nejdůležitější pojmy a principy létání.',
     n+(n===1?' téma':n>=2&&n<=4?' témata':' témat'),'Otevřít témata →',()=>{
@@ -280,6 +280,11 @@ function renderStudyMenu(d,textbooks,tracks){
     'Atmosférické fronty a jejich vliv na létání.','6 simulací','Otevřít témata →',()=>{
       if(!location.hash)history.replaceState(history.state,'','#study');
       location.href='study/meteo/';
+    });
+  wideChoice(general,'⌖','Základy letecké navigace',
+    'Kompas, orientace v ATZ, vítr a mechanický E6-B.','3 témata','Otevřít témata →',()=>{
+      if(!location.hash)history.replaceState(history.state,'','#study');
+      location.href='study/navigation/';
     });
   const books=group('books','Učebnice','mp-study-choice');
   for(const t of textbooks){

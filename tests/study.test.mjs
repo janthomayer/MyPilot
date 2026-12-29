@@ -183,3 +183,11 @@ test('meteorology has its own entry without starting a book or practice read',as
   await tick();
   assert.equal(calls.filter(q=>q.name!=='mypilot_study_summary').length,0);
 });
+test('general navigation starts without opening the private library or practice bank',async()=>{
+  const {win,button,click,calls}=app();
+  for(const name of ['Základy létání','Základy meteorologie','Učebnice PPL(A)','Učebnice ULL'])assert.ok(button(name));
+  click('Základy letecké navigace');
+  assert.equal(win.location.href,'study/navigation/');
+  await tick();
+  assert.equal(calls.filter(q=>q.name!=='mypilot_study_summary').length,0);
+});

@@ -51,3 +51,11 @@ Browse and search by licence and subject; open authorized materials; add private
 - The section, surface chart, runway view, graphs and measurements use one clock at a stationary fictional airfield. Sample data illustrate midlatitude Northern Hemisphere patterns. Winds are from true north in degrees, heights AGL, QNH in hPa. The horizontal span varies by scenario. Vertical scale is exaggerated.
 - Weather and hazard locations are educational approximations. The cockpit is an illustration of a parked aircraft. The occlusion follows the classical catch-up model. Source links and limitations are included on the page. No content or stored progress of the private textbooks is modified.
 - Run the regression suite with `node --test tests/*.mjs`.
+
+### 2026-12-29 · General flying, navigation
+
+- The separate study/navigation/ dashboard opens from Všeobecné létání. Each topic loads on demand. No user files, textbook edits, exam items or database writes are involved.
+- The eight-point compass and fictional ATZ illustrate position, bearing and straight-line crossings, without simulating an actual aerodrome procedure.
+- The wind triangle and compass conversion use true wind FROM, knots and clockwise angles in degrees. WCA is heading minus track. East variation and deviation are positive and subtracted toward compass heading. Deviation is a single illustrative value.
+- The two-sided E6-B trainer covers log scales, a magnified airspeed window, dry ISA low-speed approximations, and a wind grid with a rotating upwind mark. The 15 demonstrations share target states with the guided mode and use the same model as free practice. Training only.
+- Run the regression suite with `node --test tests/*.mjs`.
