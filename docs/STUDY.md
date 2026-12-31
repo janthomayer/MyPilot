@@ -59,3 +59,10 @@ Browse and search by licence and subject; open authorized materials; add private
 - The wind triangle and compass conversion use true wind FROM, knots and clockwise angles in degrees. WCA is heading minus track. East variation and deviation are positive and subtracted toward compass heading. Deviation is a single illustrative value.
 - The two-sided E6-B trainer covers log scales, a magnified airspeed window, dry ISA low-speed approximations, and a wind grid with a rotating upwind mark. The 15 demonstrations share target states with the guided mode and use the same model as free practice. Training only.
 - Run the regression suite with `node --test tests/*.mjs`.
+
+### 2026-12-31 · PPL Exam Center resets
+
+- The bottom of Přehled offers a confirmed reset for all PPL tests or a single subject. The subject picker starts empty. Both actions preserve favorites, the question bank, Q&A and textbooks.
+- A subject reset removes that subject's questions from finished and unfinished mixed tests, reindexes answers and answer order, and recalculates scores. The original start, elapsed time and exam deadline remain. Old imported results use the original sequence of answer blocks.
+- The existing per-user exam records store reset times and replace removed payloads with small deletion markers. Old attempts are filtered by start time on every merge, even if an offline copy was edited later. Local guest resets never transfer to a signed-in account. No database migration or delete permission is needed.
+- Run the regression suite with `node --test tests/*.mjs`.
