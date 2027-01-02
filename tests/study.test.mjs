@@ -42,10 +42,11 @@ function app(answer){
   const query=(name,args)=>({
     name,args,filters:{},select(columns){this.columns=columns;return this},
     eq(k,v){this.filters[k]=v;return this},in(k,v){return this.eq(k,Array.from(v))},order(){return this},range(){return this},
-    async maybeSingle(){
+    then(resolve,reject){
       counts.push(this);
-      if(name!=='mypilot_ppl_materials')throw new Error('Unexpected metadata read');
-      return {data:this.filters.user_id==='guest-test'?{question_count:110}:null};
+      if(name!=='mypilot_ppl_materials')return reject(new Error('Unexpected metadata read'));
+      const data=this.filters.user_id==='guest-test'?[{question_count:110},{question_count:11}]:[];
+      return Promise.resolve({data}).then(resolve,reject);
     },
     async abortSignal(signal){
       calls.push(this);
@@ -203,8 +204,8 @@ test('Study adds only the active user’s private exam count without reading que
   assert.equal(counts.length,1);
   assert.equal(counts[0].name,'mypilot_ppl_materials');
   assert.equal(counts[0].columns,'question_count');
-  assert.deepEqual(counts[0].filters,{user_id:'guest-test',material_key:'law-supplement'});
-  assert.match(button('Testy PPL(A)').textContent,/994 otázek/);
+  assert.deepEqual(counts[0].filters,{user_id:'guest-test',material_key:['law-supplement','com-ucl-2020']});
+  assert.match(button('Testy PPL(A)').textContent,/1005 otázek/);
   win.MyPilotCloud.user={id:'account-two'};
   emit('mypilot-cloud-ready');await tick();
   assert.match(button('Testy PPL(A)').textContent,/884 otázek/);

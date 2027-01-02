@@ -3,15 +3,40 @@
 // Each connection belongs to exactly one signed-in session. Only IDs and
 // answer indices are written to exam records, never the material itself.
 const LawMaterials = (() => {
+  function valid(q) {
+    return q.question?.trim() && q.explanation?.trim() &&
+      Array.isArray(q.options) && q.options.length === 4 &&
+      new Set(q.options.map(s => s.trim()).filter(Boolean)).size === 4 &&
+      Number.isInteger(q.correctIndex) && q.correctIndex >= 0 && q.correctIndex < 4;
+  }
+
+  // Insert the missing official items in source order. The existing IDs
+  // are also used by saved sessions, favorites and subject resets.
+  function mergeCommunication(base, payload) {
+    if (!payload) return base;
+    const items = payload.questions.map(q => {
+      const n = q.sourceNumber;
+      const page = Math.ceil((n >= 80 ? n + 1 : n) / 5);
+      if (!valid(q) || !Number.isInteger(n) || q.page !== page)
+        throw new Error('Invalid communication question ' + n);
+      return {
+        id: 'komunikace-p' + page + '-' + n, category: 'Komunikace', aircraft: 'Spolecne',
+        sourceFile: 'Komunikace.pdf', sourceNumber: n, page, question: q.question,
+        options: q.options, correctIndex: q.correctIndex, explanation: q.explanation
+      };
+    });
+    const merged = [...base,...items].sort((a,b) => a.sourceNumber - b.sourceNumber);
+    if (merged.length !== 87 || merged.some((q,i) => q.sourceNumber !== i+1))
+      throw new Error('Incomplete communication bank');
+    return merged;
+  }
+
   function parse(payload) {
     if (!Array.isArray(payload?.questions) || !payload.questions.length)
       throw new Error('Empty supplement');
     return payload.questions.map((q, i) => {
       const n = i + 98;
-      if (q.sourceNumber !== n || !q.question?.trim() || !q.explanation?.trim() ||
-          !Array.isArray(q.options) || q.options.length !== 4 ||
-          new Set(q.options.map(s => s.trim()).filter(Boolean)).size !== 4 ||
-          !Number.isInteger(q.correctIndex) || q.correctIndex < 0 || q.correctIndex > 3 ||
+      if (q.sourceNumber !== n || !valid(q) ||
           (q.map && q.map !== 'AL-001') || (q.map && q.sign) ||
           (q.sign && !/^iVBORw0KGgo[A-Za-z0-9+/]+=*$/.test(q.sign)))
         throw new Error('Invalid law question ' + n);
@@ -64,7 +89,10 @@ const LawMaterials = (() => {
       if (mapURL) URL.revokeObjectURL(mapURL);
       mapRequest = null;
     }
-    return {questions, map, close};
+    async function communication(base) {
+      return mergeCommunication(base, await read('com-ucl-2020'));
+    }
+    return {questions, communication, map, close};
   }
-  return {connect, parse};
+  return {connect, parse, mergeCommunication};
 })();

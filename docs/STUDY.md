@@ -84,3 +84,9 @@ Browse and search by licence and subject; open authorized materials; add private
 - The published ÚCL bank ends at 97. With an assigned supplement, the Air Law screen offers the original sequence, supplemental practice from 98, or both in order. Other modes draw from the combined pool. Saved tests keep their original IDs and answer order.
 - Apply the private_ppl_materials migration before deploying. Only the authenticated owner can read a row. The menu fetches just question_count for law-supplement. Its payload holds questions in source order with sourceNumber, question, options, correctIndex, explanation, optional context and either sign (base64 PNG) or map (AL-001). Keep personal material out of this repository.
 - The separate alw-001 payload holds a WebP page under webp (base64). The exam loads it on demand, reuses it across questions and releases its object URL on account changes. Exam resets only affect progress.
+
+### 2027-01-02 · PPL Communication
+
+- The signed-in bank merges the private com-ucl-2020 questions into Komunikace by the printed number in Spojení v1.0, 29 December 2020. Page 16 ends with 79. The ordered mode uses 1–87 and keeps the original order of options. Mixed quizzes use COM labels. No previous session gains extra questions.
+- Restored 49, 60–62, 69, 80–83 and 86–87 for the assigned account. The public subset retains its IDs and numbering. The Study menu reads counts only. No private source file or personal identifier is included here.
+- Question 38 follows the printed key on page 8. Its explanation distinguishes the test answer from L 10/II 5.2.1.5.8. Reviews indicate when the updated key differs from the original grade. Finished test scores remain unchanged.

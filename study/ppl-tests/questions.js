@@ -14,7 +14,7 @@ window.PPL_QUESTIONS = {
   },
   "questions": [
     {
-      "sourceNumber": "1",
+      "sourceNumber": 1,
       "question": "Kdy má pilot vysílat naslepo?",
       "options": [
         "je-li třeba vysílat důležité provozní nebo technické informace současně více stanicím",
@@ -31,7 +31,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Vysílání naslepo se používá, když nelze navázat obousměrné spojení a pilot nemá potvrzeno, že jeho zprávy byly přijaty. Nejde o běžné hromadné hlášení ani o automatický postup při ztrátě viditelnosti; při poruše spojení je nutné dodržet příslušné postupy."
     },
     {
-      "sourceNumber": "2",
+      "sourceNumber": 2,
       "question": "Přeladění z řídící frekvence (s výjimkou situace, kdy letadlo přijelo na parkovací místo):",
       "options": [
         "musí být schváleno",
@@ -48,7 +48,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Opuštění přidělené řídicí frekvence vyžaduje souhlas příslušného stanoviště ATS, aby zůstala zachována kontinuita spojení a řízení. Pouhé oznámení přeladění není totéž jako schválení; výjimkou v otázce je ukončení spojení po příjezdu na parkovací místo."
     },
     {
-      "sourceNumber": "3",
+      "sourceNumber": 3,
       "question": "Jaká zkratka se používá pro pojem \"na úrovni\"?",
       "options": [
         "ABE",
@@ -65,7 +65,7 @@ window.PPL_QUESTIONS = {
       "explanation": "ABM je mezinárodní letecká zkratka pro „abeam“, tedy „na úrovni“ určitého bodu po straně letadla. Ostatní uvedené kombinace nejsou správnou zkratkou tohoto pojmu."
     },
     {
-      "sourceNumber": "4",
+      "sourceNumber": 4,
       "question": "Jaká zkratka se používá pro pojem \"pravidla pro let za viditelnosti\"?",
       "options": [
         "VFR",
@@ -82,7 +82,7 @@ window.PPL_QUESTIONS = {
       "explanation": "VFR znamená Visual Flight Rules, tedy pravidla pro let za viditelnosti. VMC označuje meteorologické podmínky pro let za viditelnosti, nikoli samotná pravidla; ostatní nabídnuté zkratky nejsou správné."
     },
     {
-      "sourceNumber": "5",
+      "sourceNumber": 5,
       "question": "Jaká zkratka se používá pro pojem \"překážka\"?",
       "options": [
         "OBS",
@@ -99,7 +99,7 @@ window.PPL_QUESTIONS = {
       "explanation": "OBST je standardní zkratka pro obstacle, tedy překážku. V leteckých informacích může označovat například terénní nebo umělou překážku důležitou pro bezpečnost letu."
     },
     {
-      "sourceNumber": "6",
+      "sourceNumber": 6,
       "question": "Co znamená zkratka FIS?",
       "options": [
         "blikající informační systém",
@@ -116,7 +116,7 @@ window.PPL_QUESTIONS = {
       "explanation": "FIS znamená Flight Information Service, česky letová informační služba. Poskytuje informace a rady užitečné pro bezpečné a efektivní provedení letu; nejde o technický informační systém."
     },
     {
-      "sourceNumber": "7",
+      "sourceNumber": 7,
       "question": "Co znamená zkratka FIR?",
       "options": [
         "letová informační oblast",
@@ -133,7 +133,7 @@ window.PPL_QUESTIONS = {
       "explanation": "FIR znamená Flight Information Region, tedy letovou informační oblast. Jde o vymezený vzdušný prostor, ve kterém se poskytuje letová informační a pohotovostní služba; zkratka neoznačuje radar ani přijímač."
     },
     {
-      "sourceNumber": "8",
+      "sourceNumber": 8,
       "question": "Co znamená zkratka H24?",
       "options": [
         "od západu do východu slunce",
@@ -150,7 +150,7 @@ window.PPL_QUESTIONS = {
       "explanation": "H24 v leteckých publikacích znamená nepřetržitý provoz nebo poskytování služby 24 hodin denně. Nejde o dobu omezenou východem či západem slunce."
     },
     {
-      "sourceNumber": "9",
+      "sourceNumber": 9,
       "question": "Co znamená zkratka HX?",
       "options": [
         "od západu do východu slunce",
@@ -167,7 +167,7 @@ window.PPL_QUESTIONS = {
       "explanation": "HX znamená, že provozní doba služby není stanovena pevnými hodinami. Neznamená automaticky nepřetržitý provoz (ten se značí H24) ani provoz pouze za dne či noci."
     },
     {
-      "sourceNumber": "10",
+      "sourceNumber": 10,
       "question": "Jak má být nastaven výškoměr, aby na zemi ukazoval nulu?",
       "options": [
         "na QFE",
@@ -184,7 +184,7 @@ window.PPL_QUESTIONS = {
       "explanation": "QFE je tlak vztažený k referenční úrovni letiště; při nastavení QFE ukazuje výškoměr na této referenční úrovni přibližně nulu. QNH naproti tomu ukazuje nadmořskou výšku a standardní tlak 1013,25 hPa slouží k určení tlakové výšky/letové hladiny."
     },
     {
-      "sourceNumber": "11",
+      "sourceNumber": 11,
       "question": "Co ukazuje výškoměr nastavený na QNH?",
       "options": [
         "výšku nad tlakovou hladinou 1013.25 hPa",
@@ -201,7 +201,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při nastavení QNH ukazuje výškoměr nadmořskou výšku (altitude), tedy výšku vztaženou ke střední hladině moře. Na letišti pak přibližně ukazuje jeho nadmořskou výšku, nikoli nulu; tu na referenční úrovni ukazuje QFE."
     },
     {
-      "sourceNumber": "12",
+      "sourceNumber": 12,
       "question": "Co ukazuje výškoměr nastavený na QFE?",
       "options": [
         "výšku nad tlakovou hladinou 1013.25 hPa",
@@ -218,7 +218,7 @@ window.PPL_QUESTIONS = {
       "explanation": "QFE je tlak vztažený k referenční úrovni letiště. Výškoměr nastavený na QFE ukazuje výšku nad touto tlakovou referencí a na referenční úrovni letiště přibližně nulu. QNH naproti tomu udává nadmořskou výšku."
     },
     {
-      "sourceNumber": "13",
+      "sourceNumber": 13,
       "question": "Co znamená zkratka QDR?",
       "options": [
         "magnetický směrník ke stanici",
@@ -235,7 +235,7 @@ window.PPL_QUESTIONS = {
       "explanation": "QDR je magnetický směrník OD zaměřovací stanice k letadlu, měřený od magnetického severu. Zapamatuj si dvojici: QDR = od stanice, QDM = ke stanici. Například QDR 090° znamená, že letadlo leží magneticky na východ od stanice; opačný QDM je přibližně 270°. QTE a QUJ používají zeměpisný, nikoli magnetický sever."
     },
     {
-      "sourceNumber": "14",
+      "sourceNumber": 14,
       "question": "Co znamená zkratka QUJ?",
       "options": [
         "magnetický směrník ke stanici",
@@ -252,7 +252,7 @@ window.PPL_QUESTIONS = {
       "explanation": "QUJ je zeměpisný (pravý) směrník KE stanici, měřený od zeměpisného severu. Jeho magnetickou obdobou je QDM. Opačný zeměpisný směrník OD stanice je QTE. Rozlišení magnetického a zeměpisného severu je důležité kvůli magnetické deklinaci."
     },
     {
-      "sourceNumber": "15",
+      "sourceNumber": 15,
       "question": "Co znamená zkratka QTE?",
       "options": [
         "magnetický směrník ke stanici",
@@ -269,7 +269,7 @@ window.PPL_QUESTIONS = {
       "explanation": "QTE je zeměpisný (pravý) směrník OD stanice, tedy směr od zeměpisného severu ke směru stanice–letadlo. Magnetická obdoba je QDR. Opačný pravý směr KE stanici je QUJ. Rozdíl mezi QTE a QDR vyplývá z magnetické deklinace."
     },
     {
-      "sourceNumber": "16",
+      "sourceNumber": 16,
       "question": "Jaký Q kód se používá pro magnetický směrník od stanice?",
       "options": [
         "QDM",
@@ -286,7 +286,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Magnetický směr OD stanice se označuje QDR. QDM znamená magnetický směr KE stanici, zatímco QTE a QUJ jsou směry vztažené k zeměpisnému severu."
     },
     {
-      "sourceNumber": "17",
+      "sourceNumber": 17,
       "question": "Jaký Q kód se používá pro zeměpisný směrník od stanice?",
       "options": [
         "QDM",
@@ -303,7 +303,7 @@ window.PPL_QUESTIONS = {
       "explanation": "QTE znamená zeměpisný směr OD stanice. QDR označuje magnetický směr od stanice; QDM a QUJ naopak směřují ke stanici."
     },
     {
-      "sourceNumber": "18",
+      "sourceNumber": 18,
       "question": "Jaký Q kód se používá pro zeměpisný směrník ke stanici?",
       "options": [
         "QDM",
@@ -320,10 +320,10 @@ window.PPL_QUESTIONS = {
       "explanation": "QUJ znamená zeměpisný směr KE stanici. Magnetický směr ke stanici se značí QDM; QDR a QTE označují směry od stanice."
     },
     {
-      "sourceNumber": "19",
+      "sourceNumber": 19,
       "question": "Která z uvedených radiotelefonních zpráv má vyšší prioritu než zpráva o bezpečnosti letu?",
       "options": [
-        "z práva o rádiovém zaměřování",
+        "zpráva o rádiovém zaměřování",
         "hlášení polohy letadla",
         "meteorologická zpráva",
         "zpráva o pravidelnosti letu"
@@ -337,13 +337,13 @@ window.PPL_QUESTIONS = {
       "explanation": "Zprávy o radiovém zaměřování mají v pořadí radiotelefonních zpráv přednost před běžnými zprávami týkajícími se bezpečnosti letu. Hlášení polohy, meteorologické zprávy ani zprávy o pravidelnosti letu nemají v uvedené skupině vyšší prioritu."
     },
     {
-      "sourceNumber": "20",
+      "sourceNumber": 20,
       "question": "Jaký je správný název pro zprávu potřebnou pro řízení letového provozu?",
       "options": [
-        "z práva o rádiovém zaměřování",
+        "zpráva o rádiovém zaměřování",
         "zpráva o pravidelnosti letu",
         "meteorologická zpráva",
-        "z práva pro zajištění bezpečnosti letu"
+        "zpráva pro zajištění bezpečnosti letu"
       ],
       "correctIndex": 3,
       "category": "Komunikace",
@@ -354,7 +354,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Zprávy nezbytné pro řízení letového provozu spadají mezi zprávy týkající se bezpečnosti letu (flight safety messages). Nejde o běžné provozně-organizační zprávy ani automaticky o tísňovou či pilnostní komunikaci."
     },
     {
-      "sourceNumber": "21",
+      "sourceNumber": 21,
       "question": "Tísňové zprávy jsou zprávy:",
       "options": [
         "týkající se letadla a cestujících, kteří čelí závažné a bezprostřední hrozbě vyžadující okamžitou pomoc",
@@ -371,7 +371,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Tíseň (MAYDAY) znamená vážné a bezprostřední nebezpečí pro letadlo nebo osoby a potřebu okamžité pomoci. Je naléhavější než pilnost (PAN PAN), která se týká bezpečnosti, ale sama o sobě nemusí znamenat bezprostřední ohrožení."
     },
     {
-      "sourceNumber": "22",
+      "sourceNumber": 22,
       "question": "Pilnostní zprávy jsou zprávy:",
       "options": [
         "týkající se letadla a jeho cestujících, kteří čelí vážné a bezprostřední hrozbě a vyžadující okamžitou pomoc",
@@ -388,8 +388,8 @@ window.PPL_QUESTIONS = {
       "explanation": "Pilnost (PAN PAN) se používá pro naléhavou zprávu týkající se bezpečnosti letadla nebo osob, aniž by nutně šlo o vážné a bezprostřední nebezpečí vyžadující okamžitou pomoc. Taková situace by už byla tísní (MAYDAY)."
     },
     {
-      "sourceNumber": "23",
-      "question": "Zprávy o pravidelnosti let ů jsou zprávy:",
+      "sourceNumber": 23,
+      "question": "Zprávy o pravidelnosti letů jsou zprávy:",
       "options": [
         "týkající se letadla a jeho cestujících, kteří čelí vážné a bezprostřední hrozbě vyžadující okamžitou pomoc",
         "týkající se bezpečnosti letadla, plavidla, vozidla nebo osoby v dohledu",
@@ -405,7 +405,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Zprávy o pravidelnosti letu se týkají provozních záležitostí, například fungování nebo údržby zařízení důležitých pro bezpečný a pravidelný provoz. Nejde o tísňové ani pilnostní zprávy."
     },
     {
-      "sourceNumber": "24",
+      "sourceNumber": 24,
       "question": "Která z následujících zpráv má největší přednost?",
       "options": [
         "žádám QDM",
@@ -422,7 +422,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Radiotelefonní provoz má stanovené pořadí priorit: tíseň, pilnost, radiové zaměřování, zprávy týkající se bezpečnosti letu a další provozní zprávy. Žádost o QDM je žádostí o magnetický směr ke stanici a patří mezi zprávy radiového zaměřování. Proto má v uvedené nabídce přednost před běžnými pokyny či meteorologickými údaji; před tísní nebo pilností by ale přednost neměla."
     },
     {
-      "sourceNumber": "25",
+      "sourceNumber": 25,
       "question": "Jak se správně vysílá volací značka HB-YKM?",
       "options": [
         "Home Bravo Yuliett Kilo Mike",
@@ -439,7 +439,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Mezinárodní hláskovací abeceda ICAO používá Hotel–Bravo–Yankee–Kilo–Mike. „Home“, „Yuliett“ a „Mikro“ nejsou správná kódová slova pro uvedená písmena."
     },
     {
-      "sourceNumber": "26",
+      "sourceNumber": 26,
       "question": "Jak se správně vysílá volací značka OE-JVK?",
       "options": [
         "Omega Echo Juliett Victor Kilogramm",
@@ -456,7 +456,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Volací značka OE-JVK se hláskuje Oscar–Echo–Juliett–Victor–Kilo podle abecedy ICAO. „Omega“, „Jankee“ ani „Kilogramm“ nejsou správná kódová slova."
     },
     {
-      "sourceNumber": "27",
+      "sourceNumber": 27,
       "question": "Výška 4500 ft se vysílá jako:",
       "options": [
         "čtyři tisíce pět set",
@@ -473,7 +473,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Výška 4500 ft se podle radiotelefonní frazeologie vyjadřuje jako „čtyři tisíce pět set stop“; při hlášení výšky se běžně vyslovují celé tisíce a stovky, nikoli každá číslice samostatně jako u kurzu."
     },
     {
-      "sourceNumber": "28",
+      "sourceNumber": 28,
       "question": "Kurz 285 se právně vysílá jako:",
       "options": [
         "dvě stě osum pět",
@@ -490,7 +490,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Směry a kurzy se v radiotelefonii vyslovují po jednotlivých číslicích: kurz 285° tedy „dva osm pět“. Tím se omezuje riziko přeslechnutí, na rozdíl od vyslovování čísla jako celku."
     },
     {
-      "sourceNumber": "29",
+      "sourceNumber": 29,
       "question": "Frekvence 119.500 MHz se správně vysílá jako:",
       "options": [
         "jedna jedna devět tisíc čárka pět nula",
@@ -507,7 +507,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při vysílání frekvence se číslice říkají jednoznačně po jednotlivých číslicích; v této testové otázce je pro 119,500 MHz přijatá zkrácená podoba „jedna jedna devět čárka pět“. Nuly na konci se v příslušných případech mohou vynechat, pokud tím nevznikne nejasnost. U kanálů s rozestupem 8,33 kHz je však nutné používat přesné přidělené označení kanálu, nikoli automaticky zkracovat."
     },
     {
-      "sourceNumber": "30",
+      "sourceNumber": 30,
       "question": "Informace o směru \"12 hodin\" se správně vysílá jako:",
       "options": [
         "dvanáct hodin",
@@ -524,7 +524,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Směr vůči letadlu se při použití hodinové orientace uvádí jako „dvanáct hodin“ pro směr přímo vpřed. Jde o polohu na pomyslném ciferníku, nikoli o číselný kurz nebo čas."
     },
     {
-      "sourceNumber": "31",
+      "sourceNumber": 31,
       "question": "Časy se vysílají jako:",
       "options": [
         "místní čas",
@@ -541,7 +541,7 @@ window.PPL_QUESTIONS = {
       "explanation": "V letecké radiotelefonii se standardně používá koordinovaný světový čas UTC, aby mezi stanovišti a časovými pásmy nedocházelo k nejasnostem. Místní čas se bez výslovného upřesnění nepředpokládá."
     },
     {
-      "sourceNumber": "32",
+      "sourceNumber": 32,
       "question": "Je-li možná záměna, čas 1620 se vysílá jako:",
       "options": [
         "šestnáct dvacet",
@@ -558,7 +558,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Pokud by bylo možné zaměnit časový údaj, vyslovují se všechny čtyři číslice: 1620 jako „jedna šest dva nula“. Zkrácené hlášení pouze minut je vhodné jen tehdy, když nehrozí nejasnost."
     },
     {
-      "sourceNumber": "33",
+      "sourceNumber": 33,
       "question": "Jaký je význam slova \"rozumím\"?",
       "options": [
         "rozumím Vaší zprávě a budu podle ní postupovat",
@@ -575,7 +575,7 @@ window.PPL_QUESTIONS = {
       "explanation": "„Rozumím“ (ROGER) potvrzuje příjem posledního vysílání. Samo o sobě neznamená souhlas s instrukcí ani závazek podle ní postupovat; ten vyjadřují jiné standardní výrazy, například WILCO."
     },
     {
-      "sourceNumber": "34",
+      "sourceNumber": 34,
       "question": "Jaký je význam slova \"oprava\"?",
       "options": [
         "rozumím Vaší zprávě a budu podle ní postupovat",
@@ -592,7 +592,7 @@ window.PPL_QUESTIONS = {
       "explanation": "„Oprava“ (CORRECTION) upozorňuje, že v právě vysílané zprávě došlo k chybě a následuje správné znění. Není to potvrzení přijetí zprávy ani udělení povolení."
     },
     {
-      "sourceNumber": "35",
+      "sourceNumber": 35,
       "question": "Jaký je význam fráze \"schváleno\"?",
       "options": [
         "rozumím Vaší zprávě a budu podle ní postupovat",
@@ -609,13 +609,13 @@ window.PPL_QUESTIONS = {
       "explanation": "„Schváleno“ (APPROVED) znamená, že požadovaný úkon byl povolen. Liší se od potvrzení příjmu („rozumím“) i od vyjádření, že pilot instrukci provede."
     },
     {
-      "sourceNumber": "36",
+      "sourceNumber": 36,
       "question": "Jakou frázi použije pilot, chce-li zkontrolovat čitelnost svého vysílání?",
       "options": [
         "jaké je spojení",
         "jak slyšíte",
         "slyšíte mě dokonale srozumitelně",
-        "ž ádám slyšitelnost"
+        "žádám slyšitelnost"
       ],
       "correctIndex": 1,
       "category": "Komunikace",
@@ -626,7 +626,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Pro kontrolu kvality radiového spojení se používá standardní dotaz „Jak slyšíte?“ (RADIO CHECK). Pozemní stanice odpovídá stupněm srozumitelnosti, nikoli pouhým potvrzením, že signál zaznamenala."
     },
     {
-      "sourceNumber": "37",
+      "sourceNumber": 37,
       "question": "Jakou frázi použije pilot, chce-li proletět řízeným prostorem?",
       "options": [
         "chci",
@@ -643,7 +643,7 @@ window.PPL_QUESTIONS = {
       "explanation": "V radiotelefonii se pro vyžádání povolení používá standardní výraz „žádám“ (REQUEST). Vstup do řízeného prostoru podléhá příslušnému povolení, pokud je pro daný let vyžadováno; neformální „chtěl bych“ jej nenahrazuje."
     },
     {
-      "sourceNumber": "38",
+      "sourceNumber": 38,
       "question": "Jakou frázi použije pilot, má-li na zprávu odpovědět souhlasně?",
       "options": [
         "rozumím",
@@ -651,16 +651,16 @@ window.PPL_QUESTIONS = {
         "souhlasím",
         "ano"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "category": "Komunikace",
       "aircraft": "Spolecne",
       "sourceFile": "Komunikace.pdf",
       "page": 8,
       "id": "komunikace-p8-38",
-      "explanation": "Pro kladnou odpověď se používá „potvrzuji“ (AFFIRM). „Rozumím“ (ROGER) potvrzuje přijetí zprávy, nikoli nutně kladnou odpověď na otázku."
+      "explanation": "V přiloženém testu ÚCL je na straně 8 zaškrtnuto „ano“. Pro radiotelefonní provoz uvádí předpis L 10/II v části 5.2.1.5.8 standardní frázi „POTVRZUJI“ (AFFIRM) s významem „ano“. „Rozumím“ potvrzuje přijetí zprávy."
     },
     {
-      "sourceNumber": "39",
+      "sourceNumber": 39,
       "question": "Jakou frázi použije pilot, má-li na zprávu odpovědět záporně?",
       "options": [
         "konec",
@@ -677,7 +677,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Záporná odpověď ve standardní frazeologii je „NEGATIV“ (NEGATIVE). Jednoznačný ustálený výraz omezuje záměnu s jinými částmi radiového provozu."
     },
     {
-      "sourceNumber": "40",
+      "sourceNumber": 40,
       "question": "Jakou frázi použije pilot, chce-li věži oznámit, že je připraven ke vzletu?",
       "options": [
         "připraven ke spouštění",
@@ -694,7 +694,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Pilot oznamuje „připraven k odletu“ (READY FOR DEPARTURE), nikoli „žádám vzlet“; povolení ke vzletu je samostatný jednoznačný pokyn řídícího. To snižuje riziko nechtěného vyvolání či pochopení vzletového povolení."
     },
     {
-      "sourceNumber": "41",
+      "sourceNumber": 41,
       "question": "Jakou frázi použije pilot, chce-li věž informovat, že provádí průlet?",
       "options": [
         "bez přistání",
@@ -711,7 +711,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Pro oznámení zamýšleného nebo prováděného průletu bez přistání se používá odpovídající fráze „provádím průlet“. Nejde automaticky o nezdařené přiblížení ani o povolení ke vzletu."
     },
     {
-      "sourceNumber": "42",
+      "sourceNumber": 42,
       "question": "Jaký je volací znak stanoviště letištního řízení?",
       "options": [
         "věž",
@@ -728,7 +728,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Stanoviště letištního řízení (aerodrome control tower) používá v české radiotelefonii označení „věž“ (TOWER). „Oblast“ patří oblastnímu řízení a „zem/ground“ jinému stanovišti."
     },
     {
-      "sourceNumber": "43",
+      "sourceNumber": 43,
       "question": "Jaký je volací znak stanoviště řízení pohybů na zemi?",
       "options": [
         "věž",
@@ -745,7 +745,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Stanoviště pro řízení pohybů na zemi používá volací označení GROUND, v otázce „ground“. Jde o jinou funkci než letištní věž, která zajišťuje zejména řízení provozu na dráze a v jejím okolí."
     },
     {
-      "sourceNumber": "44",
+      "sourceNumber": 44,
       "question": "Jaký je volací znak stanoviště letové informační služby?",
       "options": [
         "info",
@@ -762,7 +762,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Letová informační služba používá v české frazeologii označení „informace“ (INFORMATION). Poskytuje informace pro bezpečný let; její volací označení není totožné s označením letištního řízení."
     },
     {
-      "sourceNumber": "45",
+      "sourceNumber": 45,
       "question": "Jak lze správně zkrátit volací znak D-EAZF?",
       "options": [
         "DZF",
@@ -779,7 +779,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Zkrácená značka letadla může být tvořena prvním znakem registrační značky a nejméně posledními dvěma znaky: D-EAZF tedy DZF. Zkratka se však nesmí použít svévolně při prvním volání."
     },
     {
-      "sourceNumber": "46",
+      "sourceNumber": 46,
       "question": "Kdy může pilot zkrátit volací znak svého letadla?",
       "options": [
         "v řízeném vzdušném prostoru",
@@ -796,7 +796,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Zkrácení volacího znaku smí pilot převzít teprve poté, co jej použije příslušná pozemní stanice. Například D-EAZF může být zkráceno na DZF, ale při prvním navázání spojení se použije úplná značka. Pokud by hrozila záměna s jiným letadlem, zkrácený znak se nepoužívá."
     },
     {
-      "sourceNumber": "47",
+      "sourceNumber": 47,
       "question": "Jaký volací znak letadla se použije při navazování spojení?",
       "options": [
         "pouze poslední dvě písmena anebo číslice",
@@ -813,7 +813,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při prvním navázání spojení se používá úplný volací znak letadla. Zkracovat jej lze až za podmínek stanovených radiotelefonními postupy, zejména po použití zkratky pozemní stanicí."
     },
     {
-      "sourceNumber": "48",
+      "sourceNumber": 48,
       "question": "Jak se správně navazuje rádiové spojení mezi OK-ABC a Tuřany věž?",
       "options": [
         "věž od OK-ABC",
@@ -830,7 +830,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Standardní pořadí prvního volání je nejprve volaná stanice a poté vlastní volací znak: „Tuřany věž, OK-ABC“. Tím je jasné, komu je zpráva určena a kdo vysílá."
     },
     {
-      "sourceNumber": "50",
+      "sourceNumber": 50,
       "question": "Co znamená srozumitelnost 1?",
       "options": [
         "vysílání je nesrozumitelné",
@@ -847,12 +847,12 @@ window.PPL_QUESTIONS = {
       "explanation": "Stupeň srozumitelnosti 1 znamená, že vysílání je nesrozumitelné. Jde o nejnižší hodnotu pětistupňové stupnice radiového spojení."
     },
     {
-      "sourceNumber": "51",
+      "sourceNumber": 51,
       "question": "Co znamená srozumitelnost 2?",
       "options": [
         "vysílání je nesrozumitelné",
         "vysílání je chvílemi srozumitelné",
-        "vysílání je srozumitelné, ale s obtíže m i",
+        "vysílání je srozumitelné, ale s obtížemi",
         "vysílání je dokonale srozumitelné"
       ],
       "correctIndex": 1,
@@ -864,7 +864,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Stupeň 2 znamená, že vysílání je srozumitelné jen občas (přerušovaně). Stupeň 1 je nesrozumitelné a stupeň 3 již srozumitelné, ale s obtížemi."
     },
     {
-      "sourceNumber": "52",
+      "sourceNumber": 52,
       "question": "Co znamená srozumitelnost 3?",
       "options": [
         "vysílání je nesrozumitelné",
@@ -881,7 +881,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Stupeň 3 označuje vysílání srozumitelné s obtížemi. Je lepší než přerušovaná srozumitelnost stupně 2, ale horší než dobře srozumitelné vysílání stupně 4."
     },
     {
-      "sourceNumber": "53",
+      "sourceNumber": 53,
       "question": "Co znamená srozumitelnost 5?",
       "options": [
         "vysílání je nesrozumitelné",
@@ -898,7 +898,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Stupeň 5 znamená dokonale srozumitelné vysílání. Na pětistupňové škále jde o nejlepší možný výsledek kontroly spojení."
     },
     {
-      "sourceNumber": "54",
+      "sourceNumber": 54,
       "question": "Která informace od pozemní stanice nevyžaduje opakování zprávy?",
       "options": [
         "dráha v používání",
@@ -915,7 +915,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Informaci o větru pilot zpravidla nemusí doslovně číst zpět: jde o sdělení meteorologických podmínek, nikoli o pokyn měnící povolení. Naopak bezpečnostně důležité části povolení, zejména povolení ke vzletu nebo přistání, číslo dráhy, přidělené výšky a kurzy či kód odpovídače, vyžadují odpovídající zpětné potvrzení, aby řídící mohl odhalit přeslechnutí."
     },
     {
-      "sourceNumber": "55",
+      "sourceNumber": 55,
       "question": "Která informace od pozemní stanice nevyžaduje opakování zprávy?",
       "options": [
         "nastavení výškoměru",
@@ -932,7 +932,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Informace o provozu se obvykle potvrzuje přijetím, nikoli doslovným zopakováním. Nastavení výškoměru, přidělený kurz a důležité pokyny pro pojíždění patří mezi údaje vyžadující správné zpětné přečtení."
     },
     {
-      "sourceNumber": "56",
+      "sourceNumber": 56,
       "question": "Jak se má správně potvrdit pokyn \"DZF po odpoutání stoupejte přímo do 2500 stop, potom točte doprava na kurz 220, vítr 090 stupňů, 5 uzlů, dráha 12, vzlet povolen\"?",
       "options": [
         "DZF po odpoutání stoupat přímo na 2500 stop, potom točit doprava 220, 090 stupňů, 5 uzlů, vzlet povolen",
@@ -949,7 +949,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při zpětném potvrzení (readback) musí pilot zopakovat všechny bezpečnostně významné části pokynu: po odpoutání stoupat přímo do 2 500 ft, poté zatočit doprava na kurz 220°, dráha 12 a vzlet povolen. Vítr 090° o rychlosti 5 kt je pouze doplňující meteorologická informace a v tomto případě se neopakuje. Smyslem readbacku je umožnit řídícímu ověřit, že pilot správně pochopil povolení a dráhu."
     },
     {
-      "sourceNumber": "57",
+      "sourceNumber": 57,
       "question": "Jak se má správně potvrdit pokyn \"příští hlášení PAH\"?",
       "options": [
         "rozumím",
@@ -966,8 +966,8 @@ window.PPL_QUESTIONS = {
       "explanation": "„Provedu“ (WILCO) vyjadřuje, že pilot zprávě porozuměl a bude podle ní postupovat. U jednoduchého pokynu k příštímu hlášení může být použito; v praxi je vhodné dbát na jednoznačnost potvrzení."
     },
     {
-      "sourceNumber": "58",
-      "question": "Jak se má správně potvrdit pokyn \" squawk 4321, volejte Bremen radar na 131.325\"?",
+      "sourceNumber": 58,
+      "question": "Jak se má správně potvrdit pokyn \"squawk 4321, volejte Bremen radar na 131.325\"?",
       "options": [
         "squawk 4321, 131.325",
         "rozumím",
@@ -983,7 +983,7 @@ window.PPL_QUESTIONS = {
       "explanation": "„Squawk 4321“ znamená nastavit na odpovídači SSR čtyřmístný kód 4321. Zároveň pilot dostal pokyn přeladit na Bremen Radar 131,325 MHz. Správné potvrzení musí zahrnovat jak kód odpovídače, tak frekvenci; pouhé „rozumím“ by neumožnilo odhalit přeslechnutou číslici. Při skutečném provozu se uvádí i volací znak podle platné frazeologie."
     },
     {
-      "sourceNumber": "59",
+      "sourceNumber": 59,
       "question": "Jak se správně potvrdí informace \"nyní vstupujete do vzdušného prostoru Delta\"?",
       "options": [
         "vstupuji",
@@ -1000,13 +1000,13 @@ window.PPL_QUESTIONS = {
       "explanation": "Věta „nyní vstupujete do vzdušného prostoru Delta“ je informace, nikoli nový příkaz. „Rozumím“ potvrzuje její přijetí, zatímco „provedu“ by znamenalo závazek provést instrukci."
     },
     {
-      "sourceNumber": "63",
+      "sourceNumber": 63,
       "question": "Jak se správně vysílá informace \"dohlednost 12 km\"?",
       "options": [
         "dvanáct kilometrů",
-        "jedna-dva kilometry",
-        "jedna-nula kilometrů nebo více",
-        "jedna-nula kilometrů"
+        "jedna - dva kilometry",
+        "jedna - nula kilometrů nebo více",
+        "jedna - nula kilometrů"
       ],
       "correctIndex": 2,
       "category": "Komunikace",
@@ -1017,7 +1017,7 @@ window.PPL_QUESTIONS = {
       "explanation": "V uvedené testové frazeologii se dohlednost 12 km hlásí jako „10 kilometrů nebo více“, protože pro hodnoty nad 10 km se používá horní hlášená hranice. Pozor: konkrétní pravidla pro METAR a radiové hlášení se mohou lišit podle druhu informace."
     },
     {
-      "sourceNumber": "64",
+      "sourceNumber": 64,
       "question": "Kdy se dohlednost vysílá v metrech?",
       "options": [
         "do 5 km",
@@ -1034,7 +1034,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Podle členění použitého v této otázce se dohlednost do 5 km uvádí v metrech, aby se zachovala potřebná přesnost. Nejde o pravidlo pro každou meteorologickou zprávu bez výjimky."
     },
     {
-      "sourceNumber": "65",
+      "sourceNumber": 65,
       "question": "Kdy se dohlednost vysílá v kilometrech?",
       "options": [
         "do 5 km",
@@ -1051,7 +1051,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Podle členění použitého v této otázce se dohlednost nad 5 km uvádí v kilometrech. Při interpretaci je nutné rozlišovat radiotelefonní hlášení a kódované meteorologické zprávy, které mají vlastní pravidla."
     },
     {
-      "sourceNumber": "66",
+      "sourceNumber": 66,
       "question": "Jaké informace se vysílají na frekvenci VOLMET?",
       "options": [
         "NOTAMy",
@@ -1068,8 +1068,8 @@ window.PPL_QUESTIONS = {
       "explanation": "VOLMET je pravidelné vysílání meteorologických informací pro letadla za letu, například zpráv o počasí na vybraných letištích. NOTAM je jiný druh letecké informace a navigační údaje nejsou hlavním obsahem VOLMET."
     },
     {
-      "sourceNumber": "67",
-      "question": "Jak é navigační zařízení lze využít pro vysílání zpráv ATIS?",
+      "sourceNumber": 67,
+      "question": "Jaké navigační zařízení lze využít pro vysílání zpráv ATIS?",
       "options": [
         "DME",
         "NDB",
@@ -1085,7 +1085,7 @@ window.PPL_QUESTIONS = {
       "explanation": "ATIS je automatické vysílání aktuálních letištních provozních informací. Jeho zvukový signál lze v některých instalacích přenášet i prostřednictvím hlasového kanálu VOR; DME slouží k měření vzdálenosti a GPS není pozemní hlasový vysílač."
     },
     {
-      "sourceNumber": "68",
+      "sourceNumber": 68,
       "question": "Jak lze při navigačním letu získat meteorologické informace o letištích?",
       "options": [
         "VOLMET",
@@ -1102,7 +1102,7 @@ window.PPL_QUESTIONS = {
       "explanation": "VOLMET umožňuje posádce za letu přijímat meteorologické zprávy pro vybraná letiště. METAR je samotná pravidelná letištní meteorologická zpráva; GAMET a AIRMET mají odlišný účel."
     },
     {
-      "sourceNumber": "70",
+      "sourceNumber": 70,
       "question": "Jaká je správná fráze na začátku vysílání naslepo?",
       "options": [
         "slepý",
@@ -1119,7 +1119,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Jestliže pilot nemůže navázat spojení a vysílá bez očekávaného potvrzení, uvede zprávu frází „vysílám naslepo“ (TRANSMITTING BLIND). Tím upozorní ostatní, že neprobíhá běžná obousměrná komunikace."
     },
     {
-      "sourceNumber": "71",
+      "sourceNumber": 71,
       "question": "Na jaké frekvenci je třeba vysílat na slepo?",
       "options": [
         "na stávající frekvenci",
@@ -1136,7 +1136,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Vysílání naslepo při ztrátě obousměrného spojení se zahajuje na dosud používané frekvenci, kde jej příslušné stanoviště nejspíše přijme. Další pokusy na jiných vhodných frekvencích se řídí postupy pro ztrátu spojení."
     },
     {
-      "sourceNumber": "72",
+      "sourceNumber": 72,
       "question": "Kolikrát se má vysílat na slepo?",
       "options": [
         "dvakrát",
@@ -1153,7 +1153,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při vysílání naslepo se zpráva opakuje dvakrát, aby se zvýšila pravděpodobnost správného příjmu bez potvrzení. Pilot přitom uvede, že vysílá naslepo."
     },
     {
-      "sourceNumber": "73",
+      "sourceNumber": 73,
       "question": "V jaké situaci je třeba nastavit odpovídač sekundárního radaru na 7600?",
       "options": [
         "ztráta spojení",
@@ -1170,7 +1170,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Kód SSR 7600 upozorňuje stanoviště ATS na poruchu radiového spojení. Pomůcka: 7500 = protiprávní zásah, 7600 = ztráta radiového spojení, 7700 = všeobecná nouze. Nastavení 7600 nenahrazuje pokusy obnovit spojení ani dodržení publikovaných postupů při jeho ztrátě."
     },
     {
-      "sourceNumber": "74",
+      "sourceNumber": 74,
       "question": "Jaký je správný postup při ztrátě spojení ve vzdušném prostoru třídy D?",
       "options": [
         "je třeba pokračovat v letu podle posledního povolení a podle pravidel VFR nebo tento prostor co nejkratší cestou opustit",
@@ -1187,8 +1187,8 @@ window.PPL_QUESTIONS = {
       "explanation": "Při ztrátě obousměrného radiového spojení za VFR ve třídě D nelze předpokládat, že řídící slyší další hlášení nebo že vydal nové povolení. Testová varianta proto uvádí pokračování v souladu s posledním povolením a pravidly VFR, případně opuštění řízeného prostoru co nejkratší vhodnou cestou. Současně je třeba pokusit se obnovit spojení, použít příslušný postup a nastavit SSR 7600, je-li odpovídač k dispozici. V reálném letu mají přednost aktuální publikované postupy a bezpečné řešení konkrétní situace."
     },
     {
-      "sourceNumber": "75",
-      "question": "Za jaký ch podmínek lze vstoupit do vzdušného prostoru třídy D při ztrátě spojení?",
+      "sourceNumber": 75,
+      "question": "Za jakých podmínek lze vstoupit do vzdušného prostoru třídy D při ztrátě spojení?",
       "options": [
         "před ztrátou spojení to bylo schváleno",
         "je to cílové letiště",
@@ -1204,7 +1204,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Ztráta spojení sama o sobě nezakládá nové povolení ke vstupu do řízeného prostoru třídy D. Uvedená testová výjimka předpokládá, že potřebné povolení bylo vydáno ještě před ztrátou spojení; jinak pilot nesmí vstup považovat za automaticky schválený."
     },
     {
-      "sourceNumber": "76",
+      "sourceNumber": 76,
       "question": "Jakou frázi je třeba opakovat třikrát před vysíláním pilnostní zprávy?",
       "options": [
         "mayday",
@@ -1221,7 +1221,7 @@ window.PPL_QUESTIONS = {
       "explanation": "„PAN PAN“ se při zahájení pilnostní zprávy vysloví třikrát. Používá se, když je nutné naléhavě řešit bezpečnost letadla nebo osoby, ale nejde o vážné a bezprostřední ohrožení vyžadující okamžitou pomoc. Pro takovou tíseň se používá třikrát „MAYDAY“. Obě zprávy mají vyšší prioritu než běžný provoz."
     },
     {
-      "sourceNumber": "77",
+      "sourceNumber": 77,
       "question": "Pilnostní zprávy jsou definovány jako:",
       "options": [
         "zprávy týkající se náhradních dílů potřebných pro pokračování v letu, které musí být objednány předem",
@@ -1238,7 +1238,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Pilnostní zpráva se týká naléhavé situace ovlivňující bezpečnost letadla nebo osob, ale nemusí jít o bezprostřední vážné nebezpečí. Při takovém nebezpečí s potřebou okamžité pomoci se používá tísňové volání MAYDAY."
     },
     {
-      "sourceNumber": "78",
+      "sourceNumber": 78,
       "question": "Tísňové zprávy obsahují:",
       "options": [
         "informace týkající se naléhavé potřeby náhradních dílů potřebných pro pokračování v letu, které musí být objednány předem",
@@ -1255,7 +1255,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Tísňová zpráva oznamuje vážné a bezprostřední nebezpečí a potřebu okamžité pomoci. Její priorita je nejvyšší; oproti tomu pilnostní zpráva PAN PAN nemusí znamenat bezprostřední ohrožení."
     },
     {
-      "sourceNumber": "79",
+      "sourceNumber": 79,
       "question": "Jaká je správná frekvence pro úvodní tísňovou zprávu?",
       "options": [
         "nouzová frekvence",
@@ -1272,7 +1272,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Tísňové volání MAYDAY se zahajuje zpravidla na frekvenci, kterou pilot právě používá: na této frekvenci je největší šance, že jej okamžitě uslyší příslušné stanoviště. Pokud spojení nefunguje, lze zkusit například mezinárodní tísňovou frekvenci 121,500 MHz. Prioritou je co nejrychleji předat povahu tísně, polohu, úmysl pilota a další podstatné informace."
     },
     {
-      "sourceNumber": "84",
+      "sourceNumber": 84,
       "question": "Jaké je správné označení vlnového pásma od 118.000 do 136.975 MHz používaného pro hlasovou komunikaci?",
       "options": [
         "LF (dlouhé vlny)",
@@ -1289,7 +1289,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Frekvenční pásmo 118,000–136,975 MHz patří do VHF (Very High Frequency), česky velmi krátké vlny. LF, MF a HF jsou nižší frekvenční oblasti s jinými vlastnostmi šíření."
     },
     {
-      "sourceNumber": "85",
+      "sourceNumber": 85,
       "question": "Který z následujících faktorů má vliv na příjem vysílání VKV?",
       "options": [
         "nadmořská výška",

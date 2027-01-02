@@ -65,3 +65,37 @@ test('an empty account gets the base bank and a late private read is discarded a
   finish({data:{payload:{questions:[example(0)]}}});
   await assert.rejects(pending);
 });
+
+const com = questions.filter(q => q.category === 'Komunikace');
+const missing = [49,60,61,62,69,80,81,82,83,86,87];
+const key = 'BACABDACDACBBCDBDCADABDACBABDABCBCDBCDDBDABDABCDBABCDCCCDABABCCABDDACBAAAAABCBBDDABCACB';
+const pageEnds = [5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,79,84,87];
+const pageOf = n => pageEnds.findIndex(end => n<=end)+1;
+const gaps = missing.map(n=>({...example(n),sourceNumber:n,page:pageOf(n),correctIndex:'ABCD'.indexOf(key[n-1])}));
+
+test('Communication uses ÚCL numbers, answer indices and page breaks without changing saved IDs',async()=>{
+  const {source,calls}=setup(async()=>({data:{payload:{questions:gaps}}}));
+  const full=await source.communication(com);
+  assert.equal(calls[0].material_key,'com-ucl-2020');
+  assert.equal(calls[0].user_id,'owner');
+  assert.equal(full.length,87);
+  for(const [i,q] of full.entries()){
+    assert.equal(q.category,'Komunikace');
+    assert.equal(q.sourceNumber,i+1);
+    assert.equal(q.page,pageOf(i+1));
+    assert.equal(q.id,'komunikace-p'+q.page+'-'+(i+1));
+    assert.equal('ABCD'[q.correctIndex],key[i]);
+    assert.ok(q.explanation.trim()&&q.options.length===4);
+  }
+  assert.ok(com.every(q=>full[q.sourceNumber-1]===q));
+  assert.equal(com.length,76);
+  assert.equal(questions.length+missing.length+110,1005);
+});
+
+test('missing private rows leave guest numbers unchanged and invalid sets cannot partially merge',async()=>{
+  const {source}=setup(async()=>({data:null}));
+  assert.equal(await source.communication(com),com);
+  assert.throws(()=>lib.mergeCommunication(com,{questions:gaps.slice(1)}));
+  assert.throws(()=>lib.mergeCommunication(com,{questions:[gaps[1],...gaps.slice(1)]}));
+  assert.throws(()=>lib.mergeCommunication(com,{questions:gaps.map(q=>({...q,page:1}))}));
+});
