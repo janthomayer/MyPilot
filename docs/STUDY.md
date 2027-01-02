@@ -71,3 +71,10 @@ Browse and search by licence and subject; open authorized materials; add private
 
 - Restored local diagrams for Air Law 89 (ALW-019), 91 (ALW-011) and 92 (ALW-012) in tests and results. The SVGs show the signs from the study examples without publishing the source documents. Corrected the split word in the first option of question 89. Question IDs and answer indices are unchanged.
 - `node --test tests/ppl-images.test.mjs` checks the sign mapping and local figure references across the question bank.
+
+### 2027-01-02 · Air Law question bank
+
+- Matched the supplied ÚCL PPL(A) Letecký zákon a postupy ATC v1.0 (29 December 2020), including 97 prompts, 388 options and the marked key. Restored questions 11, 12, 16, 31–36, 38–39, 42, 48–50, 62 and 84–85. The PPL bank now contains 884 questions.
+- Restored the full wording of 14 and the source option for 19. Its study explanation distinguishes the simplified answer from the initial call in SERA.6005. The PDF splits 30 across pages 6–7. The number and answers are on page 7.
+- The ÚCL button starts a separate study session in PDF order. Air Law labels follow the printed numbers in shuffled tests, reviews and mistakes. Existing IDs, grades, session membership and answer slots remain unchanged.
+- Source index at https://www.caa.gov.cz/zkusebni-otazky-pro-zkousky-teoretickych-znalosti-ppl-lapl/ . This covers the supplied published set only. No private file or student record is included.

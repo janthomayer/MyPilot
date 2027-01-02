@@ -3,6 +3,12 @@
 <style>
 :root{color-scheme:dark;--bg:#0a111e;--panel:#142235;--border:#2c4059;--muted:#a2b5ca;--blue:#6cb6ff;--green:#47d5ad;--red:#ff9292}*{box-sizing:border-box}body{margin:0 auto;max-width:1180px;padding:24px;color:#eef5ff;background:var(--bg);font:16px/1.5 system-ui,sans-serif}a{color:var(--blue)}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.04em}h2{font-size:23px}h3{font-size:17px}small,.muted{color:var(--muted)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}.eyebrow{letter-spacing:.14em;color:var(--blue);font-size:11px;font-weight:800}article,.panel{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.grid>article{margin:0}.metrics{grid-template-columns:repeat(4,1fr)}.metric{font-size:34px;font-weight:750;line-height:1.2}.charts{grid-template-columns:2fr 1fr}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}button,select,input{font:inherit;color:inherit;background:#203349;border:1px solid #40536a;padding:11px 15px;border-radius:11px;max-width:100%}button{cursor:pointer}button:hover:not(:disabled){border-color:var(--blue)}button:disabled{opacity:.75;cursor:default}.primary,.active{background:#215e9d;border-color:#79bcff}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.nav button{flex:1;min-width:95px}.bar{height:9px;background:#0a111e;border-radius:8px;overflow:hidden;margin:10px 0}.bar>span{display:block;height:100%;background:var(--blue)}.donut{width:156px;aspect-ratio:1;border-radius:100%;display:grid;place-items:center;margin:15px auto}.donut>div{border-radius:100%;width:116px;height:116px;display:grid;place-content:center;text-align:center;background:var(--panel)}.chart{width:100%;height:auto}.option{display:block;text-align:left;width:100%;margin:8px 0;padding:16px;white-space:normal}.good{background:#145e49;border-color:var(--green)}.bad{background:#71363d;border-color:var(--red)}.chosen{background:#285b91;border-color:var(--blue)}.question{white-space:pre-wrap;overflow-wrap:anywhere}.qimg{display:block;max-width:100%;max-height:460px;object-fit:contain;background:#fff;margin:16px auto;border-radius:8px}.status{font-size:12px;color:var(--muted)}.numbers{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.numbers button{padding:7px;min-width:39px;font-size:13px}.history{width:100%}.history td{padding:8px;vertical-align:top}.history tr+tr td{border-top:1px solid var(--border)}.warn{color:var(--red)}footer{margin:28px 0;color:var(--muted);font-size:12px}@media(max-width:650px){body{padding:14px}.metrics{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}article,.panel{padding:15px}.metric{font-size:26px}.nav button{min-width:65px;font-size:14px;padding:10px}.history td{font-size:13px;padding:6px}}
 
+.law-ref{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0 10px}
+.law-ref strong{color:#bcdeff;background:#183754;border:1px solid #335c80;border-radius:8px;padding:4px 10px;font-size:15px}
+.law-nav{display:block;color:#bcdeff;margin-top:22px;font-weight:650}
+.numbers button[aria-current="step"]{box-shadow:inset 0 0 0 2px #bcdeff}
+.test-actions{margin-top:12px}
+.test-actions button[hidden]{display:none}
 .reset-panel{margin-top:32px;padding:20px 0 0;border-top:1px solid var(--border)}
 .reset-panel h2{font-size:18px;margin-bottom:4px}
 .reset-panel p{font-size:14px}
@@ -45,8 +51,8 @@
     <button id="resetConfirm" type="button" class="danger"></button>
   </div>
 </dialog>
-<main id="app"></main><footer>Původní aplikace: Petr Randa. Originální otázky, odpovědi a vysvětlení: <a href="https://pranda-sudo.github.io/PPL/" target="_blank" rel="noopener">PPL – zdroj</a>. Tréninkové výsledky nejsou oficiálním výsledkem zkoušky.</footer>
-<script src="questions.js?v=alw-1"></script><script src="progress.js"></script><script>
+<main id="app"></main><footer>Původní aplikace: Petr Randa. Originální otázky, odpovědi a vysvětlení: <a href="https://pranda-sudo.github.io/PPL/" target="_blank" rel="noopener">PPL – zdroj</a>. Letecký zákon a postupy ATC · <a href="https://www.caa.gov.cz/zkusebni-otazky-pro-zkousky-teoretickych-znalosti-ppl-lapl/" target="_blank" rel="noopener">ÚCL, verze 1.0 z 29. 12. 2020</a>. Tréninkové výsledky nejsou oficiálním výsledkem zkoušky.</footer>
+<script src="questions.js?v=alw-97"></script><script src="progress.js"></script><script>
 'use strict';
 const Q=(window.PPL_QUESTIONS?.questions||[]).filter(q=>q.aircraft==='Spolecne'||q.aircraft==='Letoun'),byId=new Map(Q.map(q=>[q.id,q])),cats=[...new Set(Q.map(q=>q.category))],names={'Letove zasady':'Letové zásady','Lidska vykonnost':'Lidská výkonnost','Obecna znalost o letadle':'Obecné znalosti o letadle','Pravo':'Letecký zákon a postupy ATC','Provedeni a planovani letu':'Provedení a plánování letu','Provozni postupy':'Provozní postupy'};
 const mockPlan=[['Pravo',12,20],['Lidska vykonnost',12,20],['Meteorologie',12,20],['Komunikace',12,25],['Letove zasady',12,25],['Provozni postupy',12,25],['Provedeni a planovani letu',16,35],['Obecna znalost o letadle',16,35],['Navigace',16,35]];const mockMinutes=mockPlan.reduce((n,x)=>n+x[2],0);const isExam=s=>s.mode==='Zkouška'||s.mode==='Simulace zkoušky';function shuffle(items){let a=[...items];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -104,14 +110,79 @@ B('Resetovat vybraný předmět',()=>showReset(false),buttons,'reset-action').di
 B('Resetovat celou přípravu',()=>showReset(true),buttons,'reset-action').disabled=!ready;
 }
 function pool(cat,mode){let l=latest();return Q.filter(q=>(cat==='all'||q.category===cat)&&(mode==='Chyby'?l.get(q.id)?.ok===false:mode==='Neviděné'?!l.has(q.id):mode==='Oblíbené'?favorite(q.id):true))}
-function tests(initial='all'){let p=card();E('h2','Nový test',p);E('small','Zvol předmět, režim a počet otázek. Zkušební režim nezobrazuje správné odpovědi do ukončení.',p);let c=row(p),cat=E('select',null,c);cat.setAttribute('aria-label','Předmět');for(let v of ['all',...cats]){let o=E('option',v==='all'?'Všechny předměty':names[v]||v,cat);o.value=v}cat.value=initial;let mode=E('select',null,c);mode.setAttribute('aria-label','Režim');for(let v of ['Učení','Zkouška','Simulace zkoušky','Chyby','Neviděné','Oblíbené'])E('option',v,mode);let count=E('select',null,c);count.setAttribute('aria-label','Počet otázek');for(let v of ['10','20','30','50','100','Vše'])E('option',v,count);count.value='20';let lab=E('label','',c),random=E('input',null,lab);random.type='checkbox';random.checked=true;lab.append(' Náhodné pořadí');let sl=E('label','',c),shuffleAns=E('input',null,sl);shuffleAns.type='checkbox';shuffleAns.checked=true;sl.append(' Míchat odpovědi');let sm=E('label','',c),smart=E('input',null,sm);smart.type='checkbox';smart.checked=true;sm.append(' Upřednostnit chyby');let info=E('p','',p,'muted');function update(){let mock=mode.value==='Simulace zkoušky';cat.disabled=count.disabled=random.disabled=mock;smart.disabled=mock||mode.value==='Zkouška';info.textContent=mock?'120 otázek / '+mockMinutes+' minut · 9 předmětů (podle původní aplikace)':pool(cat.value,mode.value).length+' dostupných otázek'}cat.onchange=mode.onchange=update;update();B('Spustit test',()=>{let mock=mode.value==='Simulace zkoušky',qs=mock?mockPlan.flatMap(([k,n])=>shuffle(Q.filter(q=>q.category===k)).slice(0,n)):pool(cat.value,mode.value);if(!qs.length){info.textContent='V tomto výběru nejsou otázky.';return}if(!mock){if(random.checked)qs=shuffle(qs);if(smart.checked&&mode.value!=='Zkouška'){let l=latest();qs.sort((a,b)=>Number(l.get(a.id)?.ok!==false)-Number(l.get(b.id)?.ok!==false))}if(count.value!=='Vše')qs=qs.slice(0,Number(count.value))}let id=uuid();put(id,{id,kind:'session',mode:mode.value,category:mock?'all':cat.value,ids:qs.map(q=>q.id),optionOrder:shuffleAns.checked?Object.fromEntries(qs.map(q=>[q.id,shuffle(q.options.map((_,i)=>i))])):{},i:0,answers:{},start:Date.now(),limit:mock?mockMinutes*60000:null,finished:false});openSession(id)},p,'primary');p=card();E('h2','Rozpracované testy',p);let ss=sessions().filter(x=>!x.finished).sort((a,b)=>b.stamp-a.stamp);if(!ss.length)E('p','Žádný rozpracovaný test.',p,'muted');for(let s of ss)B(s.mode+' · '+Object.keys(s.answers).length+'/'+s.ids.length+' · '+new Date(s.start).toLocaleDateString('cs-CZ'),()=>openSession(s.id),p)}
+const airLaw=Q.filter(q=>q.category==='Pravo');
+function startTest(qs,mode,category,mixAnswers,limit=null){
+  const id=uuid();
+  const optionOrder=mixAnswers?Object.fromEntries(qs.map(q=>[q.id,shuffle(q.options.map((_,i)=>i))])):{};
+  put(id,{id,kind:'session',mode,category,ids:qs.map(q=>q.id),optionOrder,i:0,answers:{},start:Date.now(),limit,finished:false});
+  openSession(id);
+}
+function tests(initial='all'){let p=card();E('h2','Nový test',p);E('small','Zvol předmět, režim a počet otázek. Zkušební režim nezobrazuje správné odpovědi do ukončení.',p);let c=row(p),cat=E('select',null,c);cat.setAttribute('aria-label','Předmět');for(let v of ['all',...cats]){let o=E('option',v==='all'?'Všechny předměty':names[v]||v,cat);o.value=v}cat.value=initial;let mode=E('select',null,c);mode.setAttribute('aria-label','Režim');for(let v of ['Učení','Zkouška','Simulace zkoušky','Chyby','Neviděné','Oblíbené'])E('option',v,mode);let count=E('select',null,c);count.setAttribute('aria-label','Počet otázek');for(let v of ['10','20','30','50','100','Vše'])E('option',v,count);count.value='20';let lab=E('label','',c),random=E('input',null,lab);random.type='checkbox';random.checked=true;lab.append(' Náhodné pořadí');let sl=E('label','',c),shuffleAns=E('input',null,sl);shuffleAns.type='checkbox';shuffleAns.checked=true;sl.append(' Míchat odpovědi');let sm=E('label','',c),smart=E('input',null,sm);smart.type='checkbox';smart.checked=true;sm.append(' Upřednostnit chyby');let info=E('p','',p,'muted');
+  const actions=row(p,'row test-actions');
+  B('Spustit test',()=>{
+    const mock=mode.value==='Simulace zkoušky';
+    let qs=mock?mockPlan.flatMap(([k,n])=>shuffle(Q.filter(q=>q.category===k)).slice(0,n)):pool(cat.value,mode.value);
+    if(!qs.length){info.textContent='V tomto výběru nejsou otázky.';return}
+    if(!mock){
+      if(random.checked)qs=shuffle(qs);
+      if(smart.checked&&!smart.disabled){
+        const l=latest();
+        qs.sort((a,b)=>Number(l.get(a.id)?.ok!==false)-Number(l.get(b.id)?.ok!==false));
+      }
+      if(count.value!=='Vše')qs=qs.slice(0,Number(count.value));
+    }
+    startTest(qs,mode.value,mock?'all':cat.value,shuffleAns.checked,mock?mockMinutes*60000:null);
+  },actions,'primary');
+  const ordered=B('Projít podle ÚCL · 1–'+airLaw.length,()=>startTest(airLaw,'Učení','Pravo',false),actions);
+  ordered.title='Všechny otázky i odpovědi v pořadí podle PDF, bez míchání a přednosti chyb.';
+  function update(){
+    const mock=mode.value==='Simulace zkoušky',law=cat.value==='Pravo';
+    cat.disabled=count.disabled=random.disabled=mock;
+    smart.disabled=mock||mode.value==='Zkouška';
+    if(law&&!random.checked)smart.checked=false;
+    ordered.hidden=!law||mode.value!=='Učení';
+    info.textContent=mock?'120 otázek / '+mockMinutes+' minut · 9 předmětů (podle původní aplikace)':pool(cat.value,mode.value).length+' dostupných otázek';
+  }
+  cat.onchange=mode.onchange=random.onchange=update;
+  update();
+  p=card();E('h2','Rozpracované testy',p);let ss=sessions().filter(x=>!x.finished).sort((a,b)=>b.stamp-a.stamp);if(!ss.length)E('p','Žádný rozpracovaný test.',p,'muted');for(let s of ss)B(s.mode+' · '+Object.keys(s.answers).length+'/'+s.ids.length+' · '+new Date(s.start).toLocaleDateString('cs-CZ'),()=>openSession(s.id),p)}
 function openSession(id){notice.textContent='';active=id;screen='Otázka';render()}
 function image(q,p){if(!q.image)return;let im=E('img',null,p,'qimg');im.alt=q.imageCode||'Obrazová příloha otázky';let path=q.image.replace(/^\.\//,'');im.src=path;let remote=false;im.onerror=()=>{if(!remote){remote=true;im.src='https://pranda-sudo.github.io/PPL/'+path}else{im.hidden=true;let a=E('a','Otevřít originální obrázek '+(q.imageCode||''),p);a.href='https://pranda-sudo.github.io/PPL/'+path;a.target='_blank';a.rel='noopener'}};im.onclick=()=>window.open(im.src,'_blank','noopener')}
-function question(){let s=records[active];if(!s)return goto('Testy');if(s.finished){screen='Výsledek';return result()}if(s.limit&&Date.now()-s.start>=s.limit){put(active,{...s,finished:true,ended:s.start+s.limit});screen='Výsledek';return result()}let q=byId.get(s.ids[s.i]);if(!q){E('p','Otázka v databázi chybí.');B('Testy',()=>goto('Testy'));return}if(s.partial)E('p','Po resetu pokračuješ se zbývajícími otázkami.',A,'muted');let top=row(A,'row spread');B('← Uložit a odejít',()=>goto('Testy'),top);E('span',s.mode+' · '+(s.limit?'Zbývá '+fmt(s.limit-(Date.now()-s.start)):fmt(Date.now()-s.start)),top,'muted').id='timer';let p=card();E('small',(names[q.category]||q.category)+' · '+(s.i+1)+' / '+s.ids.length+' · '+Object.keys(s.answers).length+' zodpovězeno',p);bar(p,pct(Object.keys(s.answers).length,s.ids.length));E('h2',q.question,p,'question');image(q,p);E('small',q.sourceFile+' · strana '+q.page+' · otázka '+q.sourceNumber,p,'muted');E('div','',p);B(favorite(q.id)?'★ Oblíbená':'☆ Přidat do oblíbených',()=>{put('fav:'+q.id,{kind:'favorite',qid:q.id,value:!favorite(q.id)});render()},p);let prev=s.answers[s.i];(s.optionOrder?.[q.id]||q.options.map((_,i)=>i)).forEach(i=>{let v=q.options[i],cl='option';if(prev){if(!isExam(s)&&i===q.correctIndex)cl+=' good';else if(i===prev.index)cl+=isExam(s)?' chosen':' bad'}let b=B(v,()=>{let current=records[active];put(active,{...current,answers:{...current.answers,[current.i]:{id:q.id,index:i,ok:i===q.correctIndex,date:Date.now()}}});render()},p,cl);b.disabled=!!prev&&!isExam(s)});if(prev&&!isExam(s)){let f=E('div',null,p,'panel');E('h3',prev.ok?'Správně':'Nesprávně',f,prev.ok?'':'warn');E('p',q.explanation||'',f,'question')}
-let r=row(p);B('Předchozí',()=>move(-1),r).disabled=s.i===0;B('Další',()=>move(1),r,'primary').disabled=s.i===s.ids.length-1;B('Ukončit test',()=>{if(Object.keys(s.answers).length<s.ids.length&&!confirm('Ukončit test s nezodpovězenými otázkami?'))return;put(active,{...records[active],finished:true,ended:Date.now()});screen='Výsledek';render()},r);let nums=row(p,'numbers');s.ids.forEach((id,i)=>B(String(i+1),()=>{put(active,{...records[active],i});render()},nums,i===s.i?'active':s.answers[i]?'chosen':''))}
-function move(d){let s=records[active];put(active,{...s,i:Math.max(0,Math.min(s.ids.length-1,s.i+d))});render()}
-function result(){let s=records[active];if(!s)return goto('Historie');let p=card(),correct=Object.values(s.answers).filter(a=>a.ok).length;E('h2',s.partial?'Výsledek po resetu předmětu':'Výsledek testu',p);E('div',pct(correct,s.ids.length)+' %',p,'metric');E('p',correct+' správně / '+s.ids.length+' otázek · '+fmt(s.ended-s.start),p);if(s.mode==='Simulace zkoušky'){E('h3','Výsledky podle předmětů',p);for(let [cat] of mockPlan){let indices=s.ids.map((id,i)=>byId.get(id)?.category===cat?i:-1).filter(i=>i>=0),ok=indices.filter(i=>s.answers[i]?.ok).length;if(!indices.length)continue;E('p',(names[cat]||cat)+' · '+ok+'/'+indices.length+' · '+pct(ok,indices.length)+' %',p);bar(p,pct(ok,indices.length))}}B('Přehled',()=>goto('Přehled'),p,'primary');for(let [i,id] of s.ids.entries()){let q=byId.get(id);if(!q)continue;let a=s.answers[i],c=card();E('h3',(i+1)+'. '+q.question,c,'question');image(q,c);E('p','Tvoje odpověď: '+(a?q.options[a.index]:'Nezodpovězeno'),c,a?.ok?'':'warn');E('p','Správná odpověď: '+q.options[q.correctIndex],c);E('p',q.explanation||'',c,'question')}}
-function mistakes(){let l=latest(),p=card();E('h2','Chyby a oblíbené',p);let r=row(p);for(let mode of ['Chyby','Neviděné','Oblíbené'])B(mode+' ('+pool('all',mode).length+')',()=>{screen='Testy';render();let selects=A.querySelectorAll('select');selects[1].value=mode;selects[1].dispatchEvent(new Event('change'))},r);for(let q of Q.filter(q=>l.get(q.id)?.ok===false)){let c=card();E('small',names[q.category]||q.category,c);E('h3',q.question,c,'question');B('Procvičit otázku',()=>{let id=uuid();put(id,{id,kind:'session',mode:'Chyby',ids:[q.id],i:0,answers:{},start:Date.now(),finished:false});openSession(id)},c)}}
+function questionHeading(q,parent,tag,position){
+  const law=q.category==='Pravo';
+  if(law){
+    const ref=row(parent,'law-ref');
+    E('strong','ÚCL · otázka '+q.sourceNumber,ref);
+    E('small',q.sourceNumber===30?'str. 6–7':'str. '+q.page,ref);
+  }
+  const prefix=!law&&position!==undefined?(position+1)+'. ':'';
+  E(tag,prefix+q.question,parent,'question');
+}
+function questionNumbers(s,p){
+  const lawOnly=s.ids.every(id=>byId.get(id)?.category==='Pravo');
+  if(lawOnly)E('small','Čísla otázek podle ÚCL',p,'law-nav');
+  const nums=row(p,'numbers');
+  s.ids.forEach((id,i)=>{
+    const q=byId.get(id),law=q?.category==='Pravo';
+    const label=law?(lawOnly?'':'ÚCL ')+q.sourceNumber:String(i+1);
+    const b=B(label,()=>goToQuestion(i),nums,i===s.i?'active':s.answers[i]?'chosen':'');
+    if(law){
+      b.title='ÚCL · otázka '+q.sourceNumber;
+      if(i===s.i)b.setAttribute('aria-current','step');
+    }
+  });
+}
+function question(){let s=records[active];if(!s)return goto('Testy');if(s.finished){screen='Výsledek';return result()}if(s.limit&&Date.now()-s.start>=s.limit){put(active,{...s,finished:true,ended:s.start+s.limit});screen='Výsledek';return result()}let q=byId.get(s.ids[s.i]);if(!q){E('p','Otázka v databázi chybí.');B('Testy',()=>goto('Testy'));return}if(s.partial)E('p','Po resetu pokračuješ se zbývajícími otázkami.',A,'muted');let top=row(A,'row spread');B('← Uložit a odejít',()=>goto('Testy'),top);E('span',s.mode+' · '+(s.limit?'Zbývá '+fmt(s.limit-(Date.now()-s.start)):fmt(Date.now()-s.start)),top,'muted').id='timer';let p=card();E('small',(names[q.category]||q.category)+(q.category==='Pravo'?' · V testu ':' · ')+(s.i+1)+' / '+s.ids.length+' · '+Object.keys(s.answers).length+' zodpovězeno',p);bar(p,pct(Object.keys(s.answers).length,s.ids.length));questionHeading(q,p,'h2');image(q,p);if(q.category!=='Pravo')E('small',q.sourceFile+' · strana '+q.page+' · otázka '+q.sourceNumber,p,'muted');E('div','',p);B(favorite(q.id)?'★ Oblíbená':'☆ Přidat do oblíbených',()=>{put('fav:'+q.id,{kind:'favorite',qid:q.id,value:!favorite(q.id)});render()},p);let prev=s.answers[s.i];(s.optionOrder?.[q.id]||q.options.map((_,i)=>i)).forEach(i=>{let v=q.options[i],cl='option';if(prev){if(!isExam(s)&&i===q.correctIndex)cl+=' good';else if(i===prev.index)cl+=isExam(s)?' chosen':' bad'}let b=B(v,()=>{let current=records[active];put(active,{...current,answers:{...current.answers,[current.i]:{id:q.id,index:i,ok:i===q.correctIndex,date:Date.now()}}});render()},p,cl);b.disabled=!!prev&&!isExam(s)});if(prev&&!isExam(s)){let f=E('div',null,p,'panel');E('h3',prev.ok?'Správně':'Nesprávně',f,prev.ok?'':'warn');E('p',q.explanation||'',f,'question')}
+let r=row(p);B('Předchozí',()=>goToQuestion(s.i-1),r).disabled=s.i===0;B('Další',()=>goToQuestion(s.i+1),r,'primary').disabled=s.i===s.ids.length-1;B('Ukončit test',()=>{if(Object.keys(s.answers).length<s.ids.length&&!confirm('Ukončit test s nezodpovězenými otázkami?'))return;put(active,{...records[active],finished:true,ended:Date.now()});screen='Výsledek';render()},r);questionNumbers(s,p)}
+function goToQuestion(i){
+  const s=records[active];
+  if(i<0||i>=s.ids.length)return;
+  put(active,{...s,i});
+  render();
+  if(byId.get(s.ids[i])?.category==='Pravo')A.scrollIntoView({block:'start'});
+}
+function result(){let s=records[active];if(!s)return goto('Historie');let p=card(),correct=Object.values(s.answers).filter(a=>a.ok).length;E('h2',s.partial?'Výsledek po resetu předmětu':'Výsledek testu',p);E('div',pct(correct,s.ids.length)+' %',p,'metric');E('p',correct+' správně / '+s.ids.length+' otázek · '+fmt(s.ended-s.start),p);if(s.mode==='Simulace zkoušky'){E('h3','Výsledky podle předmětů',p);for(let [cat] of mockPlan){let indices=s.ids.map((id,i)=>byId.get(id)?.category===cat?i:-1).filter(i=>i>=0),ok=indices.filter(i=>s.answers[i]?.ok).length;if(!indices.length)continue;E('p',(names[cat]||cat)+' · '+ok+'/'+indices.length+' · '+pct(ok,indices.length)+' %',p);bar(p,pct(ok,indices.length))}}B('Přehled',()=>goto('Přehled'),p,'primary');for(let [i,id] of s.ids.entries()){let q=byId.get(id);if(!q)continue;let a=s.answers[i],c=card();questionHeading(q,c,'h3',i);image(q,c);E('p','Tvoje odpověď: '+(a?q.options[a.index]:'Nezodpovězeno'),c,a?.ok?'':'warn');E('p','Správná odpověď: '+q.options[q.correctIndex],c);E('p',q.explanation||'',c,'question')}}
+function mistakes(){let l=latest(),p=card();E('h2','Chyby a oblíbené',p);let r=row(p);for(let mode of ['Chyby','Neviděné','Oblíbené'])B(mode+' ('+pool('all',mode).length+')',()=>{screen='Testy';render();let selects=A.querySelectorAll('select');selects[1].value=mode;selects[1].dispatchEvent(new Event('change'))},r);for(let q of Q.filter(q=>l.get(q.id)?.ok===false)){let c=card();E('small',names[q.category]||q.category,c);questionHeading(q,c,'h3');B('Procvičit otázku',()=>{let id=uuid();put(id,{id,kind:'session',mode:'Chyby',ids:[q.id],i:0,answers:{},start:Date.now(),finished:false});openSession(id)},c)}}
 function hist(){let p=card();E('h2','Historie testů',p);let h=history().reverse();if(!h.length)E('p','Zatím žádné dokončené testy.',p,'muted');for(let x of h){let c=row(p,'row spread panel');E('div',new Date(x.date).toLocaleString('cs-CZ')+' · '+x.mode+(x.partial?' · po resetu předmětu':''),c);E('strong',x.correct+'/'+x.total+' · '+pct(x.correct,x.total)+' %',c);E('small',fmt(x.duration||0),c);if(x.id&&records[x.id])B('Detail',()=>{active=x.id;screen='Výsledek';render()},c)}}
 const notice=document.getElementById('resetNotice');
 const dialog=document.getElementById('resetDialog');

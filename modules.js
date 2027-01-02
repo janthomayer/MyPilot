@@ -313,7 +313,7 @@ function renderStudyMenu(d,textbooks,tracks){
   }
   for(const t of tracks)practiceChoice(t);
   wideChoice(group('tests','Testy','mp-study-tests'),'✓','Testy PPL(A)',
-    'Originální testová databáze · letouny a komunikace','866 otázek',
+    'Originální testová databáze · letouny a komunikace','884 otázek',
     'Otevřít testy →',()=>{location.href='study/ppl-tests/index.html'});
   return populated=>{
     for(const track of populated){

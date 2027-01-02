@@ -1,6 +1,6 @@
 window.PPL_QUESTIONS = {
   "generatedFrom": "ppl.zip",
-  "total": 866,
+  "total": 884,
   "files": {
     "Komunikace/Komunikace.pdf": 76,
     "Letové zásady/Letove-zasady-letoun.pdf": 99,
@@ -8,7 +8,7 @@ window.PPL_QUESTIONS = {
     "Meterologie/3-Meteorologie-letoun (1).pdf": 129,
     "Navigace letoun/9-Navigace-letoun (1).pdf": 137,
     "Obecná znalost o letadle/8-Obecne-znalosti-o-letadle-letoun (2).pdf": 128,
-    "Právo/1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf": 79,
+    "Právo/1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf": 97,
     "Provedení naplánování letu/7-Vykonnost-a-planovani-letu-letoun (2).pdf": 101,
     "Provozní postupy/6-Provozni-postupy-letoun (2).pdf": 59
   },
@@ -10747,8 +10747,8 @@ window.PPL_QUESTIONS = {
       "explanation": "Motorový olej zajišťuje mazání pohyblivých částí, odvádí část tepla, pomáhá těsnit a odvádět nečistoty do filtru. POZOR: v testu je označena možnost „chlazení a mazání motoru a zvýšení výkonu“, ale primárním účelem oleje není zvyšovat výkon; věcně přesnější je první možnost."
     },
     {
-      "sourceNumber": "1",
-      "question": "Který z následujících dokumentů musí být na palubě při mezinárodním letu? a) Osvědčení o zápisu do leteckého rejstříku b) Osvědčení letové způsobilosti c) Osvědčení kontroly letové způsobilosti d) EASA Form 1 e) Palubní deník f) Doklady každého člena posádky g) Technický deník letadla",
+      "sourceNumber": 1,
+      "question": "Který z následujících dokumentů musí být na palubě při mezinárodním letu?\na) Osvědčení o zápisu do leteckého rejstříku\nb) Osvědčení letové způsobilosti\nc) Osvědčení kontroly letové způsobilosti\nd) EASA Form 1\ne) Palubní deník\nf) Doklady každého člena posádky\ng) Technický deník letadla",
       "options": [
         "a, b, c, e, f",
         "b, c, d, e, f, g",
@@ -10764,7 +10764,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při mezinárodním letu musí být na palubě předepsané doklady letadla a posádky, zejména osvědčení o zápisu do rejstříku, osvědčení letové způsobilosti, doklad o zachování letové způsobilosti podle použitelného režimu, palubní deník a průkazy posádky. EASA Form 1 je doklad o uvolnění výrobku či dílu, nikoli běžný palubní doklad. Úplný seznam závisí na provozním režimu a požadavcích států letu."
     },
     {
-      "sourceNumber": "2",
+      "sourceNumber": 2,
       "question": "Jaký prostor je možno proletět s určitými omezeními?",
       "options": [
         "zakázaný prostor",
@@ -10781,7 +10781,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Omezený prostor (R, restricted area) lze využít pouze za zveřejněných podmínek nebo se souhlasem příslušného orgánu. Zakázaný prostor (P) je zásadně nepřístupný, zatímco nebezpečný prostor (D) upozorňuje na potenciálně nebezpečnou činnost."
     },
     {
-      "sourceNumber": "3",
+      "sourceNumber": 3,
       "question": "Kde lze nalézt druh omezení pro omezený prostor?",
       "options": [
         "mapa ICAO 1:500000",
@@ -10798,8 +10798,8 @@ window.PPL_QUESTIONS = {
       "explanation": "AIP (Aeronautical Information Publication) zveřejňuje trvalé informace o vzdušném prostoru, včetně identifikace, vertikálních a horizontálních hranic a podmínek omezených prostorů. Aktuální dočasné změny je nutné ověřovat i v NOTAM."
     },
     {
-      "sourceNumber": "4",
-      "question": "Jaké je postavení pravidel a postupů vytvořených v EAS A, jako např. Part-SFCL, PART-MED?",
+      "sourceNumber": 4,
+      "question": "Jaké je postavení pravidel a postupů vytvořených v EASA, jako např. Part-SFCL, PART-MED?",
       "options": [
         "mají stejné postavení jako Annexy ICAO",
         "nejsou právně závazné, slouží pouze jako návod",
@@ -10832,7 +10832,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Standardní osvědčení letové způsobilosti (Certificate of Airworthiness) nemá samo o sobě pevnou roční dobu platnosti, pokud zůstávají splněny příslušné podmínky. Zachování letové způsobilosti se dokládá odděleně, například ARC, a pravidelnou údržbou."
     },
     {
-      "sourceNumber": "6",
+      "sourceNumber": 6,
       "question": "Co znamená zkratka ARC?",
       "options": [
         "Airworthiness Recurring Control = Řízení zachování letové způsobilosti",
@@ -10849,7 +10849,7 @@ window.PPL_QUESTIONS = {
       "explanation": "ARC znamená Airworthiness Review Certificate, tedy osvědčení kontroly letové způsobilosti. Potvrzuje provedení příslušného přezkumu zachování letové způsobilosti; jeho platnost a případné prodlužování se řídí použitelnými předpisy."
     },
     {
-      "sourceNumber": "7",
+      "sourceNumber": 7,
       "question": "Osvědčení letové způsobilosti vydává stát:",
       "options": [
         "kde je letadlo zapsáno do leteckého rejstříku",
@@ -10866,7 +10866,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Osvědčení letové způsobilosti vydává nebo jeho vydání zajišťuje příslušný úřad státu zápisu letadla do rejstříku podle použitelného právního režimu. Místo výroby ani sídlo vlastníka nejsou samy o sobě rozhodující."
     },
     {
-      "sourceNumber": "8",
+      "sourceNumber": 8,
       "question": "Průkaz pilot vydaný podle standardů ICAO je platný:",
       "options": [
         "ve všech státech ICAO",
@@ -10883,7 +10883,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Průkazy vydané podle standardů ICAO podléhají pravidlům uznávání v jednotlivých státech. Formulace „automaticky platný ve všech státech ICAO“ je příliš široká: pro letadla zapsaná v jiném státě může být nutná validace nebo převod a je třeba splnit národní či regionální požadavky."
     },
     {
-      "sourceNumber": "9",
+      "sourceNumber": 9,
       "question": "Co je předmětem Anexu 1 ICAO?",
       "options": [
         "způsobilost letových posádek",
@@ -10917,8 +10917,42 @@ window.PPL_QUESTIONS = {
       "explanation": "Průkaz PPL vydaný podle evropského systému nemá běžnou pevnou dobu skončení platnosti jako dokument. Výkon jeho práv je však podmíněn platnou příslušnou kvalifikací, zdravotní způsobilostí a splněním požadavků na nedávnou praxi."
     },
     {
+      "sourceNumber": 11,
+      "question": "V jakém minimálním věku lze získat průkaz soukromého pilota?",
+      "options": [
+        "16 let",
+        "17 let",
+        "18 let",
+        "21 let"
+      ],
+      "correctIndex": 1,
+      "category": "Pravo",
+      "aircraft": "Letoun",
+      "sourceFile": "1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf",
+      "page": 3,
+      "id": "1-letecky-zakon-a-postupy-atc-letoun-2-p3-11",
+      "explanation": "Pro vydání PPL(A) musí být žadateli alespoň 17 let (FCL.200). Věk 16 let se vztahuje k prvnímu samostatnému letu žáka."
+    },
+    {
+      "sourceNumber": 12,
+      "question": "Jaké jsou mimo jiné požadavky na získání kvalifikace pro lety VFR v noci?",
+      "options": [
+        "nejméně 10 hodin letu v noci, 3 z nich s instruktorem a nejméně 1 navigační let a 5 sólo vzletů a přistání s úplným zastavením",
+        "nejméně 5 hodin letu v noci, 3 z nich s instruktorem a nejméně 1 navigační let a 5 sólo vzletů a přistání s úplným zastavením",
+        "nejméně 5 hodin letu v noci, 4 z nich s instruktorem a 1 hodina navigačního letu a 5 sólo vzletů a přistání s úplným zastavením",
+        "nejméně 5 hodin letu v noci, 3 z nich s instruktorem a nejméně 1 hodina navigačního letu a 10 sólo vzletů a přistání s úplným zastavením"
+      ],
+      "correctIndex": 1,
+      "category": "Pravo",
+      "aircraft": "Letoun",
+      "sourceFile": "1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf",
+      "page": 3,
+      "id": "1-letecky-zakon-a-postupy-atc-letoun-2-p3-12",
+      "explanation": "Pro letouny počítej alespoň 5 hodin v noci, z toho 3 hodiny ve dvojím řízení včetně nejméně hodiny navigace a jednoho navigačního letu s instruktorem na alespoň 50 km. Dále je potřeba 5 samostatných vzletů a 5 samostatných přistání s úplným zastavením (FCL.810)."
+    },
+    {
       "sourceNumber": 13,
-      "question": "Doba platnosti Osvědčení zdravotní způsobilosti 2. třídy pro 62letého pilota je:",
+      "question": "Doba platnosti Osvědčení zdravotní způsobilosti 2. třídy pro 62 letého pilota je:",
       "options": [
         "12 měsíců",
         "60 měsíců",
@@ -10934,8 +10968,8 @@ window.PPL_QUESTIONS = {
       "explanation": "U osvědčení zdravotní způsobilosti 2. třídy se po dosažení 50 let věku uplatňuje zpravidla maximální platnost 12 měsíců. U 62letého pilota tedy test správně uvádí 12 měsíců; mohou platit individuální omezení zdravotního posudku."
     },
     {
-      "sourceNumber": "14",
-      "question": "nesplnil požadovanou dobu letu?",
+      "sourceNumber": 14,
+      "question": "Jak lze prodloužit platnost třídní kvalifikace SEP land (jednomotorový pístový pozemní letoun), když jste nesplnil požadovanou dobu letu?",
       "options": [
         "přezkoušení odborné způsobilosti s examinátorem",
         "požadovanou dobu letu je třeba splnit pod dohledem letového instruktora",
@@ -10948,10 +10982,10 @@ window.PPL_QUESTIONS = {
       "sourceFile": "1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf",
       "page": 3,
       "id": "1-letecky-zakon-a-postupy-atc-letoun-2-p3-14",
-      "explanation": "Text otázky je neúplný: chybí údaj, jakou konkrétní požadovanou dobu letu pilot nesplnil a pro jakou kvalifikaci. Při nesplnění podmínek prodloužení třídní kvalifikace bývá nutné přezkoušení odborné způsobilosti s examinátorem, ale přesný postup se řídí Part-FCL a stavem kvalifikace. Bez úplného zadání nelze potvrdit univerzální odpověď."
+      "explanation": "Pokud nesplníš požadovaný nálet, můžeš platnou kvalifikaci SEP land prodloužit přezkoušením odborné způsobilosti s examinátorem v dané třídě. Samotný výcvikový let s instruktorem chybějící nálet nenahradí (FCL.740.A)."
     },
     {
-      "sourceNumber": "15",
+      "sourceNumber": 15,
       "question": "Práva držitele evropského průkazu soukromého pilota letounů (PPL(A)) jsou:",
       "options": [
         "působit jako velitel letadla při neobchodních letech bez úplaty a přijímat úplatu jako letový instruktor",
@@ -10968,7 +11002,24 @@ window.PPL_QUESTIONS = {
       "explanation": "Držitel PPL(A) smí v rozsahu platných kvalifikací působit jako PIC nebo druhý pilot při neobchodních letech bez úplaty. Evropská pravidla umožňují za stanovených podmínek odměnu za instruktorskou nebo examinátorskou činnost, pokud má příslušné oprávnění; nelze tím automaticky provozovat obchodní leteckou dopravu."
     },
     {
-      "sourceNumber": "17",
+      "sourceNumber": 16,
+      "question": "Jaký je minimální věk pro první samostatný let v letecké škole?",
+      "options": [
+        "16 let",
+        "17 let",
+        "18 let",
+        "21 let"
+      ],
+      "correctIndex": 0,
+      "category": "Pravo",
+      "aircraft": "Letoun",
+      "sourceFile": "1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf",
+      "page": 4,
+      "id": "1-letecky-zakon-a-postupy-atc-letoun-2-p4-16",
+      "explanation": "Před prvním samostatným letem na letounu musí být žákovi alespoň 16 let. Potřebuje také pověření a dohled instruktora (FCL.020). Pro vydání PPL(A) je hranice 17 let."
+    },
+    {
+      "sourceNumber": 17,
       "question": "Co znamená zkratka SERA?",
       "options": [
         "standardizovaná evropská pravidla létání",
@@ -10985,7 +11036,7 @@ window.PPL_QUESTIONS = {
       "explanation": "SERA je zkratka pro Standardised European Rules of the Air, tedy standardizovaná evropská pravidla létání. Jsou obsažena zejména v prováděcím nařízení EU č. 923/2012 ve znění změn."
     },
     {
-      "sourceNumber": "18",
+      "sourceNumber": 18,
       "question": "Co znamená zkratka TRA?",
       "options": [
         "dočasně vyhrazený vzdušný prostor",
@@ -11002,10 +11053,10 @@ window.PPL_QUESTIONS = {
       "explanation": "TRA znamená Temporary Reserved Area – dočasně rezervovaný vzdušný prostor. Podmínky aktivace a vstupu je nutné ověřit v příslušných leteckých informačních publikacích a aktuálních oznámeních."
     },
     {
-      "sourceNumber": "19",
+      "sourceNumber": 19,
       "question": "Co je třeba provést při vstupu do oblasti s povinným rádiovým spojením (RMZ)?",
       "options": [
-        "před vstupem navázat předepsané rádiové spojení, oznámit polohu, výšku a záměr a udržovat poslech",
+        "stále sledovat rádio a je-li to možné, navázat rádiové spojení",
         "obdržet povolení pro vstup do této oblasti",
         "odpovídač sekundárního radaru přepnout na mód C a 7000",
         "obdržet povolení od místního leteckého úřadu"
@@ -11016,10 +11067,10 @@ window.PPL_QUESTIONS = {
       "sourceFile": "1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf",
       "page": 4,
       "id": "1-letecky-zakon-a-postupy-atc-letoun-2-p4-19",
-      "explanation": "V RMZ je podle SERA.6005 nutné před vstupem uskutečnit počáteční rádiové volání na předepsaném kmitočtu s identifikací stanice, volacím znakem, typem letadla, polohou, hladinou a záměrem a dále udržovat nepřetržitý poslech, není-li stanoveno jinak. Samotné „je-li to možné“ nestačí. RMZ sama o sobě neznamená povinnost získat povolení ATC."
+      "explanation": "V tomto testu ÚCL je správně varianta se stálým poslechem. Její formulace je zjednodušená. Před vstupem do RMZ vyžaduje SERA.6005 úvodní volání na příslušném kmitočtu. Uveď volanou stanici, svůj volací znak, typ letadla, polohu, hladinu, úmysly a případné další požadované údaje. V RMZ udržuj stálý poslech a podle potřeby obousměrné spojení. Ověř i místní publikované postupy."
     },
     {
-      "sourceNumber": "20",
+      "sourceNumber": 20,
       "question": "Jakou podmínku je třeba splnit při zvláštním letu VFR?",
       "options": [
         "viditelnost země",
@@ -11036,8 +11087,8 @@ window.PPL_QUESTIONS = {
       "explanation": "Zvláštní let VFR (SVFR) v řízeném okrsku vyžaduje povolení ATC a splnění podmínek SERA, včetně letu mimo oblačnost s dohledností země a stanovených minim dohlednosti a rychlosti. Konkrétní minima závisejí na typu letu a případných výjimkách; testová odpověď „viditelnost země“ zachycuje jednu podmínku, nikoli všechny."
     },
     {
-      "sourceNumber": "21",
-      "question": "Co musíte udělat při vstupu do oblasti s povinným odpovídače m sekundárního radaru (TMZ)?",
+      "sourceNumber": 21,
+      "question": "Co musíte udělat při vstupu do oblasti s povinným odpovídačem sekundárního radaru (TMZ)?",
       "options": [
         "zapnout odpovídač sekundárního radaru a nastavit mód A a C nebo mód S",
         "zapnout odpovídač sekundárního radaru, nastavit mód A a stisknout tlačítko IDENT",
@@ -11053,10 +11104,10 @@ window.PPL_QUESTIONS = {
       "explanation": "TMZ (Transponder Mandatory Zone) vyžaduje provozuschopný odpovídač SSR s příslušným režimem A/C nebo S podle zveřejněných podmínek, není-li povolena výjimka. Samotné stisknutí IDENT nenahrazuje požadované nastavení."
     },
     {
-      "sourceNumber": "22",
+      "sourceNumber": 22,
       "question": "Co znamená oblast označená TMZ?",
       "options": [
-        "oblast s povinným odpovídače m sekundárního radaru",
+        "oblast s povinným odpovídačem sekundárního radaru",
         "oblast uspořádání letového provozu",
         "oblast turistických motorových kluzáků",
         "oblast řízení dopravy"
@@ -11070,7 +11121,7 @@ window.PPL_QUESTIONS = {
       "explanation": "TMZ znamená Transponder Mandatory Zone – oblast s povinným odpovídačem sekundárního radaru. Konkrétní požadavky na vybavení a aktivaci jsou zveřejněny v leteckých informacích."
     },
     {
-      "sourceNumber": "23",
+      "sourceNumber": 23,
       "question": "Co znamená zkratka IFR?",
       "options": [
         "podmínky pro let podle přístrojů",
@@ -11087,10 +11138,10 @@ window.PPL_QUESTIONS = {
       "explanation": "IFR znamená Instrument Flight Rules, tedy pravidla pro let podle přístrojů. IFR není totéž co IMC: let podle IFR může probíhat i v meteorologických podmínkách VMC."
     },
     {
-      "sourceNumber": "24",
+      "sourceNumber": 24,
       "question": "Let se nazývá za vidu, když:",
       "options": [
-        "let je proveden podle pravidel letu za vid itelnosti",
+        "let je proveden podle pravidel letu za viditelnosti",
         "let je proveden v meteorologických podmínkách za viditelnosti",
         "dohlednost za letu je více než 8 km",
         "dohlednost za letu je více než 5 km"
@@ -11104,7 +11155,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Let VFR je let prováděný podle pravidel letu za viditelnosti, nikoli pouze let za dobrého počasí. Musí být splněny příslušné podmínky dohlednosti, vzdálenosti od oblačnosti a další požadavky daného prostoru."
     },
     {
-      "sourceNumber": "25",
+      "sourceNumber": 25,
       "question": "Co znamená zkratka VMC?",
       "options": [
         "meteorologické podmínky pro let za viditelnosti",
@@ -11121,8 +11172,8 @@ window.PPL_QUESTIONS = {
       "explanation": "VMC (Visual Meteorological Conditions) označuje meteorologické podmínky pro let za viditelnosti definované hodnotami dohlednosti, vzdálenosti od oblačnosti a případně základny oblačnosti. VFR jsou pravidla letu, VMC jsou meteorologické podmínky."
     },
     {
-      "sourceNumber": "26",
-      "question": "Dvoumotorová letadla letí ve stejné výšce na prot isměrných tratích. Které z nich se má vyhnout?",
+      "sourceNumber": 26,
+      "question": "Dvoumotorová letadla letí ve stejné výšce na protisměrných tratích. Které z nich se má vyhnout?",
       "options": [
         "obě mají uhnout doprava",
         "to těžší má stoupat",
@@ -11138,7 +11189,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při čelním nebo téměř čelním přiblížení dvou letadel musí oba piloti změnit kurz doprava, aby se bezpečně minuli. Pravidlo nezávisí na tom, zda je letoun jednomotorový nebo dvoumotorový."
     },
     {
-      "sourceNumber": "27",
+      "sourceNumber": 27,
       "question": "Dva letouny letí po křižujících se tratích. Který z nich má uhnout?",
       "options": [
         "letadlo letící zprava doleva má přednost",
@@ -11155,8 +11206,8 @@ window.PPL_QUESTIONS = {
       "explanation": "Při křižování tratí letadel stejné kategorie má zpravidla přednost letadlo, které je vůči druhému vpravo. Druhé letadlo musí uhnout; platí i povinnost aktivně zabránit srážce bez ohledu na formální přednost."
     },
     {
-      "sourceNumber": "28",
-      "question": "Ve třídě vzdušného p r osto r u třídy D letí Boeing 737 a Cessna 152 po protínajících se tratích. Které z letadel se má vyhnout?",
+      "sourceNumber": 28,
+      "question": "Ve třídě vzdušného prostoru třídy D letí Boeing 737 a Cessna 152 po protínajících se tratích. Které z letadel se má vyhnout?",
       "options": [
         "letoun letící zprava doleva má přednost, ten druhý se má vyhnout",
         "Cessna 152, protože lety IFR a obchodní lety mají přednost",
@@ -11172,7 +11223,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při křižování tratí dvou motorových letounů stejné kategorie rozhoduje pravidlo přednosti letadla zprava, nikoli velikost letadla či obchodní povaha letu. V řízeném prostoru musí piloti současně dodržovat příslušná povolení a pokyny ATC."
     },
     {
-      "sourceNumber": "29",
+      "sourceNumber": 29,
       "question": "Která z uvedených možností NENÍ dostatečný důvod pro let pod požadovanou minimální výškou?",
       "options": [
         "špatné meteorologické podmínky v blízkosti letiště",
@@ -11189,7 +11240,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Let pod předepsanou minimální výškou nelze odůvodnit pouze zhoršeným počasím v blízkosti letiště. Výjimky se vztahují na nezbytné fáze vzletu a přistání nebo na zvlášť povolené činnosti; při nepříznivých podmínkách je třeba let bezpečně změnit či ukončit."
     },
     {
-      "sourceNumber": "30",
+      "sourceNumber": 30,
       "question": "Jednomotorový pístový a turbovrtulový letoun letí proti sobě ve stejné výšce. Který z nich má změnit kurz, aby se vyhnul srážce?",
       "options": [
         "turbovrtulový letoun má dát přednost jednomotorovému pístovému letounu",
@@ -11206,7 +11257,109 @@ window.PPL_QUESTIONS = {
       "explanation": "Při čelním nebo téměř čelním setkání dvou motorových letounů mají oba uhnout doprava. Druh pohonné jednotky (pístový nebo turbovrtulový) zde neurčuje přednost."
     },
     {
-      "sourceNumber": "37",
+      "sourceNumber": 31,
+      "question": "Jaké vzdálenosti od oblačnosti je nutno dodržovat při letu VFR ve třídách vzdušného prostoru C, D a E?",
+      "options": [
+        "1500 m horizontálně, 1000 ft vertikálně",
+        "1000 m horizontálně, 1500 ft vertikálně",
+        "1000 m horizontálně, 300 m vertikálně",
+        "1500 m horizontálně, 1000 m vertikálně"
+      ],
+      "correctIndex": 0,
+      "category": "Pravo",
+      "aircraft": "Letoun",
+      "sourceFile": "1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf",
+      "page": 7,
+      "id": "1-letecky-zakon-a-postupy-atc-letoun-2-p7-31",
+      "explanation": "Ve třídách C, D a E je pro běžný let VFR odstup od oblaků alespoň 1 500 m vodorovně a 300 m (1 000 ft) svisle. Pozor na rozdíl mezi metry a stopami (SERA.5001)."
+    },
+    {
+      "sourceNumber": 32,
+      "question": "Minimální letová dohlednost v 5000 ft MSL ve vzdušném prostoru třídy B pro let VFR je:",
+      "options": [
+        "5000 m",
+        "8000 m",
+        "3000 m",
+        "1500 m"
+      ],
+      "correctIndex": 0,
+      "category": "Pravo",
+      "aircraft": "Letoun",
+      "sourceFile": "1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf",
+      "page": 7,
+      "id": "1-letecky-zakon-a-postupy-atc-letoun-2-p7-32",
+      "explanation": "V 5 000 ft MSL ve třídě B je minimální letová dohlednost 5 km. V možnostech je stejná vzdálenost vyjádřena jako 5 000 m (SERA.5001)."
+    },
+    {
+      "sourceNumber": 33,
+      "question": "Jaká je minimální letová dohlednost ve vzdušném prostoru třídy C pro letadla letící za VFR v 5000 ft MSL?",
+      "options": [
+        "5000 m",
+        "8000 m",
+        "3000 m",
+        "1500 m"
+      ],
+      "correctIndex": 0,
+      "category": "Pravo",
+      "aircraft": "Letoun",
+      "sourceFile": "1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf",
+      "page": 7,
+      "id": "1-letecky-zakon-a-postupy-atc-letoun-2-p7-33",
+      "explanation": "Ve třídě C v 5 000 ft MSL potřebuješ pro běžný let VFR alespoň 5 km, tedy 5 000 m letové dohlednosti (SERA.5001)."
+    },
+    {
+      "sourceNumber": 34,
+      "question": "Minimální letová dohlednost ve vzdušném prostoru třídy E pro letadlo letící za VFR ve FL 75 je:",
+      "options": [
+        "5000 m",
+        "8000 m",
+        "3000 m",
+        "1500 m"
+      ],
+      "correctIndex": 0,
+      "category": "Pravo",
+      "aircraft": "Letoun",
+      "sourceFile": "1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf",
+      "page": 7,
+      "id": "1-letecky-zakon-a-postupy-atc-letoun-2-p7-34",
+      "explanation": "FL 75 je pod FL 100. Ve třídě E je proto pro běžný let VFR minimální letová dohlednost 5 km, tedy 5 000 m (SERA.5001)."
+    },
+    {
+      "sourceNumber": 35,
+      "question": "Minimální letová dohlednost pro letadlo letící za VFR ve vzdušném prostoru třídy C ve FL 110 je:",
+      "options": [
+        "8000 m",
+        "5000 m",
+        "3000 m",
+        "1500 m"
+      ],
+      "correctIndex": 0,
+      "category": "Pravo",
+      "aircraft": "Letoun",
+      "sourceFile": "1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf",
+      "page": 8,
+      "id": "1-letecky-zakon-a-postupy-atc-letoun-2-p8-35",
+      "explanation": "FL 110 je nad hranicí FL 100. Pro let VFR ve třídě C zde potřebuješ letovou dohlednost alespoň 8 km, tedy 8 000 m (SERA.5001)."
+    },
+    {
+      "sourceNumber": 36,
+      "question": "Minimální letová dohlednost pro letadlo letící za VFR ve vzdušném prostoru třídy C ve FL 125 je:",
+      "options": [
+        "8000 m",
+        "5000 m",
+        "3000 m",
+        "1500 m"
+      ],
+      "correctIndex": 0,
+      "category": "Pravo",
+      "aircraft": "Letoun",
+      "sourceFile": "1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf",
+      "page": 8,
+      "id": "1-letecky-zakon-a-postupy-atc-letoun-2-p8-36",
+      "explanation": "Ve FL 125 platí ve třídě C vyšší minimum letové dohlednosti 8 km, tedy 8 000 m. Hodnota 5 km patří do nižšího pásma (SERA.5001)."
+    },
+    {
+      "sourceNumber": 37,
       "question": "Jaká je minimální vzdálenost od oblačnosti pro let VFR ve třídě vzdušného prostoru B?",
       "options": [
         "horizontálně 1.500 m, vertikálně 300 m",
@@ -11223,7 +11376,41 @@ window.PPL_QUESTIONS = {
       "explanation": "V prostoru třídy B platí pro VFR běžné minimum vzdálenosti od oblačnosti 1500 m vodorovně a 300 m (1000 ft) svisle. Provozní minima se vždy ověřují podle aktuálních pravidel a místních podmínek."
     },
     {
-      "sourceNumber": "40",
+      "sourceNumber": 38,
+      "question": "Jaká je minimální dohlednost za letu ve vzdušném prostoru třídy C pod FL 100 pro let za VFR?",
+      "options": [
+        "8 km",
+        "5 km",
+        "1.5 km",
+        "10 km"
+      ],
+      "correctIndex": 1,
+      "category": "Pravo",
+      "aircraft": "Letoun",
+      "sourceFile": "1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf",
+      "page": 8,
+      "id": "1-letecky-zakon-a-postupy-atc-letoun-2-p8-38",
+      "explanation": "Ve třídě C pod FL 100 je v podmínkách této otázky minimální letová dohlednost 5 km. Už ve FL 100 se vyžaduje 8 km (SERA.5001)."
+    },
+    {
+      "sourceNumber": 39,
+      "question": "Jaká je minimální dohlednost za letu ve vzdušném prostoru třídy C ve FL 100 a nad ní pro letadlo letící za VFR?",
+      "options": [
+        "8 km",
+        "5 km",
+        "1.5 km",
+        "10 km"
+      ],
+      "correctIndex": 0,
+      "category": "Pravo",
+      "aircraft": "Letoun",
+      "sourceFile": "1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf",
+      "page": 8,
+      "id": "1-letecky-zakon-a-postupy-atc-letoun-2-p8-39",
+      "explanation": "Hranice se počítá včetně FL 100. V této hladině i nad ní je pro let VFR ve třídě C minimální letová dohlednost 8 km. FL 100 se v tabulce SERA.5001 používá místo 10 000 ft AMSL, pokud je převodní výška nižší než 10 000 ft AMSL."
+    },
+    {
+      "sourceNumber": 40,
       "question": "Pojem výška základny nejnižší význačné vrstvy oblačnosti je definován jako:",
       "options": [
         "nadmořská výška základny nejnižší vrstvy oblačnosti pokrývající více než jednu polovinu oblohy pod 20000 ft",
@@ -11240,7 +11427,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Ceiling, tedy výška základny nejnižší význačné vrstvy oblačnosti, je výška nad zemí nebo vodou nejnižší vrstvy pokrývající více než polovinu oblohy (BKN nebo OVC), pod stanovenou mezí. Nejde o nadmořskou výšku základny oblačnosti."
     },
     {
-      "sourceNumber": "41",
+      "sourceNumber": 41,
       "question": "Jaký je význam následujícího signálu při zakročování vojenským letadlem ve dne? Mávání křídly, normálně vlevo od zakročujícího letadla, následováno mírnou zatáčkou doleva.",
       "options": [
         "vstupujete do omezeného prostoru, okamžitě opusťte tento vzdušný prostor",
@@ -11257,7 +11444,24 @@ window.PPL_QUESTIONS = {
       "explanation": "Při zakročování znamená kývání křídly a následná mírná zatáčka zakročujícího letadla standardně pokyn „následujte mě“. Zakročované letadlo má potvrdit přijetí signálu předepsaným způsobem a postupovat podle pravidel pro zakročování."
     },
     {
-      "sourceNumber": "43",
+      "sourceNumber": 42,
+      "question": "Jaký je význam následujícího signálu při zakročování vojenským letadlem ve dne? Náhlá změna kurzu o 90° nebo více a přitažení letadla bez překřižování dráhy letadla, proti kterému je zakročováno.",
+      "options": [
+        "vstupujete do omezeného prostoru, opusťte okamžitě tento prostor",
+        "připravte se na bezpečnostní přistání, vstoupil jste do zakázaného prostoru",
+        "následujte mě, přivedu Vás na nejbližší vhodné letiště",
+        "můžete pokračovat v letu"
+      ],
+      "correctIndex": 3,
+      "category": "Pravo",
+      "aircraft": "Letoun",
+      "sourceFile": "1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf",
+      "page": 9,
+      "id": "1-letecky-zakon-a-postupy-atc-letoun-2-p9-42",
+      "explanation": "Zakročující letadlo se prudce odpoutá stoupavou zatáčkou o nejméně 90° bez překřížení tvé dráhy. Tím ti dává signál „Můžete pokračovat v letu“ (SERA.11015, tabulka S11-1, signál 2)."
+    },
+    {
+      "sourceNumber": 43,
       "question": "Výškoměr má být přestaven z místního QNH na 1013.25 hPa:",
       "options": [
         "ve 4000 ft",
@@ -11274,7 +11478,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při stoupání se výškoměr přestavuje z QNH na standardních 1013,25 hPa při průletu převodní výškou (transition altitude). Převodní výška je publikována pro daný prostor; není všude pevně 4000 ft."
     },
     {
-      "sourceNumber": "44",
+      "sourceNumber": 44,
       "question": "Při letu ve FL 80 má být výškoměr nastaven na:",
       "options": [
         "místní QNH",
@@ -11291,7 +11495,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Letová hladina FL 80 znamená tlakovou výšku 8000 ft při standardním nastavení výškoměru 1013,25 hPa. Místní QNH se používá pod převodní hladinou podle příslušných pravidel."
     },
     {
-      "sourceNumber": "45",
+      "sourceNumber": 45,
       "question": "Jaký je účel půlkruhového pravidla?",
       "options": [
         "zabránit srážkám snížením pravděpodobnosti protisměrného provozu ve stejných výškách",
@@ -11308,7 +11512,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Půlkruhové pravidlo přiřazuje cestovní hladiny podle směru magnetické tratě, aby se snížila pravděpodobnost protisměrných letů ve stejné hladině. Konkrétní hladiny a výjimky závisí na pravidlech daného vzdušného prostoru."
     },
     {
-      "sourceNumber": "46",
+      "sourceNumber": 46,
       "question": "Jaké jsou možné módy odpovídače sekundárního radaru?",
       "options": [
         "A, C, R",
@@ -11325,7 +11529,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Základní režimy sekundárního přehledového radaru jsou Mode A (identifikační kód), Mode C (tlaková výška) a Mode S (selektivní adresování a další údaje). Ne každý odpovídač podporuje všechny režimy."
     },
     {
-      "sourceNumber": "47",
+      "sourceNumber": 47,
       "question": "Odpovídač sekundárního radaru schopný vysílat tlakovou hladinu letu je:",
       "options": [
         "odpovídač módu A",
@@ -11342,7 +11546,58 @@ window.PPL_QUESTIONS = {
       "explanation": "Mode C poskytuje údaj o tlakové výšce, zatímco Mode S může tento údaj rovněž vysílat. Mode A přenáší zejména čtyřmístný kód, nikoli výšku."
     },
     {
-      "sourceNumber": "51",
+      "sourceNumber": 48,
+      "question": "Jaký kód odpovídače sekundárného radaru znamená ztrátu spojení?",
+      "options": [
+        "7000",
+        "2000",
+        "7700",
+        "7600"
+      ],
+      "correctIndex": 3,
+      "category": "Pravo",
+      "aircraft": "Letoun",
+      "sourceFile": "1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf",
+      "page": 10,
+      "id": "1-letecky-zakon-a-postupy-atc-letoun-2-p10-48",
+      "explanation": "Kód 7600 na odpovídači označuje ztrátu rádiového spojení. Pro všeobecný stav nouze je určen kód 7700 (SERA.13005)."
+    },
+    {
+      "sourceNumber": 49,
+      "question": "Jaký kód odpovídače sekundárního radaru má být nastaven při poruše rádia bez jakéhokoliv dalšího pokynu?",
+      "options": [
+        "7600",
+        "7500",
+        "7700",
+        "7000"
+      ],
+      "correctIndex": 0,
+      "category": "Pravo",
+      "aircraft": "Letoun",
+      "sourceFile": "1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf",
+      "page": 10,
+      "id": "1-letecky-zakon-a-postupy-atc-letoun-2-p10-49",
+      "explanation": "Ztrátu rádiového spojení bez dalšího pokynu v této otázce označuje kód 7600. Kód 7500 označuje protiprávní čin a 7700 stav nouze (SERA.13005)."
+    },
+    {
+      "sourceNumber": 50,
+      "question": "Jaký kód odpovídače sekundárního radaru má být nastaven bez vyžádání při stavu nouze?",
+      "options": [
+        "7600",
+        "7500",
+        "7700",
+        "7000"
+      ],
+      "correctIndex": 2,
+      "category": "Pravo",
+      "aircraft": "Letoun",
+      "sourceFile": "1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf",
+      "page": 11,
+      "id": "1-letecky-zakon-a-postupy-atc-letoun-2-p11-50",
+      "explanation": "Pro stav nouze je určen kód 7700. Pokud ATC už přidělilo konkrétní kód, pilot jej zpravidla ponechá. Na 7700 může přejít, pokud má konkrétní důvod považovat to za nejlepší postup (SERA.13005)."
+    },
+    {
+      "sourceNumber": 51,
       "question": "Jaká letová provozní služba je odpovědná za bezpečné provedení letů?",
       "options": [
         "řízení letového provozu (ATC)",
@@ -11359,7 +11614,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Řízení letového provozu (ATC) poskytuje stanovené služby a rozstupy v příslušném řízeném vzdušném prostoru. Za bezpečné provedení letu a vyhýbání se srážkám však nadále odpovídá velitel letadla v rozsahu svých povinností; formulace otázky je zjednodušená."
     },
     {
-      "sourceNumber": "52",
+      "sourceNumber": 52,
       "question": "Jaké služby poskytují řízení letového provozu?",
       "options": [
         "letová informační služba (FIS) letecká informační služba (AIS) letecká pevná telekomunikační služba (AFS)",
@@ -11376,7 +11631,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Tři základní složky služby řízení letového provozu jsou oblastní služba řízení (ACC), přibližovací služba řízení (APP) a letištní služba řízení (TWR). FIS a pohotovostní služba jsou další služby ATS, nikoli typy ATC."
     },
     {
-      "sourceNumber": "53",
+      "sourceNumber": 53,
       "question": "Jaká odpověď o rozstupech ve vzdušném prostoru třídy E je správná?",
       "options": [
         "provozu VFR jsou zajištěny rozstupy pouze od provozu IFR",
@@ -11393,7 +11648,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Ve třídě E jsou poskytovány rozstupy mezi lety IFR navzájem. Letům VFR se rozstupy od ostatních letů běžně nezajišťují, i když mohou dostávat provozní informace, pokud je to možné."
     },
     {
-      "sourceNumber": "54",
+      "sourceNumber": 54,
       "question": "Jaká letové provozní služby lze očekávat v letové informační oblasti (FIR)?",
       "options": [
         "řízení letového provozu (ATC) letová informační služba (FIS)",
@@ -11410,7 +11665,7 @@ window.PPL_QUESTIONS = {
       "explanation": "V letové informační oblasti FIR se zajišťuje letová informační služba FIS a pohotovostní služba ALR. Řízení letového provozu se poskytuje jen v příslušných řízených částech prostoru."
     },
     {
-      "sourceNumber": "55",
+      "sourceNumber": 55,
       "question": "Pilot se může spojit s letovou informační službou (FIS):",
       "options": [
         "telefonicky",
@@ -11427,7 +11682,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Za letu lze službu FIS kontaktovat radiostanicí na publikovaném kmitočtu. Pilot může získat provozní a meteorologické informace, ale FIS zpravidla nevydává povolení ATC."
     },
     {
-      "sourceNumber": "56",
+      "sourceNumber": 56,
       "question": "Jaká je správná fráze o turbulenci v úplavu označující, že lehké letadlo letí za letadlem vyšší kategorie turbulence v úplavu?",
       "options": [
         "pozor, výstupní plyny za proudovým motorem",
@@ -11444,7 +11699,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Výstraha „pozor, turbulence v úplavu“ upozorňuje na víry za jiným letadlem. Jejich síla souvisí s hmotností, konfigurací a rychlostí předcházejícího letadla; pilot musí zajistit bezpečný odstup."
     },
     {
-      "sourceNumber": "57",
+      "sourceNumber": 57,
       "question": "Která z následujících možností znamená správné hlášení polohy?",
       "options": [
         "OKABC, \"N\", 2500 ft",
@@ -11461,7 +11716,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Standardní hlášení polohy obsahuje volací znak, polohu a podle situace čas, hladinu a další údaje. Z uvedených možností je nejbližší „OKABC, N, 2500 ft“, ale přesná frazeologie závisí na požadovaném typu hlášení a správném uvedení výšky či hladiny."
     },
     {
-      "sourceNumber": "58",
+      "sourceNumber": 58,
       "question": "Co znamená zkratka AIREP?",
       "options": [
         "letecká informační zpráva",
@@ -11478,7 +11733,7 @@ window.PPL_QUESTIONS = {
       "explanation": "AIREP je hlášení z letadla (air-report), které může obsahovat polohu, čas, hladinu a meteorologické informace. Zvláštní hlášení AIREP SPECIAL se používá pro významné meteorologické jevy."
     },
     {
-      "sourceNumber": "59",
+      "sourceNumber": 59,
       "question": "Jaké informace obsahuje část GEN (všeobecně) Letecké informační příručky (AIP)?",
       "options": [
         "mapové značky, seznam radionavigačních zařízení, časy východu a západu slunce, letištní poplatky, poplatky za služby řízení letového provozu",
@@ -11495,7 +11750,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Část GEN (General) AIP obsahuje všeobecné informace, například zkratky a symboly, administrativní údaje, poplatky a vybrané přehledy služeb. Informace o tratích a prostorech jsou především v ENR a podrobnosti letišť v AD."
     },
     {
-      "sourceNumber": "60",
+      "sourceNumber": 60,
       "question": "Jaké jsou části Letecké informační příručky (AIP)?",
       "options": [
         "GEN AGA COM",
@@ -11512,7 +11767,7 @@ window.PPL_QUESTIONS = {
       "explanation": "AIP je členěna na GEN (všeobecně), ENR (traťové informace a vzdušný prostor) a AD (letiště). Toto členění usnadňuje vyhledání pravidel a údajů potřebných k přípravě letu."
     },
     {
-      "sourceNumber": "61",
+      "sourceNumber": 61,
       "question": "Jaké informace jsou v části AD Letecké informační příručky (AIP)?",
       "options": [
         "mapové značky, seznam radionavigačních zařízení, časy východu a západu slunce, letištní poplatky, poplatky za služby řízení letového provozu",
@@ -11529,7 +11784,24 @@ window.PPL_QUESTIONS = {
       "explanation": "Část AD (Aerodromes) obsahuje informace o letištích včetně drah, provozních postupů, zařízení a letištních map. Vzdušné prostory a tratě jsou primárně v části ENR."
     },
     {
-      "sourceNumber": "63",
+      "sourceNumber": 62,
+      "question": "Následující NOTAM je platný do: A1024/13 A) LOWW B) 1305211200 C) 1305211400 E) STOCKERAU VOR STO 113.00 UNSERVICEABLE.",
+      "options": [
+        "21/05/2013 14:00 UTC",
+        "21/05/2014 13:00 UTC",
+        "13/05/2013 12:00 UTC",
+        "13/10/2013 00:00 UTC"
+      ],
+      "correctIndex": 0,
+      "category": "Pravo",
+      "aircraft": "Letoun",
+      "sourceFile": "1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf",
+      "page": 13,
+      "id": "1-letecky-zakon-a-postupy-atc-letoun-2-p13-62",
+      "explanation": "Konec platnosti najdeš v poli C). Rozděl 1305211400 na 13 / 05 / 21 / 14 / 00 v pořadí rok, měsíc, den, hodina a minuta. NOTAM tedy končí 21. května 2013 ve 14:00 UTC. Pole B) udává začátek."
+    },
+    {
+      "sourceNumber": 63,
       "question": "Předletový informační bulletin (PIB) je prezentací platných:",
       "options": [
         "informací Letecké informační příručky významných pro provoz připravených před letem",
@@ -11546,7 +11818,7 @@ window.PPL_QUESTIONS = {
       "explanation": "PIB (Pre-flight Information Bulletin) je předletový výběr aktuálních NOTAM relevantních pro plánovaný let. Nenahrazuje kontrolu dalších informací, například AIP, počasí a provozních omezení."
     },
     {
-      "sourceNumber": "64",
+      "sourceNumber": 64,
       "question": "Pojem výška letiště nad mořem je definován jako:",
       "options": [
         "nejvyšší bod na odbavovací ploše",
@@ -11563,13 +11835,13 @@ window.PPL_QUESTIONS = {
       "explanation": "Nadmořská výška letiště (aerodrome elevation) je nadmořská výška nejvyššího bodu přistávací plochy. Je důležitá pro výškoměrná nastavení a výkonnostní výpočty."
     },
     {
-      "sourceNumber": "65",
+      "sourceNumber": 65,
       "question": "Pojem vzletová a přistávací dráha je definován jako:",
       "options": [
-        "kruhová oblast letiště u pravená na přistání a vzlety letadel",
-        "obdélníková plocha na zemi nebo na vodě u pravená pro přistání a vzlety letadel",
-        "obdélníková plocha na pozemním letišti u pravená pro přistání a vzlety letadel",
-        "obdélníková plocha na pozemním letišti u pravená na přistání a vzlety vrtulníků"
+        "kruhová oblast letiště upravená na přistání a vzlety letadel",
+        "obdélníková plocha na zemi nebo na vodě upravená pro přistání a vzlety letadel",
+        "obdélníková plocha na pozemním letišti upravená pro přistání a vzlety letadel",
+        "obdélníková plocha na pozemním letišti upravená na přistání a vzlety vrtulníků"
       ],
       "correctIndex": 2,
       "category": "Pravo",
@@ -11580,7 +11852,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Vzletová a přistávací dráha (runway) je vymezená obdélníková plocha na pozemním letišti upravená pro přistání a vzlet letadel. Vodní přistávací plocha se v terminologii ICAO posuzuje odlišně."
     },
     {
-      "sourceNumber": "66",
+      "sourceNumber": 66,
       "question": "Jaký výrok o vyčkávacím bodu při pojíždění je pravdivý?",
       "options": [
         "vyčkávací bod při pojíždění je oblast, kde musí letadlo zastavit, dokud nedostane povolení pokračovat",
@@ -11597,10 +11869,10 @@ window.PPL_QUESTIONS = {
       "explanation": "Vyčkávací místo (holding position) je určené místo, kde letadlo nebo vozidlo zastaví a vyčkává, pokud není oprávněno pokračovat. Zvláštní význam má vyčkávací místo před dráhou; bez příslušného povolení se na dráhu nevjíždí."
     },
     {
-      "sourceNumber": "67",
+      "sourceNumber": 67,
       "question": "Co znamená, je-li hlášen stav dráhy \"mokrá\" (wet)?",
       "options": [
-        "povrch dráhy je na sycen, ale nejsou tam žádné významné louže nebo stojící voda",
+        "povrch dráhy je nasycen, ale nejsou tam žádné významné louže nebo stojící voda",
         "velká část povrchu dráhy je zatopena vodou",
         "na povrchu dráhy jsou vidět kaluže vody",
         "na povrchu dráhy není voda ani led nebo sníh"
@@ -11614,7 +11886,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Mokrá dráha (wet) má viditelně mokrý povrch, případně vodu do stanovené malé hloubky, nikoli velkou část plochy zatopenou stojící vodou. Původní klíč ukazoval na zaplavení a byl opraven na první možnost. Při provozu je nutné používat aktuální hlášení stavu dráhy podle GRF."
     },
     {
-      "sourceNumber": "68",
+      "sourceNumber": 68,
       "question": "Co znamená, je-li hlášen stav dráhy \"vlhká\" (damp)?",
       "options": [
         "mokrý povrch, ale nejsou vidět význačné louže",
@@ -11631,8 +11903,8 @@ window.PPL_QUESTIONS = {
       "explanation": "„Damp“ historicky označuje vlhký povrch, u něhož je patrná změna barvy, ale není viditelná významná vrstva vody. Aktuální globální metodika GRF může takový stav posuzovat jinak; pro provoz je rozhodující zveřejněný runway condition report."
     },
     {
-      "sourceNumber": "69",
-      "question": "Co znamená, jeli hlášen stav dráhy \" mokré pásy \" (water patches)?",
+      "sourceNumber": 69,
+      "question": "Co znamená, jeli hlášen stav dráhy \"mokré pásy\" (water patches)?",
       "options": [
         "mokrý povrch, ale nejsou vidět kaluže",
         "velká část povrchu je zatopená vodou",
@@ -11648,7 +11920,7 @@ window.PPL_QUESTIONS = {
       "explanation": "„Water patches“ v tradičním popisu označuje jednotlivé plochy stojící vody na dráze. Pro současné rozhodování je třeba vycházet z aktuálního hlášení stavu dráhy, hloubky a rozsahu kontaminace."
     },
     {
-      "sourceNumber": "70",
+      "sourceNumber": 70,
       "question": "Jak může být označen ukazatel směru větru, aby byl lépe vidět?",
       "options": [
         "může být vyroben ze zeleného materiálu",
@@ -11665,7 +11937,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Ukazatel směru větru (větrný rukáv) může být pro lepší rozpoznání obklopen výrazným bílým kruhem. Poskytuje orientační směr a sílu větru v místě umístění, nikoli přesné měření pro všechny části letiště."
     },
     {
-      "sourceNumber": "71",
+      "sourceNumber": 71,
       "question": "Co znamená signál letadlu na řízeném letišti blikajícím červeným světlem?",
       "options": [
         "vraťte se na přistání, je-li následován signálem stálým zeleným světlem",
@@ -11682,7 +11954,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Blikající červené světlo směrované na letadlo za letu znamená „letiště není bezpečné, nepřistávejte“. Je třeba odlišovat tento signál od stálého červeného světla, které znamená dát přednost a pokračovat po okruhu."
     },
     {
-      "sourceNumber": "72",
+      "sourceNumber": 72,
       "question": "Co znamená signál letadlu na řízeném letišti blikajícím zeleným světlem?",
       "options": [
         "vraťte se na přistání, je-li následován signálem stálým zeleným světlem",
@@ -11699,7 +11971,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Blikající zelené světlo pro letadlo za letu znamená „vraťte se na přistání“; samotné povolení k přistání následuje stálým zeleným světlem. Pilot musí rozlišovat jednotlivé světelné signály."
     },
     {
-      "sourceNumber": "73",
+      "sourceNumber": 73,
       "question": "Co znamená signál letadlu na řízeném letišti stálým zeleným světlem?",
       "options": [
         "vraťte se na přistání, je-li následován signálem stálým zeleným světlem",
@@ -11716,7 +11988,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Stálé zelené světlo pro letadlo za letu znamená „přistání povoleno“. Význam světelných signálů závisí na tom, zda je letadlo ve vzduchu, nebo na zemi."
     },
     {
-      "sourceNumber": "74",
+      "sourceNumber": 74,
       "question": "Co znamená signál letadlu na zemi na řízeném letišti blikajícím bílým světlem?",
       "options": [
         "vzlet povolen",
@@ -11733,7 +12005,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Blikající bílé světlo pro letadlo na zemi znamená „vraťte se na výchozí místo na letišti“ (zpravidla na odbavovací plochu). Nejde o povolení vzletu ani pojíždění."
     },
     {
-      "sourceNumber": "75",
+      "sourceNumber": 75,
       "question": "Co znamená signál letadlu na zemi na řízeném letišti blikajícím červeným světlem?",
       "options": [
         "vzlet povolen",
@@ -11750,7 +12022,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Blikající červené světlo pro letadlo na zemi znamená „opusťte používanou přistávací plochu / dráhu“. Je nutné odlišit od stálého červeného světla, které znamená zastavit."
     },
     {
-      "sourceNumber": "76",
+      "sourceNumber": 76,
       "question": "Co znamená signál letadlu na zemi na řízeném letišti blikajícím zeleným světlem?",
       "options": [
         "vzlet povolen",
@@ -11767,7 +12039,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Blikající zelené světlo pro letadlo na zemi znamená „pojíždění povoleno“. Stálé zelené světlo na zemi naopak znamená „vzlet povolen“."
     },
     {
-      "sourceNumber": "77",
+      "sourceNumber": 77,
       "question": "Jaký tvar má ukazatel směru přistání?",
       "options": [
         "L",
@@ -11784,7 +12056,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Ukazatel směru přistání (landing T) má tvar písmene T. Jeho podélná osa ukazuje směr, kterým mají letadla při přistání a vzletu postupovat; pilot současně respektuje místní pravidla a pokyny ATS."
     },
     {
-      "sourceNumber": "78",
+      "sourceNumber": 78,
       "question": "Jaký je účel signálního čtverce na letišti?",
       "options": [
         "je to osvětlená plocha, na které jsou umístěna vozidla pátrání a záchrany a hasičů",
@@ -11801,7 +12073,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Signální čtverec je vyznačená plocha letiště určená pro pozemní vizuální signály, které pilotům poskytují informace o provozních podmínkách nebo omezeních. Význam jednotlivých symbolů stanoví pravidla létání."
     },
     {
-      "sourceNumber": "79",
+      "sourceNumber": 79,
       "question": "Jak pilot potvrzuje přijetí světelných signálů za letu?",
       "options": [
         "zamáváním křídly (ve dne)",
@@ -11818,7 +12090,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Za denního světla pilot letadla ve vzduchu potvrzuje přijetí světelných signálů kýváním křídly; zpravidla se tak nečiní na základně či ve finále zatáčky. V noci se potvrzení provádí příslušným blikáním přistávacích nebo navigačních světel podle předpisu."
     },
     {
-      "sourceNumber": "80",
+      "sourceNumber": 80,
       "question": "Co znamená stálé červené světlo jako signál letadlu na zemi na řízeném letišti?",
       "options": [
         "opusťte pojížděcí / vzletovou / přistávací dráhu",
@@ -11835,7 +12107,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Stálé červené světlo směrované na letadlo na zemi znamená „zastavte“. Naproti tomu blikající červené světlo znamená uvolnit používanou přistávací plochu."
     },
     {
-      "sourceNumber": "81",
+      "sourceNumber": 81,
       "question": "Jak jsou značeny dvě paralelní dráhy?",
       "options": [
         "levá dráha má příponu \"-1\", pravá \"-2\"",
@@ -11852,8 +12124,8 @@ window.PPL_QUESTIONS = {
       "explanation": "Dvě souběžné dráhy se stejným číselným označením se rozlišují příponami L (left, levá) a R (right, pravá) z pohledu přiblížení. U tří souběžných drah se používá i C (center, prostřední)."
     },
     {
-      "sourceNumber": "82",
-      "question": "Jaká je barva zna čení vzletov é a přistávací dráh y podle Anexu 14 ICAO?",
+      "sourceNumber": 82,
+      "question": "Jaká je barva značení vzletové a přistávací dráhy podle Anexu 14 ICAO?",
       "options": [
         "žlutá",
         "modrá",
@@ -11869,7 +12141,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Vodorovné značení vzletových a přistávacích drah je standardně bílé. Značení pojezdových drah bývá žluté; pilot tak rozpozná odlišné funkce pohybových ploch."
     },
     {
-      "sourceNumber": "83",
+      "sourceNumber": 83,
       "question": "Co znamená obrazec podélných pruhů stejných rozměrů rozložený symetricky po obou stranách osy vzletové a přistávací dráhy?",
       "options": [
         "před nimi neprovádějte dotyk se zemí",
@@ -11886,7 +12158,41 @@ window.PPL_QUESTIONS = {
       "explanation": "Symetrické podélné bílé pruhy po obou stranách osy dráhy označují práh dráhy. Před prahem není dovoleno dosednout při přistání v daném směru, i když předprahová plocha může mít jiný schválený způsob využití."
     },
     {
-      "sourceNumber": "86",
+      "sourceNumber": 84,
+      "question": "Jaké je správné označení dvou paralelních drah?",
+      "options": [
+        "06L a 06R",
+        "18 a 18-2",
+        "24 a 25",
+        "26 a 26R"
+      ],
+      "correctIndex": 0,
+      "category": "Pravo",
+      "aircraft": "Letoun",
+      "sourceFile": "1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf",
+      "page": 17,
+      "id": "1-letecky-zakon-a-postupy-atc-letoun-2-p17-84",
+      "explanation": "U dvojice paralelních drah se stejným směrem přiblížení rozlišuje L levou a R pravou dráhu z pohledu přilétajícího pilota. Obě mají stejné číslo, tedy 06L a 06R."
+    },
+    {
+      "sourceNumber": 85,
+      "question": "Co je PAPI (světelná sestupová soustava pro vizuální přiblížení)?",
+      "options": [
+        "Přístrojové zařízení poskytující informace, které pilotovi pomáhají dosáhnout a udržet správné přiblížení k letišti",
+        "vizuální zařízení poskytující informace, které pilotovi pomáhají dosáhnout a udržet správnou odletovou trať při odletu z letiště",
+        "vizuální zařízení poskytující informace, které pomáhají řídícímu letového provozu na věži dosáhnout a udržet správné přiblížení na letiště",
+        "vizuální zařízení poskytující informace, které pomáhají pilotovi dosáhnout a udržet správnou sestupovou rovinu při přiblížení k letišti"
+      ],
+      "correctIndex": 3,
+      "category": "Pravo",
+      "aircraft": "Letoun",
+      "sourceFile": "1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf",
+      "page": 18,
+      "id": "1-letecky-zakon-a-postupy-atc-letoun-2-p18-85",
+      "explanation": "PAPI je světelná soustava, která pilotovi při vizuálním přiblížení ukazuje polohu vůči sestupové rovině. U čtyř světel znamenají dvě bílá a dvě červená správný sklon. Více bílých značí polohu nad rovinou, více červených pod ní."
+    },
+    {
+      "sourceNumber": 86,
       "question": "Letištní maják (ABN) je:",
       "options": [
         "rotující maják umístěný na letišti a označující jeho polohu pilotům letadel na zemi",
@@ -11903,13 +12209,13 @@ window.PPL_QUESTIONS = {
       "explanation": "Letištní maják (aerodrome beacon, ABN) je světelný maják na letišti nebo v jeho blízkosti, který umožňuje pilotům za letu rozpoznat polohu letiště, zejména v noci nebo při snížené dohlednosti. Může používat rotující či ekvivalentní zábleskový systém."
     },
     {
-      "sourceNumber": "87",
+      "sourceNumber": 87,
       "question": "Jakou barvu mají postranní dráhová návěstidla?",
       "options": [
         "bílou",
         "červenou",
         "zelenou",
-        "modr o u"
+        "modrou"
       ],
       "correctIndex": 0,
       "category": "Pravo",
@@ -11920,7 +12226,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Postranní dráhová návěstidla jsou zpravidla bílá. V určitých úsecích nebo konfiguracích mohou být podle letištního osvětlení použity další barvy, například žlutá v závěrečné části dráhy."
     },
     {
-      "sourceNumber": "88",
+      "sourceNumber": 88,
       "question": "Jakou barvu mají koncová návěstidla dráhy?",
       "options": [
         "bílou",
@@ -11937,7 +12243,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Koncová návěstidla dráhy svítí červeně ve směru pohledu k jejímu konci a upozorňují na hranici použitelné dráhy. Prahová návěstidla jsou při přiblížení zpravidla zelená."
     },
     {
-      "sourceNumber": "89",
+      "sourceNumber": 89,
       "question": "Co znamená znak v příloze? Viz obr. (ALW-019)",
       "options": [
         "pojezdová dráha A",
@@ -11975,7 +12281,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Značka zbývající použitelné vzletové délky od křižovatky udává metry dostupné RWY v daném směru. Hodnotu 2500 m ověř v ALW-020."
     },
     {
-      "sourceNumber": "91",
+      "sourceNumber": 91,
       "question": "Co znamená tento znak na letišti? Viz obr. (ALW-011)",
       "options": [
         "pozor, manévrovací plocha je špatná",
@@ -11994,7 +12300,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Značka v signální ploše letiště může upozorňovat na provoz kluzáků. Konkrétní podobu a barvu je nutné ověřit v ALW-011."
     },
     {
-      "sourceNumber": "92",
+      "sourceNumber": 92,
       "question": "Co znamená zobrazená pozemní značka v signální ploše letiště? Viz obr. (ALW-012)",
       "options": [
         "pozor, manévrovací plocha je špatná",
@@ -12013,7 +12319,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Pravotočivý okruh určují příslušné znaky signální plochy: po vzletu a před přistáním se zatáčí doprava. Symbol zkontroluj na ALW-012."
     },
     {
-      "sourceNumber": "93",
+      "sourceNumber": 93,
       "question": "Co znamená zkratka DETRESFA?",
       "options": [
         "údobí tísně",
@@ -12030,7 +12336,7 @@ window.PPL_QUESTIONS = {
       "explanation": "DETRESFA (distress phase) je údobí tísně: existuje důvodná jistota, že letadlu a osobám na palubě hrozí vážné a bezprostřední nebezpečí nebo je nutná okamžitá pomoc. Odlišuje se od INCERFA (nejistota) a ALERFA (pohotovost)."
     },
     {
-      "sourceNumber": "94",
+      "sourceNumber": 94,
       "question": "Kdo poskytuje služby pátrání a záchrany?",
       "options": [
         "pouze vojenské organizace",
@@ -12047,7 +12353,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Pátrací a záchranné služby SAR koordinují příslušné záchranné koordinační orgány a mohou využívat civilní i vojenské prostředky. Cílem je vyhledat ohrožené osoby a poskytnout jim pomoc."
     },
     {
-      "sourceNumber": "95",
+      "sourceNumber": 95,
       "question": "Jak může pilot za letu potvrdit signál pátrání a záchrany na zemi?",
       "options": [
         "zamáváním křídel",
@@ -12064,7 +12370,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Pilot letadla může za dne potvrdit porozumění pozemnímu signálu pátrání a záchrany kýváním křídly. Přesný postup a význam signálů se řídí předepsanými pravidly vizuální komunikace."
     },
     {
-      "sourceNumber": "96",
+      "sourceNumber": 96,
       "question": "Jaké jsou z hlediska zjišťování příčin nehod a incidentů tři kategorie událostí?",
       "options": [
         "incident, vážný incident, nehoda",
@@ -12081,7 +12387,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Pro účely bezpečnostního šetření se rozlišují incident (příhoda), vážný incident (vážná příhoda) a nehoda. Vážný incident zahrnuje okolnosti nasvědčující vysoké pravděpodobnosti nehody; právní definice určují konkrétní zařazení."
     },
     {
-      "sourceNumber": "97",
+      "sourceNumber": 97,
       "question": "Co je hlavním účelem zjišťování příčin leteckých nehod?",
       "options": [
         "stanovit viníka a navrhnout právní důsledky",

@@ -34,7 +34,7 @@ test('full reset removes finished and open tests and imported progress, retainin
   assert.equal(records.favorite,fav);
   assert.equal(records['guest-claimed'].stamp,8);
   assert.equal(pending['reset:1'].category,'all');
-  assert.equal(byId.size,866);
+  assert.equal(byId.size,questions.length);
 });
 
 test('each of the nine subject resets removes only that subject from the full bank', () => {
