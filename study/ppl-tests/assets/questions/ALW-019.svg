@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <title>ALW-019</title>
+  <rect width="200" height="200" fill="white"/>
+  <rect x="11" y="11" width="178" height="178" fill="#ffed00" stroke="#181714" stroke-width="2"/>
+  <rect x="22" y="22" width="156" height="156" fill="#181714"/>
+  <path fill="white" fill-rule="evenodd" d="M58 143 91 57H109L142 143H124L117 123H83L76 143ZM88 108H112L100 76Z"/>
+</svg>

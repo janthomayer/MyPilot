@@ -66,3 +66,8 @@ Browse and search by licence and subject; open authorized materials; add private
 - A subject reset removes that subject's questions from finished and unfinished mixed tests, reindexes answers and answer order, and recalculates scores. The original start, elapsed time and exam deadline remain. Old imported results use the original sequence of answer blocks.
 - The existing per-user exam records store reset times and replace removed payloads with small deletion markers. Old attempts are filtered by start time on every merge, even if an offline copy was edited later. Local guest resets never transfer to a signed-in account. No database migration or delete permission is needed.
 - Run the regression suite with `node --test tests/*.mjs`.
+
+### 2027-01-02 · PPL Exam Center figures
+
+- Restored local diagrams for Air Law 89 (ALW-019), 91 (ALW-011) and 92 (ALW-012) in tests and results. The SVGs show the signs from the study examples without publishing the source documents. Corrected the split word in the first option of question 89. Question IDs and answer indices are unchanged.
+- `node --test tests/ppl-images.test.mjs` checks the sign mapping and local figure references across the question bank.

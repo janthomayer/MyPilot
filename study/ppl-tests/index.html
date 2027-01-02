@@ -46,7 +46,7 @@
   </div>
 </dialog>
 <main id="app"></main><footer>Původní aplikace: Petr Randa. Originální otázky, odpovědi a vysvětlení: <a href="https://pranda-sudo.github.io/PPL/" target="_blank" rel="noopener">PPL – zdroj</a>. Tréninkové výsledky nejsou oficiálním výsledkem zkoušky.</footer>
-<script src="questions.js"></script><script src="progress.js"></script><script>
+<script src="questions.js?v=alw-1"></script><script src="progress.js"></script><script>
 'use strict';
 const Q=(window.PPL_QUESTIONS?.questions||[]).filter(q=>q.aircraft==='Spolecne'||q.aircraft==='Letoun'),byId=new Map(Q.map(q=>[q.id,q])),cats=[...new Set(Q.map(q=>q.category))],names={'Letove zasady':'Letové zásady','Lidska vykonnost':'Lidská výkonnost','Obecna znalost o letadle':'Obecné znalosti o letadle','Pravo':'Letecký zákon a postupy ATC','Provedeni a planovani letu':'Provedení a plánování letu','Provozni postupy':'Provozní postupy'};
 const mockPlan=[['Pravo',12,20],['Lidska vykonnost',12,20],['Meteorologie',12,20],['Komunikace',12,25],['Letove zasady',12,25],['Provozni postupy',12,25],['Provedeni a planovani letu',16,35],['Obecna znalost o letadle',16,35],['Navigace',16,35]];const mockMinutes=mockPlan.reduce((n,x)=>n+x[2],0);const isExam=s=>s.mode==='Zkouška'||s.mode==='Simulace zkoušky';function shuffle(items){let a=[...items];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}

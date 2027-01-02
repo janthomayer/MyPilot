@@ -11940,7 +11940,7 @@ window.PPL_QUESTIONS = {
       "sourceNumber": "89",
       "question": "Co znamená znak v příloze? Viz obr. (ALW-019)",
       "options": [
-        "poj ezdová dráha A",
+        "pojezdová dráha A",
         "část A vzletové a přistávací dráhy",
         "bod A na pojížděcí dráze",
         "parkovací místo A"
@@ -11951,6 +11951,8 @@ window.PPL_QUESTIONS = {
       "sourceFile": "1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf",
       "page": 18,
       "id": "1-letecky-zakon-a-postupy-atc-letoun-2-p18-89",
+      "imageCode": "ALW-019",
+      "image": "./assets/questions/ALW-019.svg",
       "explanation": "Letištní informační značka může označovat pojížděcí dráhu A; písmeno má být čteno spolu s barvou a orientací značení v ALW-019."
     },
     {
@@ -11987,6 +11989,8 @@ window.PPL_QUESTIONS = {
       "sourceFile": "1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf",
       "page": 19,
       "id": "1-letecky-zakon-a-postupy-atc-letoun-2-p19-91",
+      "imageCode": "ALW-011",
+      "image": "./assets/questions/ALW-011.svg",
       "explanation": "Značka v signální ploše letiště může upozorňovat na provoz kluzáků. Konkrétní podobu a barvu je nutné ověřit v ALW-011."
     },
     {
@@ -12004,6 +12008,8 @@ window.PPL_QUESTIONS = {
       "sourceFile": "1-Letecky-zakon-a-postupy-ATC-letoun (2).pdf",
       "page": 19,
       "id": "1-letecky-zakon-a-postupy-atc-letoun-2-p19-92",
+      "imageCode": "ALW-012",
+      "image": "./assets/questions/ALW-012.svg",
       "explanation": "Pravotočivý okruh určují příslušné znaky signální plochy: po vzletu a před přistáním se zatáčí doprava. Symbol zkontroluj na ALW-012."
     },
     {

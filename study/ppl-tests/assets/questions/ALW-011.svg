@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="150" viewBox="0 0 200 150">
+  <title>ALW-011</title>
+  <rect width="200" height="150" fill="white"/>
+  <path fill="white" stroke="#181714" stroke-width="2.5"
+        d="M12 60H52V12H77V60H123V12H148V60H188V90H148V138H123V90H77V138H52V90H12Z"/>
+</svg>
