@@ -154,3 +154,29 @@ test('PFP is complete offline and follows the ÚCL 1.2 answer sheet and page num
   assert.equal(pfp[93].imageCode,'CAP697_TABLE-2-2-3');
   assert.match(pfp[93].options[pfp[93].correctIndex],/142 kt FF = 11[.]5/);
 });
+
+test('AGK matches all 128 ÚCL v1.0 questions, pages and answer positions offline',async()=>{
+  const agk=questions.filter(q=>q.category==='Obecna znalost o letadle');
+  const {calls,source}=setup(async()=>{throw new Error('Unexpected cloud read')});
+  assert.equal(await source.official(agk),agk);
+  assert.equal(calls.length,0);
+  assert.equal(agk.length,128);
+  const ends=[5,10,15,20,25,30,35,40,45,50,55,60,65,70,74,79,83,88,93,98,103,108,113,118,123,128];
+  assert.equal(agk.map(q=>'ABCD'[q.correctIndex]).join(''),
+    'AADDDADABAACABBBADABBAAAAAAAAAAADAABABBABBDADADCABCBAADBADABAABBBABBBBAAAAABCAAAAAACCBAAAAABAAAAAAAAAAAAAAAAACAABAAAAAAAADAAAAAA');
+  for(const [i,q] of agk.entries()){
+    const n=i+1;
+    assert.equal(q.sourceNumber,n);
+    assert.equal(q.page,ends.findIndex(end=>n<=end)+1);
+    const originalNumber=n===109||n===119?1:n;
+    assert.equal(q.id,'8-obecne-znalosti-o-letadle-letoun-2-p'+q.page+'-'+originalNumber);
+    assert.equal(new Set(q.options).size,4);
+    assert.ok(q.explanation.trim());
+    if(q.image)assert.ok(read(q.image).length);
+  }
+  assert.deepEqual(Array.from(agk.filter(q=>q.image),q=>q.sourceNumber),[4,6,16,18,22,49,50,65]);
+  assert.equal(agk[82].options[3],'stejná jako standardní výška');
+  assert.match(agk[83].question,/^Za letu ve vzduchu, jehož teplota .*správně nastaveným QNH/);
+  assert.match(agk[108].question,/^Setrvačník/);
+  assert.match(agk[118].question,/^Kdy/);
+});

@@ -12,6 +12,7 @@ const LawMaterials = (() => {
 
   // The last printed number on each page also fixes the expected bank size.
   const subjects = {
+    'Obecna znalost o letadle': {code:'AGK', ends:[5,10,15,20,25,30,35,40,45,50,55,60,65,70,74,79,83,88,93,98,103,108,113,118,123,128]},
     'Provedeni a planovani letu': {code:'PFP', ends:[5,9,14,19,24,29,34,38,43,48,53,58,63,67,71,76,80,85,90,94,97,101]},
     Komunikace: {key:'com-ucl-2020', code:'COM', ends:[5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,79,84,87]},
     'Letove zasady': {key:'pof-ucl-2021', code:'PFA', ends:Array.from({length:20},(_,i)=>5*(i+1))},

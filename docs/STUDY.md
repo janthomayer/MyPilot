@@ -106,3 +106,8 @@ Browse and search by licence and subject; open authorized materials; add private
 
 - Výpočtové otázky filters the current bank by subject and printed number in progress.js. PFP 26–31, 79–80, 90–92 and 97–98 reuse the original IDs, explanations and images. The main question count and nine-subject mock plan stay unchanged.
 - Attempts use a separate calculations kind in the existing progress store. Results, mistakes, favorites and subject resets stay independent. A full reset clears attempts in both groups and preserves favorites.
+
+### 2027-01-02 · Obecné znalosti o letadle
+
+- AGK keeps all 128 questions in ÚCL v1.0 (30 December 2020) order, including eight illustrated questions. Question 84 spans pages 17 and 18.
+- The answer key and explanations changed for 32, 34, 67, 73, 88, 108 and 128. Questions 109 and 119 retain their internal IDs ending in p23-1 and p25-1 so saved attempts and favorites keep working.

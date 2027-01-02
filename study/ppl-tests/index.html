@@ -69,8 +69,8 @@ body:has(.map-viewer[open]){overflow:hidden}
     <button id="resetConfirm" type="button" class="danger"></button>
   </div>
 </dialog>
-<main id="app"></main><footer>Původní aplikace: Petr Randa. Originální otázky, odpovědi a vysvětlení: <a href="https://pranda-sudo.github.io/PPL/" target="_blank" rel="noopener">PPL – zdroj</a>. <a href="https://www.caa.gov.cz/zkusebni-otazky-pro-zkousky-teoretickych-znalosti-ppl-lapl/" target="_blank" rel="noopener">ÚCL</a> · Letecký zákon a postupy ATC a Spojení (v1.0, 29. 12. 2020), Letové zásady (v1.2, 8. 1. 2021), Provozní postupy (v1.0, 10. 12. 2020), Provedení a plánování letu (v1.2, 30. 12. 2021). Tréninkové výsledky nejsou oficiálním výsledkem zkoušky.</footer>
-<script src="questions.js?v=pfp101"></script><script src="progress.js?v=calc1"></script><script src="law-materials.js?v=4"></script><script>
+<main id="app"></main><footer>Původní aplikace: Petr Randa. Originální otázky, odpovědi a vysvětlení: <a href="https://pranda-sudo.github.io/PPL/" target="_blank" rel="noopener">PPL – zdroj</a>. <a href="https://www.caa.gov.cz/zkusebni-otazky-pro-zkousky-teoretickych-znalosti-ppl-lapl/" target="_blank" rel="noopener">ÚCL</a> · Letecký zákon a postupy ATC a Spojení (v1.0, 29. 12. 2020), Letové zásady (v1.2, 8. 1. 2021), Provozní postupy (v1.0, 10. 12. 2020), Provedení a plánování letu (v1.2, 30. 12. 2021), Obecné znalosti o letadle (v1.0, 30. 12. 2020). Tréninkové výsledky nejsou oficiálním výsledkem zkoušky.</footer>
+<script src="questions.js?v=agk128"></script><script src="progress.js?v=calc1"></script><script src="law-materials.js?v=5"></script><script>
 'use strict';
 const Q=(window.PPL_QUESTIONS?.questions||[]).filter(q=>q.aircraft==='Spolecne'||q.aircraft==='Letoun'),byId=new Map(Q.map(q=>[q.id,q])),cats=[...new Set(Q.map(q=>q.category))],names={'Letove zasady':'Letové zásady','Lidska vykonnost':'Lidská výkonnost','Obecna znalost o letadle':'Obecné znalosti o letadle','Pravo':'Letecký zákon a postupy ATC','Provedeni a planovani letu':'Provedení a plánování letu','Provozni postupy':'Provozní postupy'};
 const CALC=ExamProgress.calculations;
@@ -93,7 +93,14 @@ const revisedKeys=new Set(['komunikace-p8-38','letove-zasady-letoun-p1-4',
   'letove-zasady-letoun-p5-22','6-provozni-postupy-letoun-2-p4-16',
   '7-vykonnost-a-planovani-letu-letoun-2-p7-33','7-vykonnost-a-planovani-letu-letoun-2-p9-41',
   '7-vykonnost-a-planovani-letu-letoun-2-p16-73','7-vykonnost-a-planovani-letu-letoun-2-p20-94',
-  '7-vykonnost-a-planovani-letu-letoun-2-p21-97']);
+  '7-vykonnost-a-planovani-letu-letoun-2-p21-97',
+  '8-obecne-znalosti-o-letadle-letoun-2-p7-32',
+  '8-obecne-znalosti-o-letadle-letoun-2-p7-34',
+  '8-obecne-znalosti-o-letadle-letoun-2-p14-67',
+  '8-obecne-znalosti-o-letadle-letoun-2-p15-73',
+  '8-obecne-znalosti-o-letadle-letoun-2-p18-88',
+  '8-obecne-znalosti-o-letadle-letoun-2-p22-108',
+  '8-obecne-znalosti-o-letadle-letoun-2-p26-128']);
 function put(id,data){
   if(ExamProgress.isAttempt(data)&&records[id]&&!records[id].finished&&data.finished){
     for(const [i,a] of Object.entries(data.answers||{})){
@@ -350,7 +357,11 @@ function questionHeading(q,parent,tag,position){
   if(numbered(q)){
     const ref=row(parent,'law-ref');
     E('strong',sourceLabel(q),ref,q.supplement?'extra-ref':'');
-    if(!q.supplement)E('small',q.category==='Pravo'&&q.sourceNumber===30?'str. 6–7':'str. '+q.page,ref);
+    if(!q.supplement){
+      const pages=q.category==='Pravo'&&q.sourceNumber===30?'6–7':
+        q.category==='Obecna znalost o letadle'&&q.sourceNumber===84?'17–18':q.page;
+      E('small','str. '+pages,ref);
+    }
   }
   const prefix=!numbered(q)&&position!==undefined?(position+1)+'. ':'';
   E(tag,prefix+q.question,parent,'question');

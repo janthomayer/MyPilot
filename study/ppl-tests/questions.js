@@ -8555,8 +8555,8 @@ window.PPL_QUESTIONS = {
       "explanation": "Řeky, železnice a dálnice jsou dobře rozpoznatelné liniové orientační body. Jejich průsečíky a charakteristické ohyby pomáhají spolehlivě ověřovat polohu."
     },
     {
-      "sourceNumber": "1",
-      "question": "Maximální t loušťka křídla je definována jako vzdálenost mezi spodní m a horní m povrchem křídla:",
+      "sourceNumber": 1,
+      "question": "Maximální tloušťka křídla je definována jako vzdálenost mezi spodním a horním povrchem křídla:",
       "options": [
         "v nejtlustší části křídla",
         "v nejštíhlejší části křídla",
@@ -8572,7 +8572,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Maximální tloušťka profilu je největší vzdálenost mezi horním a dolním obrysem profilu, obvykle měřená kolmo k tětivě. Není určena polohou křídla vůči trupu."
     },
     {
-      "sourceNumber": "2",
+      "sourceNumber": 2,
       "question": "Jak se nazývá trubková ocelová konstrukce s nenosným potahem?",
       "options": [
         "příhradová",
@@ -8589,7 +8589,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Příhradový trup tvoří soustava ocelových trubek přenášejících zatížení; plátěný či jiný nenosný potah především vytváří aerodynamický povrch. U skořepinové konstrukce naopak zatížení přenáší i potah."
     },
     {
-      "sourceNumber": "3",
+      "sourceNumber": 3,
       "question": "Z jakých částí je obvykle složena dřevěná nebo kovová primární konstrukce trupu?",
       "options": [
         "nosníky, žebra a podélníky",
@@ -8606,7 +8606,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Přepážky dávají trupu příčný tvar a přenášejí soustředěná zatížení, podélníky zajišťují podélnou tuhost. U konkrétních konstrukcí se mohou vyskytovat i další prvky; test se ptá na základní dvojici."
     },
     {
-      "sourceNumber": "4",
+      "sourceNumber": 4,
       "question": "Jaká konfigurace křídla je zobrazena v příloze? Viz obr. (AGK-002)",
       "options": [
         "dolnoplošník",
@@ -8625,7 +8625,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Vzpěrový hornoplošník má křídlo nad trupem a dodatečné vzpěry přenášející část zatížení do trupu. Rozpoznávacím znakem na AGK-002 jsou právě vzpěry."
     },
     {
-      "sourceNumber": "5",
+      "sourceNumber": 5,
       "question": "Konstrukce z přepážek a podélníků s nosným potahem se nazývá:",
       "options": [
         "gridová konstrukce",
@@ -8642,7 +8642,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Poloskořepinový (semi-monocoque) trup přenáší zatížení kombinací nosného potahu, přepážek a podélných výztuh. Na rozdíl od čistě příhradové konstrukce není potah pouze aerodynamickým krytem."
     },
     {
-      "sourceNumber": "6",
+      "sourceNumber": 6,
       "question": "Jaký tvar ocasních ploch je znázorněn v příloze? Viz obr. (AGK-003)",
       "options": [
         "tvaru T",
@@ -8661,7 +8661,7 @@ window.PPL_QUESTIONS = {
       "explanation": "U ocasních ploch ve tvaru T je vodorovná ocasní plocha umístěna na vrcholu svislé ocasní plochy. Konfiguraci je třeba ověřit v AGK-003."
     },
     {
-      "sourceNumber": "7",
+      "sourceNumber": 7,
       "question": "Jaké jsou hlavní díly ocasních ploch letadla?",
       "options": [
         "řiditelné kolo a pedály",
@@ -8678,7 +8678,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Ocasní plochy tvoří vodorovná a svislá část. Vodorovná zajišťuje především podélnou stabilitu a řízení klopení, svislá směrovou stabilitu a řízení bočení."
     },
     {
-      "sourceNumber": "8",
+      "sourceNumber": 8,
       "question": "Sendvičová konstrukce se skládá ze dvou:",
       "options": [
         "tenkých vrstev a lehké výplně",
@@ -8695,8 +8695,8 @@ window.PPL_QUESTIONS = {
       "explanation": "Sendvičový panel má dvě relativně tenké, pevné povrchové vrstvy oddělené lehkým jádrem. Oddálení vrstev výrazně zvyšuje ohybovou tuhost při malé hmotnosti."
     },
     {
-      "sourceNumber": "9",
-      "question": "Jak é konstrukční prv ky tvoří tvar profilu křídla?",
+      "sourceNumber": 9,
+      "question": "Jaké konstrukční prvky tvoří tvar profilu křídla?",
       "options": [
         "nosník",
         "žebra",
@@ -8712,7 +8712,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Žebra určují průřezový aerodynamický profil křídla a podpírají potah. Nosníky přenášejí hlavní ohybová a smyková zatížení křídla."
     },
     {
-      "sourceNumber": "10",
+      "sourceNumber": 10,
       "question": "Násobek n popisuje vztah mezi:",
       "options": [
         "vztlakem a tíhou",
@@ -8729,7 +8729,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Násobek zatížení n je poměr aerodynamické vztlakové síly k tíze letadla: n = L/W. Při ustáleném přímém vodorovném letu je přibližně 1; v koordinované horizontální zatáčce roste jako 1/cos náklonu."
     },
     {
-      "sourceNumber": "11",
+      "sourceNumber": 11,
       "question": "Jaké jsou výhody sendvičové konstrukce?",
       "options": [
         "nízká hmotnost, vysoká tuhost, velká stabilita, vysoká pevnost",
@@ -8746,7 +8746,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Pevné tenké povrchové vrstvy a lehké jádro vytvářejí velkou ohybovou tuhost a dobrý poměr pevnosti k hmotnosti. Skutečné vlastnosti závisí na materiálu, tloušťce jádra a kvalitě spojení vrstev."
     },
     {
-      "sourceNumber": "12",
+      "sourceNumber": 12,
       "question": "Který z uvedených materiálů je nejpevnější?",
       "options": [
         "dřevo",
@@ -8763,13 +8763,13 @@ window.PPL_QUESTIONS = {
       "explanation": "Pevnost materiálu nelze jednoznačně určit jen podle názvu skupiny. Moderní vláknové kompozity mohou mít velmi vysokou pevnost vzhledem k hmotnosti, zejména ve směru vláken, a proto jsou v tomto zjednodušeném testu zvoleny. Skutečné porovnání vyžaduje konkrétní slitinu, typ kompozitu a směr namáhání."
     },
     {
-      "sourceNumber": "13",
+      "sourceNumber": 13,
       "question": "Co je třeba učinit, byla-li překročena povolená provozní omezení?",
       "options": [
-        "před dalším letem musí být letadlo prohlédnut o kvalifikovaným technikem",
-        "letadlo musí být prohlédnut o velitelem letadla a není-li zjištěna závada, není třeba žádný zvláštní zápis do technického deníku",
-        "letadlo musí být prohlédnut o alespoň dvěma piloty s typovou kvalifikací, jeden z nich musí být velitel letadla",
-        "letadlo musí být dvakrát prohlédnut o dvěma techniky"
+        "před dalším letem musí být letadlo prohlédnuto kvalifikovaným technikem",
+        "letadlo musí být prohlédnuto velitelem letadla a není-li zjištěna závada, není třeba žádný zvláštní zápis do technického deníku",
+        "letadlo musí být prohlédnuto alespoň dvěma piloty s typovou kvalifikací, jeden z nich musí být velitel letadla",
+        "letadlo musí být dvakrát prohlédnuto dvěma techniky"
       ],
       "correctIndex": 0,
       "category": "Obecna znalost o letadle",
@@ -8780,7 +8780,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Překročení provozních limitů může způsobit skryté strukturální poškození. Před dalším letem je nutné postupovat podle údržbové dokumentace a zajistit předepsanou kontrolu oprávněnou osobou; samotná prohlídka pilotem nemusí stačit."
     },
     {
-      "sourceNumber": "14",
+      "sourceNumber": 14,
       "question": "Trhliny v konstrukci letadla mohou být způsobeny:",
       "options": [
         "poruchami materiálu nebo starou barvou",
@@ -8797,7 +8797,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Tvrdé přistání nebo překročení dovoleného zatížení může vyvolat lokální plastickou deformaci a vznik trhlin v namáhaných místech. Trhliny však mohou vznikat také únavou nebo korozí, proto je formulace otázky zjednodušená."
     },
     {
-      "sourceNumber": "15",
+      "sourceNumber": 15,
       "question": "Jaký druh hydraulických olejů se používá v systémech současných letadel?",
       "options": [
         "minerální oleje",
@@ -8814,7 +8814,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Hydraulické kapaliny v letectví mohou být minerální i syntetické; používají se také například fosfátové estery. Správný druh určuje výrobce konkrétního systému a kapaliny nejsou libovolně zaměnitelné. Testová odpověď „syntetické oleje“ je příliš obecná."
     },
     {
-      "sourceNumber": "16",
+      "sourceNumber": 16,
       "question": "Číslo 1 na podvozku označuje: Viz obr. (AGK-005)",
       "options": [
         "vzpěru",
@@ -8833,7 +8833,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Vidlice podvozku mechanicky vede či podpírá část podvozkové nohy a kola. Konkrétní popisek číslo 1 lze bezpečně potvrdit pouze s AGK-005."
     },
     {
-      "sourceNumber": "17",
+      "sourceNumber": 17,
       "question": "Konstrukce trupu může být poškozena:",
       "options": [
         "překročením maximální manévrovací rychlosti v silných poryvech",
@@ -8850,7 +8850,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Silné poryvy mohou zvýšit okamžitý násobek zatížení nad konstrukční limity. Manévrovací rychlost VA není univerzální ochranou před všemi poryvy a současnými či opakovanými zásahy do řízení."
     },
     {
-      "sourceNumber": "18",
+      "sourceNumber": 18,
       "question": "Číslo 2 na podvozku označuje: Viz obr. (AGK-005)",
       "options": [
         "těleso tlumiče",
@@ -8869,7 +8869,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Pístnice olejopneumatického tlumiče se zasouvá do tělesa tlumiče při stlačení podvozku a podílí se na tlumení rázu. Popisek číslo 2 ověř s AGK-005."
     },
     {
-      "sourceNumber": "19",
+      "sourceNumber": 19,
       "question": "Jak je na malých letadlech a motorových kluzácích obvykle řízeno příďové nebo ocasní kolo?",
       "options": [
         "pedály",
@@ -8886,7 +8886,7 @@ window.PPL_QUESTIONS = {
       "explanation": "U mnoha malých letadel jsou pedály směrového řízení mechanicky propojeny s řízením příďového nebo ostruhového kola. Konkrétní rozsah řízení závisí na typu letadla."
     },
     {
-      "sourceNumber": "20",
+      "sourceNumber": 20,
       "question": "Kde je instalován brzdový systém brzdící letadlo na zemi?",
       "options": [
         "pouze na příďovém podvozku",
@@ -8903,7 +8903,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Hlavní podvozek nese při pojíždění a brzdění rozhodující část zatížení; brzdy jsou proto běžně na jeho kolech. Příďové nebo ostruhové kolo zpravidla slouží především k vedení směru."
     },
     {
-      "sourceNumber": "21",
+      "sourceNumber": 21,
       "question": "Jaká řídící plocha je spojena s příďovým kolem?",
       "options": [
         "křidélka",
@@ -8920,7 +8920,7 @@ window.PPL_QUESTIONS = {
       "explanation": "U letounů s mechanicky řízeným příďovým kolem bývá řízení spojeno s pedály směrovky. Při pohybu pedálů se proto vychyluje směrové kormidlo a současně se může natáčet příďové kolo."
     },
     {
-      "sourceNumber": "22",
+      "sourceNumber": 22,
       "question": "Co se kontroluje značkou v příloze? Viz obr. (AGK-006)",
       "options": [
         "správná poloha pneumatiky vzhledem k ráfku",
@@ -8939,7 +8939,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Kontrolní značka přes ráfek a pneumatiku umožňuje zjistit, zda se plášť vůči ráfku nepootočil. To může poškodit ventilek nebo duši; příklad ukazuje AGK-006."
     },
     {
-      "sourceNumber": "23",
+      "sourceNumber": 23,
       "question": "Kolem kolika os se pohybuje letadlo a jak se tyto osy nazývají?",
       "options": [
         "3, svislá, příčná, podélná",
@@ -8956,7 +8956,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Letoun má tři rotační osy: podélnou (klonění), příčnou (klopení) a svislou (bočení). Osy jsou vzájemně kolmé a procházejí přibližně těžištěm."
     },
     {
-      "sourceNumber": "24",
+      "sourceNumber": 24,
       "question": "Pohyb kolem podélné osy je primárně způsoben:",
       "options": [
         "křidélky",
@@ -8973,7 +8973,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Křidélka vytvářejí rozdíl vztlaku mezi levým a pravým křídlem, čímž vzniká moment kolem podélné osy a letoun se naklání."
     },
     {
-      "sourceNumber": "25",
+      "sourceNumber": 25,
       "question": "Jak jsou řídící plochy na malém pístovém letounu normálně ovládány?",
       "options": [
         "ručně pomocí táhel a lan",
@@ -8990,7 +8990,7 @@ window.PPL_QUESTIONS = {
       "explanation": "U běžných lehkých pístových letounů jsou primární řídicí plochy ovládány mechanicky lany, táhly či jejich kombinací. Hydraulické posilovače a fly-by-wire se používají především u jiných konstrukcí."
     },
     {
-      "sourceNumber": "26",
+      "sourceNumber": 26,
       "question": "Jaký je primární a sekundární účinek vychýlení směrovky doleva?",
       "options": [
         "primární: bočení doleva, sekundární: klonění doleva",
@@ -9007,7 +9007,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Vychýlení směrovky doleva vyvolá primárně bočení doleva. Následkem směrového pohybu a rozdílu rychlostí obou křídel může vznikat sekundární klonění doleva; velikost závisí na typu a režimu letu."
     },
     {
-      "sourceNumber": "27",
+      "sourceNumber": 27,
       "question": "Co způsobí přitažení řídící páky k sobě?",
       "options": [
         "na ocasních plochách působí zvětšená síla směrem dolů a způsobí pohyb přídě směrem nahoru",
@@ -9024,7 +9024,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Přitažení řídicí páky zpravidla vychýlí výškové kormidlo nahoru, čímž se na běžné ocasní konfiguraci zvětší síla ocasních ploch směrem dolů. To vytvoří moment zvedající příď. Účinek závisí na konfiguraci letounu."
     },
     {
-      "sourceNumber": "28",
+      "sourceNumber": 28,
       "question": "Co způsobí přitažení sloupku řízení nebo řídící páky směrem k sobě?",
       "options": [
         "na ocasních plochách působí zvětšená síla směrem dolů a způsobí pohyb přídě směrem nahoru",
@@ -9041,7 +9041,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Přitažení páky na běžném letounu s klasickými ocasními plochami zvyšuje aerodynamickou sílu na ocase směrem dolů a tím klopný moment zvedající příď. Jde o stejný princip jako u předchozí otázky."
     },
     {
-      "sourceNumber": "29",
+      "sourceNumber": 29,
       "question": "Co se stane za letu, je-li řídící páka posunuta směrem dopředu bez dalších korekcí?",
       "options": [
         "rychlost vzroste, úhel klesání vzroste",
@@ -9058,7 +9058,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při posunutí páky vpřed se sníží úhel náběhu a příď zpravidla klesne. Bez dalších korekcí se v běžném ustáleném režimu zvětšuje klesání a rychlost se může zvýšit; přesná odezva závisí na výchozím letu a výkonu."
     },
     {
-      "sourceNumber": "30",
+      "sourceNumber": 30,
       "question": "Která z následujících možností uvádí všechny primární řídící plochy letadla?",
       "options": [
         "výškovka, směrovka, křidélka",
@@ -9075,7 +9075,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Primární řízení tvoří křidélka (klonění), výškové kormidlo (klopení) a směrové kormidlo (bočení). Klapky, sloty a trimy patří mezi pomocná či sekundární zařízení."
     },
     {
-      "sourceNumber": "31",
+      "sourceNumber": 31,
       "question": "Jaký účel mají sekundární prvky řízení?",
       "options": [
         "zlepšit výkonnostní charakteristiky letadla a trvale snižovat síly v řízení",
@@ -9092,7 +9092,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Sekundární zařízení, například klapky a vyvažování, upravují letové vlastnosti, výkonnost a síly v řízení. Nenahrazují tři základní řídicí plochy."
     },
     {
-      "sourceNumber": "32",
+      "sourceNumber": 32,
       "question": "Jaký účel mají na zemi nastavitelné vyvažovací plošky?",
       "options": [
         "je to nepohyblivá kovová ploška na řídící ploše, která se nastavuje na zemi pro snížení trvalých sil v řízení při určitém režimu letu",
@@ -9100,16 +9100,16 @@ window.PPL_QUESTIONS = {
         "je nastavena na zemi pro opravu režimů letu, které by nešly jinak vyvážit kvůli poloze těžiště",
         "používá se pro optimalizaci vlastností letadla při manipulaci s letadlem na zemi"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "category": "Obecna znalost o letadle",
       "aircraft": "Letoun",
       "sourceFile": "8-Obecne-znalosti-o-letadle-letoun (2).pdf",
       "page": 7,
       "id": "8-obecne-znalosti-o-letadle-letoun-2-p7-32",
-      "explanation": "Pevná vyvažovací ploška (ground-adjustable trim tab) se mechanicky nastavuje na zemi, aby při zvoleném letovém režimu zmenšovala trvalé síly v řízení. Za letu se běžně neovládá. POZOR: správnému principu odpovídá první možnost; původní klíč chybně označuje třetí."
+      "explanation": "Pevná vyvažovací ploška se nastavuje na zemi. V určitém letovém režimu pak snižuje sílu, kterou musí pilot trvale působit na řízení. Za letu se její nastavení nemění."
     },
     {
-      "sourceNumber": "33",
+      "sourceNumber": 33,
       "question": "Pilot pohne dozadu páčkou nebo kolečkem trimu v pilotní kabině. Co to způsobí na plošce trimu a na výškovce?",
       "options": [
         "ploška trimu se pohne nahoru, výškovka se pohne dolů",
@@ -9126,7 +9126,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při trimování na přitažení (nose-up) se u klasického výškového kormidla trimovací ploška vychýlí dolů. Proud vzduchu působí na plošku silou nahoru a vyvolá moment, který vychyluje výškovku nahoru; tím se zmenší potřebná síla pilota. Platí pro konvenční trimovací plošku, nikoli pro všechny systémy vyvažování."
     },
     {
-      "sourceNumber": "34",
+      "sourceNumber": 34,
       "question": "Kterým směrem se pohybuje ploška trimu při vyvažování letadla na \"těžký na ocas\"?",
       "options": [
         "pohybuje se dolů",
@@ -9134,16 +9134,16 @@ window.PPL_QUESTIONS = {
         "to závisí na poloze těžiště",
         "pohybuje se ve směru výchylky směrovky"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "category": "Obecna znalost o letadle",
       "aircraft": "Letoun",
       "sourceFile": "8-Obecne-znalosti-o-letadle-letoun (2).pdf",
       "page": 7,
       "id": "8-obecne-znalosti-o-letadle-letoun-2-p7-34",
-      "explanation": "Je-li letoun těžký na ocas (má tendenci zvedat příď), je potřeba vyvážit momentem přídí dolů. U klasického trimovacího plíšku na výškovce se ploška vychýlí nahoru, čímž aerodynamicky vychýlí výškovku dolů a vznikne potřebný moment přídí dolů. Platí pro běžné uspořádání s trimovací ploškou, nikoli automaticky pro všechny stabilizátory či servotaby. Poznámka: zdrojové PDF uvádí možnosti bez explicitně označeného správného řešení; předchozí klíč 'dolů' byl v rozporu s fyzikou tohoto uspořádání."
+      "explanation": "ÚCL se ptá na nastavení „těžký na ocas“, tedy na vyvážení směrem k přídi nahoru. U běžné vyvažovací plošky se její odtoková hrana vychýlí dolů a proud vzduchu vychýlí výškovku nahoru. Při kompenzaci už existující tendence zvedat příď by byl směr opačný."
     },
     {
-      "sourceNumber": "35",
+      "sourceNumber": 35,
       "question": "Jakým směrem se pohybuje odlehčovací ploška vzhledem k výchylce řídící plochy, ke které je připevněna?",
       "options": [
         "v opačném směru",
@@ -9160,7 +9160,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Odlehčovací (servo) ploška se vychyluje opačně než hlavní řídicí plocha. Aerodynamická síla na plošce vytváří moment, který pomáhá hlavní plochu vychýlit a snižuje sílu potřebnou na řízení."
     },
     {
-      "sourceNumber": "36",
+      "sourceNumber": 36,
       "question": "Trim se používá:",
       "options": [
         "pro potlačení neřízených bočních kmitů",
@@ -9177,7 +9177,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Trim odstraňuje nebo zmenšuje dlouhodobou sílu, kterou by pilot musel vyvíjet na řízení při ustáleném režimu letu. Nenahrazuje aktivní řízení ani nemění přímo polohu těžiště."
     },
     {
-      "sourceNumber": "37",
+      "sourceNumber": 37,
       "question": "Co z následujícího jsou prvky sekundárního řízení?",
       "options": [
         "klapky, zařízení na náběžných hranách křídel, spoilery, trimovací plošky",
@@ -9194,7 +9194,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Mezi sekundární zařízení patří vztlakové klapky, zařízení na náběžné hraně, spoilery a trimovací plošky. Primárními řídicími plochami zůstávají křidélka, výškovka a směrovka."
     },
     {
-      "sourceNumber": "38",
+      "sourceNumber": 38,
       "question": "Co je třeba provést při plnění paliva?",
       "options": [
         "uzemnit letadlo, zapnout hlavní vypínač a magneta",
@@ -9211,7 +9211,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při tankování je nutné vyloučit zdroje zapálení: nekouřit, nepoužívat otevřený oheň a zajistit předepsané elektrické pospojování/uzemnění podle postupu pro daný letoun a letiště. Hlavní vypínač ani magneta se kvůli tankování nezapínají."
     },
     {
-      "sourceNumber": "39",
+      "sourceNumber": 39,
       "question": "Nastřikovací čerpadlo je:",
       "options": [
         "mechanický přepínač v pilotní kabině, kterým se zapíná turbokompresor",
@@ -9228,11 +9228,11 @@ window.PPL_QUESTIONS = {
       "explanation": "Nastřikovací čerpadlo (primer) přivádí palivo do sání nebo příslušných míst motoru při studeném startu, kdy je třeba usnadnit vytvoření zápalné směsi. Po použití musí být zajištěno podle letové příručky."
     },
     {
-      "sourceNumber": "40",
+      "sourceNumber": 40,
       "question": "K čemu slouží odvětrání nádrže?",
       "options": [
         "zabraňuje podtlaku způsobenému spotřebou paliva",
-        "z a braňuje přetékání paliva z plnícího otvoru při plnění",
+        "zabraňuje přetékání paliva z plnícího otvoru při plnění",
         "zabraňuje vstřebávání vody do paliva při parkování letadla",
         "za letu rozděluje palivo z jedné palivové nádrže do dalších"
       ],
@@ -9245,7 +9245,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při odběru paliva musí být do nádrže přiváděn vzduch, jinak by vznikal podtlak omezující přítok paliva k motoru. Odvětrání rovněž vyrovnává tlak při změnách výšky a teploty."
     },
     {
-      "sourceNumber": "41",
+      "sourceNumber": 41,
       "question": "Elektrickou energii do sítě letounu dodává: 1. baterie 2. generátor 3. relé 4. jistič",
       "options": [
         "1 a 4",
@@ -9262,7 +9262,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Akumulátor ukládá elektrickou energii a může napájet palubní síť; generátor či alternátor ji při chodu motoru vyrábí. Relé spíná obvody a jistič chrání vedení proti nadproudu."
     },
     {
-      "sourceNumber": "42",
+      "sourceNumber": 42,
       "question": "Co je jednotka napětí?",
       "options": [
         "Ohm",
@@ -9279,7 +9279,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Elektrické napětí se měří ve voltech (V). Ampér je jednotka proudu, ohm odporu a watt výkonu. Z Ohmova zákona U = R × I plyne například při R = 2 Ω a I = 3 A napětí 6 V."
     },
     {
-      "sourceNumber": "43",
+      "sourceNumber": 43,
       "question": "Co je jednotka elektrického výkonu?",
       "options": [
         "Ohm",
@@ -9296,7 +9296,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Elektrický výkon se měří ve wattech (W). Pro stejnosměrný obvod platí P = U × I; například spotřebič při 12 V a 5 A odebírá 60 W."
     },
     {
-      "sourceNumber": "44",
+      "sourceNumber": 44,
       "question": "Jaký účel mají vyzařovače statické elektřiny na letadle?",
       "options": [
         "vybíjet za letu statický náboj",
@@ -9313,7 +9313,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Vyzařovače statické elektřiny (static wicks) umožňují řízené odvádění nahromaděného náboje z povrchu letounu do okolního vzduchu a omezují rádiové rušení. Nenahrazují pospojování při tankování."
     },
     {
-      "sourceNumber": "45",
+      "sourceNumber": 45,
       "question": "Co se stane, vysadí-li alternátor za letu?",
       "options": [
         "vysadí všechny přístroje a varovné systémy",
@@ -9330,7 +9330,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při výpadku alternátoru může palubní síť dočasně fungovat z akumulátoru. Jeho kapacita je omezená, proto je třeba podle checklistu omezit odběr, sledovat napětí a plánovat přistání; po vybití mohou elektrické systémy postupně vysadit."
     },
     {
-      "sourceNumber": "46",
+      "sourceNumber": 46,
       "question": "Elektricky poháněné palubní přístroje, které používají stejnosměrný proud, jsou označeny:",
       "options": [
         "DC",
@@ -9347,7 +9347,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Zkratka DC označuje stejnosměrný proud (direct current), který je běžný v palubních elektrických soustavách lehkých letounů. AC znamená střídavý proud."
     },
     {
-      "sourceNumber": "47",
+      "sourceNumber": 47,
       "question": "Které zařízení může být ovlivněno vysazením elektrického systému?",
       "options": [
         "radiové vybavení, navigační vybavení a magnetický kompas",
@@ -9364,7 +9364,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Výpadek elektrické sítě může vyřadit radiostanice, elektronickou navigaci i elektricky napájené gyroskopické přístroje. Mechanický magnetický kompas a přístroje využívající pitot-statický tlak mohou fungovat nezávisle na elektřině; konkrétní závislosti určuje vybavení letounu."
     },
     {
-      "sourceNumber": "48",
+      "sourceNumber": 48,
       "question": "Jaké je nejčastější uspořádání válců v motorech malých letadel a motorových kluzáků?",
       "options": [
         "řadové",
@@ -9381,7 +9381,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Pro lehké pístové letouny jsou typické ploché motory s vodorovně protilehlými válci (boxer). Uspořádání snižuje čelní plochu motoru a umožňuje kompaktní instalaci."
     },
     {
-      "sourceNumber": "49",
+      "sourceNumber": 49,
       "question": "Jaká část pracovního cyklu čtyřdobého zážehového motoru je znázorněna v příloze? Viz obr. (AGK-007)",
       "options": [
         "sání",
@@ -9400,7 +9400,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při sání se píst pohybuje dolů, sací ventil je otevřený a do válce vstupuje palivovzdušná směs nebo vzduch. Stav ventilů a pohyb pístu zkontroluj v AGK-007."
     },
     {
-      "sourceNumber": "50",
+      "sourceNumber": 50,
       "question": "Jaká část pracovního cyklu čtyřdobého zážehového motoru je znázorněna v příloze? Viz obr. (AGK-008)",
       "options": [
         "sání",
@@ -9419,7 +9419,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při kompresi se píst pohybuje vzhůru a oba ventily jsou uzavřené. Směs se stlačuje před zážehem; kontrolní znaky jsou na AGK-008."
     },
     {
-      "sourceNumber": "51",
+      "sourceNumber": 51,
       "question": "Co je pravděpodobně příčinou, běží-li motor neobvykle tvrdě při kontrole magnet?",
       "options": [
         "vadný startér",
@@ -9436,7 +9436,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při kontrole magnet se vypíná jedna zapalovací větev. Vadná svíčka může způsobit nepravidelné spalování a hrubý chod motoru na zbývající větvi. Postup a dovolený pokles otáček stanoví letová příručka."
     },
     {
-      "sourceNumber": "52",
+      "sourceNumber": 52,
       "question": "Ve které situaci dochází k největšímu vstřebávání vlhkosti do paliva?",
       "options": [
         "téměř plné nádrže",
@@ -9453,7 +9453,7 @@ window.PPL_QUESTIONS = {
       "explanation": "V téměř prázdné nádrži je větší objem vzduchu, jehož vlhkost může při ochlazení kondenzovat na stěnách. Skutečné množství kondenzátu závisí na změnách teploty, vlhkosti a konstrukci odvětrání."
     },
     {
-      "sourceNumber": "53",
+      "sourceNumber": 53,
       "question": "Kde se v nádrži shromažďuje zkondenzovaná voda?",
       "options": [
         "v nejnižší části",
@@ -9470,13 +9470,13 @@ window.PPL_QUESTIONS = {
       "explanation": "Voda je hustší než běžný letecký benzín, proto se po oddělení usazuje v nejnižších částech nádrží a palivové soustavy. Před letem se proto odebírají vzorky z předepsaných vypouštěcích míst."
     },
     {
-      "sourceNumber": "54",
+      "sourceNumber": 54,
       "question": "Co popisuje oktanové číslo paliva?",
       "options": [
         "odolnost proti samovznícení",
         "rychlost šíření plamene",
         "spalovací teplotu",
-        "pře d stih zapalování"
+        "předstih zapalování"
       ],
       "correctIndex": 0,
       "category": "Obecna znalost o letadle",
@@ -9487,7 +9487,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Oktanové číslo vyjadřuje odolnost benzínu proti detonačnímu spalování (klepání) při zážehovém provozu. Neudává výhřevnost ani předstih zapalování; formulace „samovznícení“ je v testu zjednodušená."
     },
     {
-      "sourceNumber": "55",
+      "sourceNumber": 55,
       "question": "Jakou barvu má palivo Avgas 100 LL?",
       "options": [
         "zelenou",
@@ -9504,7 +9504,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Letecký benzín AVGAS 100LL je standardně barven modře pro snadné rozlišení od jiných druhů paliv. Barva však sama o sobě nenahrazuje kontrolu správného paliva a jeho dokumentace."
     },
     {
-      "sourceNumber": "56",
+      "sourceNumber": 56,
       "question": "Jaký vliv má zapnutí ohřevu karburátoru na chod motoru s pevnou vrtulí?",
       "options": [
         "nárůst otáček",
@@ -9521,7 +9521,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Zapnutí ohřevu karburátoru přivádí teplejší a méně hustý vzduch. U motoru s pevnou vrtulí tím obvykle klesne výkon i otáčky; při odstraňování skutečné námrazy mohou otáčky po určité době opět vzrůst."
     },
     {
-      "sourceNumber": "57",
+      "sourceNumber": 57,
       "question": "Co je hlavním úkolem karburátoru?",
       "options": [
         "vytvářet palivovou směs vzduch / palivo",
@@ -9538,7 +9538,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Karburátor dávkuje palivo do proudu nasávaného vzduchu a vytváří hořlavou směs pro válce motoru. Jeho správná funkce ovlivňuje výkon, spotřebu i riziko námrazy."
     },
     {
-      "sourceNumber": "58",
+      "sourceNumber": 58,
       "question": "Ve které fázi letu musí být ohřev karburátoru vypnut, i když lze očekávat tvorbu námrazy?",
       "options": [
         "při pojíždění",
@@ -9555,13 +9555,13 @@ window.PPL_QUESTIONS = {
       "explanation": "U většiny běžných karburátorových lehkých letounů se při vzletu používá studený vzduch pro dosažení předepsaného výkonu. Výjimky a postupy při známé námraze se řídí výhradně letovou příručkou konkrétního typu; tvrzení „musí být vypnut“ není univerzální."
     },
     {
-      "sourceNumber": "59",
+      "sourceNumber": 59,
       "question": "Při které teplotě vnějšího vzduchu je největší pravděpodobnost tvorby námrazy?",
       "options": [
-        "mezi-5 °C a +20 °C",
-        "mezi-15 °C a 0 °C",
-        "mezi-10 °C a +10 °C",
-        "mezi-20 °C a +5 °C"
+        "mezi -5 °C a +20 °C",
+        "mezi -15 °C a 0 °C",
+        "mezi -10 °C a +10 °C",
+        "mezi -20 °C a +5 °C"
       ],
       "correctIndex": 0,
       "category": "Obecna znalost o letadle",
@@ -9572,7 +9572,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Námraza karburátoru může vznikat i při kladné venkovní teplotě, protože odpařování paliva a pokles tlaku ve Venturiho trubici výrazně ochlazují směs. Rozhodující je také vlhkost vzduchu; uvedené teplotní rozmezí je orientační, nikoli pevná hranice."
     },
     {
-      "sourceNumber": "60",
+      "sourceNumber": 60,
       "question": "Co je úkolem chladících žeber na válcích motorů chlazených vzduchem?",
       "options": [
         "přivádění proudu vzduchu na části, které mají být chlazeny",
@@ -9589,7 +9589,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Chladicí žebra zvětšují plochu povrchu válce a hlavy, přes kterou se teplo předává proudícímu vzduchu. Při stejném rozdílu teplot tak mohou zvýšit odvod tepla."
     },
     {
-      "sourceNumber": "61",
+      "sourceNumber": 61,
       "question": "Teplota hlav válců se měří na:",
       "options": [
         "kritickém válci",
@@ -9606,7 +9606,7 @@ window.PPL_QUESTIONS = {
       "explanation": "U jednoduchých instalací se CHT často sleduje na vybraném kritickém válci, u něhož se očekává nejvyšší tepelné zatížení. Moderní systémy mohou měřit CHT všech válců; testová odpověď tedy není univerzální pro všechny letouny."
     },
     {
-      "sourceNumber": "62",
+      "sourceNumber": 62,
       "question": "Co se stane, ucpe-li se olejový filtr?",
       "options": [
         "otevře se obtokový ventil a umožní cirkulaci oleje, nečistoty se nefiltrují",
@@ -9701,13 +9701,13 @@ window.PPL_QUESTIONS = {
         "1) snížit plnící tlak 2) zvýšit otáčky",
         "1)snížit otáčky 2) zvýšit plnící tlak"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "category": "Obecna znalost o letadle",
       "aircraft": "Letoun",
       "sourceFile": "8-Obecne-znalosti-o-letadle-letoun (2).pdf",
       "page": 14,
       "id": "8-obecne-znalosti-o-letadle-letoun-2-p14-67",
-      "explanation": "Při snižování výkonu se u běžného systému nejprve sníží plnicí tlak přípustí a poté otáčky ovladačem vrtule. POZOR: v uloženém testu je jako správná označena možnost „snížit plnicí tlak, potom zvýšit otáčky“, která neodpovídá požadovanému snížení výkonu. Správný obecný postup je možnost s následným snížením otáček; rozhodující je AFM/POH."
+      "explanation": "Pokud letová příručka nestanoví jinak, při snižování výkonu s vrtulí konstantních otáček nejprve přípustí snížíš plnicí tlak a potom ovladačem vrtule snížíš otáčky."
     },
     {
       "sourceNumber": 68,
@@ -9727,7 +9727,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Bez přeplňování se s rostoucí výškou snižuje hustota nasávaného vzduchu. Do válců se při stejném objemu dostane méně kyslíku, takže lze spálit méně paliva a dostupný výkon klesá."
     },
     {
-      "sourceNumber": "69",
+      "sourceNumber": 69,
       "question": "Výkon motoru s karburátorem s rostoucí nadmořskou výškou:",
       "options": [
         "se zvětšuje",
@@ -9783,7 +9783,7 @@ window.PPL_QUESTIONS = {
       "options": [
         "aby ukazatel množství paliva byl k dispozici pro každou nádrž, ukazatel musí být kalibrován tak, aby ukazoval nulu při rovném letu, když je množství zbývajícího paliva v nádrži rovné nevyčerpatelnému zbytku",
         "musí být k dispozici alespoň jeden ukazatel množství paliva ukazující celkové množství paliva na palubě letadla. Tento ukazatel musí být kalibrovaný tak, aby ukazoval správné množství paliva ve všech fázích letu",
-        "pokud pilot nemá za letu k dispozici uka zatel stavu paliva, musí kontrolovat stav paliva před zahájením letu a přepočítávat zbytek paliva na palubě za letu v pravidelných intervalech",
+        "pokud pilot nemá za letu k dispozici ukazatel stavu paliva, musí kontrolovat stav paliva před zahájením letu a přepočítávat zbytek paliva na palubě za letu v pravidelných intervalech",
         "selže-li ukazatel stavu paliva, pilot musí přistát na nejbližším vhodném letišti"
       ],
       "correctIndex": 0,
@@ -9803,17 +9803,17 @@ window.PPL_QUESTIONS = {
         "rychloměr, variometr, výškoměr, směrový setrvačník, zatáčkoměr, tlakoměr oleje, tlakoměr paliva",
         "rychloměr, variometr, výškoměr, magnetický kompas, tlakoměr oleje, tlakoměr paliva"
       ],
-      "correctIndex": 3,
+      "correctIndex": 0,
       "category": "Obecna znalost o letadle",
       "aircraft": "Letoun",
       "sourceFile": "8-Obecne-znalosti-o-letadle-letoun (2).pdf",
       "page": 15,
       "id": "8-obecne-znalosti-o-letadle-letoun-2-p15-73",
-      "explanation": "Tlakem pracují tlakoměry oleje a paliva, snímač plnicího tlaku, výškoměr (statický tlak), variometr (změna statického tlaku) a rychloměr (rozdíl celkového a statického tlaku). POZOR: označená možnost s magnetickým kompasem je chybná, protože kompas tlak neměří; správná je první možnost, byť uvádí plnicí tlak dvakrát jinými slovy."
+      "explanation": "Tlakoměry oleje a paliva i ukazatele plnicího tlaku a tlaku sání měří tlak přímo. Výškoměr využívá statický tlak, variometr jeho změnu a rychloměr rozdíl celkového a statického tlaku. Magnetický kompas reaguje na magnetické pole."
     },
     {
       "sourceNumber": 74,
-      "question": "Pitot-statický systém:",
+      "question": "Pitot - statický systém:",
       "options": [
         "měří celkový a statický tlak",
         "brání zamrznutí Pitotovy trubice",
@@ -9897,13 +9897,13 @@ window.PPL_QUESTIONS = {
       "explanation": "Pomocná barometrická stupnice (Kollsmanovo okénko) umožňuje nastavit referenční tlak, například QNH, QFE nebo standardních 1013,25 hPa. Sama neopravuje teplotní chybu výškoměru."
     },
     {
-      "sourceNumber": "79",
+      "sourceNumber": 79,
       "question": "Jak může nesprávně nastavené QNH na výškoměru vést k nesprávné indikaci výškoměru?",
       "options": [
         "Je-li nastaven vyšší tlak než správný, indikace je příliš vysoká. To může vést k větší blízkosti země, než bylo zamýšleno",
         "je-li nastaven nižší tlak než správný, indikace je příliš nízká. To může vést k větší blízkosti země, než bylo zamýšleno",
         "je-li nastaven vyšší tlak než správný, indikace je příliš nízká. To může vést k mnohem větším výškám letu nad zemí, než bylo zamýšleno",
-        "je-li nastaven nižší tlak než správný, indikace je příliš vysoká. To může vést k mnohem větší blízkosti země, než bylo zam ýšleno"
+        "je-li nastaven nižší tlak než správný, indikace je příliš vysoká. To může vést k mnohem větší blízkosti země, než bylo zamýšleno"
       ],
       "correctIndex": 0,
       "category": "Obecna znalost o letadle",
@@ -9971,7 +9971,7 @@ window.PPL_QUESTIONS = {
         "větší než skutečná",
         "menší než skutečná",
         "stejná jako skutečná",
-        "stejná jako standardní výška Za letu ve vzduchu, jehož teplota je stejná jako dle Mezinárodní standardní atmosféry, a se"
+        "stejná jako standardní výška"
       ],
       "correctIndex": 0,
       "category": "Obecna znalost o letadle",
@@ -9983,7 +9983,7 @@ window.PPL_QUESTIONS = {
     },
     {
       "sourceNumber": 84,
-      "question": "správně nastaveným QNH, je indikovaná výška:",
+      "question": "Za letu ve vzduchu, jehož teplota je stejná jako dle Mezinárodní standardní atmosféry, a se správně nastaveným QNH, je indikovaná výška:",
       "options": [
         "větší než skutečná",
         "menší než skutečná",
@@ -10058,16 +10058,16 @@ window.PPL_QUESTIONS = {
         "současným celkovým tlakem a předcházejícím celkovým tlakem",
         "současným dynamickým tlakem a předcházejícím statickým tlakem"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "category": "Obecna znalost o letadle",
       "aircraft": "Letoun",
       "sourceFile": "8-Obecne-znalosti-o-letadle-letoun (2).pdf",
       "page": 18,
       "id": "8-obecne-znalosti-o-letadle-letoun-2-p18-88",
-      "explanation": "Variometr využívá rozdíl mezi aktuálním statickým tlakem a tlakem, který se v komoře mění se zpožděním. POZOR: testový klíč označuje rozdíl dynamických tlaků, což je nesprávně. Z nabízených odpovědí odpovídá principu první možnost (aktuální a předchozí statický tlak)."
+      "explanation": "Klasický variometr porovnává aktuální statický tlak s tlakem v pouzdře přístroje, který se přes kalibrovaný otvor vyrovnává se zpožděním. Z rozdílu přístroj určí rychlost stoupání nebo klesání."
     },
     {
-      "sourceNumber": "89",
+      "sourceNumber": 89,
       "question": "Kalibrovaná rychlost (CAS) se rovná:",
       "options": [
         "indikované rychlosti (IAS) opravené o polohovou chybu",
@@ -10237,7 +10237,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Deviace kompasu vzniká působením magnetického pole samotného letadla, jeho konstrukce a vybavení. Liší se podle směru letu a koriguje se kompenzací kompasu a deviační tabulkou. Magnetická deklinace je naproti tomu rozdíl mezi zeměpisným a magnetickým severem."
     },
     {
-      "sourceNumber": "99",
+      "sourceNumber": 99,
       "question": "Jaká chyba způsobuje, že se indikace magnetického kompasu liší od směru k magnetickému severu?",
       "options": [
         "deviace, zatáčky a chyby při akceleraci letadla",
@@ -10398,17 +10398,17 @@ window.PPL_QUESTIONS = {
         "pohybuje se v kruzích se stále rostoucím poloměrem",
         "pohybuje se podle tělesa, které ho obklopuje"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "category": "Obecna znalost o letadle",
       "aircraft": "Letoun",
       "sourceFile": "8-Obecne-znalosti-o-letadle-letoun (2).pdf",
       "page": 22,
       "id": "8-obecne-znalosti-o-letadle-letoun-2-p22-108",
-      "explanation": "Volně uložený rotující setrvačník má díky momentu hybnosti tendenci zachovávat orientaci své osy v inerciálním prostoru (rigidita). POZOR: původní testový klíč označuje kyvadlový pohyb, což je nesprávné; správná je první možnost."
+      "explanation": "Volně uložený rotující setrvačník má tendenci zachovávat směr své osy v prostoru. Tato vlastnost se nazývá gyroskopická tuhost."
     },
     {
-      "sourceNumber": "1",
-      "question": "09 Setrvačník rotující v prostoru odpovídá na sílu vyvolanou precesním pohybem letadla:",
+      "sourceNumber": 109,
+      "question": "Setrvačník rotující v prostoru odpovídá na sílu vyvolanou precesním pohybem letadla:",
       "options": [
         "pod úhlem 90° na sílu od precesního pohybu",
         "pod úhlem 180° na sílu od precesního pohybu",
@@ -10476,11 +10476,11 @@ window.PPL_QUESTIONS = {
     },
     {
       "sourceNumber": 113,
-      "question": "Která barva na table nebo přístroji sděluje pilotovi, že a si bude třeba provést opravnou akci?",
+      "question": "Která barva na table nebo přístroji sděluje pilotovi, že asi bude třeba provést opravnou akci?",
       "options": [
-        "červen á",
-        "oranžov á",
-        "modr á",
+        "červená",
+        "oranžová",
+        "modrá",
         "zelená"
       ],
       "correctIndex": 1,
@@ -10577,8 +10577,8 @@ window.PPL_QUESTIONS = {
       "explanation": "Při zvýšení nastaveného tlaku o 10 hPa vzroste indikace výškoměru přibližně o 270 ft, tedy asi 82 m. Přibližné pravidlo: 1 hPa ≈ 27 ft ≈ 8 m; proto správně přibližně o 80 m více."
     },
     {
-      "sourceNumber": "1",
-      "question": "19 Kdy je třeba nastavit tlak na výškoměru?",
+      "sourceNumber": 119,
+      "question": "Kdy je třeba nastavit tlak na výškoměru?",
       "options": [
         "před každým letem a při navigačním letu",
         "před prvním letem toho dne",
@@ -10738,13 +10738,13 @@ window.PPL_QUESTIONS = {
         "chlazení motoru a mazání vrtulového hřídele",
         "zmenšení a opora vrtulového hřídele"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "category": "Obecna znalost o letadle",
       "aircraft": "Letoun",
       "sourceFile": "8-Obecne-znalosti-o-letadle-letoun (2).pdf",
       "page": 26,
       "id": "8-obecne-znalosti-o-letadle-letoun-2-p26-128",
-      "explanation": "Motorový olej zajišťuje mazání pohyblivých částí, odvádí část tepla, pomáhá těsnit a odvádět nečistoty do filtru. POZOR: v testu je označena možnost „chlazení a mazání motoru a zvýšení výkonu“, ale primárním účelem oleje není zvyšovat výkon; věcně přesnější je první možnost."
+      "explanation": "Olej maže pohyblivé části motoru a odvádí teplo. Zachycuje také jemné částice vzniklé opotřebením a unáší je k olejovému filtru."
     },
     {
       "sourceNumber": 1,
