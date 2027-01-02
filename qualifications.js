@@ -95,7 +95,7 @@
   const oldVault = window.documentVault;
   window.documentVault = (root, kind, scope, options) => {
     if (kind !== 'licences') return oldVault(root, kind, scope, options);
-    return mount(root, options?.tab);
+    return mount(root, options?.tab, options?.record);
   };
   window.MyPilotOpenQualifications = () => {
     if (!current?.host.isConnected) return false;
@@ -107,7 +107,7 @@
     mount(current.root, current.tab);
   });
 
-  function mount(root, initialTab) {
+  function mount(root, initialTab, focusId) {
     current?.dispose();
     const ctx = window.MyPilotCloud, uid = ctx?.user?.id;
     const host = el('section', null, 'pr-shell');
@@ -201,7 +201,14 @@
       try { entry.rows = await source.list(); }
       catch { entry.error = true; }
       entry.loading = false;
-      if (alive() && caches.get(source) === entry) draw(source);
+      if (alive() && caches.get(source) === entry) {
+        draw(source);
+        if (focusId && source === sources[state.tab]) {
+          const selected = entry.rows?.find(item => item.id === focusId);
+          focusId = null;
+          if (selected) detail(selected);
+        }
+      }
     }
     function draw(changedSource) {
       if (!alive()) return;
