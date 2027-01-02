@@ -11,8 +11,25 @@ const ExamProgress = (() => {
     return dates;
   }
 
+  // The selection references existing questions. Keep only the attempt separate
+  // so subject scores and the weekly exam summary count regular sessions once.
+  const calculations = 'calculations';
+  const selection = new Map([
+    ['Provedeni a planovani letu', new Set([26,27,28,29,30,31,79,80,90,91,92,97,98])]
+  ]);
+  function calculationQuestions(questions) {
+    return questions.filter(q => selection.get(q.category)?.has(Number(q.sourceNumber)));
+  }
+  function isAttempt(record) {
+    return record?.kind === 'session' || record?.kind === calculations;
+  }
+  function attempts(records, category) {
+    const kind = category === calculations ? calculations : 'session';
+    return Object.values(records).filter(r => r.kind === kind);
+  }
+
   function clean(record, dates, byId) {
-    if (!dates.size || !['session', 'legacy'].includes(record.kind)) return record;
+    if (!dates.size || (!isAttempt(record) && record.kind !== 'legacy')) return record;
     // Keep only a deletion marker at the old key, including for previously imported data.
     const cleared = {kind: 'cleared', stamp: record.stamp};
     const all = dates.get('all');
@@ -38,6 +55,8 @@ const ExamProgress = (() => {
 
     const started = record.createdAt ?? record.start ?? 0;
     if (all && started <= all) return cleared;
+    if (record.kind === calculations)
+      return started <= (dates.get(calculations) ?? -1) ? cleared : record;
     const removed = id => started <= (dates.get(byId.get(id)?.category) ?? -1);
     if ((all && dates.size === 1) || !record.ids.some(removed)) return record;
     const ids = [], answers = {}, order = {};
@@ -83,5 +102,5 @@ const ExamProgress = (() => {
     return {changed, reset};
   }
 
-  return {cutoffs, reconcile};
+  return {cutoffs, reconcile, calculations, calculationQuestions, isAttempt, attempts};
 })();

@@ -3,6 +3,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0a111e;--panel:#142235;--border:#2c4059;--muted:#a2b5ca;--blue:#6cb6ff;--green:#47d5ad;--red:#ff9292}*{box-sizing:border-box}body{margin:0 auto;max-width:1180px;padding:24px;color:#eef5ff;background:var(--bg);font:16px/1.5 system-ui,sans-serif}a{color:var(--blue)}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.04em}h2{font-size:23px}h3{font-size:17px}small,.muted{color:var(--muted)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}.eyebrow{letter-spacing:.14em;color:var(--blue);font-size:11px;font-weight:800}article,.panel{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.grid>article{margin:0}.metrics{grid-template-columns:repeat(4,1fr)}.metric{font-size:34px;font-weight:750;line-height:1.2}.charts{grid-template-columns:2fr 1fr}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}button,select,input{font:inherit;color:inherit;background:#203349;border:1px solid #40536a;padding:11px 15px;border-radius:11px;max-width:100%}button{cursor:pointer}button:hover:not(:disabled){border-color:var(--blue)}button:disabled{opacity:.75;cursor:default}.primary,.active{background:#215e9d;border-color:#79bcff}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.nav button{flex:1;min-width:95px}.bar{height:9px;background:#0a111e;border-radius:8px;overflow:hidden;margin:10px 0}.bar>span{display:block;height:100%;background:var(--blue)}.donut{width:156px;aspect-ratio:1;border-radius:100%;display:grid;place-items:center;margin:15px auto}.donut>div{border-radius:100%;width:116px;height:116px;display:grid;place-content:center;text-align:center;background:var(--panel)}.chart{width:100%;height:auto}.option{display:block;text-align:left;width:100%;margin:8px 0;padding:16px;white-space:normal}.good{background:#145e49;border-color:var(--green)}.bad{background:#71363d;border-color:var(--red)}.chosen{background:#285b91;border-color:var(--blue)}.question{white-space:pre-wrap;overflow-wrap:anywhere}.qimg{display:block;max-width:100%;max-height:460px;object-fit:contain;background:#fff;margin:16px auto;border-radius:8px}.status{font-size:12px;color:var(--muted)}.numbers{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.numbers button{padding:7px;min-width:39px;font-size:13px}.history{width:100%}.history td{padding:8px;vertical-align:top}.history tr+tr td{border-top:1px solid var(--border)}.warn{color:var(--red)}footer{margin:28px 0;color:var(--muted);font-size:12px}@media(max-width:650px){body{padding:14px}.metrics{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}article,.panel{padding:15px}.metric{font-size:26px}.nav button{min-width:65px;font-size:14px;padding:10px}.history td{font-size:13px;padding:6px}}
 
+.calc-note{display:block;margin-top:8px}
 .law-ref{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0 10px}
 .law-ref strong{color:#bcdeff;background:#183754;border:1px solid #335c80;border-radius:8px;padding:4px 10px;font-size:15px}
 .law-nav{display:block;color:#bcdeff;margin-top:22px;font-weight:650}
@@ -69,9 +70,12 @@ body:has(.map-viewer[open]){overflow:hidden}
   </div>
 </dialog>
 <main id="app"></main><footer>Původní aplikace: Petr Randa. Originální otázky, odpovědi a vysvětlení: <a href="https://pranda-sudo.github.io/PPL/" target="_blank" rel="noopener">PPL – zdroj</a>. <a href="https://www.caa.gov.cz/zkusebni-otazky-pro-zkousky-teoretickych-znalosti-ppl-lapl/" target="_blank" rel="noopener">ÚCL</a> · Letecký zákon a postupy ATC a Spojení (v1.0, 29. 12. 2020), Letové zásady (v1.2, 8. 1. 2021), Provozní postupy (v1.0, 10. 12. 2020), Provedení a plánování letu (v1.2, 30. 12. 2021). Tréninkové výsledky nejsou oficiálním výsledkem zkoušky.</footer>
-<script src="questions.js?v=pfp101"></script><script src="progress.js"></script><script src="law-materials.js?v=4"></script><script>
+<script src="questions.js?v=pfp101"></script><script src="progress.js?v=calc1"></script><script src="law-materials.js?v=4"></script><script>
 'use strict';
 const Q=(window.PPL_QUESTIONS?.questions||[]).filter(q=>q.aircraft==='Spolecne'||q.aircraft==='Letoun'),byId=new Map(Q.map(q=>[q.id,q])),cats=[...new Set(Q.map(q=>q.category))],names={'Letove zasady':'Letové zásady','Lidska vykonnost':'Lidská výkonnost','Obecna znalost o letadle':'Obecné znalosti o letadle','Pravo':'Letecký zákon a postupy ATC','Provedeni a planovani letu':'Provedení a plánování letu','Provozni postupy':'Provozní postupy'};
+const CALC=ExamProgress.calculations;
+names[CALC]='Výpočtové otázky';
+const categories=[...cats,CALC];
 const mockPlan=[['Pravo',12,20],['Lidska vykonnost',12,20],['Meteorologie',12,20],['Komunikace',12,25],['Letove zasady',12,25],['Provozni postupy',12,25],['Provedeni a planovani letu',16,35],['Obecna znalost o letadle',16,35],['Navigace',16,35]];const mockMinutes=mockPlan.reduce((n,x)=>n+x[2],0);const isExam=s=>s.mode==='Zkouška'||s.mode==='Simulace zkoušky';function shuffle(items){let a=[...items];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const A=document.getElementById('app'),status=document.getElementById('sync'),nav=document.getElementById('nav');let db=null,uid=null,scope='guest',records={},pending={},screen='Přehled',active=null,working=false,ready=false,storageError=false;
 const prefix='mypilot.ppl.exam.v2.',legacy='mypilot.ppl.tests.v1';
@@ -91,13 +95,13 @@ const revisedKeys=new Set(['komunikace-p8-38','letove-zasady-letoun-p1-4',
   '7-vykonnost-a-planovani-letu-letoun-2-p16-73','7-vykonnost-a-planovani-letu-letoun-2-p20-94',
   '7-vykonnost-a-planovani-letu-letoun-2-p21-97']);
 function put(id,data){
-  if(data.kind==='session'&&records[id]&&!records[id].finished&&data.finished){
+  if(ExamProgress.isAttempt(data)&&records[id]&&!records[id].finished&&data.finished){
     for(const [i,a] of Object.entries(data.answers||{})){
       const current=graded(byId.get(data.ids[i]),a);
       if(a!==current)data={...data,answers:{...data.answers,[i]:current}};
     }
   }
-  if(data.kind==='session'&&!records[id]){
+  if(ExamProgress.isAttempt(data)&&!records[id]){
     const lastReset=Math.max(0,...ExamProgress.cutoffs(records).values());
     if(lastReset>=data.start)data={...data,createdAt:lastReset+1};
   }
@@ -114,22 +118,59 @@ function row(p=A,cls='row'){return E('div',null,p,cls)}
 function card(p=A){return E('article',null,p)}
 function pct(a,b){return b?Math.round(a/b*100):0}
 function fmt(ms){let n=Math.max(0,Math.floor(ms/1000));return [Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(x=>String(x).padStart(2,'0')).join(':')}
-function sessions(){return Object.values(records).filter(x=>x.kind==='session')}
-function answers(){return [...Object.values(records).filter(x=>x.kind==='legacy').flatMap(x=>x.answers||[]),...sessions().filter(s=>!isExam(s)||s.finished).flatMap(s=>Object.values(s.answers||{}))].filter(x=>byId.has(x.id)).sort((a,b)=>a.date-b.date)}
-function history(){return [...Object.values(records).filter(x=>x.kind==='legacy').flatMap(x=>x.history||[]),...sessions().filter(x=>x.finished).map(s=>({id:s.id,date:s.ended,mode:s.mode,total:s.ids.length,correct:Object.values(s.answers).filter(a=>a.ok).length,duration:s.ended-s.start,partial:s.partial}))].sort((a,b)=>a.date-b.date)}
-function latest(){return new Map(answers().map(x=>[x.id,graded(byId.get(x.id),x)]))}
-function favorite(id){return !!records['fav:'+id]?.value}
+function sessions(){return Object.values(records).filter(ExamProgress.isAttempt)}
+function attemptName(s){return (s.kind===CALC?'Výpočty · ':'')+s.mode}
+function legacyItems(cat,key){
+  return cat===CALC?[]:Object.values(records).filter(r=>r.kind==='legacy').flatMap(r=>r[key]||[]);
+}
+function answers(cat){
+  const current=ExamProgress.attempts(records,cat).filter(s=>!isExam(s)||s.finished)
+    .flatMap(s=>Object.values(s.answers||{}));
+  return [...legacyItems(cat,'answers'),...current].filter(a=>byId.has(a.id)).sort((a,b)=>a.date-b.date);
+}
+function history(cat){
+  const completed=ExamProgress.attempts(records,cat).filter(s=>s.finished).map(s=>({
+    id:s.id,date:s.ended,mode:s.mode,total:s.ids.length,correct:Object.values(s.answers).filter(a=>a.ok).length,
+    duration:s.ended-s.start,partial:s.partial
+  }));
+  return [...legacyItems(cat,'history'),...completed].sort((a,b)=>a.date-b.date);
+}
+function latest(cat){return new Map(answers(cat).map(x=>[x.id,graded(byId.get(x.id),x)]))}
+function favoriteKey(id,cat){return (cat===CALC?'fav:calc:':'fav:')+id}
+function favorite(id,cat){return !!records[favoriteKey(id,cat)]?.value}
+let reviewCategory='all';
+function reviewPicker(p){
+  const controls=row(p);
+  for(const cat of ['all',CALC]){
+    const b=B(cat===CALC?names[cat]:'Běžné testy',()=>{reviewCategory=cat;render()},controls,
+      reviewCategory===cat?'active':'');
+    b.setAttribute('aria-pressed',String(reviewCategory===cat));
+  }
+}
 function bar(p,value){let b=E('div',null,p,'bar'),s=E('span',null,b);s.style.width=Math.max(0,Math.min(100,value))+'%'}
-function goto(t){notice.textContent='';screen=t;active=null;render()}
+function goto(t){
+  if(active)reviewCategory=records[active]?.kind===CALC?CALC:'all';
+  notice.textContent='';screen=t;active=null;render()}
 function renderNav(){nav.replaceChildren();for(const t of ['Přehled','Testy','Chyby','Historie'])B(t,()=>goto(t),nav,screen===t?'active':'')}
 function render(){
-  if(active&&records[active]?.kind!=='session'){active=null;screen='Přehled'}
-  renderNav();A.replaceChildren();if(!Q.length){E('p','Databázi otázek se nepodařilo načíst. Obnov stránku.');return}if(screen==='Otázka')return question();if(screen==='Výsledek')return result();if(screen==='Testy')return tests();if(screen==='Chyby')return mistakes();if(screen==='Historie')return hist();dashboard()}
+  if(active&&!ExamProgress.isAttempt(records[active])){active=null;screen='Přehled'}
+  renderNav();A.replaceChildren();if(!Q.length){E('p','Databázi otázek se nepodařilo načíst. Obnov stránku.');return}if(screen==='Otázka')return question();if(screen==='Výsledek')return result();if(screen==='Testy')return tests(reviewCategory);if(screen==='Chyby')return mistakes();if(screen==='Historie')return hist();dashboard()}
 function dashboard(){let a=answers(),l=latest(),h=history(),ok=a.filter(x=>x.ok).length,mastered=[...l.values()].filter(x=>x.ok).length;let g=row(A,'grid metrics');for(const [label,value,detail] of [['Úspěšnost',pct(ok,a.length)+' %',a.length+' odpovědí'],['Procvičeno',l.size+' / '+Q.length,'unikátní otázky'],['Dokončené testy',h.length,'celkem'],['K opakování',l.size-mastered,'poslední odpověď chybná']]){let c=card(g);E('small',label,c);E('div',value,c,'metric');E('small',detail,c)}
 let charts=row(A,'grid charts'),c=card(charts);E('h3','Vývoj úspěšnosti',c);if(h.length){let vals=h.slice(-20).map(x=>pct(x.correct,x.total)),svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 340 150');svg.setAttribute('class','chart');svg.setAttribute('role','img');svg.setAttribute('aria-label','Úspěšnost posledních testů: '+vals.join(', ')+' procent');function se(t,at,txt){let e=document.createElementNS(svg.namespaceURI,t);for(let [k,v] of Object.entries(at))e.setAttribute(k,v);if(txt)e.textContent=txt;svg.append(e)}for(let i of [0,25,50,75,100]){let y=126-i*1.1;se('line',{x1:35,y1:y,x2:330,y2:y,stroke:'#31445a'});se('text',{x:0,y:y+4,fill:'#a2b5ca','font-size':10},i+'%')}let points=vals.map((v,i)=>[35+(vals.length===1?145:i*295/(vals.length-1)),126-v*1.1]);se('polyline',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#6cb6ff','stroke-width':3});for(let p of points)se('circle',{cx:p[0],cy:p[1],r:3.5,fill:'#6cb6ff'});c.append(svg);E('small','Posledních '+vals.length+' dokončených testů',c)}else E('p','Graf se zobrazí po prvním dokončeném testu.',c,'muted');
 c=card(charts);E('h3','Zvládnutí databáze',c);let d=E('div',null,c,'donut');d.style.background='conic-gradient(#47d5ad 0 '+(mastered/Q.length*100)+'%, #ff9292 '+(mastered/Q.length*100)+'% '+(l.size/Q.length*100)+'%, #31445a '+(l.size/Q.length*100)+'% 100%)';let inside=E('div',null,d);E('strong',pct(mastered,Q.length)+' %',inside,'metric');E('small','zvládnuto',inside);E('small','Správně '+mastered+' · Chyby '+(l.size-mastered)+' · Neviděné '+(Q.length-l.size),c);
-c=card();E('h2','Předměty',c);let grid=row(c,'grid');for(let cat of cats){let qs=Q.filter(q=>q.category===cat),attempted=qs.filter(q=>l.has(q.id)),correct=attempted.filter(q=>l.get(q.id).ok).length,p=E('div',null,grid,'panel');E('h3',names[cat]||cat,p);E('small',attempted.length+' / '+qs.length+' procvičeno · '+pct(correct,attempted.length)+' % zvládnuto',p);bar(p,pct(attempted.length,qs.length));B('Procvičit',()=>{screen='Testy';A.replaceChildren();renderNav();tests(cat)},p)}
-let r=row();B('Spustit nový test',()=>goto('Testy'),r,'primary');for(let s of sessions().filter(s=>!s.finished).sort((a,b)=>b.stamp-a.stamp).slice(0,3))B('Pokračovat: '+s.mode+' ('+Object.keys(s.answers).length+'/'+s.ids.length+')',()=>openSession(s.id),r)
+c=card();E('h2','Předměty',c);
+let grid=row(c,'grid');
+for(const cat of categories){
+  const calc=cat===CALC,qs=subjectQuestions(cat),scores=calc?latest(CALC):l;
+  const attempted=qs.filter(q=>scores.has(q.id)),correct=attempted.filter(q=>scores.get(q.id).ok).length;
+  const p=E('div',null,grid,'panel');
+  E('h3',(calc?'🧮 ':'')+(names[cat]||cat),p);
+  E('small',attempted.length+' / '+qs.length+' procvičeno · '+pct(correct,attempted.length)+' % zvládnuto',p);
+  bar(p,pct(attempted.length,qs.length));
+  B('Procvičit',()=>{reviewCategory=calc?CALC:'all';screen='Testy';A.replaceChildren();renderNav();tests(cat)},p);
+  if(calc)E('small','Samostatná statistika',p,'calc-note');
+}
+let r=row();B('Spustit nový test',()=>goto('Testy'),r,'primary');for(let s of sessions().filter(s=>!s.finished).sort((a,b)=>b.stamp-a.stamp).slice(0,3))B('Pokračovat: '+attemptName(s)+' ('+Object.keys(s.answers).length+'/'+s.ids.length+')',()=>openSession(s.id),r)
 const reset=E('section',null,A,'reset-panel');
 E('h2','Reset přípravy',reset);
 E('p','Začni znovu v jednom předmětu nebo ve všech. Oblíbené otázky ti zůstanou.',reset,'muted');
@@ -137,7 +178,17 @@ const buttons=row(reset);
 B('Resetovat vybraný předmět',()=>showReset(false),buttons,'reset-action').disabled=!ready;
 B('Resetovat celou přípravu',()=>showReset(true),buttons,'reset-action').disabled=!ready;
 }
-function pool(cat,mode){let l=latest();return Q.filter(q=>(cat==='all'||q.category===cat)&&(mode==='Chyby'?l.get(q.id)?.ok===false:mode==='Neviděné'?!l.has(q.id):mode==='Oblíbené'?favorite(q.id):true))}
+function subjectQuestions(cat){
+  if(cat===CALC)return ExamProgress.calculationQuestions(Q);
+  return cat==='all'?Q:Q.filter(q=>q.category===cat);
+}
+function pool(cat,mode){
+  const items=subjectQuestions(cat);
+  if(mode==='Oblíbené')return items.filter(q=>favorite(q.id,cat));
+  if(mode!=='Chyby'&&mode!=='Neviděné')return items;
+  const l=latest(cat);
+  return items.filter(q=>mode==='Chyby'?l.get(q.id)?.ok===false:!l.has(q.id));
+}
 const airLaw=Q.filter(q=>q.category==='Pravo');
 const banks=new Map(Object.entries(LawMaterials.subjects).map(([category,{code,ends}])=>{
   const base=Q.filter(q=>q.category===category);
@@ -163,10 +214,10 @@ function replaceSupplement(items){
 function startTest(qs,mode,category,mixAnswers,limit=null){
   const id=uuid();
   const optionOrder=mixAnswers?Object.fromEntries(qs.map(q=>[q.id,shuffle(q.options.map((_,i)=>i))])):{};
-  put(id,{id,kind:'session',mode,category,ids:qs.map(q=>q.id),optionOrder,i:0,answers:{},start:Date.now(),limit,finished:false});
+  put(id,{id,kind:category===CALC?CALC:'session',mode,category,ids:qs.map(q=>q.id),optionOrder,i:0,answers:{},start:Date.now(),limit,finished:false});
   openSession(id);
 }
-function tests(initial='all'){let p=card();E('h2','Nový test',p);E('small','Zvol předmět, režim a počet otázek. Zkušební režim nezobrazuje správné odpovědi do ukončení.',p);let c=row(p),cat=E('select',null,c);cat.setAttribute('aria-label','Předmět');for(let v of ['all',...cats]){let o=E('option',v==='all'?'Všechny předměty':names[v]||v,cat);o.value=v}cat.value=initial;let mode=E('select',null,c);mode.setAttribute('aria-label','Režim');for(let v of ['Učení','Zkouška','Simulace zkoušky','Chyby','Neviděné','Oblíbené'])E('option',v,mode);let count=E('select',null,c);count.setAttribute('aria-label','Počet otázek');for(let v of ['10','20','30','50','100','Vše'])E('option',v,count);count.value='20';let lab=E('label','',c),random=E('input',null,lab);random.type='checkbox';random.checked=true;lab.append(' Náhodné pořadí');let sl=E('label','',c),shuffleAns=E('input',null,sl);shuffleAns.type='checkbox';shuffleAns.checked=true;sl.append(' Míchat odpovědi');let sm=E('label','',c),smart=E('input',null,sm);smart.type='checkbox';smart.checked=true;sm.append(' Upřednostnit chyby');let info=E('p','',p,'muted');
+function tests(initial='all'){let p=card();E('h2','Nový test',p);E('small','Zvol předmět, režim a počet otázek. Zkušební režim nezobrazuje správné odpovědi do ukončení.',p);let c=row(p),cat=E('select',null,c);cat.setAttribute('aria-label','Předmět');for(let v of ['all',...categories]){let o=E('option',v==='all'?'Všechny předměty':names[v]||v,cat);o.value=v}cat.value=initial;let mode=E('select',null,c);mode.setAttribute('aria-label','Režim');for(let v of ['Učení','Zkouška','Simulace zkoušky','Chyby','Neviděné','Oblíbené'])E('option',v,mode);let count=E('select',null,c);count.setAttribute('aria-label','Počet otázek');for(let v of ['10','20','30','50','100','Vše'])E('option',v,count);count.value=initial===CALC?'Vše':'20';let lab=E('label','',c),random=E('input',null,lab);random.type='checkbox';random.checked=true;lab.append(' Náhodné pořadí');let sl=E('label','',c),shuffleAns=E('input',null,sl);shuffleAns.type='checkbox';shuffleAns.checked=true;sl.append(' Míchat odpovědi');let sm=E('label','',c),smart=E('input',null,sm);smart.type='checkbox';smart.checked=true;sm.append(' Upřednostnit chyby');let info=E('p','',p,'muted');
   const actions=row(p,'row test-actions');
   B('Spustit test',()=>{
     const mock=mode.value==='Simulace zkoušky';
@@ -175,14 +226,15 @@ function tests(initial='all'){let p=card();E('h2','Nový test',p);E('small','Zvo
     if(!mock){
       if(random.checked)qs=shuffle(qs);
       if(smart.checked&&!smart.disabled){
-        const l=latest();
+        const l=latest(cat.value);
         qs.sort((a,b)=>Number(l.get(a.id)?.ok!==false)-Number(l.get(b.id)?.ok!==false));
       }
       if(count.value!=='Vše')qs=qs.slice(0,Number(count.value));
     }
     startTest(qs,mode.value,mock?'all':cat.value,shuffleAns.checked,mock?mockMinutes*60000:null);
   },actions,'primary');
-  const ordered=B('',()=>startTest(banks.get(cat.value)?.items||airLaw,'Učení',cat.value,false),actions);
+  const ordered=B('',()=>startTest(cat.value===CALC?subjectQuestions(CALC):
+    banks.get(cat.value)?.items||airLaw,'Učení',cat.value,false),actions);
   ordered.title='Všechny otázky i odpovědi v pořadí podle PDF, bez míchání a přednosti chyb.';
   const last=supplement[supplement.length-1]?.sourceNumber;
   const extra=B(last?'Doplňkové · 98–'+last:'Doplňkové',
@@ -193,17 +245,28 @@ function tests(initial='all'){let p=card();E('h2','Nový test',p);E('small','Zvo
     const mock=mode.value==='Simulace zkoušky',law=cat.value==='Pravo';
     cat.disabled=count.disabled=random.disabled=mock;
     smart.disabled=mock||mode.value==='Zkouška';
+    const calc=cat.value===CALC;
+    Array.from(mode.options).find(o=>o.value==='Simulace zkoušky').disabled=calc;
     const selected=banks.get(cat.value);
-    if((law||selected)&&!random.checked)smart.checked=false;
-    ordered.hidden=(!law&&!selected)||mode.value!=='Učení';
-    ordered.textContent='Projít podle ÚCL · '+(selected&&selected.items.length!==selected.count?
-      selected.items.length+' otázek':'1–'+(selected?selected.count:airLaw.length));
+    if((law||selected||calc)&&!random.checked)smart.checked=false;
+    ordered.hidden=(!law&&!selected&&!calc)||mode.value!=='Učení';
+    const range=calc?subjectQuestions(CALC).length+' otázek':
+      selected&&selected.items.length!==selected.count?selected.items.length+' otázek':
+      '1–'+(selected?selected.count:airLaw.length);
+    ordered.textContent='Projít podle ÚCL · '+range;
     extra.hidden=together.hidden=!law||ordered.hidden||!supplement.length;
     info.textContent=mock?'120 otázek / '+mockMinutes+' minut · 9 předmětů (podle původní aplikace)':pool(cat.value,mode.value).length+' dostupných otázek';
+    if(calc)info.textContent+=' · Výsledky se ukládají odděleně od běžných testů.';
   }
-  cat.onchange=mode.onchange=random.onchange=update;
+  cat.onchange=()=>{
+    if(cat.value===CALC)count.value='Vše';
+    else if(reviewCategory===CALC&&count.value==='Vše')count.value='20';
+    reviewCategory=cat.value===CALC?CALC:'all';
+    update();
+  };
+  mode.onchange=random.onchange=update;
   update();
-  p=card();E('h2','Rozpracované testy',p);let ss=sessions().filter(x=>!x.finished).sort((a,b)=>b.stamp-a.stamp);if(!ss.length)E('p','Žádný rozpracovaný test.',p,'muted');for(let s of ss)B(s.mode+' · '+Object.keys(s.answers).length+'/'+s.ids.length+' · '+new Date(s.start).toLocaleDateString('cs-CZ'),()=>openSession(s.id),p)}
+  p=card();E('h2','Rozpracované testy',p);let ss=sessions().filter(x=>!x.finished).sort((a,b)=>b.stamp-a.stamp);if(!ss.length)E('p','Žádný rozpracovaný test.',p,'muted');for(let s of ss)B(attemptName(s)+' · '+Object.keys(s.answers).length+'/'+s.ids.length+' · '+new Date(s.start).toLocaleDateString('cs-CZ'),()=>openSession(s.id),p)}
 function openSession(id){notice.textContent='';active=id;screen='Otázka';render()}
 function mapFigure(p){
   const source=materials;
@@ -316,7 +379,7 @@ function graded(q,a){
   return a&&revisedKeys.has(q?.id)&&Number.isInteger(a.index)&&a.ok!==(a.index===q.correctIndex)
     ?{...a,ok:a.index===q.correctIndex}:a;
 }
-function question(){let s=records[active];if(!s)return goto('Testy');if(s.finished){screen='Výsledek';return result()}if(s.limit&&Date.now()-s.start>=s.limit){put(active,{...s,finished:true,ended:s.start+s.limit});screen='Výsledek';return result()}let q=byId.get(s.ids[s.i]);if(!q){E('p','Otázka v databázi chybí.');B('Testy',()=>goto('Testy'));return}if(s.partial)E('p','Po resetu pokračuješ se zbývajícími otázkami.',A,'muted');let top=row(A,'row spread');B('← Uložit a odejít',()=>goto('Testy'),top);E('span',s.mode+' · '+(s.limit?'Zbývá '+fmt(s.limit-(Date.now()-s.start)):fmt(Date.now()-s.start)),top,'muted').id='timer';let p=card();E('small',(names[q.category]||q.category)+(numbered(q)?' · V testu ':' · ')+(s.i+1)+' / '+s.ids.length+' · '+Object.keys(s.answers).length+' zodpovězeno',p);bar(p,pct(Object.keys(s.answers).length,s.ids.length));questionHeading(q,p,'h2');image(q,p);if(!numbered(q))E('small',q.sourceFile+' · strana '+q.page+' · otázka '+q.sourceNumber,p,'muted');E('div','',p);B(favorite(q.id)?'★ Oblíbená':'☆ Přidat do oblíbených',()=>{put('fav:'+q.id,{kind:'favorite',qid:q.id,value:!favorite(q.id)});render()},p);let prev=graded(q,s.answers[s.i]);(s.optionOrder?.[q.id]||q.options.map((_,i)=>i)).forEach(i=>{let v=q.options[i],cl='option';if(prev){if(!isExam(s)&&i===q.correctIndex)cl+=' good';else if(i===prev.index)cl+=isExam(s)?' chosen':' bad'}let b=B(v,()=>{let current=records[active];put(active,{...current,answers:{...current.answers,[current.i]:{id:q.id,index:i,ok:i===q.correctIndex,date:Date.now()}}});render()},p,cl);b.disabled=!!prev&&!isExam(s)});if(prev&&!isExam(s)){let f=E('div',null,p,'panel');E('h3',prev.ok?'Správně':'Nesprávně',f,prev.ok?'':'warn');E('p',q.explanation||'',f,'question')}
+function question(){let s=records[active];if(!s)return goto('Testy');if(s.finished){screen='Výsledek';return result()}if(s.limit&&Date.now()-s.start>=s.limit){put(active,{...s,finished:true,ended:s.start+s.limit});screen='Výsledek';return result()}let q=byId.get(s.ids[s.i]);if(!q){E('p','Otázka v databázi chybí.');B('Testy',()=>goto('Testy'));return}if(s.partial)E('p','Po resetu pokračuješ se zbývajícími otázkami.',A,'muted');let top=row(A,'row spread');B('← Uložit a odejít',()=>goto('Testy'),top);E('span',attemptName(s)+' · '+(s.limit?'Zbývá '+fmt(s.limit-(Date.now()-s.start)):fmt(Date.now()-s.start)),top,'muted').id='timer';let p=card();E('small',(names[q.category]||q.category)+(numbered(q)?' · V testu ':' · ')+(s.i+1)+' / '+s.ids.length+' · '+Object.keys(s.answers).length+' zodpovězeno',p);bar(p,pct(Object.keys(s.answers).length,s.ids.length));questionHeading(q,p,'h2');image(q,p);if(!numbered(q))E('small',q.sourceFile+' · strana '+q.page+' · otázka '+q.sourceNumber,p,'muted');E('div','',p);B(favorite(q.id,s.category)?'★ Oblíbená':'☆ Přidat do oblíbených',()=>{put(favoriteKey(q.id,s.category),{kind:'favorite',qid:q.id,value:!favorite(q.id,s.category)});render()},p);let prev=graded(q,s.answers[s.i]);(s.optionOrder?.[q.id]||q.options.map((_,i)=>i)).forEach(i=>{let v=q.options[i],cl='option';if(prev){if(!isExam(s)&&i===q.correctIndex)cl+=' good';else if(i===prev.index)cl+=isExam(s)?' chosen':' bad'}let b=B(v,()=>{let current=records[active];put(active,{...current,answers:{...current.answers,[current.i]:{id:q.id,index:i,ok:i===q.correctIndex,date:Date.now()}}});render()},p,cl);b.disabled=!!prev&&!isExam(s)});if(prev&&!isExam(s)){let f=E('div',null,p,'panel');E('h3',prev.ok?'Správně':'Nesprávně',f,prev.ok?'':'warn');E('p',q.explanation||'',f,'question')}
 let r=row(p);B('Předchozí',()=>goToQuestion(s.i-1),r).disabled=s.i===0;B('Další',()=>goToQuestion(s.i+1),r,'primary').disabled=s.i===s.ids.length-1;B('Ukončit test',()=>{if(Object.keys(s.answers).length<s.ids.length&&!confirm('Ukončit test s nezodpovězenými otázkami?'))return;put(active,{...records[active],finished:true,ended:Date.now()});screen='Výsledek';render()},r);questionNumbers(s,p)}
 function goToQuestion(i){
   const s=records[active];
@@ -325,9 +388,23 @@ function goToQuestion(i){
   render();
   if(numbered(byId.get(s.ids[i])))A.scrollIntoView({block:'start'});
 }
-function result(){let s=records[active];if(!s)return goto('Historie');let p=card(),correct=Object.values(s.answers).filter(a=>a.ok).length;E('h2',s.partial?'Výsledek po resetu předmětu':'Výsledek testu',p);E('div',pct(correct,s.ids.length)+' %',p,'metric');E('p',correct+' správně / '+s.ids.length+' otázek · '+fmt(s.ended-s.start),p);if(s.mode==='Simulace zkoušky'){E('h3','Výsledky podle předmětů',p);for(let [cat] of mockPlan){let indices=s.ids.map((id,i)=>byId.get(id)?.category===cat?i:-1).filter(i=>i>=0),ok=indices.filter(i=>s.answers[i]?.ok).length;if(!indices.length)continue;E('p',(names[cat]||cat)+' · '+ok+'/'+indices.length+' · '+pct(ok,indices.length)+' %',p);bar(p,pct(ok,indices.length))}}B('Přehled',()=>goto('Přehled'),p,'primary');for(let [i,id] of s.ids.entries()){let q=byId.get(id);if(!q)continue;let a=graded(q,s.answers[i]),c=card();questionHeading(q,c,'h3',i);image(q,c);if(a&&a.ok!==s.answers[i].ok)E('small','Klíč k otázce byl opraven podle ÚCL. Původní skóre testu zůstává zachované.',c);E('p','Tvoje odpověď: '+(a?q.options[a.index]:'Nezodpovězeno'),c,a?.ok?'':'warn');E('p','Správná odpověď: '+q.options[q.correctIndex],c);E('p',q.explanation||'',c,'question')}}
-function mistakes(){let l=latest(),p=card();E('h2','Chyby a oblíbené',p);let r=row(p);for(let mode of ['Chyby','Neviděné','Oblíbené'])B(mode+' ('+pool('all',mode).length+')',()=>{screen='Testy';render();let selects=A.querySelectorAll('select');selects[1].value=mode;selects[1].dispatchEvent(new Event('change'))},r);for(let q of Q.filter(q=>l.get(q.id)?.ok===false)){let c=card();E('small',names[q.category]||q.category,c);questionHeading(q,c,'h3');if(q.supplement)image(q,c);B('Procvičit otázku',()=>{let id=uuid();put(id,{id,kind:'session',mode:'Chyby',ids:[q.id],i:0,answers:{},start:Date.now(),finished:false});openSession(id)},c)}}
-function hist(){let p=card();E('h2','Historie testů',p);let h=history().reverse();if(!h.length)E('p','Zatím žádné dokončené testy.',p,'muted');for(let x of h){let c=row(p,'row spread panel');E('div',new Date(x.date).toLocaleString('cs-CZ')+' · '+x.mode+(x.partial?' · po resetu předmětu':''),c);E('strong',x.correct+'/'+x.total+' · '+pct(x.correct,x.total)+' %',c);E('small',fmt(x.duration||0),c);if(x.id&&records[x.id])B('Detail',()=>{active=x.id;screen='Výsledek';render()},c)}}
+function result(){let s=records[active];if(!s)return goto('Historie');let p=card(),correct=Object.values(s.answers).filter(a=>a.ok).length;if(s.kind===CALC)E('small',names[CALC],p);E('h2',s.partial?'Výsledek po resetu předmětu':'Výsledek testu',p);E('div',pct(correct,s.ids.length)+' %',p,'metric');E('p',correct+' správně / '+s.ids.length+' otázek · '+fmt(s.ended-s.start),p);if(s.mode==='Simulace zkoušky'){E('h3','Výsledky podle předmětů',p);for(let [cat] of mockPlan){let indices=s.ids.map((id,i)=>byId.get(id)?.category===cat?i:-1).filter(i=>i>=0),ok=indices.filter(i=>s.answers[i]?.ok).length;if(!indices.length)continue;E('p',(names[cat]||cat)+' · '+ok+'/'+indices.length+' · '+pct(ok,indices.length)+' %',p);bar(p,pct(ok,indices.length))}}B('Přehled',()=>goto('Přehled'),p,'primary');for(let [i,id] of s.ids.entries()){let q=byId.get(id);if(!q)continue;let a=graded(q,s.answers[i]),c=card();if(s.kind===CALC)E('small',names[q.category]||q.category,c);questionHeading(q,c,'h3',i);image(q,c);if(a&&a.ok!==s.answers[i].ok)E('small','Klíč k otázce byl opraven podle ÚCL. Původní skóre testu zůstává zachované.',c);E('p','Tvoje odpověď: '+(a?q.options[a.index]:'Nezodpovězeno'),c,a?.ok?'':'warn');E('p','Správná odpověď: '+q.options[q.correctIndex],c);E('p',q.explanation||'',c,'question')}}
+function mistakes(){
+  const cat=reviewCategory,p=card();
+  E('h2','Chyby a oblíbené',p);reviewPicker(p);
+  const r=row(p);
+  for(const mode of ['Chyby','Neviděné','Oblíbené'])B(mode+' ('+pool(cat,mode).length+')',()=>{
+    screen='Testy';render();
+    const select=A.querySelector('select[aria-label="Režim"]');
+    select.value=mode;select.dispatchEvent(new Event('change'));
+  },r);
+  for(const q of pool(cat,'Chyby')){
+    const c=card();E('small',names[q.category]||q.category,c);questionHeading(q,c,'h3');
+    if(q.supplement||cat===CALC)image(q,c);
+    B('Procvičit otázku',()=>startTest([q],'Chyby',cat===CALC?CALC:q.category,false),c);
+  }
+}
+function hist(){let p=card();E('h2','Historie testů',p);reviewPicker(p);let h=history(reviewCategory).reverse();if(!h.length)E('p','Zatím žádné dokončené testy.',p,'muted');for(let x of h){let c=row(p,'row spread panel');E('div',new Date(x.date).toLocaleString('cs-CZ')+' · '+x.mode+(x.partial?' · po resetu předmětu':''),c);E('strong',x.correct+'/'+x.total+' · '+pct(x.correct,x.total)+' %',c);E('small',fmt(x.duration||0),c);if(x.id&&records[x.id])B('Detail',()=>{active=x.id;screen='Výsledek';render()},c)}}
 const notice=document.getElementById('resetNotice');
 const dialog=document.getElementById('resetDialog');
 const subject=document.getElementById('resetSubject');
@@ -336,8 +413,10 @@ const resetError=document.getElementById('resetError');
 let resetOwner=null;
 function resetSelection(){
   confirmReset.disabled=!subject.value;
-  document.getElementById('resetDetail').textContent=subject.value
-    ? 'Smažeš dokončené i rozpracované testy z předmětu „'+(names[subject.value]||subject.value)+'“. Ve smíšených testech zůstanou ostatní otázky a výsledky se přepočítají.'
+  document.getElementById('resetDetail').textContent=subject.value===CALC
+    ? 'Smažeš pouze výpočtové testy a jejich výsledky. Výsledky běžných předmětů zůstanou zachované.'
+    : subject.value
+    ? 'Smažeš dokončené i rozpracované testy z předmětu „'+(names[subject.value]||subject.value)+'“. Ve smíšených testech zůstanou ostatní otázky a výsledky se přepočítají. Výpočtové otázky mají vlastní statistiku.'
     : 'Vyber předmět, u kterého chceš začít znovu. Ostatní předměty zůstanou zachované.';
 }
 function showReset(all){
@@ -350,12 +429,12 @@ function showReset(all){
     (uid?'Reset se po synchronizaci projeví na všech tvých zařízeních.':'Reset platí jen pro tento prohlížeč.');
   subject.replaceChildren();
   if(all){
-    document.getElementById('resetDetail').textContent='Smažeš všechny dokončené i rozpracované testy PPL, odpovědi, chyby a historii. Statistiky a grafy se vynulují.';
+    document.getElementById('resetDetail').textContent='Smažeš všechny dokončené i rozpracované testy PPL včetně výpočtových, odpovědi, chyby a historii. Statistiky a grafy se vynulují.';
     confirmReset.textContent='Ano, resetovat vše';
     confirmReset.disabled=false;
   }else{
     subject.add(new Option('Vyber předmět',''));
-    for(const cat of cats)subject.add(new Option(names[cat]||cat,cat));
+    for(const cat of categories)subject.add(new Option(names[cat]||cat,cat));
     confirmReset.textContent='Ano, resetovat předmět';
     resetSelection();
   }
@@ -366,7 +445,7 @@ subject.onchange=resetSelection;
 document.getElementById('resetCancel').onclick=()=>dialog.close();
 confirmReset.onclick=()=>{
   const category=document.getElementById('subjectChoice').hidden?'all':subject.value;
-  if(!dialog.open||resetOwner!==scope||!ready||(!cats.includes(category)&&category!=='all'))return;
+  if(!dialog.open||resetOwner!==scope||!ready||(!categories.includes(category)&&category!=='all'))return;
   const previous={records,pending};
   records={...records};
   pending={...pending};
@@ -375,7 +454,7 @@ confirmReset.onclick=()=>{
   // Include visible attempts even if a device clock was ahead when they started.
   let stamp=Date.now();
   for(const s of sessions()){
-    if(category==='all'||s.ids.some(id=>byId.get(id)?.category===category))
+    if(category==='all'||(s.kind===CALC?category===CALC:s.ids.some(id=>byId.get(id)?.category===category)))
       stamp=Math.max(stamp,s.createdAt??s.start??0);
   }
   const marker={kind:'reset',category,stamp};
@@ -473,6 +552,7 @@ async function auth(){try{let mod=await import('https://cdn.jsdelivr.net/npm/@su
   screen='Přehled';
   uid=id;
   scope=id||'guest';
+  reviewCategory='all';
   records={};
   pending={};
   A.replaceChildren();
@@ -500,7 +580,7 @@ async function auth(){try{let mod=await import('https://cdn.jsdelivr.net/npm/@su
     const guest=read(prefix+'guest',{});
     // A guest reset must never reset a signed-in account.
     const transferable=Object.entries(guest.records||{}).filter(([,r])=>
-      r.kind==='session'||r.kind==='favorite'||(r.kind==='legacy'&&(r.answers?.length||r.history?.length)));
+      ExamProgress.isAttempt(r)||r.kind==='favorite'||(r.kind==='legacy'&&(r.answers?.length||r.history?.length)));
     if(transferable.length&&!records['guest-claimed']&&confirm('Přenést lokální studijní pokrok z tohoto zařízení do přihlášeného účtu?')){
       ExamProgress.reconcile(records,pending,byId,transferable);
       records['guest-claimed']=pending['guest-claimed']={kind:'marker',stamp:Date.now()};
@@ -515,5 +595,5 @@ async function auth(){try{let mod=await import('https://cdn.jsdelivr.net/npm/@su
   }
 }
 let {data}=await db.auth.getUser();db.auth.onAuthStateChange((_e,s)=>setTimeout(()=>switchUser(s?.user),0));await switchUser(data?.user);setInterval(sync,20000)}catch(e){ready=true;status.textContent='Lokální režim – cloud není dostupný.';render()}}
-setInterval(()=>{let t=document.getElementById('timer'),s=records[active];if(t&&s&&!s.finished){if(s.limit&&Date.now()-s.start>=s.limit){put(active,{...s,finished:true,ended:s.start+s.limit});screen='Výsledek';render()}else t.textContent=s.mode+' · '+(s.limit?'Zbývá '+fmt(s.limit-(Date.now()-s.start)):fmt(Date.now()-s.start))}},1000);window.addEventListener('online',sync);window.addEventListener('focus',sync);render();auth();
+setInterval(()=>{let t=document.getElementById('timer'),s=records[active];if(t&&s&&!s.finished){if(s.limit&&Date.now()-s.start>=s.limit){put(active,{...s,finished:true,ended:s.start+s.limit});screen='Výsledek';render()}else t.textContent=attemptName(s)+' · '+(s.limit?'Zbývá '+fmt(s.limit-(Date.now()-s.start)):fmt(Date.now()-s.start))}},1000);window.addEventListener('online',sync);window.addEventListener('focus',sync);render();auth();
 </script></body></html>

@@ -101,3 +101,8 @@ Browse and search by licence and subject; open authorized materials; add private
 - PFP uses all 101 local questions in ÚCL v1.2 (30 December 2021) order. Ordered mode keeps the printed pages and options. Mixed exams use PFP labels. No additional account data is needed.
 - Repaired the split between the prompt and choices in 8 and corrected grading for 33, 41, 73, 94 and 97. Existing question and subject IDs remain stable. Completed scores stay as recorded.
 - The textbook and exam share the ÚCL subject name. The old textbook category still resolves to TEXTBOOK_PPL:PFP.
+
+### PPL calculation practice
+
+- Výpočtové otázky filters the current bank by subject and printed number in progress.js. PFP 26–31, 79–80, 90–92 and 97–98 reuse the original IDs, explanations and images. The main question count and nine-subject mock plan stay unchanged.
+- Attempts use a separate calculations kind in the existing progress store. Results, mistakes, favorites and subject resets stay independent. A full reset clears attempts in both groups and preserves favorites.

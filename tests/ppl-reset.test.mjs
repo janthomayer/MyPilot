@@ -116,3 +116,39 @@ test('unseen pre-reset attempts disappear, independent resets compose and new wo
   assert.equal(records.latest.ids.length,nav.length);
   assert.equal(records['same-ms'].ids.length,nav.length);
 });
+
+const progress = vm.runInNewContext(read('progress.js') + '\nExamProgress');
+const pfp='Provedeni a planovani letu';
+const calc=progress.calculations;
+test('calculation practice links the selected PFP originals, including both tables',()=>{
+  const selected=progress.calculationQuestions(questions);
+  assert.deepEqual(plain(selected.map(q=>q.sourceNumber)),[26,27,28,29,30,31,79,80,90,91,92,97,98]);
+  assert.ok(selected.every(q=>q.category===pfp&&byId.get(q.id)===q));
+  assert.deepEqual(plain(selected.filter(q=>q.image).map(q=>[q.sourceNumber,q.imageCode])),
+    [[26,'PFP-052E'],[31,'PFP-053E']]);
+  assert.equal(questions.filter(q=>q.category===pfp).length,101);
+});
+test('same IDs, independent attempts, history and subject resets for calculation practice',()=>{
+  const ids=progress.calculationQuestions(questions).map(q=>q.id);
+  const original={...session(ids),category:pfp,finished:true};
+  const practice={...session(ids),category:calc,kind:calc};
+  const records={original,practice};
+  assert.equal(progress.attempts(records)[0],original);
+  assert.equal(progress.attempts(records,calc)[0],practice);
+  assert.equal(progress.attempts(records,pfp).length,1);
+  assert.equal(progress.attempts(records,calc).length,1);
+  reconcile(records,{},byId,[['reset-pfp',marker(pfp)]]);
+  assert.equal(records.original.kind,'cleared');
+  assert.equal(records.practice,practice);
+  const separate={original,practice};
+  reconcile(separate,{},byId,[['reset-calculations',marker(calc)]]);
+  assert.equal(separate.original,original);
+  assert.equal(separate.practice.kind,'cleared');
+  const newer={...practice,start:31,stamp:32};
+  reconcile(separate,{},byId,[['later',newer],['old',practice]],true);
+  assert.equal(separate.old.kind,'cleared');
+  assert.equal(separate.later,newer);
+  reconcile(separate,{},byId,[['reset-all',marker('all',40)]]);
+  assert.equal(separate.original.kind,'cleared');
+  assert.equal(separate.later.kind,'cleared');
+});
