@@ -16,7 +16,7 @@ const pplTextbookSubjects=[
   ['COM','Komunikace'],
   ['POF','Základy letu'],
   ['OPR','Provozní postupy'],
-  ['PFP','Letová výkonnost a plánování letů'],
+  ['PFP','Provedení a plánování letu'],
   ['AGK','Všeobecné znalosti o letadle'],
   ['NAV','Letecká navigace']
 ].map(([code,title])=>({id:'TEXTBOOK_PPL:'+code,title,parentId:'TEXTBOOK_PPL'}));
@@ -73,6 +73,7 @@ function textbookSubjectOf(category){
   const archive=archives.find(x=>x.parentId===track);
   if(!archive)return null;
   const name=String(category||'').split('/')[1]?.trim().toLocaleLowerCase('cs');
+  if(track==='TEXTBOOK_PPL'&&name==='letová výkonnost a plánování letů')return 'TEXTBOOK_PPL:PFP';
   if(track==='TEXTBOOK_PPL'&&name==='obecné znalosti letadla')return 'TEXTBOOK_PPL:AGK';
   return bookSubjects.find(x=>x.parentId===track&&x.title.toLocaleLowerCase('cs')===name)?.id||archive.id;
 }

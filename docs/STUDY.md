@@ -15,7 +15,7 @@ Study is a primary application section alongside Home, Logbook, Aircraft and Mor
 - New document categories use the prefixes `Učebnice ULL / ` and `Učebnice PPL(A) / ` in the existing study vault. Existing Q&A prefixes and progress remain unchanged; textbook records are excluded from Q&A totals.
 - The sections start empty. PPL(A) subjects open directly into a single continuous native reader, with optional headings within the text; source files are kept separately in a collapsed source-material area. The actual lesson content will be added from the user's supplied materials.
 
-The PPL(A) area contains nine separate subject textbooks: Letecký zákon a postupy ATC (ALW), Lidská výkonnost (HPL), Meteorologie (MET), Komunikace (COM), Základy letu (POF), Provozní postupy (OPR), Letová výkonnost a plánování letů (PFP), Obecné znalosti letadla (AGK), Letecká navigace (NAV). Each uses the category prefix `Učebnice PPL(A) / <subject> / `. Any existing unmatched PPL textbook documents remain accessible under Nezařazené podklady.
+The PPL(A) area contains nine separate subject textbooks: Letecký zákon a postupy ATC (ALW), Lidská výkonnost (HPL), Meteorologie (MET), Komunikace (COM), Základy letu (POF), Provozní postupy (OPR), Provedení a plánování letu (PFP), Obecné znalosti letadla (AGK), Letecká navigace (NAV). Each uses the category prefix `Učebnice PPL(A) / <subject> / `. Any existing unmatched PPL textbook documents remain accessible under Nezařazené podklady.
 
 The PPL native reader loads one private study document per subject containing a `files` item with `type: "textbook_content"` and either `text` (continuous text), or `sections` (objects with `title`, optional `text`, and/or `paragraphs` strings). Headings are within the same reading view, not separate chapters. Such content records are hidden from the attachment vault; source attachments remain accessible. No content records are created until actual material is supplied.
 
@@ -95,3 +95,9 @@ Browse and search by licence and subject; open authorized materials; add private
 
 - Ordered practice follows Letové zásady v1.2 (8 January 2021, 1–100) and Provozní postupy v1.0 (10 December 2020, 1–60). The private pof-ucl-2021 and opr-ucl-2020 rows supply questions 8 and 30 respectively. Mixed exams label these subjects PFA and OPR.
 - The printed keys apply to PFA 4 and 22 and OPR 16. Reviews use the updated key while finished results keep their original scores. Existing IDs and answer order are unchanged.
+
+### 2027-01-02 · Provedení a plánování letu
+
+- PFP uses all 101 local questions in ÚCL v1.2 (30 December 2021) order. Ordered mode keeps the printed pages and options. Mixed exams use PFP labels. No additional account data is needed.
+- Repaired the split between the prompt and choices in 8 and corrected grading for 33, 41, 73, 94 and 97. Existing question and subject IDs remain stable. Completed scores stay as recorded.
+- The textbook and exam share the ÚCL subject name. The old textbook category still resolves to TEXTBOOK_PPL:PFP.

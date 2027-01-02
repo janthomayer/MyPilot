@@ -127,3 +127,30 @@ for (const [category,material,number,page,prefix,answers] of [
     assert.equal(lib.mergeOfficial(base,null),base);
   });
 }
+
+test('PFP is complete offline and follows the ÚCL 1.2 answer sheet and page numbers',async()=>{
+  const pfp=questions.filter(q=>q.category==='Provedeni a planovani letu');
+  const {calls,source}=setup(async()=>{throw new Error('Unexpected cloud read')});
+  assert.equal(await source.official(pfp),pfp);
+  assert.equal(calls.length,0);
+  assert.equal(pfp.length,101);
+  const ends=[5,9,14,19,24,29,34,38,43,48,53,58,63,67,71,76,80,85,90,94,97,101];
+  assert.equal(pfp.map(q=>'ABCD'[q.correctIndex]).join(''),
+    'AADCAACAAAADBBBAAAAAACABDCCAABAACDCAAAAAAAAABABBDABCDAADADCCBDBABADBCBBCABAACAAAAACACCADAAAAAAAAAACAC');
+  for(const [i,q] of pfp.entries()){
+    assert.equal(q.sourceNumber,i+1);
+    assert.equal(q.page,ends.findIndex(n=>i<n)+1);
+    assert.equal(q.id,'7-vykonnost-a-planovani-letu-letoun-2-p'+q.page+'-'+(i+1));
+    assert.equal(new Set(q.options).size,4);
+    assert.ok(q.explanation.trim());
+    if(q.image)assert.ok(read(q.image).length);
+  }
+  assert.equal(pfp.filter(q=>q.image).length,41);
+  assert.ok(pfp[7].question.endsWith(':'));
+  assert.ok(pfp[7].options[0].startsWith('hmotnost letadla'));
+  assert.ok(pfp[7].options[1].startsWith('celkovou hmotnost'));
+  assert.equal(pfp[32].imageCode,'PFP-004');
+  assert.equal(pfp[32].options[pfp[32].correctIndex],'3');
+  assert.equal(pfp[93].imageCode,'CAP697_TABLE-2-2-3');
+  assert.match(pfp[93].options[pfp[93].correctIndex],/142 kt FF = 11[.]5/);
+});

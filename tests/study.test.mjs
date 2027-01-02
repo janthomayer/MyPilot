@@ -210,3 +210,14 @@ test('Study adds only the active user’s private exam count without reading que
   emit('mypilot-cloud-ready');await tick();
   assert.match(button('Testy PPL(A)').textContent,/884 otázek/);
 });
+
+test('PFP uses the exam title and still finds books under their original category',()=>{
+  const {win,click,button}=app();
+  click('Učebnice PPL(A)');
+  assert.ok(button('Provedení a plánování letu'));
+  const subject='TEXTBOOK_PPL:PFP';
+  assert.equal(win.MyPilotStudyPrefix(subject),'Učebnice PPL(A) / Provedení a plánování letu / ');
+  for(const name of ['Provedení a plánování letu','Letová výkonnost a plánování letů']){
+    assert.ok(win.MyPilotStudyMatchesScope('Učebnice PPL(A) / '+name+' / Učebnice',subject));
+  }
+});

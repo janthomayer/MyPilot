@@ -12404,7 +12404,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Hlavním cílem bezpečnostního šetření letecké nehody je předcházet dalším nehodám a incidentům zjištěním okolností a příčin a vydáním bezpečnostních doporučení. Není jím určování viny či právní odpovědnosti."
     },
     {
-      "sourceNumber": "1",
+      "sourceNumber": 1,
       "question": "Byl podán letový plán pro odlet z neřízeného letiště. Kdy má být odvysílán skutečný čas vzletu službám letového provozu?",
       "options": [
         "okamžitě po vzletu",
@@ -12421,10 +12421,10 @@ window.PPL_QUESTIONS = {
       "explanation": "Po odletu z neřízeného letiště je třeba co nejdříve oznámit skutečný čas vzletu příslušnému stanovišti ATS, aby byl aktivován a správně veden podaný letový plán. Řiď se postupy platného AIP."
     },
     {
-      "sourceNumber": "2",
+      "sourceNumber": 2,
       "question": "Za letu s podaným letovým plánem je provedeno přistání na jiném letišti než cílovém dle podaného letového plánu. S kým se musí pilot okamžitě spojit?",
       "options": [
-        "letová informační služba (F IS)",
+        "letová informační služba (FIS)",
         "místní oddělení policie",
         "letový manažer letiště ve službě",
         "místní letecký úřad"
@@ -12438,7 +12438,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Přistání mimo letiště určení je změnou proti podanému letovému plánu. Pilot o tom musí informovat příslušné ATS/FIS a zajistit ukončení či změnu letového plánu, aby se předešlo zbytečné pátrací akci."
     },
     {
-      "sourceNumber": "3",
+      "sourceNumber": 3,
       "question": "Překročení maximální povolené hmotnosti letadla:",
       "options": [
         "je možné výjimečně, aby se zabránilo zpožděním",
@@ -12455,7 +12455,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Schválená maximální hmotnost je závazné provozní omezení. Přetížení zhoršuje vzlet, stoupání a zatížení konstrukce; pilot ho nesmí řešit pouhým jiným způsobem pilotáže."
     },
     {
-      "sourceNumber": "4",
+      "sourceNumber": 4,
       "question": "Těžiště se musí nacházet:",
       "options": [
         "před jeho přední mezí",
@@ -12472,7 +12472,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Těžiště musí po celou dobu letu zůstat v obálce povolených poloh, uvedené v letové příručce. Příliš přední i zadní těžiště může omezit řiditelnost."
     },
     {
-      "sourceNumber": "5",
+      "sourceNumber": 5,
       "question": "Zadní poloha těžiště má za následek:",
       "options": [
         "zmenšení stability",
@@ -12489,7 +12489,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Zadní těžiště snižuje podélnou stabilitu, zmenšuje rezervu pro vybrání pádu a může zhoršit obnovu normálního letu. Dodržení zadní meze je zásadní."
     },
     {
-      "sourceNumber": "6",
+      "sourceNumber": 6,
       "question": "Letadlo musí být naloženo a provozováno tak, aby těžiště bylo ve schválených mezích během všech fází letu, aby:",
       "options": [
         "byla zajištěna jeho stabilita a řiditelnost",
@@ -12506,8 +12506,8 @@ window.PPL_QUESTIONS = {
       "explanation": "Při změně naložení nebo spotřeby paliva se mění hmotnost a případně i těžiště. Kontrola limitů při vzletu sama o sobě nestačí; je potřeba ověřit celý let."
     },
     {
-      "sourceNumber": "7",
-      "question": "Důsledkem přední polohy těžiště je: 1. zvýšená stabilita 2. zvýšená spotřeba paliva 3. vyšší pádová rychlost 4. zvětšený dolet",
+      "sourceNumber": 7,
+      "question": "Důsledkem přední polohy těžiště je:\n1. zvýšená stabilita\n2. zvýšená spotřeba paliva\n3. vyšší pádová rychlost\n4. zvětšený dolet",
       "options": [
         "1, 2",
         "2, 4",
@@ -12520,14 +12520,14 @@ window.PPL_QUESTIONS = {
       "sourceFile": "7-Vykonnost-a-planovani-letu-letoun (2).pdf",
       "page": 2,
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p2-7",
-      "explanation": "Přední těžiště u konvenčního letounu často zvyšuje podélnou stabilitu, ale může zvýšit potřebnou sílu na ocas, odpor i pádovou rychlost. Pozor: u vrtulníku nelze toto vysvětlení automaticky převzít; odpovědní klíč může být převzat z letounové verze."
+      "explanation": "Přední poloha těžiště zvyšuje podélnou stabilitu. U běžného letounu musí křídlo vyrovnat i větší sílu ocasních ploch směrem dolů. Tím může vzrůst pádová rychlost i spotřeba paliva. Platí tedy 1, 2 a 3."
     },
     {
-      "sourceNumber": "8",
-      "question": "Základní prázdná hmotnost letadla zahrnuje: hmotnost letadla plus standardní položky jako nevyčerpatelný zbytek paliva a dalších kapalin,",
+      "sourceNumber": 8,
+      "question": "Základní prázdná hmotnost letadla zahrnuje:",
       "options": [
-        "olej v motoru a pomocných agregátech, hasicí přístroje, pyrotechnika, nouzové kyslíkové vybavení, doplňkové elektronické vybavení celkovou hmotnost letadla připraveného pro určitý druh provozu kromě nevyužitelného zbytku",
-        "paliva a provozního zatížení. Tato hmotnost zahrnuje takové položky jako posádku a její zavazadla",
+        "hmotnost letadla plus standardní položky jako nevyčerpatelný zbytek paliva a dalších kapalin, olej v motoru a pomocných agregátech, hasicí přístroje, pyrotechnika, nouzové kyslíkové vybavení, doplňkové elektronické vybavení",
+        "celkovou hmotnost letadla připraveného pro určitý druh provozu kromě nevyužitelného zbytku paliva a provozního zatížení. Tato hmotnost zahrnuje takové položky jako posádku a její zavazadla",
         "celkovou hmotnost letadla připraveného pro určitý druh provozu včetně požadovaného paliva a posádky, ale bez provozního zatížení",
         "celkovou hmotnost letadla připraveného pro určitý druh provozu včetně posádky, navigačních přístrojů a krytu motorů"
       ],
@@ -12537,10 +12537,10 @@ window.PPL_QUESTIONS = {
       "sourceFile": "7-Vykonnost-a-planovani-letu-letoun (2).pdf",
       "page": 2,
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p2-8",
-      "explanation": "Základní prázdná hmotnost zahrnuje konstrukci, pevně instalované vybavení a položky stanovené definicí v dokumentaci. Text možnosti v databázi je zjevně chybně spojený extrakcí z PDF; vyžaduje porovnání s originálem."
+      "explanation": "Základní prázdná hmotnost zahrnuje i nevyčerpatelný zbytek paliva, provozní kapaliny a instalované vybavení. Posádku, její zavazadla a využitelné palivo pro daný let připočítáš až při plánování letu."
     },
     {
-      "sourceNumber": "9",
+      "sourceNumber": 9,
       "question": "Prázdná hmotnost a odpovídající poloha těžiště letadla jsou původně stanoveny:",
       "options": [
         "vážením",
@@ -12557,7 +12557,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Prázdná hmotnost konkrétního stroje se určuje vážením, polohu těžiště pak výpočtem z hmotností, ramen a momentů. Po změnách vybavení je třeba údaje aktualizovat."
     },
     {
-      "sourceNumber": "10",
+      "sourceNumber": 10,
       "question": "Hustota paliva AVGAS 100LL při teplotě 15 °C je:",
       "options": [
         "0.72 kg/l",
@@ -12574,7 +12574,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Pro školní výpočty se obvykle používá hustota AVGAS 100LL asi 0,72 kg/l při 15 °C. Hmotnost v kg = litry × hustota v kg/l."
     },
     {
-      "sourceNumber": "11",
+      "sourceNumber": 11,
       "question": "Jaký je převodní poměr kilogramů (kg) na libry (lb)?",
       "options": [
         "kg x 2.205 = lb",
@@ -12591,7 +12591,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Převod: 1 kg = 2,20462 lb, proto kg × 2,205 ≈ lb. Obráceně lb × 0,453592 ≈ kg."
     },
     {
-      "sourceNumber": "12",
+      "sourceNumber": 12,
       "question": "Zavazadla a náklad musí být řádně uloženy a upevněny, protože posun nákladu by mohl způsobit:",
       "options": [
         "poškození konstrukce, stabilní úhel náběhu, stabilní rychlost",
@@ -12608,7 +12608,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Posunutý náklad mění centráž, může poškodit konstrukci a ohrozit osoby. Náklad se musí upevnit proti posunu v každé ose."
     },
     {
-      "sourceNumber": "13",
+      "sourceNumber": 13,
       "question": "Náklad musí být řádně upevněn:",
       "options": [
         "aby bylo možné načerpat dodatečné palivo",
@@ -12625,7 +12625,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Upevnění nákladu zabraňuje pohybu těžiště během letu. Současně se musí dodržet hmotnostní limity prostoru."
     },
     {
-      "sourceNumber": "14",
+      "sourceNumber": 14,
       "question": "Celková hmotnost letounu působí vertikálně v:",
       "options": [
         "středu tlaku",
@@ -12642,7 +12642,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Výsledná tíhová síla působí v těžišti. Pro hmotnost a vyvážení se pracuje s polohou výslednice všech dílčích hmotností."
     },
     {
-      "sourceNumber": "15",
+      "sourceNumber": 15,
       "question": "Pojem těžiště je definován jako:",
       "options": [
         "nejtěžší bod na letounu",
@@ -12659,7 +12659,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Těžiště je bod, ve kterém lze pro účely výpočtu uvažovat působení výsledné tíhové síly letadla."
     },
     {
-      "sourceNumber": "16",
+      "sourceNumber": 16,
       "question": "Těžiště je definováno jako:",
       "options": [
         "bod, ve kterém působí celková tíha",
@@ -12676,7 +12676,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Těžiště je působiště výsledné tíhy. Jeho poloha závisí na rozmístění posádky, paliva, zavazadel a vybavení."
     },
     {
-      "sourceNumber": "17",
+      "sourceNumber": 17,
       "question": "Za letu bez zrychlení:",
       "options": [
         "tah rovná se odporu a vztlak rovná se tíze",
@@ -12693,7 +12693,7 @@ window.PPL_QUESTIONS = {
       "explanation": "V ustáleném vodorovném přímočarém letu bez zrychlení platí přibližně tah = odpor a vztlak = tíha. Ve stoupání či sestupu se složky sil liší."
     },
     {
-      "sourceNumber": "18",
+      "sourceNumber": 18,
       "question": "Termín počátek při výpočtech hmotnosti a vyvážení znamená:",
       "options": [
         "bod na podélné ose letounu, od kterého se měří vzdálenosti těžišť všech hmotností",
@@ -12710,7 +12710,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Datum je referenční rovina, od níž se měří ramena jednotlivých hmotností; určuje ji výrobce letadla."
     },
     {
-      "sourceNumber": "19",
+      "sourceNumber": 19,
       "question": "Termín moment při výpočtech hmotnosti a vyvážení znamená:",
       "options": [
         "součin hmotnosti a ramena",
@@ -12727,7 +12727,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Moment = hmotnost × rameno od společného data; jednotky například kg·m nebo lb·in."
     },
     {
-      "sourceNumber": "20",
+      "sourceNumber": 20,
       "question": "Termín rameno při výpočtech hmotnosti a centráže znamená:",
       "options": [
         "vzdálenost od počátku k těžišti dané hmotnosti",
@@ -12744,7 +12744,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Rameno je podepsaná podélná vzdálenost mezi referenční rovinou a těžištěm dané části."
     },
     {
-      "sourceNumber": "21",
+      "sourceNumber": 21,
       "question": "Vzdálenost od těžiště k počátku se nazývá:",
       "options": [
         "rameno",
@@ -12761,7 +12761,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Rameno je podepsaná podélná vzdálenost mezi referenční rovinou a těžištěm dané části."
     },
     {
-      "sourceNumber": "22",
+      "sourceNumber": 22,
       "question": "Rameno je horizontální vzdálenost mezi:",
       "options": [
         "přední a zadní mezí těžiště",
@@ -12778,7 +12778,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Rameno je podepsaná podélná vzdálenost mezi referenční rovinou a těžištěm dané části."
     },
     {
-      "sourceNumber": "23",
+      "sourceNumber": 23,
       "question": "Potřebné údaje pro výpočet hmotnosti a vyvážení včetně hmotností a ramen lze nalézt:",
       "options": [
         "v kapitole hmotnost a vyvážení letové příručky příslušného letadla",
@@ -12795,7 +12795,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Hmotnosti, ramena i povolenou obálku těžiště najdeš v oddíle Weight and Balance konkrétního AFM/POH."
     },
     {
-      "sourceNumber": "24",
+      "sourceNumber": 24,
       "question": "Co je třeba udělat při přípravě vážení letadla?",
       "options": [
         "vypustit všechny náplně olejů z motoru",
@@ -12812,7 +12812,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Před vážením se letadlo uvede do předepsané konfigurace podle vážního postupu, typicky s nevyčerpatelným palivem a bez vyčerpatelného paliva."
     },
     {
-      "sourceNumber": "25",
+      "sourceNumber": 25,
       "question": "Která kapitola letové příručky popisuje základní prázdnou hmotnost letadla?",
       "options": [
         "výkonnost",
@@ -12829,7 +12829,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Základní prázdná hmotnost a moment jsou dokumentovány v oddíle Hmotnost a vyvážení letové příručky."
     },
     {
-      "sourceNumber": "26",
+      "sourceNumber": 26,
       "question": "Poloha těžiště je: Viz obr. (PFP-052e)",
       "options": [
         "137.5 in",
@@ -12845,10 +12845,10 @@ window.PPL_QUESTIONS = {
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p6-26",
       "image": "./assets/questions/PFP-052E.jpg",
       "imageCode": "PFP-052E",
-      "explanation": "Těžiště urči z momentové bilance a porovnej s příslušným výkresem PFP-052e. Samotný text otázky bez čitelné přílohy neposkytuje hodnoty pro nezávislý přepočet."
+      "explanation": "V PFP-052e vynásob u každé položky hmotnost ramenem. Součet momentů je 598 824,545 lb·in a součet hmotností 4 217,5 lb. Podílem získáš polohu těžiště přibližně 142 in."
     },
     {
-      "sourceNumber": "27",
+      "sourceNumber": 27,
       "question": "Jakou hmotnost má 102 litrů paliva Avgas 100LL?",
       "options": [
         "142 kg",
@@ -12865,7 +12865,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Hmotnost paliva = 102 l × 0,72 kg/l = 73,44 kg, přibližně 74 kg podle zaokrouhlení testu."
     },
     {
-      "sourceNumber": "28",
+      "sourceNumber": 28,
       "question": "Vypočítaná vzletová hmotnost: 2300 lbs, vypočítaná poloha těžiště: CG = 95.75 in, spotřebované palivo: 170 lbs na rameni: 87.00 in. Jaká je poloha těžiště po přistání?",
       "options": [
         "96.45 in",
@@ -12882,7 +12882,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Po spotřebě paliva: nový moment = 2300 × 95,75 − 170 × 87 = 205 435 lb·in; nová hmotnost = 2130 lb; nové CG = 205435 / 2130 = 96,45 in."
     },
     {
-      "sourceNumber": "29",
+      "sourceNumber": 29,
       "question": "Je dáno: vypočítaná vzletová hmotnost: 746 kg vypočítaná poloha těžiště (CG): 37.1 cm spotřebované palivo: 30.5 l na rameni: 45 cm. Jaká je poloha těžiště (CG) po přistání?",
       "options": [
         "36.9 cm",
@@ -12899,7 +12899,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Odečti hmotnost spotřebovaného paliva i jeho moment: m_pal = 30,5 × 0,72 = 21,96 kg; CG_nové = (746 × 37,1 − 21,96 × 45) / (746 − 21,96) ≈ 36,86 cm, tedy 36,9 cm."
     },
     {
-      "sourceNumber": "30",
+      "sourceNumber": 30,
       "question": "Vypočítaná vzletová hmotnost: 1082 kg, vypočítaná poloha těžiště (CG): 0.254 m, spotřebované palivo: 55 l na rameni: 0.40 m. Jaká je poloha těžiště po přistání?",
       "options": [
         "24.6 cm",
@@ -12916,7 +12916,7 @@ window.PPL_QUESTIONS = {
       "explanation": "m_pal = 55 × 0,72 = 39,6 kg; CG_nové = (1082 × 0,254 − 39,6 × 0,40) / (1082 − 39,6) = 0,24845 m, tedy přibližně 24,8 cm."
     },
     {
-      "sourceNumber": "31",
+      "sourceNumber": 31,
       "question": "Poloha těžiště (včetně paliva) je: Viz obr. (PFP-053e)",
       "options": [
         "37.1 cm",
@@ -12932,11 +12932,11 @@ window.PPL_QUESTIONS = {
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p7-31",
       "image": "./assets/questions/PFP-053E.jpg",
       "imageCode": "PFP-053E",
-      "explanation": "Těžiště s palivem získáš dělením součtu momentů celkovou hmotností. Zkontroluj výchozí čísla v obrázku PFP-053e; samotný text k přepočtu nestačí."
+      "explanation": "V PFP-053e je palivo v litrech. Při hustotě 0,72 kg/l váží 60 l paliva 43,2 kg. Celková hmotnost je 768,2 kg. Součet momentů je 560 × 0,35 + 150 × 0,4 + 15 × 0,65 + 43,2 × 0,45 = 285,19 kg·m. Po vydělení hmotností vyjde 0,371 m, tedy 37,1 cm."
     },
     {
-      "sourceNumber": "32",
-      "question": "Při předletové přípravě pilot vypočítal vzletovou hmotnost 750 kg a celkový moment 625 m mkg. Jaká je poloha těžiště (CG)? Viz obr. (PFP-003)",
+      "sourceNumber": 32,
+      "question": "Při předletové přípravě pilot vypočítal vzletovou hmotnost 750 kg a celkový moment 625 mmkg. Jaká je poloha těžiště (CG)? Viz obr. (PFP-003)",
       "options": [
         "1",
         "2",
@@ -12951,10 +12951,10 @@ window.PPL_QUESTIONS = {
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p7-32",
       "image": "./assets/questions/PFP-003.jpg",
       "imageCode": "PFP-003",
-      "explanation": "Pro obálku centráže platí CG = moment / hmotnost = 625 / 750 = 0,8333 m, pokud jsou jednotky momentu skutečně kg·m. Výsledný bod pak vyhledej v diagramu PFP-003."
+      "explanation": "Na horní stupnici PFP-003 najdi 625 a postupuj svisle dolů. Z pravé stupnice veď od 750 kg vodorovnou čáru doleva. Průsečík označuje bod 1."
     },
     {
-      "sourceNumber": "33",
+      "sourceNumber": 33,
       "question": "Při předletové přípravě pilot vypočítal vzletovou hmotnost 725 kg a celkový moment 650 mmkg. Jaká je poloha těžiště (CG)? Viz obr. (PFP-004)",
       "options": [
         "1",
@@ -12962,7 +12962,7 @@ window.PPL_QUESTIONS = {
         "3",
         "4"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "category": "Provedeni a planovani letu",
       "aircraft": "Letoun",
       "sourceFile": "7-Vykonnost-a-planovani-letu-letoun (2).pdf",
@@ -12970,10 +12970,10 @@ window.PPL_QUESTIONS = {
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p7-33",
       "image": "./assets/questions/PFP-004.jpg",
       "imageCode": "PFP-004",
-      "explanation": "CG = 650 / 725 ≈ 0,8966 m při shodných konzistentních jednotkách. V diagramu PFP-004 odpovídá bod průsečíku 725 kg a momentu 650."
+      "explanation": "V grafu PFP-004 najdi nahoře hodnotu 650 na ose Moment/1000 a vpravo 725 kg. Od 650 postupuj svisle dolů a od 725 kg vodorovně doleva. Čáry se protnou v bodě 3. Levá stupnice je v librách."
     },
     {
-      "sourceNumber": "34",
+      "sourceNumber": 34,
       "question": "Při předletové přípravě pilot vypočítal vzletovou hmotnost 775 kg a celkový moment 700 mmkg. Jaká je poloha těžiště (CG)? Viz obr. (PFP-005)",
       "options": [
         "1",
@@ -12989,10 +12989,10 @@ window.PPL_QUESTIONS = {
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p7-34",
       "image": "./assets/questions/PFP-005.jpg",
       "imageCode": "PFP-005",
-      "explanation": "CG = 700 / 775 ≈ 0,9032 m při shodných jednotkách. U grafické varianty vyhledej průsečík hmotnosti 775 kg a momentu 700 v PFP-005."
+      "explanation": "V grafu PFP-005 veď svislici od hodnoty 700 na horní stupnici a vodorovnou čáru od 775 kg na pravé stupnici. Protínají se v bodě 4."
     },
     {
-      "sourceNumber": "35",
+      "sourceNumber": 35,
       "question": "Jaká je naposledy stanovená prázdná hmotnost a poloha těžiště (CG) z dokumentace letadla? Viz obr. (PFP-006)",
       "options": [
         "512 kg, 285.39 m",
@@ -13008,10 +13008,10 @@ window.PPL_QUESTIONS = {
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p8-35",
       "image": "./assets/questions/PFP-006.jpg",
       "imageCode": "PFP-006",
-      "explanation": "Prázdnou hmotnost i polohu těžiště je nutné opsat z posledního platného protokolu vážení v obrázku PFP-006. Hodnota 280,59 m v extrahovaném klíči je podezřelá jednotka; bez přílohy ji nelze potvrdit."
+      "explanation": "V PFP-006 čti poslední vyplněný řádek po instalaci HSI. Ve sloupcích Weight a Arm pod Actual Empty Weight je uvedeno 498 kg a 280,59 m. Jednotka ramene je v tomto příkladu neobvyklá. Vycházíme z hodnot vytištěných v příloze."
     },
     {
-      "sourceNumber": "36",
+      "sourceNumber": 36,
       "question": "Jak konfigurace letadla ovlivní jeho výkonnost při vzletu, jsou-li ostatní parametry stejné? Viz obr. (PFP-007)",
       "options": [
         "letadlo A má větší vysunutí klapek než letadlo B",
@@ -13030,7 +13030,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při různém nastavení klapek porovnej aerodynamické vlastnosti a konfiguraci podle PFP-007. Větší klapky zpravidla snižují rychlost odpoutání, ale mohou zvýšit odpor."
     },
     {
-      "sourceNumber": "37",
+      "sourceNumber": 37,
       "question": "Jaký vliv má nastavení vztlakových klapek na výkonnost letadla při vzletu?",
       "options": [
         "větší výchylka klapek zkracuje rozjezd po zemi, snižuje rychlost odpoutání, ale zhoršuje výkonnost při stoupání",
@@ -13047,7 +13047,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Klapky zvětšují vztlak i odpor. Určité vzletové nastavení zkrátí rozjezd, ale větší výchylka může zhoršit gradient stoupání. Rozhoduje předepsané nastavení AFM/POH."
     },
     {
-      "sourceNumber": "38",
+      "sourceNumber": 38,
       "question": "Jaký vliv na výkonnost při vzletu má vítr?",
       "options": [
         "vítr do zad snižuje relativní rychlost na profilu, a tak se délka vzletu zvětší",
@@ -13064,7 +13064,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Zadní vítr zvyšuje potřebnou traťovou rychlost pro stejnou vzdušnou rychlost odpoutání; prodlužuje vzlet i přistání. Čelní vítr působí opačně."
     },
     {
-      "sourceNumber": "39",
+      "sourceNumber": 39,
       "question": "Přízemní vítr na letišti může být kvůli tření slabší než výškový. Co může pilot očekávat, když po vzletu s mírným větrem do zad stoupá?",
       "options": [
         "pokles rychlosti a stoupavosti kvůli zesílení větru do zad",
@@ -13081,7 +13081,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Zesilující zadní vítr při průletu změnou větru může přechodně snížit indikovanou rychlost a stoupavost. Rozhoduje především střih větru, ne samotná ustálená rychlost větru."
     },
     {
-      "sourceNumber": "40",
+      "sourceNumber": 40,
       "question": "Co zkracuje délku přistání?",
       "options": [
         "silný čelní vítr",
@@ -13098,7 +13098,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Čelní vítr snižuje rychlost vůči zemi při dané přibližovací IAS, a proto obvykle zkracuje vzdálenost přistání. Použij korekce a limity příručky."
     },
     {
-      "sourceNumber": "41",
+      "sourceNumber": 41,
       "question": "Pokud pro to letadlo není schváleno a odpovídajícím způsobem vybaveno:",
       "options": [
         "let do známých podmínek námrazy je zakázán a vstoupí-li do takových podmínek neúmyslně, má je neprodleně opustit",
@@ -13106,16 +13106,16 @@ window.PPL_QUESTIONS = {
         "let do oblastí srážek je zakázán",
         "let do známých podmínek námrazy je zakázán a vstoupí-li do takových podmínek letadlo neúmyslně, lze v nich pokračovat, dokud existují podmínky pro let za vidu"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "category": "Provedeni a planovani letu",
       "aircraft": "Letoun",
       "sourceFile": "7-Vykonnost-a-planovani-letu-letoun (2).pdf",
       "page": 9,
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p9-41",
-      "explanation": "V podmínkách námrazy či srážek platí konkrétní vybavení a schválené provozní limity letadla. Toto znění testu je příliš obecné: ne každý let do srážek je automaticky zakázán; rozhoduje druh srážek a schválení letadla."
+      "explanation": "Letadlo bez příslušného schválení a vybavení nesmí úmyslně vletět do očekávané ani skutečné námrazy. Pokud do ní vletí neúmyslně, pilot musí tyto podmínky neprodleně opustit. Samotné srážky ještě neznamenají námrazu. Viz NCO.OP.170."
     },
     {
-      "sourceNumber": "42",
+      "sourceNumber": 42,
       "question": "Rychlost vX znamená:",
       "options": [
         "daná výška je dosažena na minimální vzdálenosti",
@@ -13132,7 +13132,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Vx je rychlost nejlepšího úhlu stoupání, tj. největší získaná výška na jednotku vodorovné vzdálenosti. Používá se například při překážkách."
     },
     {
-      "sourceNumber": "43",
+      "sourceNumber": 43,
       "question": "Úhel sestupu je definován jako:",
       "options": [
         "úhel mezi horizontální rovinou a trajektorií letu, vyjádřeno ve stupních (°)",
@@ -13149,10 +13149,10 @@ window.PPL_QUESTIONS = {
       "explanation": "Úhel sestupu je úhel mezi trajektorií sestupu a vodorovnou rovinou. Liší se od vertikální rychlosti, která se udává například ve ft/min."
     },
     {
-      "sourceNumber": "44",
+      "sourceNumber": 44,
       "question": "Pojem ustálený let je definován jako:",
       "options": [
-        "nezrychlený let, kdy čtyři síly, tah-odpor a vztlak-tíha jsou v rovnováze",
+        "nezrychlený let, kdy čtyři síly, tah - odpor a vztlak - tíha jsou v rovnováze",
         "stoupání nebo klesání konstantní vertikální rychlostí v klidném ovzduší",
         "let v klidném vzduchu bez turbulence a s dokonale vyváženým letadlem",
         "let s konstantním nastavením výkonu beze změny kurzu"
@@ -13166,7 +13166,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Ustálený nezrychlený vodorovný let má v ideálním zjednodušení rovnováhu vztlaku s tíhou a tahu s odporem. Při konstantním stoupání platí jiné rozklady sil."
     },
     {
-      "sourceNumber": "45",
+      "sourceNumber": 45,
       "question": "Rychlost vY je definována jako:",
       "options": [
         "rychlost pro největší úhel stoupání",
@@ -13183,7 +13183,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Vy je rychlost nejlepší stoupavosti za čas (maximum ft/min), na rozdíl od Vx pro nejlepší stoupací úhel."
     },
     {
-      "sourceNumber": "46",
+      "sourceNumber": 46,
       "question": "Rychlost vFE je definována jako:",
       "options": [
         "maximální rychlost s vysunutými klapkami",
@@ -13200,7 +13200,7 @@ window.PPL_QUESTIONS = {
       "explanation": "VFE je maximální dovolená rychlost se vztlakovými klapkami v určené poloze. Některá letadla mají limity podle stupně vysunutí."
     },
     {
-      "sourceNumber": "47",
+      "sourceNumber": 47,
       "question": "Rychlost vS0 je definována jako:",
       "options": [
         "pádová nebo minimální ustálená rychlost v určité konfiguraci",
@@ -13217,7 +13217,7 @@ window.PPL_QUESTIONS = {
       "explanation": "VS0 označuje pádovou rychlost nebo minimální ustálenou rychlost v přistávací konfiguraci."
     },
     {
-      "sourceNumber": "48",
+      "sourceNumber": 48,
       "question": "Jakou rychlost znamená začátek zeleného oblouku (2) na rychloměru? Viz obr. (PFP-008)",
       "options": [
         "vS0: pádová rychlost v přistávací konfiguraci",
@@ -13233,10 +13233,10 @@ window.PPL_QUESTIONS = {
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p10-48",
       "image": "./assets/questions/PFP-008.jpg",
       "imageCode": "PFP-008",
-      "explanation": "Dolní okraj zeleného oblouku bývá VS1, minimální ustálená rychlost v určené konfiguraci. Pro přesný výklad značek zkontroluj PFP-008."
+      "explanation": "Značka (2) na začátku zeleného oblouku v PFP-008 udává rychlost VS1. V této otázce odpovídá pádové rychlosti se zasunutými klapkami."
     },
     {
-      "sourceNumber": "49",
+      "sourceNumber": 49,
       "question": "Jakou rychlost znamená konec zeleného oblouku (4) na rychloměru? Viz obr. (PFP-008)",
       "options": [
         "vNE: nepřekročitelná maximální rychlost",
@@ -13255,7 +13255,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Horní okraj zeleného oblouku značí VNO, maximální konstrukční cestovní rychlost; nad ní, ve žlutém oblouku, jen v klidném vzduchu a s opatrností."
     },
     {
-      "sourceNumber": "50",
+      "sourceNumber": 50,
       "question": "Jakou rychlost znamená červená značka na konci žlutého oblouku (5) na rychloměru? Viz obr. (PFP-008)",
       "options": [
         "vNE: nepřekročitelná maximální rychlost",
@@ -13274,7 +13274,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Červená radiální značka na rychloměru značí VNE, nepřekročitelnou rychlost."
     },
     {
-      "sourceNumber": "51",
+      "sourceNumber": 51,
       "question": "Jakou rychlostí je třeba letět pro optimalizaci stoupavosti (tj. dosáhnout požadované výšky za minimální čas)?",
       "options": [
         "Vx, rychlost pro největší úhel stoupání",
@@ -13291,7 +13291,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Pro dosažení zvolené výšky v nejkratším čase použij Vy za dané hmotnosti a podmínek podle AFM/POH."
     },
     {
-      "sourceNumber": "52",
+      "sourceNumber": 52,
       "question": "Jaká je čelní / zdaní složka větru pro vzlet z dráhy 22 a vítr 250°/10 kt?",
       "options": [
         "5 kt čelní",
@@ -13308,8 +13308,8 @@ window.PPL_QUESTIONS = {
       "explanation": "RWY 22 znamená přibližně 220°, vítr 250°/10 kt je pod úhlem 30°. Čelní složka = 10 × cos 30° = 8,66 kt, tedy 9 kt."
     },
     {
-      "sourceNumber": "53",
-      "question": "Je dáno: Teplota vnějšího vzduchu:-20 °C tlaková výška: 5000 ft hmotnost letounu: 750 kg čelní složka větru: 10 kt. Jaká je délka vzletu? Viz obr. (PFP-009)",
+      "sourceNumber": 53,
+      "question": "Je dáno: Teplota vnějšího vzduchu: -20 °C tlaková výška: 5000 ft hmotnost letounu: 750 kg čelní složka větru: 10 kt. Jaká je délka vzletu? Viz obr. (PFP-009)",
       "options": [
         "410 m",
         "310 m",
@@ -13324,10 +13324,10 @@ window.PPL_QUESTIONS = {
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p11-53",
       "image": "./assets/questions/PFP-009.jpg",
       "imageCode": "PFP-009",
-      "explanation": "V diagramu PFP-009 vyhledej tlakovou výšku 5000 ft, OAT −20 °C, hmotnost 750 kg a čelní vítr 10 kt. Výsledek nelze nezávisle potvrdit bez přílohy."
+      "explanation": "V PFP-009 začni při −20 °C a tlakové výšce 5 000 ft. Pro hmotnost 750 kg pokračuj do části pro vítr. Sleduj plnou čáru pro čelní vítr až k 10 kt. Na pravé stupnici vychází přibližně 380 m."
     },
     {
-      "sourceNumber": "54",
+      "sourceNumber": 54,
       "question": "Pilot má provést vzlet z dráhy 36, vítr je 240°, 12 kts. Jaké jsou složky větru působící na letadlo při vzletu a přistání?",
       "options": [
         "boční vítr zleva 10.4 kt, vítr do zad 6 kt",
@@ -13344,7 +13344,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Pro RWY 36 (360°) a vítr 240°/12 kt je úhel 120°. Zadní složka = 12 × |cos120°| = 6 kt, boční = 12 × sin120° ≈ 10,4 kt zleva."
     },
     {
-      "sourceNumber": "55",
+      "sourceNumber": 55,
       "question": "Jaká je délka vzletu při vzletové hmotnosti: 750 kg, podmínkách standardní atmosféry (ISA) nadmořské výšce letiště 4000 ft s větrem do zad 5 kt? Viz obr. (PFP-009)",
       "options": [
         "900 m",
@@ -13363,7 +13363,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Délku vzletu je nutné odečíst z PFP-009: hmotnost 750 kg, 4000 ft, ISA (přibližně +7 °C) a 5 kt do zad. Zadní vítr vzletovou vzdálenost prodlužuje."
     },
     {
-      "sourceNumber": "56",
+      "sourceNumber": 56,
       "question": "Jaká je délka vzletu při vzletové hmotnosti 705 kg, OAT 20 °C, QNH 1013 hPa a nadmořské výšce letiště 3500 ft s větrem do zad 5 kt? Viz obr. (PFP-009)",
       "options": [
         "820 m",
@@ -13382,7 +13382,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Nejprve určete tlakový výškový údaj (QNH 1013 znamená přibližně 3500 ft), pak z diagramu PFP-009 opravte OAT 20 °C, 705 kg a zadní vítr 5 kt."
     },
     {
-      "sourceNumber": "57",
+      "sourceNumber": 57,
       "question": "Vzlet z dráhy 36, vítr 240°/12kts. Jaké jsou složky větru při vzletu a přistání?",
       "options": [
         "boční vítr zleva 10.4 kt, vítr do zad 6 kt",
@@ -13399,7 +13399,7 @@ window.PPL_QUESTIONS = {
       "explanation": "RWY 36 = 360°, vítr 240°/12 kt, rozdíl 120°: zadní složka 6 kt a boční zleva 10,4 kt."
     },
     {
-      "sourceNumber": "58",
+      "sourceNumber": 58,
       "question": "Je dáno: Tlaková výška 2000 ft, teplota 31 °C, otáčky 2400, Jaká je spotřeba paliva (FF)? Viz obr. (PFP-012)",
       "options": [
         "22.8 l/h",
@@ -13418,8 +13418,8 @@ window.PPL_QUESTIONS = {
       "explanation": "Spotřebu paliva odečti z výkonového grafu PFP-012 při tlakové výšce 2000 ft, 31 °C a 2400 RPM. Nejde o hodnotu odvoditelnou univerzálním vzorcem."
     },
     {
-      "sourceNumber": "59",
-      "question": "Je dáno: Teplota vnějšího vzduchu:-20°C tlaková výška 10.000 ft. Jaká je rychlost stoupání? Viz obr. (PFP-011)",
+      "sourceNumber": 59,
+      "question": "Je dáno: Teplota vnějšího vzduchu: -20°C tlaková výška 10.000 ft. Jaká je rychlost stoupání? Viz obr. (PFP-011)",
       "options": [
         "200 ft/min",
         "350 ft/min",
@@ -13437,7 +13437,7 @@ window.PPL_QUESTIONS = {
       "explanation": "V grafu PFP-011 odečti rychlost stoupání pro tlakovou výšku 10 000 ft a OAT −20 °C. Klesající hustota vzduchu obecně zhoršuje stoupavost."
     },
     {
-      "sourceNumber": "60",
+      "sourceNumber": 60,
       "question": "Jaký je dolet za následujících podmínek? Teplota vnějšího vzduchu: 6 °C tlaková výška: 6000 ft výkon: 65 %. Viz obr. (PFP-013)",
       "options": [
         "503 NM",
@@ -13456,8 +13456,8 @@ window.PPL_QUESTIONS = {
       "explanation": "Dolet odečti v grafu PFP-013 při 6000 ft tlakové výšky, +6 °C a 65 % výkonu. Jedná se o údaj konkrétního letadla."
     },
     {
-      "sourceNumber": "61",
-      "question": "Jaký je dolet za následují cí ch podmínek? Teplota vnějšího vzduchu: 22 °C tlaková výška: 2000 ft výkon. 55 %. Viz obr. (PFP-013)",
+      "sourceNumber": 61,
+      "question": "Jaký je dolet za následujících podmínek? Teplota vnějšího vzduchu: 22 °C tlaková výška: 2000 ft výkon. 55 %. Viz obr. (PFP-013)",
       "options": [
         "450 NM",
         "500 NM",
@@ -13475,7 +13475,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Dolet pro 2000 ft, +22 °C a 55 % výkonu vyhledej v PFP-013. Závisí na palivu, výkonu, TAS a podmínkách tabulky."
     },
     {
-      "sourceNumber": "62",
+      "sourceNumber": 62,
       "question": "Je dáno: Teplota vnějšího vzduchu: 10 °C tlaková výška: 6000 ft výkon: 65 %. Jaká je pravá vzdušná rychlost (TAS)? Viz obr. (PFP-014)",
       "options": [
         "88 kt",
@@ -13494,8 +13494,8 @@ window.PPL_QUESTIONS = {
       "explanation": "TAS získáš z grafu PFP-014 pro 6000 ft, +10 °C a 65 % výkonu. TAS bývá ve výšce vyšší než IAS při téže indikované rychlosti."
     },
     {
-      "sourceNumber": "63",
-      "question": "Je dáno: Teplota vnějšího vzduchu:-2 °C tlaková výška: 8000 ft výkon: 75 %. Jaká je pravá vzdušná rychlost (TAS)? Viz obr. (PFP-014)",
+      "sourceNumber": 63,
+      "question": "Je dáno: Teplota vnějšího vzduchu: -2 °C tlaková výška: 8000 ft výkon: 75 %. Jaká je pravá vzdušná rychlost (TAS)? Viz obr. (PFP-014)",
       "options": [
         "100 kt",
         "104 kt",
@@ -13513,7 +13513,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Z grafu PFP-014 odečti TAS pro 8000 ft, −2 °C a 75 % výkonu. Nezaměňuj TAS s IAS."
     },
     {
-      "sourceNumber": "64",
+      "sourceNumber": 64,
       "question": "Jakou maximální stoupavost může dosáhnout letadlo v 9000 ft tlakové výšky při teplotě vnějšího vzduchu 12 °C? Viz obr. (PFP-011)",
       "options": [
         "200 ft/min",
@@ -13532,7 +13532,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Pro 9000 ft a +12 °C vyhledej v PFP-011 stoupavost. Vysoká hustotní výška zhoršuje přebytek výkonu."
     },
     {
-      "sourceNumber": "65",
+      "sourceNumber": 65,
       "question": "Jaká je maximální stoupavost letadla v tlakové výšce 6500 ft při teplotě vnějšího vzduchu 0 °C? Viz obr. (PFP-011)",
       "options": [
         "520 ft / min",
@@ -13551,8 +13551,8 @@ window.PPL_QUESTIONS = {
       "explanation": "Pro 6500 ft a 0 °C vyhledej maximální stoupavost v PFP-011. Zadaná teplota a tlaková výška jsou vstupem do tabulky."
     },
     {
-      "sourceNumber": "66",
-      "question": "Jaká je pravá vzdušná rychlost (TAS) (kt) a spotřeba paliva (l/h) při traťovém letu s výkonem 60 % ve FL 60 za následují cí ch podmínek? Teplota: ISA-20 °C QNH: 980 hPa. Viz obr. (PFP-012)",
+      "sourceNumber": 66,
+      "question": "Jaká je pravá vzdušná rychlost (TAS) (kt) a spotřeba paliva (l/h) při traťovém letu s výkonem 60 % ve FL 60 za následujících podmínek? Teplota: ISA - 20 °C QNH: 980 hPa. Viz obr. (PFP-012)",
       "options": [
         "95 kt. 19.6 l/h",
         "95,75 kt. 19.8 l/h",
@@ -13570,8 +13570,8 @@ window.PPL_QUESTIONS = {
       "explanation": "FL 60 odpovídá tlakové výšce 6000 ft; ISA v ní je přibližně +3 °C, tedy ISA−20 ≈ −17 °C. TAS i FF odečti pro 60 % výkonu z PFP-012; QNH se na definici FL nevztahuje."
     },
     {
-      "sourceNumber": "67",
-      "question": "Jaká je pravá vzdušná rychlost (TAS) (kt) a spotřeba paliva při letu se 70 % výkonu v letové hladině 60 za následujících podmínek? Teplota: ISA-20 °C QNH: 980 hPa. Viz obr. (PFP-012)",
+      "sourceNumber": 67,
+      "question": "Jaká je pravá vzdušná rychlost (TAS) (kt) a spotřeba paliva při letu se 70 % výkonu v letové hladině 60 za následujících podmínek? Teplota: ISA - 20 °C QNH: 980 hPa. Viz obr. (PFP-012)",
       "options": [
         "95 kt. 19.6 l/h",
         "100 kt. 19.3 l/h",
@@ -13589,8 +13589,8 @@ window.PPL_QUESTIONS = {
       "explanation": "FL 60 je tlaková výška 6000 ft; ISA−20 odpovídá přibližně −17 °C. V PFP-012 čti hodnoty TAS a FF pro 70 % výkonu."
     },
     {
-      "sourceNumber": "68",
-      "question": "Jaká je spotřeba paliva a pravá vzdušná rychlost při letu se 60 % výkonu v letové hladině 85 a při teplotě vnějšího vzduchu-25 °C? Viz obr. (PFP-014)",
+      "sourceNumber": 68,
+      "question": "Jaká je spotřeba paliva a pravá vzdušná rychlost při letu se 60 % výkonu v letové hladině 85 a při teplotě vnějšího vzduchu -25 °C? Viz obr. (PFP-014)",
       "options": [
         "spotřeba paliva: 20 l. TAS: 89 kt",
         "spotřeba paliva: 18.5 l. TAS: 85 kt",
@@ -13605,10 +13605,10 @@ window.PPL_QUESTIONS = {
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p15-68",
       "image": "./assets/questions/PFP-014.jpg",
       "imageCode": "PFP-014",
-      "explanation": "Ve FL 85 je tlaková výška 8500 ft. Pro OAT −25 °C a výkon 60 % čti TAS a spotřebu v PFP-014. Jednotku paliva v extrahované odpovědi ověř: pro průtok se očekává l/h."
+      "explanation": "Na grafu PFP-014 je 60 % výkonu uprostřed mezi 55 % (17 l/h) a 65 % (20 l/h). Průtok je tedy 18,5 l/h. Pro 8 500 ft a −25 °C vychází TAS přibližně 85 kt. V odpovědi ÚCL je u spotřeby zkráceně uvedeno jen „l“."
     },
     {
-      "sourceNumber": "69",
+      "sourceNumber": 69,
       "question": "Jakou rychlostí je třeba stoupat do letové hladiny (FL) 75 po odletu z letiště s tlakovou výškou 3000 ft při vzletové hmotnosti 3000 lbs? OAT na letišti: 25 °C OAT ve FL 75: 0° C. Viz obr. (PFP-023)",
       "options": [
         "90 kt",
@@ -13627,8 +13627,8 @@ window.PPL_QUESTIONS = {
       "explanation": "Z PFP-023 určete doporučenou rychlost pro stoupání při hmotnosti 3000 lb, od 3000 ft do FL 75 a zadaných teplotách."
     },
     {
-      "sourceNumber": "70",
-      "question": "Jaká je spotřeba paliva pro nastoupání z FL 65 do FL 95 za následujících podmínek? Hmotnost letadla: 3000 lb. OAT ve FL 65:-5° C OAT ve FL 95:-15° C. Viz obr. (PFP-023)",
+      "sourceNumber": 70,
+      "question": "Jaká je spotřeba paliva pro nastoupání z FL 65 do FL 95 za následujících podmínek? Hmotnost letadla: 3000 lb. OAT ve FL 65: -5° C OAT ve FL 95: -15° C. Viz obr. (PFP-023)",
       "options": [
         "2 GAL",
         "1 GAL",
@@ -13646,8 +13646,8 @@ window.PPL_QUESTIONS = {
       "explanation": "Pro úsek FL 65 až FL 95 odečti kumulativní palivo v PFP-023 na obou hladinách a vypočti rozdíl. Použij příslušnou hmotnost a teploty."
     },
     {
-      "sourceNumber": "71",
-      "question": "Jaká je uletěná vzdálenost pro nas t oupání z FL 65 do FL 95 za následujících podmínek: Hmotnost letadla: 3000 lb. OAT ve FL 65:-5 °C OAT ve FL 95:-15° C. Viz obr. (PFP-023)",
+      "sourceNumber": 71,
+      "question": "Jaká je uletěná vzdálenost pro nastoupání z FL 65 do FL 95 za následujících podmínek: Hmotnost letadla: 3000 lb. OAT ve FL 65: -5 °C OAT ve FL 95: -15° C. Viz obr. (PFP-023)",
       "options": [
         "10 NM",
         "6 NM",
@@ -13665,7 +13665,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Pro vzdálenost stoupání od FL 65 do FL 95 odečti vzdálenosti v diagramu PFP-023 a vezmi jejich rozdíl."
     },
     {
-      "sourceNumber": "72",
+      "sourceNumber": 72,
       "question": "Jaká je uletěná vzdálenost pro nastoupání do letové hladiny (FL) 75 po odletu z letiště s tlakovou výškou 3000 ft při vzletové hmotnosti 3000 lbs? OAT na letišti: 25 °C OAT ve FL 75: 0° C. Viz obr. (PFP-023)",
       "options": [
         "10 NM",
@@ -13684,7 +13684,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Z grafu PFP-023 urči kumulativní vzdálenost stoupání pro 3000 lb a rozdíl mezi 3000 ft a FL 75 za zadaných teplot."
     },
     {
-      "sourceNumber": "73",
+      "sourceNumber": 73,
       "question": "Pojem maximální hodnota nadmořské výšky terénu (maximum elevation figure – MEF) je definován jako:",
       "options": [
         "nejvyšší nadmořská výška terénu v oblasti pokrývající 30 minut zeměpisné šířky a délky plus bezpečnostní rezerva, zaokrouhleno na nejbližších vyšších 100 ft",
@@ -13692,16 +13692,16 @@ window.PPL_QUESTIONS = {
         "největší nadmořská výška terénu v oblasti pokrývající 30 minut zeměpisné šířky a délky",
         "největší nadmořská výška terénu pokrývající oblast 1 stupně zeměpisné šířky a délky plus bezpečnostní rezerva zaokrouhlená na nejbližších nižších 100 ft"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "category": "Provedeni a planovani letu",
       "aircraft": "Letoun",
       "sourceFile": "7-Vykonnost-a-planovani-letu-letoun (2).pdf",
       "page": 16,
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p16-73",
-      "explanation": "MEF je mapová výšková hodnota maximálního terénu/překážky v dané oblasti s bezpečnostním zaokrouhlením podle pravidel konkrétní mapy. Pro plánování vždy ověř měřítko, jednotky a definici legendy."
+      "explanation": "V této otázce se MEF vztahuje k poli 30′ zeměpisné šířky × 30′ zeměpisné délky. K nejvyšší nadmořské výšce terénu se přičte rezerva a výsledek se zaokrouhlí nahoru na stovky stop. Pevnou rezervu 1 000 ft zadání pro MEF nestanoví."
     },
     {
-      "sourceNumber": "74",
+      "sourceNumber": 74,
       "question": "Jaký je účel čar protínajících trať letu při srovnávací navigaci?",
       "options": [
         "pro vizualizaci omezení doletu od letiště odletu",
@@ -13718,7 +13718,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Příčné orientační linie jako řeky, silnice a železnice mohou sloužit jako záchytné linie, které pilot pozná při odchylce od plánované trasy."
     },
     {
-      "sourceNumber": "75",
+      "sourceNumber": 75,
       "question": "Polokruhové pravidlo pro lety VFR je založeno na:",
       "options": [
         "magnetické trati (MC)",
@@ -13735,7 +13735,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Polokruhové pravidlo používá magnetickou trať (track), nikoli zeměpisný kurs, magnetický heading ani směr větru."
     },
     {
-      "sourceNumber": "76",
+      "sourceNumber": 76,
       "question": "Jaká je nejnižší možná letová hladina za VFR po zeměpisné trati 181° při deklinaci 3° na východ?",
       "options": [
         "FL 055",
@@ -13752,7 +13752,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Zeměpisná trať 181°, východní deklinace 3°: magnetická trať = 181° − 3° = 178°. Pro magnetickou trať 000–179° se při příslušném použití tabulky VFR vybírají liché tisíce + 500 ft; zde FL 055."
     },
     {
-      "sourceNumber": "77",
+      "sourceNumber": 77,
       "question": "Horní hranice LO R 16 je: Viz obr. (PFP-056)",
       "options": [
         "FL 150",
@@ -13771,7 +13771,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Horní hranici omezeného prostoru LO R 16 odečti z přílohy PFP-056. Údaj a aktivaci konkrétního prostoru v reálném letu ověř v aktuálním AIP a NOTAM."
     },
     {
-      "sourceNumber": "78",
+      "sourceNumber": 78,
       "question": "Horní hranice LO R 4 je: Viz obr. (PFP-030)",
       "options": [
         "4,500 ft MSL",
@@ -13790,7 +13790,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Horní hranici prostoru LO R 4 odečti z PFP-030. Historický testový údaj se nemusí shodovat se současným vzdušným prostorem."
     },
     {
-      "sourceNumber": "79",
+      "sourceNumber": 79,
       "question": "Kolik paliva pro pojíždění musí být spotřebováno před vzletem, aby se snížila hmotnost letadla na maximální vzletovou hmotnost? Maximální hmotnost při zahájení letu: 1150 kg, skutečná hmotnost při zahájení letu: 1148 kg, maximální vzletová hmotnost: 1145 kg.",
       "options": [
         "4 litry",
@@ -13807,10 +13807,10 @@ window.PPL_QUESTIONS = {
       "explanation": "Přebytek hmotnosti při zahájení pojíždění proti MTOM je 1148 − 1145 = 3 kg. Při hustotě AVGAS 0,72 kg/l vychází 3/0,72 = 4,17 l; test zaokrouhluje na 4 l, ale pro skutečný provoz se nesmí MTOM překročit."
     },
     {
-      "sourceNumber": "80",
+      "sourceNumber": 80,
       "question": "Jsou-li dány následující údaje, jaké je množství traťového paliva? Palivo pro pojíždění: 5 litrů, palivo pro vzlet a stoupání: 12 litrů, palivo pro let po trati: 25 litrů, palivo pro klesání, přiblížení a přistání: 7 litrů, palivo pro pojíždění a zajetí na místo stání: 3 litry, palivo pro let na náhradní letiště: 13 litrů, konečná záloha paliva: 10 litrů.",
       "options": [
-        "4 4 litrů",
+        "44 litrů",
         "75 litrů",
         "52 litrů",
         "49 litrů"
@@ -13824,8 +13824,8 @@ window.PPL_QUESTIONS = {
       "explanation": "Traťové palivo pro úsek od vzletu do přistání = 12 l (vzlet/stoupání) + 25 l (trať) + 7 l (klesání/přiblížení) = 44 l. Palivo pro pojíždění, náhradní letiště a finální rezerva se připočítává samostatně."
     },
     {
-      "sourceNumber": "81",
-      "question": "Podle letecké mapy má letiště Friesach/Hirt (LOKH) travnatou vzletovou a přistávací dráhu dlouhou 707 m. Dráha v provozu je 17 při větru 180 10 kt. Požadovaná délka přistání pro Vaše letadlo je za současných podmínek 550 m. Vezmete-li v úvahu uvedený NOTAM, je bezpečné plánovat LOKH jako náhradní letiště? Viz obr. (PFP-026)",
+      "sourceNumber": 81,
+      "question": "Podle letecké mapy má letiště Friesach/Hirt (LOKH) travnatou vzletovou a přistávací dráhu dlouhou 707 m. Dráha v provozu je 17 při větru 180 10kt. Požadovaná délka přistání pro Vaše letadlo je za současných podmínek 550 m. Vezmete-li v úvahu uvedený NOTAM, je bezpečné plánovat LOKH jako náhradní letiště? Viz obr. (PFP-026)",
       "options": [
         "ne",
         "ano",
@@ -13840,10 +13840,10 @@ window.PPL_QUESTIONS = {
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p18-81",
       "image": "./assets/questions/PFP-026.jpg",
       "imageCode": "PFP-026",
-      "explanation": "Nestačí porovnat 707 m dráhy a potřebných 550 m: je nutné aplikovat NOTAM z PFP-026, který může použitelnou délku nebo dráhu omezit."
+      "explanation": "NOTAM v PFP-026 posouvá práh dráhy 17 o 207 m. Pro přistání zbývá 707 − 207 = 500 m (LDA). Letadlo potřebuje 550 m, takže pro zadanou dráhu chybí 50 m."
     },
     {
-      "sourceNumber": "82",
+      "sourceNumber": 82,
       "question": "Do jaké výšky jsou zakázány přelety podle uvedené zprávy NOTAM? Viz obr. (PFP-024)",
       "options": [
         "nadmořská výška 9500 ft MSL",
@@ -13859,10 +13859,10 @@ window.PPL_QUESTIONS = {
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p18-82",
       "image": "./assets/questions/PFP-024.jpg",
       "imageCode": "PFP-024",
-      "explanation": "Výškový limit z NOTAM PFP-024 odečti z pole E a příslušného rozsahu. Rozlišuj AGL a MSL; bez přílohy výsledek nelze nezávisle přezkoušet."
+      "explanation": "Ve zprávě NOTAM v PFP-024 určuje pole F) dolní hranici GND a pole G) horní hranici 9 500 FT AMSL. Jde o nadmořskou výšku."
     },
     {
-      "sourceNumber": "83",
+      "sourceNumber": 83,
       "question": "EOBT (předpokládaný čas zahájení letu) se uvádí do letového plánu jako:",
       "options": [
         "středoevropský čas (CET)",
@@ -13879,7 +13879,7 @@ window.PPL_QUESTIONS = {
       "explanation": "EOBT (Estimated Off-Block Time) je plánovaný čas zahájení pohybu ze stání uváděný v UTC; nejde o čas skutečného vzletu."
     },
     {
-      "sourceNumber": "84",
+      "sourceNumber": 84,
       "question": "Podle plánu letu o jaký druh letu se jedná? Viz obr. (PFP-051a)",
       "options": [
         "let v noci podle pravidel letu za vidu",
@@ -13898,7 +13898,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Typ letu zjistíš z příslušných polí formuláře ATS FPL v PFP-051a; označení VFR a noc je nutné interpretovat společně."
     },
     {
-      "sourceNumber": "85",
+      "sourceNumber": 85,
       "question": "Rychlost uvedená v letovém plánu je: Viz obr. (PFP-051)",
       "options": [
         "100 m/h",
@@ -13914,10 +13914,10 @@ window.PPL_QUESTIONS = {
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p18-85",
       "image": "./assets/questions/PFP-051.jpg",
       "imageCode": "PFP-051",
-      "explanation": "Položka rychlosti v letovém plánu může být zapsána například N0100 = 100 kt. Přesné pole a zápis ověř v obrázku PFP-051."
+      "explanation": "V poli 15 letového plánu PFP-051 je uvedeno N a 0100. Písmeno N označuje uzly a číslice 0100 udávají rychlost 100 kt."
     },
     {
-      "sourceNumber": "86",
+      "sourceNumber": 86,
       "question": "Co je třeba provést při mezinárodním letu?",
       "options": [
         "schválit výjimku",
@@ -13934,7 +13934,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při přeshraničních letech platí povinnosti podání letového plánu a místní výjimky podle konkrétního vzdušného prostoru a pravidel. Zkontroluj aktuální AIP a SERA; znění historické testové otázky může být zjednodušené."
     },
     {
-      "sourceNumber": "87",
+      "sourceNumber": 87,
       "question": "Komu může být za letu podán letový plán?",
       "options": [
         "letové informační službě (FIS)",
@@ -13951,7 +13951,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Za letu lze v příslušných situacích podat ATS letový plán stanovišti FIS. Pilot musí uvést požadované náležitosti a respektovat případné lhůty či postupy."
     },
     {
-      "sourceNumber": "88",
+      "sourceNumber": 88,
       "question": "Jaký je rozdíl mezi pravou vzdušnou rychlostí v silném větru do zad a v klidném vzduchu?",
       "options": [
         "pro maximální dolet jsou stejné",
@@ -13968,7 +13968,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při zadním větru je pro maximální dolet často výhodná mírně nižší rychlost vůči vzduchu než v bezvětří; optimalizuje se poměr traťové rychlosti ke spotřebě."
     },
     {
-      "sourceNumber": "89",
+      "sourceNumber": 89,
       "question": "Jak se chová pravá vzdušná rychlost při letu konstantní indikovanou rychlostí ve stoupání?",
       "options": [
         "roste",
@@ -13985,7 +13985,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při stálé IAS roste s výškou zpravidla TAS, protože nižší hustota vzduchu vyžaduje pro stejný dynamický tlak vyšší skutečnou rychlost."
     },
     {
-      "sourceNumber": "90",
+      "sourceNumber": 90,
       "question": "Je dáno: Palivo při vzletu = 200 lbs, palivo pro let na náhradní letiště = 40 lbs, konečná záloha paliva = 30 lbs. Po 25 minutách letu je zbývající palivo 120 lbs. Pokud se spotřeba paliva nezmění, zbývající doba letu na cílové letiště by neměla překročit:",
       "options": [
         "15.6 min",
@@ -14002,7 +14002,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Spotřeba v první části letu = (200 − 120) lb / 25 min = 3,2 lb/min. K cíli lze využít 120 − 40 − 30 = 50 lb; zbývající maximální čas = 50/3,2 = 15,625 min."
     },
     {
-      "sourceNumber": "91",
+      "sourceNumber": 91,
       "question": "Pro let VFR je dáno: Palivo při vzletu je 180 kg včetně záložního paliva, které je 30 % z paliva při vzletu. Po uletění poloviny vzdálenosti je zbývající palivo 100 kg. Podmínky při dokončení letu se nezmění. Stanovte zbytek paliva po přistání na cílovém letišti:",
       "options": [
         "20 kg",
@@ -14019,7 +14019,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Po polovině trasy bylo spotřebováno 180 − 100 = 80 kg. Za stejných podmínek se na druhé polovině spotřebuje také 80 kg a po přistání zůstane 20 kg; plánovaná rezerva je ale 0,30 × 180 = 54 kg, takže plán by nebyl přijatelný."
     },
     {
-      "sourceNumber": "92",
+      "sourceNumber": 92,
       "question": "Při letu VFR je na kontrolním bodu zbývající využitelné palivo 80 USG. Záloha paliva je 20 USG. Zbývající doba letu dle letového plánu je 2h 20min. Jaká je největší přijatelná spotřeba paliva (FF) pro zbytek letu?",
       "options": [
         "FF = 25.7 USG/hod",
@@ -14036,7 +14036,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Použitelné palivo nad zálohu = 80 − 20 = 60 USG. Čas 2 h 20 min = 2,333 h. Nejvyšší průměrný průtok = 60 / 2,333 = 25,7 USG/h."
     },
     {
-      "sourceNumber": "93",
+      "sourceNumber": 93,
       "question": "(Pro tuto otázku použijte přílohu nebo CAP697 SEP1 obr. 2.2 tabulka 2.2.3). Je plánován let z EDWF (Leer Papenburg) do EDWH (Oldenburg Hatten) za následujících podmínek: Výška letu po trati = FL 75, teplota = ISA, traťová hmotnost = 3400 lbs, nastavení výkonu = 23.0 in. HG @ 2300 RPM. Stanovte pravou vzdušnou rychlost (TAS) a spotřebu paliva (FF):",
       "options": [
         "TAS = 160 kt FF = 11.9 GPH",
@@ -14052,18 +14052,18 @@ window.PPL_QUESTIONS = {
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p20-93",
       "image": "./assets/questions/CAP697_TABLE-2-2-3.jpg",
       "imageCode": "CAP697_TABLE-2-2-3",
-      "explanation": "Z CAP 697 SEP1, tabulky 2.2.3 odečti při FL 75, ISA, 3400 lb, 23 inHg a 2300 RPM TAS a FF. Bez tabulky nelze jejich číselnou hodnotu nezávisle dopočítat."
+      "explanation": "V tabulce CAP 697 č. 2.2.3 použij blok ISA 0 a sloupce KTAS a GPH. FL 75 leží ve třech čtvrtinách intervalu od 6 000 do 8 000 ft. Z hodnot 159 a 160 kt, resp. 12,0 a 11,9 GPH vychází po zaokrouhlení 160 kt TAS a 11,9 GPH."
     },
     {
-      "sourceNumber": "94",
-      "question": "(Pro tuto otázku použijte přílohu nebo CAP697 SEP1 obr. 2.2 tabulka 2.2.3) Při plánování letu z EDWH (Oldenburg Hatten) do EDWF (Leer Papenburg) je dáno: Letová hladina = FL 65, teplota = ISA+20, hmotnost = 3400 lbs, nastavení výkonu = 23.0 in. HG @ 2300 R PM. Jaká bude indikovaná rychlost (IAS) a spotřeba paliva?",
+      "sourceNumber": 94,
+      "question": "(Pro tuto otázku použijte přílohu nebo CAP697 SEP1 obr. 2.2 tabulka 2.2.3) Při plánování letu z EDWH (Oldenburg Hatten) do EDWF (Leer Papenburg) je dáno: Letová hladina = FL 65, teplota = ISA+20, hmotnost = 3400 lbs, nastavení výkonu = 23.0 in. HG @ 2300 RPM. Jaká bude indikovaná rychlost (IAS) a spotřeba paliva?",
       "options": [
-        "IAS = 142 kt FF = 1 1.5 galonů za hodinu",
-        "IAS = 145 kt FF = 11. 0 galonů za hodinu",
-        "IAS = 158kt FF = 11. 0 galonů za hodinu",
-        "IAS = 150 kt FF = 12. 0 galonů za hodinu"
+        "IAS = 142 kt FF = 11.5 galonů za hodinu",
+        "IAS = 145 kt FF = 11.0 galonů za hodinu",
+        "IAS = 158kt FF = 11.0 galonů za hodinu",
+        "IAS = 150 kt FF = 12.0 galonů za hodinu"
       ],
-      "correctIndex": 3,
+      "correctIndex": 0,
       "category": "Provedeni a planovani letu",
       "aircraft": "Letoun",
       "sourceFile": "7-Vykonnost-a-planovani-letu-letoun (2).pdf",
@@ -14071,11 +14071,11 @@ window.PPL_QUESTIONS = {
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p20-94",
       "image": "./assets/questions/CAP697_TABLE-2-2-3.jpg",
       "imageCode": "CAP697_TABLE-2-2-3",
-      "explanation": "V CAP 697 SEP1, tabulce 2.2.3, vyhledej FL 65, ISA+20, 3400 lb, 23 inHg a 2300 RPM. Rozlišuj IAS od TAS."
+      "explanation": "V tabulce CAP 697 č. 2.2.3 vyber blok ISA +20 a sloupce KIAS a GPH. FL 65 je čtvrtina cesty od 6 000 do 8 000 ft. Rychlost vyjde 142 + 0,25 × (140 − 142) = 141,5 kt a průtok 11,5 + 0,25 × (11,4 − 11,5) = 11,475 gal/h. Po zaokrouhlení je to 142 kt IAS a 11,5 gal/h."
     },
     {
-      "sourceNumber": "95",
-      "question": "(Pro tuto otázku použijte přílohu nebo CAP697 SEP1 obr. 2.2 tabulka 2.2.3) Pro plánování letu je dáno: Doba letu \"nad-nad\" = 2h 43min, tlaková výška = 6.500 ft, teplota = ISA-20, nastavení výkonu = 2300 RPM, palivo pro pojíždění = 2 USG, dodatečný čas na stoupání = 7 min, dodatečný čas na přiblížení a přistání = 10 min. Záložní palivo má být 30% traťového paliva. Stanovte minimální množství paliva při zahájení letu.",
+      "sourceNumber": 95,
+      "question": "(Pro tuto otázku použijte přílohu nebo CAP697 SEP1 obr. 2.2 tabulka 2.2.3) Pro plánování letu je dáno: Doba letu \"nad - nad\" = 2h 43min, tlaková výška = 6.500 ft, teplota = ISA-20, nastavení výkonu = 2300 RPM, palivo pro pojíždění = 2 USG, dodatečný čas na stoupání = 7 min, dodatečný čas na přiblížení a přistání = 10 min. Záložní palivo má být 30% traťového paliva. Stanovte minimální množství paliva při zahájení letu.",
       "options": [
         "50.4 USG",
         "39.2 USG",
@@ -14090,11 +14090,11 @@ window.PPL_QUESTIONS = {
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p21-95",
       "image": "./assets/questions/CAP697_TABLE-2-2-3.jpg",
       "imageCode": "CAP697_TABLE-2-2-3",
-      "explanation": "Čas traťového letu 2 h 43 min = 2,7167 h. Připočti příslušné palivo pro 7 min stoupání, 10 min přiblížení, 2 USG na pojíždění a rezervu 30 % traťového paliva; průtok je nutné odečíst z CAP 697 SEP1."
+      "explanation": "Po přičtení 7 a 10 minut k 2 h 43 min vyjdou přesně 3 hodiny. Pro ISA −20 a 6 500 ft je v tabulce 2.2.3 průtok přibližně 12,4 USG/h. S 30% zálohou a 2 USG na pojíždění vychází 3 × 12,4 × 1,30 + 2 = 50,36 USG, tedy 50,4 USG."
     },
     {
-      "sourceNumber": "96",
-      "question": "(Pro tuto otázku použijte přílohu nebo CAP697 SEP1 obr. 2.2 tabulka 2.2.3) Pro pláno vání letu je dáno: Doba letu \"nad-nad\" = 2h 42min, tlaková výška = 7.500 ft, teplota = ISA, nastavení výkonu = 2300 RPM, palivo pro pojíždění = 2 USG, dodatečný čas na stoupání = 8 min, dodatečný čas na přiblížení a přistání = 10 min. Záloha paliva má být 30 % traťového paliva. Stanovte minimální množství paliva při zahájení letu.",
+      "sourceNumber": 96,
+      "question": "(Pro tuto otázku použijte přílohu nebo CAP697 SEP1 obr. 2.2 tabulka 2.2.3) Pro plánování letu je dáno: Doba letu \"nad - nad\" = 2h 42min, tlaková výška = 7.500 ft, teplota = ISA, nastavení výkonu = 2300 RPM, palivo pro pojíždění = 2 USG, dodatečný čas na stoupání = 8 min, dodatečný čas na přiblížení a přistání = 10 min. Záloha paliva má být 30 % traťového paliva. Stanovte minimální množství paliva při zahájení letu.",
       "options": [
         "48.4 USG",
         "37.7 USG",
@@ -14109,10 +14109,10 @@ window.PPL_QUESTIONS = {
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p21-96",
       "image": "./assets/questions/CAP697_TABLE-2-2-3.jpg",
       "imageCode": "CAP697_TABLE-2-2-3",
-      "explanation": "Čas traťového letu 2 h 42 min = 2,7 h. Přidej 8 min stoupání, 10 min přiblížení, 2 USG na pojíždění a rezervu 30 % traťového paliva; spotřebu odečti v CAP 697 SEP1."
+      "explanation": "K 2 h 42 min přidej 8 a 10 minut. Pro 3 hodiny letu při ISA a 7 500 ft počítej z tabulky 2.2.3 přibližně 11,9 USG/h. S 30% zálohou a 2 USG na pojíždění vychází 3 × 11,9 × 1,30 + 2 = 48,41 USG, tedy 48,4 USG."
     },
     {
-      "sourceNumber": "97",
+      "sourceNumber": 97,
       "question": "Pro let je dáno: Traťové palivo = 70 US galonů, palivo pro mimořádné okolnosti = 5 % traťového paliva, palivo pro let na náhradní letiště a konečná záloha paliva = 20 US galonů, využitelné palivo při vzletu = 95 US galonů. Po uletění poloviny vzdálenosti bylo spotřebováno 40 US galonů. Předpokládejte, že se spotřeba paliva nezmění. Který výrok je pravdivý?",
       "options": [
         "zbývající palivo nestačí pro přistání na cílovém letišti se zbývajícím palivem pro let na náhradní letiště a s konečnou zálohou paliva",
@@ -14120,16 +14120,16 @@ window.PPL_QUESTIONS = {
         "po přistání zbyde 5.0 US galonů plus palivo pro let na náhradní letiště a konečná záloha paliva",
         "po přistání zbyde celkem 40.0 US galonů paliva"
       ],
-      "correctIndex": 2,
+      "correctIndex": 0,
       "category": "Provedeni a planovani letu",
       "aircraft": "Letoun",
       "sourceFile": "7-Vykonnost-a-planovani-letu-letoun (2).pdf",
       "page": 21,
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p21-97",
-      "explanation": "Při stejné spotřebě po polovině trasy bude dalších 40 USG, tedy zůstane 95 − 80 = 15 USG. To je méně než 20 USG pro náhradní letiště a finální rezervu; uvedený klíč '5 plus 20' je v rozporu se zadanými údaji a vyžaduje opravu."
+      "explanation": "V polovině trati zbývá 95 − 40 = 55 US galonů. Na druhou polovinu spotřebuješ dalších 40, takže po přistání zbude celkem 15 US galonů. Na náhradní letiště a konečnou zálohu potřebuješ dohromady 20. Chybí tedy 5 US galonů."
     },
     {
-      "sourceNumber": "98",
+      "sourceNumber": 98,
       "question": "Pro let je dáno: Traťové palivo = 70 US galonů, palivo pro mimořádné okolnosti = 5 % traťového paliva, palivo pro let na náhradní letiště a konečná zásoba paliva = 20 US galonů. Využitelné palivo při vzletu = 90 US galonů. Po uletění poloviny vzdálenosti bylo spotřebováno 30 US galonů. Předpokládejte, že spotřeba paliva zůstane nezměněna. Který výrok je pravdivý?",
       "options": [
         "po přistání bude zbytek paliva 10.0 US galonů plus palivo pro let na náhradní letiště a konečná záloha paliva",
@@ -14146,7 +14146,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Za první polovinu trati se spotřebovalo 30 USG, takže za stejných podmínek bude za druhou polovinu spotřebováno dalších 30 USG. Z 90 USG po přistání zbude 90 − 30 − 30 = 30 USG celkem. Z toho 20 USG tvoří palivo pro náhradní letiště a konečnou zálohu; nad tyto rezervy tedy zbývá 10 USG. Proto je správná první možnost: 10 USG PLUS 20 USG vyhrazených rezerv."
     },
     {
-      "sourceNumber": "99",
+      "sourceNumber": 99,
       "question": "(Pro tuto otázku použijte přílohu PFP-061) Jaký symbol dle ICAO označuje skupinu neosvětlených překážek?",
       "options": [
         "A",
@@ -14162,10 +14162,10 @@ window.PPL_QUESTIONS = {
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p22-99",
       "image": "./assets/questions/PFP-061.jpg",
       "imageCode": "PFP-061",
-      "explanation": "Symbol skupiny neosvětlených překážek musí být určen podle konkrétních příkladů v PFP-061. Bez čitelné obrazové přílohy nelze nezávisle ověřit písmeno odpovědi."
+      "explanation": "V PFP-061 značí dvojice překrývajících se symbolů skupinu překážek. Varianta C je bez paprsků označujících osvětlení."
     },
     {
-      "sourceNumber": "100",
+      "sourceNumber": 100,
       "question": "(Pro tuto otázku použijte přílohu PFP-062) Jaký symbol dle ICAO označuje civilní letiště (ne mezinárodní) se zpevněnou vzletovou a přistávací drahou?",
       "options": [
         "A",
@@ -14181,10 +14181,10 @@ window.PPL_QUESTIONS = {
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p22-100",
       "image": "./assets/questions/PFP-062.jpg",
       "imageCode": "PFP-062",
-      "explanation": "Značku civilního letiště se zpevněnou RWY určuj z legendy mapy PFP-062. Písmeno volby není možné doložit bez obrázku."
+      "explanation": "V PFP-062 hledej kruh s plnou modrou značkou dráhy. V nabídce odpovídá zpevněné dráze civilního vnitrostátního letiště symbol A."
     },
     {
-      "sourceNumber": "101",
+      "sourceNumber": 101,
       "question": "(Pro tuto otázku použijte přílohu PFP-063) Jaký symbol dle ICAO označuje nadmořskou výšku bodu?",
       "options": [
         "A",
@@ -14200,7 +14200,7 @@ window.PPL_QUESTIONS = {
       "id": "7-vykonnost-a-planovani-letu-letoun-2-p22-101",
       "image": "./assets/questions/PFP-063.jpg",
       "imageCode": "PFP-063",
-      "explanation": "Nadmořskou výšku bodu (spot elevation) v mapě rozpoznáš podle příslušného symbolu a číselné výšky; přesnou možnost je potřeba potvrdit z PFP-063."
+      "explanation": "V PFP-063 je u možnosti C černá tečka s číslem 1737. Tečka určuje polohu bodu a číslo udává jeho nadmořskou výšku."
     },
     {
       "sourceNumber": 1,

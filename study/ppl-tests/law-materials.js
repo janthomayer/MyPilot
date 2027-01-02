@@ -12,6 +12,7 @@ const LawMaterials = (() => {
 
   // The last printed number on each page also fixes the expected bank size.
   const subjects = {
+    'Provedeni a planovani letu': {code:'PFP', ends:[5,9,14,19,24,29,34,38,43,48,53,58,63,67,71,76,80,85,90,94,97,101]},
     Komunikace: {key:'com-ucl-2020', code:'COM', ends:[5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,79,84,87]},
     'Letove zasady': {key:'pof-ucl-2021', code:'PFA', ends:Array.from({length:20},(_,i)=>5*(i+1))},
     'Provozni postupy': {key:'opr-ucl-2020', code:'OPR', ends:[4,9,14,19,24,29,34,38,42,47,52,57,60]}
@@ -99,7 +100,8 @@ const LawMaterials = (() => {
       mapRequest = null;
     }
     async function official(base) {
-      return mergeOfficial(base, await read(subjects[base[0].category].key));
+      const {key} = subjects[base[0].category];
+      return key ? mergeOfficial(base, await read(key)) : base;
     }
     return {questions, official, map, close};
   }
