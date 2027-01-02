@@ -10,24 +10,33 @@ const LawMaterials = (() => {
       Number.isInteger(q.correctIndex) && q.correctIndex >= 0 && q.correctIndex < 4;
   }
 
-  // Insert the missing official items in source order. The existing IDs
-  // are also used by saved sessions, favorites and subject resets.
-  function mergeCommunication(base, payload) {
+  // The last printed number on each page also fixes the expected bank size.
+  const subjects = {
+    Komunikace: {key:'com-ucl-2020', code:'COM', ends:[5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,79,84,87]},
+    'Letove zasady': {key:'pof-ucl-2021', code:'PFA', ends:Array.from({length:20},(_,i)=>5*(i+1))},
+    'Provozni postupy': {key:'opr-ucl-2020', code:'OPR', ends:[4,9,14,19,24,29,34,38,42,47,52,57,60]}
+  };
+
+  // Reuse the subject's ID format so saved sessions and favorites stay valid.
+  function mergeOfficial(base, payload) {
     if (!payload) return base;
+    const {category, aircraft, sourceFile, id} = base[0];
+    const {ends} = subjects[category];
+    const prefix = id.replace(/p1-1$/, '');
     const items = payload.questions.map(q => {
       const n = q.sourceNumber;
-      const page = Math.ceil((n >= 80 ? n + 1 : n) / 5);
-      if (!valid(q) || !Number.isInteger(n) || q.page !== page)
-        throw new Error('Invalid communication question ' + n);
+      const page = ends.findIndex(last => n <= last) + 1;
+      if (!valid(q) || !Number.isInteger(n) || !page || q.page !== page)
+        throw new Error('Invalid question ' + category + ' ' + n);
       return {
-        id: 'komunikace-p' + page + '-' + n, category: 'Komunikace', aircraft: 'Spolecne',
-        sourceFile: 'Komunikace.pdf', sourceNumber: n, page, question: q.question,
+        id: prefix + 'p' + page + '-' + n, category, aircraft, sourceFile,
+        sourceNumber: n, page, question: q.question,
         options: q.options, correctIndex: q.correctIndex, explanation: q.explanation
       };
     });
     const merged = [...base,...items].sort((a,b) => a.sourceNumber - b.sourceNumber);
-    if (merged.length !== 87 || merged.some((q,i) => q.sourceNumber !== i+1))
-      throw new Error('Incomplete communication bank');
+    if (merged.length !== ends[ends.length-1] || merged.some((q,i) => q.sourceNumber !== i+1))
+      throw new Error('Incomplete bank for ' + category);
     return merged;
   }
 
@@ -89,10 +98,10 @@ const LawMaterials = (() => {
       if (mapURL) URL.revokeObjectURL(mapURL);
       mapRequest = null;
     }
-    async function communication(base) {
-      return mergeCommunication(base, await read('com-ucl-2020'));
+    async function official(base) {
+      return mergeOfficial(base, await read(subjects[base[0].category].key));
     }
-    return {questions, communication, map, close};
+    return {questions, official, map, close};
   }
-  return {connect, parse, mergeCommunication};
+  return {connect, parse, mergeOfficial, subjects};
 })();

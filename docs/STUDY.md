@@ -90,3 +90,8 @@ Browse and search by licence and subject; open authorized materials; add private
 - The signed-in bank merges the private com-ucl-2020 questions into Komunikace by the printed number in Spojení v1.0, 29 December 2020. Page 16 ends with 79. The ordered mode uses 1–87 and keeps the original order of options. Mixed quizzes use COM labels. No previous session gains extra questions.
 - Restored 49, 60–62, 69, 80–83 and 86–87 for the assigned account. The public subset retains its IDs and numbering. The Study menu reads counts only. No private source file or personal identifier is included here.
 - Question 38 follows the printed key on page 8. Its explanation distinguishes the test answer from L 10/II 5.2.1.5.8. Reviews indicate when the updated key differs from the original grade. Finished test scores remain unchanged.
+
+### 2027-01-02 · Principles of Flight and Operational Procedures
+
+- Ordered practice follows Letové zásady v1.2 (8 January 2021, 1–100) and Provozní postupy v1.0 (10 December 2020, 1–60). The private pof-ucl-2021 and opr-ucl-2020 rows supply questions 8 and 30 respectively. Mixed exams label these subjects PFA and OPR.
+- The printed keys apply to PFA 4 and 22 and OPR 16. Reviews use the updated key while finished results keep their original scores. Existing IDs and answer order are unchanged.

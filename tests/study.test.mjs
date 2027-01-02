@@ -45,7 +45,7 @@ function app(answer){
     then(resolve,reject){
       counts.push(this);
       if(name!=='mypilot_ppl_materials')return reject(new Error('Unexpected metadata read'));
-      const data=this.filters.user_id==='guest-test'?[{question_count:110},{question_count:11}]:[];
+      const data=this.filters.user_id==='guest-test'?[{question_count:110},{question_count:11},{question_count:1},{question_count:1}]:[];
       return Promise.resolve({data}).then(resolve,reject);
     },
     async abortSignal(signal){
@@ -204,8 +204,8 @@ test('Study adds only the active user’s private exam count without reading que
   assert.equal(counts.length,1);
   assert.equal(counts[0].name,'mypilot_ppl_materials');
   assert.equal(counts[0].columns,'question_count');
-  assert.deepEqual(counts[0].filters,{user_id:'guest-test',material_key:['law-supplement','com-ucl-2020']});
-  assert.match(button('Testy PPL(A)').textContent,/1005 otázek/);
+  assert.deepEqual(counts[0].filters,{user_id:'guest-test',material_key:['law-supplement','com-ucl-2020','pof-ucl-2021','opr-ucl-2020']});
+  assert.match(button('Testy PPL(A)').textContent,/1007 otázek/);
   win.MyPilotCloud.user={id:'account-two'};
   emit('mypilot-cloud-ready');await tick();
   assert.match(button('Testy PPL(A)').textContent,/884 otázek/);

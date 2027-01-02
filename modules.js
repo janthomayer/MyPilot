@@ -322,7 +322,7 @@ function renderStudyMenu(d,textbooks,tracks){
   if(owner&&cloud.client){
     // Avoid downloading the private questions or the map on the Study menu.
     cloud.client.from('mypilot_ppl_materials').select('question_count')
-      .eq('user_id',owner).in('material_key',['law-supplement','com-ucl-2020'])
+      .eq('user_id',owner).in('material_key',['law-supplement','com-ucl-2020','pof-ucl-2021','opr-ucl-2020'])
       .then(({data,error})=>{
         if(!error&&data&&examCount.isConnected&&window.MyPilotCloud?.user?.id===owner)
           examCount.textContent=data.reduce((sum,row)=>sum+row.question_count,baseCount)+' otázek';

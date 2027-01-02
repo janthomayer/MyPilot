@@ -1306,7 +1306,7 @@ window.PPL_QUESTIONS = {
       "explanation": "VKV/VHF letecké spojení se šíří převážně přímou viditelností. Větší výška letadla zpravidla prodlužuje rádiový horizont a zlepšuje možnost příjmu vzdálených stanic; ionosférické efekty typické pro HF zde nejsou hlavním faktorem."
     },
     {
-      "sourceNumber": "1",
+      "sourceNumber": 1,
       "question": "Zařízení na náběžné hraně křídla, např. sloty, v porovnání s klapkami na odtokové hraně křídla:",
       "options": [
         "vytvářejí menší odpor a umožňují dosáhnout větší kritický úhel náběhu",
@@ -1323,8 +1323,8 @@ window.PPL_QUESTIONS = {
       "explanation": "Slot nebo štěrbina na náběžné hraně přivádí energičtější vzduch do mezní vrstvy na horní straně křídla, oddaluje její odtržení a umožňuje dosáhnout vyššího kritického úhlu náběhu. Oproti výrazně vysunutým klapkám na odtokové hraně obvykle přidává méně odporu. Klapky naopak zejména zvyšují zakřivení profilu a maximální vztlak."
     },
     {
-      "sourceNumber": "2",
-      "question": "S tabilita letu podél příčné osy letadla je zajištěna:",
+      "sourceNumber": 2,
+      "question": "Stabilita letu podél příčné osy letadla je zajištěna:",
       "options": [
         "stabilizátorem",
         "směrovým kormidlem",
@@ -1340,10 +1340,10 @@ window.PPL_QUESTIONS = {
       "explanation": "Pohyb kolem příčné osy je klopení (pitch). Podélnou stabilitu při klopení zajišťuje především vodorovná ocasní plocha – stabilizátor – spolu s polohou těžiště. Směrové kormidlo působí kolem svislé osy a křidélka kolem podélné osy; vztlakové klapky nejsou primárním stabilizačním prvkem."
     },
     {
-      "sourceNumber": "3",
+      "sourceNumber": 3,
       "question": "Let rychlostí vyšší než maximální nepřekročitelnou rychlostí (vNE) může mít za následek:",
       "options": [
-        "fl utt er a mechanické poškození křídla",
+        "flutter a mechanické poškození křídla",
         "snížený odpor a zvětšené síly v řízení",
         "zvětšený poměr vztlaku k odporu a větší klouzavost",
         "příliš velký celkový tlak způsobující závadu rychloměru"
@@ -1357,7 +1357,7 @@ window.PPL_QUESTIONS = {
       "explanation": "VNE (never-exceed speed) je maximální nepřekročitelná rychlost stanovená pro daný typ. Nad ní může aerodynamické zatížení nebo aeroelastická nestabilita vyvolat flutter – nebezpečné samobuzené kmitání konstrukce – a následné poškození či destrukci. Proto není překročení VNE přípustné ani v hladkém vzduchu."
     },
     {
-      "sourceNumber": "4",
+      "sourceNumber": 4,
       "question": "Co způsobí námraza na vrtuli?",
       "options": [
         "snížený výkon, pokles otáček",
@@ -1365,16 +1365,16 @@ window.PPL_QUESTIONS = {
         "zvýšený výkon, pokles otáček",
         "zvýšený výkon, nárůst otáček"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "category": "Letove zasady",
       "aircraft": "Letoun",
       "sourceFile": "Letove-zasady-letoun.pdf",
       "page": 1,
       "id": "letove-zasady-letoun-p1-4",
-      "explanation": "Námraza narušuje profil vrtulového listu, snižuje jeho aerodynamickou účinnost, zvyšuje odpor a může způsobit vibrace či nevyváženost. Změna otáček ale závisí na typu vrtule, regulátoru a nastavení výkonu. Původní klíč uvádí nárůst otáček, což nelze považovat za obecné pravidlo pro všechny vrtule; tuto konkrétní volbu je třeba ověřit v původním podkladu."
+      "explanation": "ÚCL uvádí snížený výkon a pokles otáček. Námraza mění profil listů a snižuje tah vrtule. Skutečná změna otáček závisí také na typu vrtule a její regulaci."
     },
     {
-      "sourceNumber": "5",
+      "sourceNumber": 5,
       "question": "Jaká další síla ve směru odporu mající za následek zvýšení požadovaného výkonu působí při ustáleném stoupání letadla?",
       "options": [
         "složka tíhy působící proti směru letu",
@@ -1391,7 +1391,7 @@ window.PPL_QUESTIONS = {
       "explanation": "V ustáleném stoupání působí proti pohybu po šikmé dráze nejen aerodynamický odpor, ale také složka tíhy W·sin(γ), kde γ je úhel stoupání. Potřebný tah tedy musí pokrýt odpor i tuto složku tíhy; při stejných ostatních podmínkách je proto pro stoupání potřeba větší výkon než pro vodorovný let."
     },
     {
-      "sourceNumber": "6",
+      "sourceNumber": 6,
       "question": "Statický tlak v plynech působí:",
       "options": [
         "všemi směry",
@@ -1408,7 +1408,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Statický tlak plynu působí v každém bodě všemi směry. Na povrch tělesa působí kolmo k tomuto povrchu bez ohledu na směr proudění. Nesmí se zaměňovat s dynamickým tlakem q = ½ρV², který souvisí s rychlostí proudění."
     },
     {
-      "sourceNumber": "7",
+      "sourceNumber": 7,
       "question": "Bernoulliho rovnice pro nestlačitelné kapaliny bez tření praví:",
       "options": [
         "celkový tlak = dynamický tlak – statický tlak",
@@ -1425,7 +1425,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Pro ustálené, nevazké a nestlačitelné proudění podél proudnice platí Bernoulliho vztah p + ½ρV² = konstanta (při zanedbání změny výšky). Statický tlak p a dynamický tlak ½ρV² tedy tvoří celkový neboli stagnační tlak. Zrychlí-li se proudění, statický tlak za těchto předpokladů klesá."
     },
     {
-      "sourceNumber": "9",
+      "sourceNumber": 9,
       "question": "Lze předpokládat, že všechny aerodynamické síly působí na těleso v jednom bodu, který se nazývá:",
       "options": [
         "těžiště",
@@ -1475,7 +1475,7 @@ window.PPL_QUESTIONS = {
       "id": "letove-zasady-letoun-p3-11",
       "image": "./assets/questions/PFA-010.jpg",
       "imageCode": "PFA-010",
-      "explanation": "Hloubka profilu je vzdálenost mezi horním a dolním obrysem v příslušném místě tětivy. Číslo 2 zobrazené na PFA-010 je nutné ověřit v diagramu; nezaměňovat hloubku a délku tětivy."
+      "explanation": "Šipka (2) v PFA-010 měří vzdálenost mezi náběžnou a odtokovou hranou. To je hloubka profilu, tedy délka tětivy. Tloušťku profilu ukazuje svislý rozměr (4)."
     },
     {
       "sourceNumber": 12,
@@ -1494,7 +1494,7 @@ window.PPL_QUESTIONS = {
       "id": "letove-zasady-letoun-p3-12",
       "image": "./assets/questions/PFA-010.jpg",
       "imageCode": "PFA-010",
-      "explanation": "Střední čára profilu prochází středy vzdáleností mezi horním a dolním obrysem. Zakřivení střední čáry určuje prohnutí profilu; přiřazení čísla 3 vyžaduje obrázek PFA-010."
+      "explanation": "Přerušovaná křivka (3) v PFA-010 spojuje středy vepsaných kružnic. Je to střední čára profilu."
     },
     {
       "sourceNumber": 13,
@@ -1547,7 +1547,7 @@ window.PPL_QUESTIONS = {
       "id": "letove-zasady-letoun-p3-15",
       "image": "./assets/questions/PFA-009.jpg",
       "imageCode": "PFA-009",
-      "explanation": "Bod přechodu označuje místo změny mezní vrstvy z laminárního na turbulentní proudění. Poloha se mění s Reynoldsovým číslem, drsností a úhlem náběhu; v PFA-009 ověř číslování."
+      "explanation": "V bodě (3) na spodní straně profilu v PFA-009 přechází laminární mezní vrstva v turbulentní. Proudění zde ještě sleduje povrch profilu."
     },
     {
       "sourceNumber": 16,
@@ -1566,7 +1566,7 @@ window.PPL_QUESTIONS = {
       "id": "letove-zasady-letoun-p4-16",
       "image": "./assets/questions/PFA-009.jpg",
       "imageCode": "PFA-009",
-      "explanation": "Bod odtržení je místo, kde se mezní vrstva oddělí od povrchu profilu kvůli nepříznivému tlakovému gradientu. Poloha odtržení ovlivňuje vztlak i odpor; číslo 4 ověř v PFA-009."
+      "explanation": "V bodě (4) v PFA-009 se proudění odděluje od horního povrchu profilu. Za bodem odtržení je vidět víření."
     },
     {
       "sourceNumber": 17,
@@ -1602,10 +1602,10 @@ window.PPL_QUESTIONS = {
       "id": "letove-zasady-letoun-p4-18",
       "image": "./assets/questions/PFA-009.jpg",
       "imageCode": "PFA-009",
-      "explanation": "Stagnační bod je místo na profilu, kde se proudění lokálně zastaví a dynamický tlak se přemění na statický. Jeho poloha se mění s úhlem náběhu; číslo 1 porovnej s PFA-009."
+      "explanation": "V bodě (1) u náběžné hrany v PFA-009 se proud rozděluje nad profil a pod něj. Rychlost proudu vůči profilu v tomto bodě klesá na nulu."
     },
     {
-      "sourceNumber": "19",
+      "sourceNumber": 19,
       "question": "Co se děje v okolí stagnačního bodu?",
       "options": [
         "laminární mezní vrstva se mění na turbulentní",
@@ -1664,13 +1664,13 @@ window.PPL_QUESTIONS = {
         "dopředu, dokud nebyl dosažen kritický úhel náběhu",
         "směrem ke konci křídla"
       ],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "category": "Letove zasady",
       "aircraft": "Letoun",
       "sourceFile": "Letove-zasady-letoun.pdf",
       "page": 5,
       "id": "letove-zasady-letoun-p5-22",
-      "explanation": "Při změně úhlu náběhu se působiště výsledné aerodynamické síly obecně posouvá v podélném směru po tětivě profilu, nikoliv jednoduše ke konci křídla. Označený klíč je fyzikálně podezřelý a vyžaduje ověření originálu."
+      "explanation": "U profilu s kladně prohnutou střední čárou se při zvětšování úhlu náběhu až do kritické hodnoty posouvá působiště vztlaku po tětivě směrem k náběžné hraně."
     },
     {
       "sourceNumber": 23,
@@ -1740,7 +1740,7 @@ window.PPL_QUESTIONS = {
       "id": "letove-zasady-letoun-p6-26",
       "image": "./assets/questions/PFA-003.jpg",
       "imageCode": "PFA-003",
-      "explanation": "Úhel náběhu je úhel mezi tětivou profilu a směrem relativního proudění. Není totožný s podélným sklonem letadla vůči horizontu; v PFA-003 ověř zakreslení."
+      "explanation": "Úhel α v PFA-003 svírá tětiva profilu se směrem nabíhajícího proudu vzduchu (DoF). Jde o úhel náběhu."
     },
     {
       "sourceNumber": 27,
@@ -1777,7 +1777,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Vhodné zkroucení křídla snižuje místní úhel náběhu na koncích. Při přibližování k pádu proto nejprve ztrácí vztlak vnitřní část křídla, zatímco proudění u křidélek zůstává déle připojené. Výsledkem je lepší ovladatelnost kolem podélné osy při vysokém úhlu náběhu."
     },
     {
-      "sourceNumber": "29",
+      "sourceNumber": 29,
       "question": "Který výrok o úhlu náběhu je pravdivý?",
       "options": [
         "zvětšení úhlu náběhu způsobí pokles vztlaku",
@@ -1912,7 +1912,7 @@ window.PPL_QUESTIONS = {
       "id": "letove-zasady-letoun-p8-36",
       "image": "./assets/questions/PFA-011.jpg",
       "imageCode": "PFA-011",
-      "explanation": "Indukovaný odpor je důsledkem vzniku vztlaku a koncových vírů. Při stejné hmotnosti s růstem rychlosti zpočátku klesá přibližně s druhou mocninou rychlosti; křivku 1 zkontroluj v PFA-011."
+      "explanation": "Křivka (1) v PFA-011 klesá s rostoucí rychlostí. V ustáleném vodorovném letu při stejné hmotnosti a hustotě vzduchu klesá indukovaný odpor přibližně s druhou mocninou rychlosti."
     },
     {
       "sourceNumber": 37,
@@ -1949,7 +1949,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Indukovaný odpor je cena za vytváření vztlaku konečným křídlem a vzniká v souvislosti s koncovými víry a downwashem. Proto nepatří mezi škodlivé odpory. Třecí, tvarový a interferenční odpor naopak tvoří jednotlivé složky škodlivého odporu."
     },
     {
-      "sourceNumber": "39",
+      "sourceNumber": 39,
       "question": "Jak se mění indukovaný a škodlivý odpor s narůstající rychlostí při horizontálním ustáleném letu?",
       "options": [
         "indukovaný odpor se zmenšuje a škodlivý odpor se zvětšuje",
@@ -2102,7 +2102,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při překročení kritického úhlu náběhu se proudění na horní straně křídla výrazně odtrhává. Součinitel vztlaku klesá, zatímco součinitel odporu prudce roste. Letoun může ztrácet výšku, i když má nos vysoko; rozhodující je úhel náběhu, nikoli samotná poloha vůči horizontu."
     },
     {
-      "sourceNumber": "48",
+      "sourceNumber": 48,
       "question": "Kritický úhel náběhu:",
       "options": [
         "nezávisí na rychlosti",
@@ -2119,7 +2119,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Kritický úhel náběhu je pro daný profil a konfiguraci přibližně určen aerodynamickými vlastnostmi, nikoli samotnou rychlostí letu. Rychlost, při které jej letoun dosáhne, se však mění s hmotností, násobkem, konfigurací a dalšími podmínkami. Proto lze přetáhnout letoun i při relativně vysoké rychlosti."
     },
     {
-      "sourceNumber": "49",
+      "sourceNumber": 49,
       "question": "Co způsobí snížení pádové rychlosti vS (IAS)?",
       "options": [
         "zmenšení tíhy",
@@ -2176,7 +2176,7 @@ window.PPL_QUESTIONS = {
         "zvětšit podélný sklon, snížit rychlost",
         "přitáhnout výškovku, zvýšit výkon motoru",
         "přitáhnout výškovku, snížit výkon motoru",
-        "po volit výškovku, zvýšit výkon motoru"
+        "povolit výškovku, zvýšit výkon motoru"
       ],
       "correctIndex": 3,
       "category": "Letove zasady",
@@ -2193,7 +2193,7 @@ window.PPL_QUESTIONS = {
         "při vybírání mají být křidélka v neutrálu",
         "během vývrtky rychlost neustále roste",
         "nebezpečí pádu do vývrtky existuje pouze u velmi starých letadel",
-        "při vybírání m usí být křidélka vychýlena proti rotaci"
+        "při vybírání musí být křidélka vychýlena proti rotaci"
       ],
       "correctIndex": 0,
       "category": "Letove zasady",
@@ -2256,9 +2256,9 @@ window.PPL_QUESTIONS = {
     },
     {
       "sourceNumber": 57,
-      "question": "Jaký je princip F o wlerovy klapky?",
+      "question": "Jaký je princip Fowlerovy klapky?",
       "options": [
-        "zadní část křídla je vy chýlena směrem dolů",
+        "zadní část křídla je vychýlena směrem dolů",
         "při vysokých úhlech náběhu se vysunou části náběžných hran",
         "klapka ve tvaru profilu je vychýlena dolů a zvětšuje plochu křídla",
         "klapka ze spodní zadní části křídla je vychýlena směrem dolů"
@@ -2272,7 +2272,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Fowlerova klapka se při vysouvání pohybuje dozadu a dolů. Tím zvětšuje účinnou plochu křídla a jeho zakřivení, takže významně zvyšuje maximální vztlak. Liší se od jednoduché klapky, která se převážně jen otáčí dolů kolem závěsu."
     },
     {
-      "sourceNumber": "58",
+      "sourceNumber": 58,
       "question": "Při vzletu s klapkami vysunutými do vzletové polohy:",
       "options": [
         "je zvýšená stoupavost",
@@ -2289,13 +2289,13 @@ window.PPL_QUESTIONS = {
       "explanation": "Vzletová poloha klapek zvyšuje maximální součinitel vztlaku a snižuje potřebnou rychlost odpoutání, takže může zkrátit rozjezd. Současně ale zvyšuje odpor; větší vysunutí proto nemusí zlepšit stoupavost ani zrychlení. Správné nastavení určuje letová příručka konkrétního typu."
     },
     {
-      "sourceNumber": "59",
-      "question": "Jak se mění součinitel vztlak u a odpor u, jsou-li vztlakové klapky vysouvány?",
+      "sourceNumber": 59,
+      "question": "Jak se mění součinitel vztlaku a odporu, jsou-li vztlakové klapky vysouvány?",
       "options": [
-        "součinitel vztlak u se zvětšuje, odpor u se zvětšuje",
-        "Součinitel vztlak u se zvětšuje, odpor u se zmenšuje",
-        "součinitel vztlak u se zmenšuje, odpor u se zvětšuje",
-        "součinitel vztlak u se zmenšuje, odpor u se zmenšuje"
+        "součinitel vztlaku se zvětšuje, odporu se zvětšuje",
+        "Součinitel vztlaku se zvětšuje, odporu se zmenšuje",
+        "součinitel vztlaku se zmenšuje, odporu se zvětšuje",
+        "součinitel vztlaku se zmenšuje, odporu se zmenšuje"
       ],
       "correctIndex": 0,
       "category": "Letove zasady",
@@ -2459,7 +2459,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Bočení (yaw) je otáčení letounu kolem svislé osy, tedy pohyb přídě doleva nebo doprava. Primárně je ovládáno směrovým kormidlem. Klopení (pitch) probíhá kolem příčné osy a klonění (roll) kolem podélné osy."
     },
     {
-      "sourceNumber": "69",
+      "sourceNumber": 69,
       "question": "Pohyb kolem příčné osy se nazývá:",
       "options": [
         "bočení",
@@ -2629,7 +2629,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při diferenciálním řízení se křidélko vychyluje nahoru o větší úhel než opačné křidélko dolů. Tím se omezuje rozdíl odporů mezi oběma polovinami křídla a zmenšuje nežádoucí bočení proti směru zatáčky (adverse yaw). Úplné odstranění nežádoucího bočení není zaručeno; pilot stále koordinuje let směrovkou."
     },
     {
-      "sourceNumber": "79",
+      "sourceNumber": 79,
       "question": "Čím se vyrovnává bočení proti klonění vyvolaném výchylkou křidélek?",
       "options": [
         "trimem křidélek",
@@ -2666,7 +2666,7 @@ window.PPL_QUESTIONS = {
       "sourceNumber": 81,
       "question": "Vztlaková síla působí směrem kolmo:",
       "options": [
-        "na podélnou osu let ounu",
+        "na podélnou osu letounu",
         "k horizontální rovině",
         "na vektor tahu pohonné jednotky",
         "na nabíhající proud vzduchu"
@@ -2799,7 +2799,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Vzestupný poryv může náhle zvýšit efektivní úhel náběhu a vztlak křídla, a tím i násobek zatížení n = L/W. Proto mohou poryvy vyvolat značné zatížení konstrukce i bez pilotova prudkého zásahu do řízení. Samotná vyšší hmotnost automaticky neznamená vyšší násobek."
     },
     {
-      "sourceNumber": "89",
+      "sourceNumber": 89,
       "question": "Jaký výrok o vrtuli konstantních otáček je pravdivý?",
       "options": [
         "udržuje konstantní rychlost letu",
@@ -2855,7 +2855,7 @@ window.PPL_QUESTIONS = {
       "options": [
         "listy se nastaví na větší úhel nastavení, úhel klesání se zmenší",
         "listy se nastaví na větší úhel nastavení, úhel klesání se zvětší",
-        "l isty se nastaví na menší úhel nastavení, úhel klesání se zmenší",
+        "listy se nastaví na menší úhel nastavení, úhel klesání se zmenší",
         "listy se nastaví na menší úhel nastavení, úhel klesání se zvětší"
       ],
       "correctIndex": 0,
@@ -2883,7 +2883,7 @@ window.PPL_QUESTIONS = {
       "id": "letove-zasady-letoun-p19-93",
       "image": "./assets/questions/PFA-008.jpg",
       "imageCode": "PFA-008",
-      "explanation": "Na letové obálce nebo grafu režimů může být bod 1 označen jako let na zádech. Bez obrázku PFA-008 však není možné nezávisle ověřit jeho polohu ani význam os."
+      "explanation": "Bod (1) v PFA-008 leží pod vodorovnou osou. Součinitel vztlaku je zde záporný, což v této úloze odpovídá letu na zádech."
     },
     {
       "sourceNumber": 94,
@@ -2902,7 +2902,7 @@ window.PPL_QUESTIONS = {
       "id": "letove-zasady-letoun-p19-94",
       "image": "./assets/questions/PFA-008.jpg",
       "imageCode": "PFA-008",
-      "explanation": "Minimální letová rychlost souvisí s dosažením maximálního použitelného součinitele vztlaku a hranice pádu. Konkrétní bod 5 je nutné vyhledat v PFA-008."
+      "explanation": "V bodě (5) v PFA-008 je součinitel vztlaku nejvyšší. Při dané hmotnosti, konfiguraci a hustotě vzduchu to odpovídá minimální rychlosti ustáleného vodorovného letu."
     },
     {
       "sourceNumber": 95,
@@ -2973,7 +2973,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Rozdíl tlaků mezi spodní a horní stranou křídla vede k obtékání kolem konců a vzniku koncových vírů. Ty vytvářejí downwash a indukovaný odpor, který souvisí s vytvářením vztlaku. Nejde o třecí ani čistě profilový odpor."
     },
     {
-      "sourceNumber": "99",
+      "sourceNumber": 99,
       "question": "Jaký účinek má přízemní efekt?",
       "options": [
         "nárůst vztlaku a pokles indukovaného odporu v blízkosti země",
@@ -14203,7 +14203,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Nadmořskou výšku bodu (spot elevation) v mapě rozpoznáš podle příslušného symbolu a číselné výšky; přesnou možnost je potřeba potvrdit z PFP-063."
     },
     {
-      "sourceNumber": "1",
+      "sourceNumber": 1,
       "question": "Doba letu je definována jako:",
       "options": [
         "celková doba od okamžiku, kdy se letoun pohne, dokud se po skončení letu nezastaví",
@@ -14220,7 +14220,7 @@ window.PPL_QUESTIONS = {
       "explanation": "U letounu se doba letu počítá od prvního pohybu za účelem vzletu až do konečného zastavení po letu. Zahrnuje také pojíždění související s letem, nikoli pouze dobu ve vzduchu."
     },
     {
-      "sourceNumber": "2",
+      "sourceNumber": 2,
       "question": "Co je třeba vzít v úvahu při plánování letu nad vodou, když při nouzovém přistání nelze doletět na zem?",
       "options": [
         "pro všechny cestující musí být k dispozici plovací vesty nebo záchranné čluny",
@@ -14237,8 +14237,8 @@ window.PPL_QUESTIONS = {
       "explanation": "Před letem nad vodou mimo klouzavý dosah pevniny je nutno posoudit riziko nouzového přistání na vodu a povinné vybavení podle typu provozu a vzdálenosti od pobřeží: vhodné vesty, podle okolností i čluny."
     },
     {
-      "sourceNumber": "3",
-      "question": "Který z následujících jevů má vliv na hluk vnímaný osobou na zemi? 1) nastavení výkonu motoru 2) otáčky vrtule 3) poloha podvozku 4) poloha vztlakových klapek 5) trať letu 6) výška letu nad zemí 7) pravidla letu",
+      "sourceNumber": 3,
+      "question": "Který z následujících jevů má vliv na hluk vnímaný osobou na zemi?\n1) nastavení výkonu motoru\n2) otáčky vrtule\n3) poloha podvozku\n4) poloha vztlakových klapek\n5) trať letu\n6) výška letu nad zemí\n7) pravidla letu",
       "options": [
         "1, 2, 3, 4, 5, 6",
         "1, 5, 6",
@@ -14254,13 +14254,13 @@ window.PPL_QUESTIONS = {
       "explanation": "Hluk ovlivňuje výkon motoru, otáčky vrtule, klapky i podvozek, dráha letu a výška nad zemí. Pravidla VFR/IFR sama hluk fyzikálně nezvyšují."
     },
     {
-      "sourceNumber": "4",
+      "sourceNumber": 4,
       "question": "Jak může pilot motorového letadla snížit na minimum hluk vydávaný při sestupu a přiblížení?",
       "options": [
         "vysoké přiblížení s nastavením minimálního výkonu, pozdější sestup, pozdější konfigurace, dodržení stanovených příletových tratí",
         "nízké přiblížení s nastavením minimálního výkonu, pozdější konfigurace, strmé přiblížení, dodržení stanovených příletových tratí",
         "normální přiblížení s nastavením normálního výkonu, konfigurace před zahájením klesání, nejkratší možná příletová trať",
-        "klesání a přiblížení v přistávací konfiguraci, dodržení úhlu se s tupu 3°, přímé přiblížení kdykoliv je to možné"
+        "klesání a přiblížení v přistávací konfiguraci, dodržení úhlu sestupu 3°, přímé přiblížení kdykoliv je to možné"
       ],
       "correctIndex": 0,
       "category": "Provozni postupy",
@@ -14271,7 +14271,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Vyšší stabilizované přiblížení a vhodně snížený výkon mohou snížit hluk u země. Je však nutné zachovat bezpečný profil, konfiguraci, rychlost a předepsaný příletový postup."
     },
     {
-      "sourceNumber": "5",
+      "sourceNumber": 5,
       "question": "Kdy je třeba se vyhýbat zatáčkám v malých výškách nad vesnicemi s ohledem na protihlukové postupy?",
       "options": [
         "při klesání",
@@ -14288,7 +14288,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Zatáčky nad obcemi během nízkého stoupání s vysokým výkonem zvyšují obtěžování hlukem. Odlet musí vždy odpovídat schváleným postupům a bezpečné rychlosti."
     },
     {
-      "sourceNumber": "6",
+      "sourceNumber": 6,
       "question": "Jak mají být prováděny odlety v blízkosti vesnic?",
       "options": [
         "nízko a rychle mezi vesnicemi",
@@ -14305,7 +14305,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Je vhodné obletět obce nebo je přelétat v dostatečné výšce při dodržení pokynů ATS, vzdušného prostoru a předepsané bezpečné výšky."
     },
     {
-      "sourceNumber": "7",
+      "sourceNumber": 7,
       "question": "U kterého druhu motoru lze předpokládat požár karburátoru?",
       "options": [
         "pístový motor",
@@ -14322,8 +14322,8 @@ window.PPL_QUESTIONS = {
       "explanation": "Požár karburátoru se může vyskytnout u pístových zážehových motorů s karburátorem při přeplavení nebo zpětném zážehu během startování."
     },
     {
-      "sourceNumber": "8",
-      "question": "Proč je nebezpečné pumpovat plynovou pákou p ři sp o uštění motoru ve studeném počasí?",
+      "sourceNumber": 8,
+      "question": "Proč je nebezpečné pumpovat plynovou pákou při spouštění motoru ve studeném počasí?",
       "options": [
         "může to způsobit požár karburátoru",
         "může dojít k tvorbě námrazy v karburátoru",
@@ -14339,7 +14339,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Opakované pumpování plynem může přes akcelerační pumpičku přivést do sání nadbytečné palivo; při zpětném zážehu se může vznítit. Postupuj dle POH."
     },
     {
-      "sourceNumber": "9",
+      "sourceNumber": 9,
       "question": "Jaké nebezpečí existuje při spouštění motoru?",
       "options": [
         "jiskření",
@@ -14356,7 +14356,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při startování přeplaveného pístového motoru hrozí zpětný zážeh a požár sání/karburátoru. Použij startovací a požární checklist konkrétního letadla."
     },
     {
-      "sourceNumber": "10",
+      "sourceNumber": 10,
       "question": "Může být znovu spuštěn motor, na kterém byl před tím požár?",
       "options": [
         "ne, nebezpečí nového vznícení požáru by bylo příliš vysoké",
@@ -14373,7 +14373,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Po požáru motoru hrozí skrytá poškození a opakované vznícení. Rutinní opětovné spuštění není bezpečné; za letu postupuje pilot podle AFM/POH a charakteru nouze."
     },
     {
-      "sourceNumber": "11",
+      "sourceNumber": 11,
       "question": "Jaký plyn je při požáru motoru nejnebezpečnější?",
       "options": [
         "kyslík",
@@ -14390,7 +14390,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Oxid uhelnatý (CO) z nedokonalého spalování je bez zápachu a barvy a váže se silně na hemoglobin, čímž brání přenosu kyslíku."
     },
     {
-      "sourceNumber": "12",
+      "sourceNumber": 12,
       "question": "Při požáru motoru vnikne do pilotní kabiny dým. Co je třeba okamžitě učinit?",
       "options": [
         "vypnout topení a ventilaci",
@@ -14407,7 +14407,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Je-li kouř přiváděn do kabiny topením či ventilací, zabraň jeho dalšímu pronikání postupem podle AFM/POH. Zároveň musí proběhnout kompletní postup požáru motoru."
     },
     {
-      "sourceNumber": "13",
+      "sourceNumber": 13,
       "question": "Co má být první akcí při požáru kabeláže za letu?",
       "options": [
         "vypnout hlavní vypínač",
@@ -14424,7 +14424,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při elektrickém požáru se typicky odpojuje hlavní elektrický vypínač a tím zdroj energie pro zkrat. Konkrétní postup a dopad na palubní systémy určuje AFM/POH."
     },
     {
-      "sourceNumber": "14",
+      "sourceNumber": 14,
       "question": "Jaká hasící látka je nejméně vhodná pro hašení požáru letadla?",
       "options": [
         "pěna",
@@ -14441,7 +14441,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Voda je pro některé požáry paliv i elektrických zařízení nejméně vhodná. Výběr hasiva závisí na hořící látce a elektrickém napětí."
     },
     {
-      "sourceNumber": "15",
+      "sourceNumber": 15,
       "question": "Za letu se za přístrojovou deskou objeví trocha dýmu. Lze předpokládat požár elektrického systému. Co má udělat pilot s ohledem na letovou příručku?",
       "options": [
         "vypnout hlavní vypínač",
@@ -14458,24 +14458,24 @@ window.PPL_QUESTIONS = {
       "explanation": "Kouř za palubní deskou naznačuje elektrický zkrat. Vypnutí elektrického napájení může odstranit zdroj požáru; dále následuje schválený nouzový checklist."
     },
     {
-      "sourceNumber": "16",
+      "sourceNumber": 16,
       "question": "Za letu se za přístrojovou deskou objeví trocha dýmu. Lze předpokládat požár motoru. Co má pilot udělat s ohledem na letovou příručku?",
       "options": [
         "vypnout hlavní vypínač",
-        "vypnou t topení",
+        "vypnout topení",
         "vypnout motor",
         "použít hasící přístroj"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "category": "Provozni postupy",
       "aircraft": "Letoun",
       "sourceFile": "6-Provozni-postupy-letoun (2).pdf",
       "page": 4,
       "id": "6-provozni-postupy-letoun-2-p4-16",
-      "explanation": "Při potvrzeném požáru motoru je nutné motor a přívod paliva izolovat podle checklistu a připravit přistání. Samotný kouř za panelem ale nemusí dokazovat požár motoru."
+      "explanation": "ÚCL v této otázce označuje vypnutí topení. Jde o jediný úkon z nabízených možností. Při skutečném kouři nebo požáru se řiď úplným nouzovým postupem v letové příručce konkrétního letadla."
     },
     {
-      "sourceNumber": "17",
+      "sourceNumber": 17,
       "question": "Střih větru je:",
       "options": [
         "pomalý nárůst rychlosti větru ve výškách nad 13000 ft",
@@ -14492,7 +14492,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Střih větru je výrazná změna rychlosti nebo směru větru na malé vodorovné či svislé vzdálenosti, která může náhle změnit IAS a dráhu letu."
     },
     {
-      "sourceNumber": "18",
+      "sourceNumber": 18,
       "question": "Jaký meteorologický jev typicky souvisí se střihem větru?",
       "options": [
         "bouřky",
@@ -14509,10 +14509,10 @@ window.PPL_QUESTIONS = {
       "explanation": "Bouřky generují silné výstupné a sestupné proudy, nárazy a mikrobursty; proto bývají spojeny s výrazným střihem větru."
     },
     {
-      "sourceNumber": "19",
+      "sourceNumber": 19,
       "question": "Kdy lze očekávat střih větru?",
       "options": [
-        "p ři průletu teplou frontou",
+        "při průletu teplou frontou",
         "při inverzi",
         "ze bezvětří ve studeném počasí",
         "za letních dnů za bezvětří"
@@ -14526,7 +14526,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Na rozhraní teplotní inverze se může rychle měnit vítr s výškou. Střih vzniká také poblíž bouřek, front a horských překážek."
     },
     {
-      "sourceNumber": "20",
+      "sourceNumber": 20,
       "question": "Při přiblížení je zaznamenán střih větru se snížením čelní složky větru. Jak se změní trajektorie letu a indikovaná rychlost (IAS), neprovede-li pilot žádné korekce?",
       "options": [
         "trajektorie se sníží, IAS klesne",
@@ -14543,7 +14543,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Náhlé zeslabení protivětru při přiblížení přechodně sníží IAS a vztlak, zatímco GS se setrvačností nemění stejně rychle; letoun může klesnout pod sestupovou trajektorii."
     },
     {
-      "sourceNumber": "21",
+      "sourceNumber": 21,
       "question": "Při přiblížení je zaznamenán střih větru s nárůstem čelní složky větru. Jak se změní trajektorie letu a indikovaná rychlost (IAS), neprojde-li pilot žádné korekce?",
       "options": [
         "trajektorie se sníží, IAS klesne",
@@ -14560,7 +14560,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Náhlé zesílení protivětru zvyšuje IAS a vztlak a může způsobit vystoupání nad plánovanou dráhu. Následující změna proudění však může být opačná."
     },
     {
-      "sourceNumber": "22",
+      "sourceNumber": 22,
       "question": "Při přiblížení je zaznamenán střih větru s poklesem zadní složky větru. Jak se změní trajektorie letu a indikovaná rychlost (IAS), neprovede-li pilot žádné korekce?",
       "options": [
         "trajektorie se sníží, IAS klesne",
@@ -14577,7 +14577,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Pokles zadní složky větru znamená relativní zesílení protivětru, tedy přechodný nárůst IAS a možnost vystoupání nad sestupovou trajektorii."
     },
     {
-      "sourceNumber": "23",
+      "sourceNumber": 23,
       "question": "Po vzletu nastal střih větru se snížením čelní složky větru. Výsledkem je:",
       "options": [
         "letadlo letí nad očekávanou trajektorií stoupání",
@@ -14594,7 +14594,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Zeslabení protivětru po vzletu přechodně sníží IAS i stoupavost. Letadlo se může ocitnout pod plánovanou dráhou stoupání."
     },
     {
-      "sourceNumber": "24",
+      "sourceNumber": 24,
       "question": "Jak lze za letu rozpoznat střih větru?",
       "options": [
         "náhlé změny polohy letadla, rychlosti letu a stoupavosti",
@@ -14611,13 +14611,13 @@ window.PPL_QUESTIONS = {
       "explanation": "Střih větru se projevuje nečekanými změnami IAS, vertikální rychlosti, polohy nebo požadovaného výkonu při zachování trajektorie."
     },
     {
-      "sourceNumber": "25",
+      "sourceNumber": 25,
       "question": "Jaký jev lze očekávat v bodu 2 mikroburstu? Viz příloha (OPR-001)",
       "options": [
         "pokles stoupavosti",
         "nárůst rychlosti letu",
         "zmenšení úhlu klesání",
-        "stejný úhel k lesání"
+        "stejný úhel klesání"
       ],
       "correctIndex": 0,
       "category": "Provozni postupy",
@@ -14627,10 +14627,10 @@ window.PPL_QUESTIONS = {
       "id": "6-provozni-postupy-letoun-2-p6-25",
       "image": "./assets/questions/OPR-001.jpg",
       "imageCode": "OPR-001",
-      "explanation": "V mikroburstu může v bodu 2 v příloze OPR-001 následovat intenzivní sestupný proud a pokles stoupavosti. Přesné označení bodu vyžaduje kontrolu obrázku."
+      "explanation": "V bodě 2 na obrázku OPR-001 míří proud vzduchu k zemi. Letoun tak vůči zemi stoupá pomaleji a může začít klesat."
     },
     {
-      "sourceNumber": "26",
+      "sourceNumber": 26,
       "question": "Jaký jev lze očekávat v bodu 3 mikroburstu? Viz příloha (OPR-001)",
       "options": [
         "pokles rychlosti letu",
@@ -14649,7 +14649,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Po průletu středem mikroburstu bývá výrazný zadní vítr, který sníží IAS a vztlak. Takový průběh odpovídá bodu 3 v testové příloze OPR-001."
     },
     {
-      "sourceNumber": "27",
+      "sourceNumber": 27,
       "question": "Jak se lze vyhnout vlétnutí do střihu větru?",
       "options": [
         "neprovádět vzlet a přistání při intenzivních přeháňkách nebo bouřkách",
@@ -14666,13 +14666,13 @@ window.PPL_QUESTIONS = {
       "explanation": "Prevencí je nevzlétnout a nepřistávat v blízkosti bouřek, silných přeháněk a známých mikroburstů; v malé výšce může být ztráta výkonové rezervy kritická."
     },
     {
-      "sourceNumber": "28",
+      "sourceNumber": 28,
       "question": "Co má pilot provést, když nastal střih větru? 1. snížit rychlost letu 2. zasunout podvozek a klapky 3. zachovat stávající konfiguraci 4. nastavit výkon motoru",
       "options": [
-        "1 a 2",
-        "3 a 4",
-        "1 a 3",
-        "2 a 4"
+        "1a2",
+        "3a4",
+        "1a3",
+        "2a4"
       ],
       "correctIndex": 1,
       "category": "Provozni postupy",
@@ -14683,7 +14683,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při zásahu nebezpečným střihem je prioritou zachovat řízení, přidat výkon podle schváleného escape postupu a zpravidla neměnit bezprostředně konfiguraci. Respektuj AFM/POH."
     },
     {
-      "sourceNumber": "29",
+      "sourceNumber": 29,
       "question": "Po vzletu v počáteční fázi stoupání dojde k nečekaně silnému nárůstu rychlosti letu. Co může následovat, vlétlo-li letadlo do mikroburstu?",
       "options": [
         "pokles stoupavosti a rychlosti letu",
@@ -14700,7 +14700,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Po počátečním nárůstu IAS při vstupu do mikroburstu může následovat prudké klesání a zadní vítr, takže se rychlost i stoupavost propadnou."
     },
     {
-      "sourceNumber": "31",
+      "sourceNumber": 31,
       "question": "Turbulence v úplavu při vzletu vznikne, jakmile letoun:",
       "options": [
         "začne zrychlovat",
@@ -14717,7 +14717,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Koncové víry vznikají s tvorbou vztlaku. U těžkých letounů bývá významné vytváření úplavu od rotace při vzletu až po dotyk při přistání."
     },
     {
-      "sourceNumber": "32",
+      "sourceNumber": 32,
       "question": "Turbulence v úplavu je způsobena:",
       "options": [
         "vyrovnáváním tlaku na koncích křídel",
@@ -14734,7 +14734,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Rozdíl tlaků nad a pod křídlem žene proudění kolem konců křídel a vytváří dvojici protiběžných koncových vírů."
     },
     {
-      "sourceNumber": "33",
+      "sourceNumber": 33,
       "question": "Turbulence v úplavu je zvláště intenzivní:",
       "options": [
         "při letu nízkými rychlostmi",
@@ -14751,7 +14751,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při nízké rychlosti vyžaduje letoun pro stejnou tíhu vyšší součinitel vztlaku, což vytváří silnější víry v úplavu."
     },
     {
-      "sourceNumber": "34",
+      "sourceNumber": 34,
       "question": "Turbulence v úplavu je zvláště intenzivní:",
       "options": [
         "při velké hmotnosti letadla",
@@ -14768,7 +14768,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Větší hmotnost vyžaduje více vztlaku, takže se obvykle zvyšuje intenzita koncových vírů a nebezpečí pro lehká následující letadla."
     },
     {
-      "sourceNumber": "35",
+      "sourceNumber": 35,
       "question": "Intenzita turbulence v úplavu závisí na:",
       "options": [
         "teplotě",
@@ -14785,10 +14785,10 @@ window.PPL_QUESTIONS = {
       "explanation": "Intenzitu vírů ovlivňuje hmotnost, rychlost a rozpětí. Vyšší hmotnost při srovnatelných podmínkách znamená vyšší požadovaný vztlak."
     },
     {
-      "sourceNumber": "36",
+      "sourceNumber": 36,
       "question": "Dvě letadla stejného typu, stejných hmotností a ve stejné konfiguraci letí rozdílnými rychlostmi. Které z nich vyvolá intenzivnější turbulenci v úplavu?",
       "options": [
-        "l etadlo letící pomaleji",
+        "letadlo letící pomaleji",
         "letadlo letící rychleji",
         "letadlo letící ve větší nadmořské výšce",
         "letadlo letící v menší nadmořské výšce"
@@ -14802,7 +14802,7 @@ window.PPL_QUESTIONS = {
       "explanation": "U stejného typu, hmotnosti a konfigurace vytváří silnější víry letadlo letící pomaleji; původní klíč s rychlejším letadlem je chybný."
     },
     {
-      "sourceNumber": "37",
+      "sourceNumber": 37,
       "question": "Dvě letadla stejného typu, stejných hmotností a ve stejné konfiguraci letí rozdílnými rychlostmi a v rozdílných nadmořských výškách. Které z nich vyvolá intenzivnější turbulenci v úplavu?",
       "options": [
         "letadlo letící pomaleji",
@@ -14819,7 +14819,7 @@ window.PPL_QUESTIONS = {
       "explanation": "U stejně těžkých letadel stejného typu je obvykle rozhodující nižší rychlost: pomalejší letadlo vytváří silnější koncové víry."
     },
     {
-      "sourceNumber": "38",
+      "sourceNumber": 38,
       "question": "Jaké existuje nebezpečí při vzletu za odlétajícím těžkým letounem za mírného bočního větru?",
       "options": [
         "turbulence v úplavu na vzletové dráze nebo v její blízkosti",
@@ -14836,13 +14836,13 @@ window.PPL_QUESTIONS = {
       "explanation": "Boční vítr může zanést víry na dráhu nebo ponechat jeden vír nad ní. Dodržuj příslušné rozstupy a pozoruj polohu předchozího letadla."
     },
     {
-      "sourceNumber": "39",
+      "sourceNumber": 39,
       "question": "Lehké letadlo má přistát za dopravním letadlem náležícím do kategorie turbulence v úplavu \"střední\" nebo \"těžké\" na dlouhou přistávací dráhu. Jek se může vyhnout turbulenci v úplavu od dopravního letadla?",
       "options": [
         "strmým přiblížením a dotykem se zemí až za bodem dotyku příďového podvozku dopravního letadla",
         "nízkým přiblížením a velmi krátkým přistáním. Lehké letadlo by mělo být schopné zastavit před bodem dotyku dopravního letadla",
         "nízkým přiblížením a dlouhým přistáním s dotykem se zemí za bodem dotyku příďového podvozku dopravního letadla",
-        "strmým přiblížením a velmi krátkým přistáním. Lehké letadlo by mělo bý t schopné zastavit před bodem dotyku se zemí dopravního letadla"
+        "strmým přiblížením a velmi krátkým přistáním. Lehké letadlo by mělo být schopné zastavit před bodem dotyku se zemí dopravního letadla"
       ],
       "correctIndex": 0,
       "category": "Provozni postupy",
@@ -14853,7 +14853,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Přibližuj se nad dráhou předchozího těžšího letadla a přistaň až za jeho místem dotyku, pokud to délka RWY umožňuje. V pochybnostech zvyš odstup či opakuj přiblížení."
     },
     {
-      "sourceNumber": "40",
+      "sourceNumber": 40,
       "question": "Na co je třeba dávat pozor při pojíždění za dopravním letadlem?",
       "options": [
         "vyhnout se proudu plynů za jeho motory, dodržet minimální vzdálenost 200 m",
@@ -14870,7 +14870,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Za dopravním letadlem při pojíždění hrozí jet blast. Historická testová hodnota 200 m není univerzální bezpečný limit pro každý typ motoru; řiď se místními postupy."
     },
     {
-      "sourceNumber": "41",
+      "sourceNumber": 41,
       "question": "Technický problém vyžaduje provést nouzové přistání mimo letiště. Co je třeba učinit s ohledem na letovou příručku?",
       "options": [
         "zvolit vhodnou plochu pro přistání, naplánovat přiblížení, provést příslušné nouzové úkony, vyhlásit stav nouze, zahájit přiblížení ve vhodnou dobu a soustředit se na něj",
@@ -14887,7 +14887,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při vynuceném přistání nejdříve udržuj řízení, vyber dosažitelnou plochu, plánuj přiblížení a proveď checklist. Nouzové hlášení je důležité, ale řízení má přednost."
     },
     {
-      "sourceNumber": "42",
+      "sourceNumber": 42,
       "question": "Jaká metoda je vhodná pro přiblížení na nepřipravené přistání do terénu?",
       "options": [
         "strmé přiblížení pro zachování nízké hladiny hluku",
@@ -14904,7 +14904,7 @@ window.PPL_QUESTIONS = {
       "explanation": "U nepřipravené plochy posuď sklon, povrch, překážky, délku, vítr a případné vodiče. Je-li čas, bezpečně prohlédni místo a zvol vhodný směr."
     },
     {
-      "sourceNumber": "43",
+      "sourceNumber": 43,
       "question": "Jaká plocha je vhodná pro přistání mimo letiště?",
       "options": [
         "zorané pole",
@@ -14921,7 +14921,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Sklizené pole může být vhodnější než hluboká orba, vysoká tráva nebo plocha s lidmi. Rozhodují ale skutečné překážky, směr brázd a stav povrchu."
     },
     {
-      "sourceNumber": "44",
+      "sourceNumber": 44,
       "question": "Nouzové přistání je:",
       "options": [
         "provedeno jako reakce na okolnosti nutící letadlo přistát",
@@ -14938,7 +14938,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Nouzové přistání je vynuceno okolnostmi, které nedovolují bezpečně pokračovat. Nemusí být vždy spojeno s úplným vysazením motoru."
     },
     {
-      "sourceNumber": "45",
+      "sourceNumber": 45,
       "question": "Přistání provedené za okolností nutících letadlo k přistání je:",
       "options": [
         "nouzové přistání",
@@ -14955,7 +14955,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Pokud okolnosti nutí pilota přistát, jde o nouzové přistání; odlišuje se od preventivního bezpečnostního přistání."
     },
     {
-      "sourceNumber": "46",
+      "sourceNumber": 46,
       "question": "Bezpečnostní přistání je:",
       "options": [
         "provedeno jako reakce na okolnosti nutící letadlo přistát",
@@ -14972,7 +14972,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Bezpečnostní přistání je preventivní rozhodnutí pilota, například při zhoršujícím se počasí nebo nejistotě, dříve než nastane bezprostřední nouze."
     },
     {
-      "sourceNumber": "47",
+      "sourceNumber": 47,
       "question": "Která z následujících ploch je nejvhodnější pro přistání mimo letiště?",
       "options": [
         "lehce hnědé pole s málo vzrostlými plodinami",
@@ -14989,7 +14989,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při výběru mimoletištní plochy posuď rovinnost, délku, pevnost, porost, osoby a překážky. Nízký porost může pomoci, ale nemusí být vždy lepší než louka."
     },
     {
-      "sourceNumber": "48",
+      "sourceNumber": 48,
       "question": "Jak se má pilot připravit na let VFR na dlouhou vzdálenost nad vodou, je-li nepravděpodobné, že při vysazení motoru lze dosáhnout pobřeží?",
       "options": [
         "mít k dispozici plovací vesty nebo záchranné čluny pro všechny osoby na palubě",
@@ -15006,7 +15006,7 @@ window.PPL_QUESTIONS = {
       "explanation": "VFR nad vodou mimo dosažitelný břeh vyžaduje posoudit povinné vybavení pro nouzové přistání na vodu; dostupnost vest či člunů závisí na konkrétních pravidlech."
     },
     {
-      "sourceNumber": "49",
+      "sourceNumber": 49,
       "question": "Co má obsahovat instruktáž pro cestující v případě neodkladného nouzového přistání?",
       "options": [
         "druh nebezpečí, úmysl, bezpečnostní poloha, evakuační cesty, činnost po přistání",
@@ -15023,7 +15023,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Před nouzovým přistáním informuj cestující o situaci, připevnění pásů, bezpečné poloze, východech, evakuaci a chování po přistání."
     },
     {
-      "sourceNumber": "50",
+      "sourceNumber": 50,
       "question": "Brzdy a kola jsou po bezpečnostním přistání velmi horké. Jak se k nim má pilot přibližovat?",
       "options": [
         "zleva nebo zprava",
@@ -15040,7 +15040,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Přehřáté pneumatiky mohou explodovat, zejména ve směru roviny kola. Přibližuj se mimo tuto rovinu, zepředu či zezadu, podle místních bezpečnostních postupů."
     },
     {
-      "sourceNumber": "51",
+      "sourceNumber": 51,
       "question": "Co může nastat při přehřátí brzd?",
       "options": [
         "zasažené pneumatiky se mohou roztrhnout podélně",
@@ -15057,7 +15057,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Při přehřátých brzdách může pneumatika explozivně selhat. Nedotýkej se kol a nestůj v rovině pneumatiky; případný zásah patří odborným osobám."
     },
     {
-      "sourceNumber": "52",
+      "sourceNumber": 52,
       "question": "V případě nouzového přistání na vodu se mají záchranné vesty nafukovat:",
       "options": [
         "před opuštěním letadla",
@@ -15074,7 +15074,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Vestu nafukuj až po opuštění letadla: nafouknutá vesta by mohla bránit průchodu východem a uvěznit člověka v zatopené kabině."
     },
     {
-      "sourceNumber": "53",
+      "sourceNumber": 53,
       "question": "Jaký je účinek mokré trávy na délku vzletu a přistání?",
       "options": [
         "zkrácení délky vzletu a prodloužení délky přistání",
@@ -15091,7 +15091,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Mokrá tráva zvyšuje odpor při vzletu a snižuje účinnost brzdění při přistání. Obě požadované vzdálenosti se obvykle prodlužují."
     },
     {
-      "sourceNumber": "54",
+      "sourceNumber": 54,
       "question": "Kdy je vzletová a přistávací dráha považována za znečistěnou?",
       "options": [
         "je-li více než 25 % povrchu pokryto vodou, rozbředlým sněhem, sněhem nebo ledem silnějším než 3 mm",
@@ -15108,7 +15108,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Historická testová definice kontaminované RWY používá pokrytí přes 25 %. Současná hlášení RCR/RWYCC sledují třetiny RWY, typ a hloubku kontaminace; pro let platí aktuální dokumentace."
     },
     {
-      "sourceNumber": "55",
+      "sourceNumber": 55,
       "question": "Jaké musí být minimální pokrytí dráhy ledem nebo sněhem, aby byla znečištěnou?",
       "options": [
         "75 %",
@@ -15125,7 +15125,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Testová odpověď 0,25 znamená 25 % pokrytí. Pozor na změnu současných postupů klasifikace a na rozdíl mezi ledem, sněhem a vodou."
     },
     {
-      "sourceNumber": "56",
+      "sourceNumber": 56,
       "question": "Mokrý sníh na dráze může způsobit:",
       "options": [
         "zvětšenou délku rozjezdu při vzletu",
@@ -15142,7 +15142,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Mokrý sníh vytváří dodatečný odpor kol, prodlužuje rozjezd a zhoršuje výkonové parametry. Používej platné korekce a limity AFM/POH."
     },
     {
-      "sourceNumber": "57",
+      "sourceNumber": 57,
       "question": "Jaké nebezpečí pro letadla představuje stojatá voda na dráze?",
       "options": [
         "zvýšený odpor při rozjezdu během vzletu",
@@ -15159,7 +15159,7 @@ window.PPL_QUESTIONS = {
       "explanation": "Stojatá voda při rozjezdu zvyšuje odpor kol a může způsobit aquaplaning. Důležitá je její hloubka a typ pneumatik."
     },
     {
-      "sourceNumber": "58",
+      "sourceNumber": 58,
       "question": "Jaké nebezpečí pro přistávající letadlo představuje intenzivní dešťová přeháňka?",
       "options": [
         "posun označení prokluzu pneumatiky",
@@ -15176,10 +15176,10 @@ window.PPL_QUESTIONS = {
       "explanation": "Při aquaplaningu se mezi pneumatiku a RWY dostane vrstva vody, výrazně se sníží přilnavost a vzroste brzdná vzdálenost."
     },
     {
-      "sourceNumber": "59",
+      "sourceNumber": 59,
       "question": "Jak se chovat při očekáváném akvaplaninku po přistání?",
       "options": [
-        "o táčejí-li se všechna kola, brzděte mírně a směr udržujte kormidly",
+        "otáčejí-li se všechna kola, brzděte mírně a směr udržujte kormidly",
         "intenzivně brzděte, abyste snížili rychlost letadla pod kritickou rychlost akvaplaninku, a pak pokračujte normálně v přistávání",
         "přidejte výkon a pro brzdění využijte klapky a spoilery",
         "vybočte letadlo výchylkou křidélek a opačnou výchylkou směrovky, abyste využil trup letadla k aerodynamickému brzdění"
@@ -15193,12 +15193,12 @@ window.PPL_QUESTIONS = {
       "explanation": "Při aquaplaningu nebrzdi prudce ani nezablokuj kola. Udržuj směr a brzděte opatrně podle AFM/POH, když lze využít adhezi."
     },
     {
-      "sourceNumber": "60",
+      "sourceNumber": 60,
       "question": "Jak má být provedeno přistání na znečištěnou dráhu, je-li nevyhnutelné?",
       "options": [
         "přiblížení s minimální možnou boční složkou větru, maximální nastavení klapek, pevný dotyk na minimální rychlosti, brzdit opatrně",
         "přiblížení na minimální možné boční složce větru, minimální nastavení klapek, měkký dotyk na minimální rychlosti, nebrzdit",
-        "přiblížení na minimální možné boční složce větru, minimální nastavení klapek, měkký dotyk s pozitivním podélným sklonem a minimál ní rychlostí, nebrzdit",
+        "přiblížení na minimální možné boční složce větru, minimální nastavení klapek, měkký dotyk s pozitivním podélným sklonem a minimální rychlostí, nebrzdit",
         "přiblížení na minimální možné boční složce větru, minimální nastavení klapek, dotyk s negativním podélným sklonem a na minimální rychlosti, brzdit opatrně"
       ],
       "correctIndex": 0,

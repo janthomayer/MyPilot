@@ -75,7 +75,7 @@ const gaps = missing.map(n=>({...example(n),sourceNumber:n,page:pageOf(n),correc
 
 test('Communication uses ÚCL numbers, answer indices and page breaks without changing saved IDs',async()=>{
   const {source,calls}=setup(async()=>({data:{payload:{questions:gaps}}}));
-  const full=await source.communication(com);
+  const full=await source.official(com);
   assert.equal(calls[0].material_key,'com-ucl-2020');
   assert.equal(calls[0].user_id,'owner');
   assert.equal(full.length,87);
@@ -94,8 +94,36 @@ test('Communication uses ÚCL numbers, answer indices and page breaks without ch
 
 test('missing private rows leave guest numbers unchanged and invalid sets cannot partially merge',async()=>{
   const {source}=setup(async()=>({data:null}));
-  assert.equal(await source.communication(com),com);
-  assert.throws(()=>lib.mergeCommunication(com,{questions:gaps.slice(1)}));
-  assert.throws(()=>lib.mergeCommunication(com,{questions:[gaps[1],...gaps.slice(1)]}));
-  assert.throws(()=>lib.mergeCommunication(com,{questions:gaps.map(q=>({...q,page:1}))}));
+  assert.equal(await source.official(com),com);
+  assert.throws(()=>lib.mergeOfficial(com,{questions:gaps.slice(1)}));
+  assert.throws(()=>lib.mergeOfficial(com,{questions:[gaps[1],...gaps.slice(1)]}));
+  assert.throws(()=>lib.mergeOfficial(com,{questions:gaps.map(q=>({...q,page:1}))}));
 });
+
+for (const [category,material,number,page,prefix,answers] of [
+  ['Letove zasady','pof-ucl-2021',8,2,'letove-zasady-letoun-',
+    'AAAAAADABACAADABDCBCACABDDAADCABCBDACDAAABADCCDAABCDAABACDABDADBCDBABBBCABAABCBCDBBADDDABAAACAAAAAAA'],
+  ['Provozni postupy','opr-ucl-2020',30,7,'6-provozni-postupy-letoun-2-',
+    'AAAACCAACACAACABCABADBCAAAABAACAAACAAAAAABCAABAAABACBADAABAA']
+]) {
+  test(category+' matches the printed ÚCL sequence, pages and answer key',async()=>{
+    const base=questions.filter(q=>q.category===category);
+    const gap={...example(0),sourceNumber:number,page};
+    const {source,calls}=setup(async()=>({data:{payload:{questions:[gap]}}}));
+    const full=await source.official(base);
+    assert.equal(calls[0].material_key,material);
+    assert.equal(full.length,answers.length);
+    assert.equal(full.map(q=>'ABCD'[q.correctIndex]).join(''),answers);
+    assert.ok(base.every(q=>full[q.sourceNumber-1]===q));
+    for(const [i,q] of full.entries()){
+      assert.equal(q.category,category);
+      assert.equal(q.sourceNumber,i+1);
+      assert.equal(q.page,lib.subjects[category].ends.findIndex(n=>i<n)+1);
+      assert.equal(q.id,prefix+'p'+q.page+'-'+(i+1));
+      assert.ok(q.explanation.trim()&&q.options.length===4);
+    }
+    assert.throws(()=>lib.mergeOfficial(base,{questions:[{...gap,page:page+1}]}));
+    assert.throws(()=>lib.mergeOfficial(base,{questions:[gap,gap]}));
+    assert.equal(lib.mergeOfficial(base,null),base);
+  });
+}
