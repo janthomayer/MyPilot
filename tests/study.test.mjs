@@ -19,7 +19,7 @@ const lesson={subject:'ULL_COM',track:'ULL',type:'textbook_content',format:'illu
   sections:[{title:'Radio',items:[{kind:'image',key:'diagram',s:'Diagram'}],
     questions:[{n:1,code:'K1',scan:'scan',q:'Question',a:'Answer'}]}]};
 function app(answer){
-  const calls=[],observers=[],events={};
+  const calls=[],counts=[],observers=[],events={};
   class Element{
     constructor(tag){this.tagName=tag;this.children=[];this.style={setProperty(){}};this.className='';this.classList={add:()=>{},remove:()=>{},toggle:()=>{}}}
     set textContent(value){this._text=value;this.replaceChildren()}
@@ -42,6 +42,11 @@ function app(answer){
   const query=(name,args)=>({
     name,args,filters:{},select(columns){this.columns=columns;return this},
     eq(k,v){this.filters[k]=v;return this},in(k,v){return this.eq(k,Array.from(v))},order(){return this},range(){return this},
+    async maybeSingle(){
+      counts.push(this);
+      if(name!=='mypilot_ppl_materials')throw new Error('Unexpected metadata read');
+      return {data:this.filters.user_id==='guest-test'?{question_count:110}:null};
+    },
     async abortSignal(signal){
       calls.push(this);
       if(answer){const reply=await answer(this,signal);if(reply)return reply}
@@ -72,7 +77,7 @@ function app(answer){
   };
   for(const name of ['study/data.js','vault.js','cloud-vault.js','radio-card.js','study/communication.js','modules.js'])run(name,ctx);
   const button=label=>root.walk().find(e=>e.tagName==='button'&&e.textContent.includes(label));
-  return {win,root,calls,button,click:label=>{const b=button(label);assert.ok(b,label);return b.onclick()},
+  return {win,root,calls,counts,button,click:label=>{const b=button(label);assert.ok(b,label);return b.onclick()},
     emit:k=>events[k].forEach(fn=>fn()),observers,home:()=>win.MyPilotNavigate('Study')};
 }
 
@@ -190,4 +195,17 @@ test('general navigation starts without opening the private library or practice 
   assert.equal(win.location.href,'study/navigation/');
   await tick();
   assert.equal(calls.filter(q=>q.name!=='mypilot_study_summary').length,0);
+});
+
+test('Study adds only the active user’s private exam count without reading questions or maps',async()=>{
+  const {win,button,counts,emit}=app();
+  await tick();
+  assert.equal(counts.length,1);
+  assert.equal(counts[0].name,'mypilot_ppl_materials');
+  assert.equal(counts[0].columns,'question_count');
+  assert.deepEqual(counts[0].filters,{user_id:'guest-test',material_key:'law-supplement'});
+  assert.match(button('Testy PPL(A)').textContent,/994 otázek/);
+  win.MyPilotCloud.user={id:'account-two'};
+  emit('mypilot-cloud-ready');await tick();
+  assert.match(button('Testy PPL(A)').textContent,/884 otázek/);
 });

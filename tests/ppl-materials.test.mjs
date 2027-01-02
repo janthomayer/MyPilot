@@ -1,0 +1,67 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+
+const read = file => readFileSync(new URL('../study/ppl-tests/' + file, import.meta.url), 'utf8');
+const lib = vm.runInNewContext(read('law-materials.js') + '\nLawMaterials',
+  {AbortController, setTimeout, clearTimeout, Blob, URL, atob});
+const {questions} = vm.runInNewContext(read('questions.js'), {window:{}});
+const example = i => ({sourceNumber:98+i, question:'Q'+i, options:['A','B','C','D'],
+  correctIndex:i%4, explanation:'Note', category:'other', id:'override'});
+function setup(get) {
+  const calls=[];
+  const db={from(table){
+    const query={table, select(cols){this.cols=cols;return this},
+      eq(k,v){this[k]=v;return this}, abortSignal(signal){this.signal=signal;return this},
+      maybeSingle(){calls.push(this);return get(this)}};
+    return query;
+  }};
+  return {calls,source:lib.connect(db,'owner')};
+}
+
+test('supplement follows the unchanged ÚCL order with distinct stable exam IDs',()=>{
+  const items=lib.parse({questions:Array.from({length:110},(_,i)=>example(i))});
+  const all=[...questions,...items];
+  assert.equal(new Set(all.map(q=>q.id)).size,994);
+  assert.deepEqual(all.filter(q=>q.category==='Pravo').map(q=>q.sourceNumber),
+    Array.from({length:207},(_,i)=>i+1));
+  assert.equal(items[0].id,'private-law-98');
+  assert.equal(items[109].correctIndex,1);
+  assert.ok(items.every(q=>q.supplement&&!q.page));
+});
+
+test('rejects gaps, invalid keys, duplicate options and external image injection',()=>{
+  for(const patch of [{sourceNumber:99},{correctIndex:4},{options:['x','y','z','x']},
+    {sign:'https://example.com/image'},{map:'another-map'}]){
+    assert.throws(()=>lib.parse({questions:[{...example(0),...patch}]}));
+  }
+});
+
+test('map is fetched on demand only once, scoped to the current account and revoked on close',async()=>{
+  const {calls,source}=setup(async q=>({data:{payload:q.material_key==='law-supplement'
+    ? {questions:[{...example(0),map:'AL-001'}]}:{webp:'UklGRg=='}}}));
+  const items=await source.questions();
+  assert.equal(items[0].map,'AL-001');
+  assert.equal(calls.length,1);
+  const [a,b]=await Promise.all([source.map(),source.map()]);
+  assert.equal(a,b);
+  assert.equal((await fetch(a)).headers.get('content-type'),'image/webp');
+  assert.deepEqual(calls.map(q=>q.material_key),['law-supplement','alw-001']);
+  assert.ok(calls.every(q=>q.table==='mypilot_ppl_materials'&&q.user_id==='owner'&&q.cols==='payload'));
+  source.close();
+  await assert.rejects(fetch(a));
+  await assert.rejects(source.questions());
+});
+
+test('an empty account gets the base bank and a late private read is discarded after logout',async()=>{
+  const empty=setup(async()=>({data:null}));
+  assert.equal((await empty.source.questions()).length,0);
+  let finish;
+  const {calls,source}=setup(()=>new Promise(r=>{finish=r}));
+  const pending=source.questions();
+  source.close();
+  assert.equal(calls[0].signal.aborted,true);
+  finish({data:{payload:{questions:[example(0)]}}});
+  await assert.rejects(pending);
+});

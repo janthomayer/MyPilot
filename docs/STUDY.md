@@ -78,3 +78,9 @@ Browse and search by licence and subject; open authorized materials; add private
 - Restored the full wording of 14 and the source option for 19. Its study explanation distinguishes the simplified answer from the initial call in SERA.6005. The PDF splits 30 across pages 6–7. The number and answers are on page 7.
 - The ÚCL button starts a separate study session in PDF order. Air Law labels follow the printed numbers in shuffled tests, reviews and mistakes. Existing IDs, grades, session membership and answer slots remain unchanged.
 - Source index at https://www.caa.gov.cz/zkusebni-otazky-pro-zkousky-teoretickych-znalosti-ppl-lapl/ . This covers the supplied published set only. No private file or student record is included.
+
+### 2027-01-02 · Private Air Law practice
+
+- The published ÚCL bank ends at 97. With an assigned supplement, the Air Law screen offers the original sequence, supplemental practice from 98, or both in order. Other modes draw from the combined pool. Saved tests keep their original IDs and answer order.
+- Apply the private_ppl_materials migration before deploying. Only the authenticated owner can read a row. The menu fetches just question_count for law-supplement. Its payload holds questions in source order with sourceNumber, question, options, correctIndex, explanation, optional context and either sign (base64 PNG) or map (AL-001). Keep personal material out of this repository.
+- The separate alw-001 payload holds a WebP page under webp (base64). The exam loads it on demand, reuses it across questions and releases its object URL on account changes. Exam resets only affect progress.

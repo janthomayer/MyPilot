@@ -36,5 +36,5 @@ test('PPL bank counts, per-file metadata and Study entry agree', () => {
   assert.equal(Object.values(bank.files).reduce((a,b) => a+b,0), bank.total);
   const key = Object.keys(bank.files).find(file => file.endsWith('/' + law[0].sourceFile));
   assert.equal(bank.files[key], law.length);
-  assert.ok(read('modules.js').includes("'" + bank.total + " otázek'"));
+  assert.ok(read('modules.js').includes("const baseCount=" + bank.total + ";"));
 });

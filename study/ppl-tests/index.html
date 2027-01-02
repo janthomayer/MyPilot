@@ -9,6 +9,23 @@
 .numbers button[aria-current="step"]{box-shadow:inset 0 0 0 2px #bcdeff}
 .test-actions{margin-top:12px}
 .test-actions button[hidden]{display:none}
+.law-ref .extra-ref{background:#113a36;border-color:#337966;color:#a6f6d8}
+.law-context{color:#c4d2e5;margin:8px 0 16px}
+.law-map{margin:16px auto;text-align:center;max-width:740px}
+.law-map figcaption{color:var(--muted);font-size:14px;margin-bottom:8px}
+.map-preview{position:relative;padding:0;overflow:hidden;min-height:44px}
+.map-preview img{display:block;width:100%;max-height:400px;object-fit:contain}
+.map-preview span{position:absolute;bottom:10px;right:10px;background:#102239;color:white;border:1px solid #bcdeff;border-radius:10px;padding:7px 12px}
+.map-viewer{padding:0;background:var(--bg);color:inherit;border:1px solid var(--border);border-radius:14px;width:97vw;height:94vh;height:94dvh;max-width:97vw;max-height:96vh;overflow:hidden}
+.map-viewer[open]{display:flex;flex-direction:column}
+.map-viewer::backdrop{background:#030b17eb}
+body:has(.map-viewer[open]){overflow:hidden}
+.map-controls{display:flex;gap:6px;padding:8px}
+.map-controls button{min-width:44px;padding:9px}
+.map-controls .primary{margin-right:auto}
+.map-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;cursor:grab}
+.map-scroll:active{cursor:grabbing}
+.map-scroll img{flex:none;display:block;margin:auto;align-self:center;max-width:none;user-select:none}
 .reset-panel{margin-top:32px;padding:20px 0 0;border-top:1px solid var(--border)}
 .reset-panel h2{font-size:18px;margin-bottom:4px}
 .reset-panel p{font-size:14px}
@@ -51,8 +68,8 @@
     <button id="resetConfirm" type="button" class="danger"></button>
   </div>
 </dialog>
-<main id="app"></main><footer>Původní aplikace: Petr Randa. Originální otázky, odpovědi a vysvětlení: <a href="https://pranda-sudo.github.io/PPL/" target="_blank" rel="noopener">PPL – zdroj</a>. Letecký zákon a postupy ATC · <a href="https://www.caa.gov.cz/zkusebni-otazky-pro-zkousky-teoretickych-znalosti-ppl-lapl/" target="_blank" rel="noopener">ÚCL, verze 1.0 z 29. 12. 2020</a>. Tréninkové výsledky nejsou oficiálním výsledkem zkoušky.</footer>
-<script src="questions.js?v=alw-97"></script><script src="progress.js"></script><script>
+<main id="app"></main><footer>Původní aplikace: Petr Randa. Originální otázky, odpovědi a vysvětlení: <a href="https://pranda-sudo.github.io/PPL/" target="_blank" rel="noopener">PPL – zdroj</a>. Letecký zákon a postupy ATC 1–97 · <a href="https://www.caa.gov.cz/zkusebni-otazky-pro-zkousky-teoretickych-znalosti-ppl-lapl/" target="_blank" rel="noopener">ÚCL, verze 1.0 z 29. 12. 2020</a>. Tréninkové výsledky nejsou oficiálním výsledkem zkoušky.</footer>
+<script src="questions.js?v=alw-97"></script><script src="progress.js"></script><script src="law-materials.js?v=1"></script><script>
 'use strict';
 const Q=(window.PPL_QUESTIONS?.questions||[]).filter(q=>q.aircraft==='Spolecne'||q.aircraft==='Letoun'),byId=new Map(Q.map(q=>[q.id,q])),cats=[...new Set(Q.map(q=>q.category))],names={'Letove zasady':'Letové zásady','Lidska vykonnost':'Lidská výkonnost','Obecna znalost o letadle':'Obecné znalosti o letadle','Pravo':'Letecký zákon a postupy ATC','Provedeni a planovani letu':'Provedení a plánování letu','Provozni postupy':'Provozní postupy'};
 const mockPlan=[['Pravo',12,20],['Lidska vykonnost',12,20],['Meteorologie',12,20],['Komunikace',12,25],['Letove zasady',12,25],['Provozni postupy',12,25],['Provedeni a planovani letu',16,35],['Obecna znalost o letadle',16,35],['Navigace',16,35]];const mockMinutes=mockPlan.reduce((n,x)=>n+x[2],0);const isExam=s=>s.mode==='Zkouška'||s.mode==='Simulace zkoušky';function shuffle(items){let a=[...items];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -111,6 +128,13 @@ B('Resetovat celou přípravu',()=>showReset(true),buttons,'reset-action').disab
 }
 function pool(cat,mode){let l=latest();return Q.filter(q=>(cat==='all'||q.category===cat)&&(mode==='Chyby'?l.get(q.id)?.ok===false:mode==='Neviděné'?!l.has(q.id):mode==='Oblíbené'?favorite(q.id):true))}
 const airLaw=Q.filter(q=>q.category==='Pravo');
+let supplement=[],materials=null,accountVersion=0;
+function replaceSupplement(items){
+  for(const q of supplement)byId.delete(q.id);
+  Q.splice(Q.length-supplement.length,supplement.length,...items);
+  for(const q of items)byId.set(q.id,q);
+  supplement=items;
+}
 function startTest(qs,mode,category,mixAnswers,limit=null){
   const id=uuid();
   const optionOrder=mixAnswers?Object.fromEntries(qs.map(q=>[q.id,shuffle(q.options.map((_,i)=>i))])):{};
@@ -135,39 +159,124 @@ function tests(initial='all'){let p=card();E('h2','Nový test',p);E('small','Zvo
   },actions,'primary');
   const ordered=B('Projít podle ÚCL · 1–'+airLaw.length,()=>startTest(airLaw,'Učení','Pravo',false),actions);
   ordered.title='Všechny otázky i odpovědi v pořadí podle PDF, bez míchání a přednosti chyb.';
+  const last=supplement[supplement.length-1]?.sourceNumber;
+  const extra=B(last?'Doplňkové · 98–'+last:'Doplňkové',
+    ()=>startTest(supplement,'Učení','Pravo',false),actions);
+  const together=B(last?'Vše · 1–'+last:'Vše',
+    ()=>startTest([...airLaw,...supplement],'Učení','Pravo',false),actions);
   function update(){
     const mock=mode.value==='Simulace zkoušky',law=cat.value==='Pravo';
     cat.disabled=count.disabled=random.disabled=mock;
     smart.disabled=mock||mode.value==='Zkouška';
     if(law&&!random.checked)smart.checked=false;
     ordered.hidden=!law||mode.value!=='Učení';
+    extra.hidden=together.hidden=ordered.hidden||!supplement.length;
     info.textContent=mock?'120 otázek / '+mockMinutes+' minut · 9 předmětů (podle původní aplikace)':pool(cat.value,mode.value).length+' dostupných otázek';
   }
   cat.onchange=mode.onchange=random.onchange=update;
   update();
   p=card();E('h2','Rozpracované testy',p);let ss=sessions().filter(x=>!x.finished).sort((a,b)=>b.stamp-a.stamp);if(!ss.length)E('p','Žádný rozpracovaný test.',p,'muted');for(let s of ss)B(s.mode+' · '+Object.keys(s.answers).length+'/'+s.ids.length+' · '+new Date(s.start).toLocaleDateString('cs-CZ'),()=>openSession(s.id),p)}
 function openSession(id){notice.textContent='';active=id;screen='Otázka';render()}
-function image(q,p){if(!q.image)return;let im=E('img',null,p,'qimg');im.alt=q.imageCode||'Obrazová příloha otázky';let path=q.image.replace(/^\.\//,'');im.src=path;let remote=false;im.onerror=()=>{if(!remote){remote=true;im.src='https://pranda-sudo.github.io/PPL/'+path}else{im.hidden=true;let a=E('a','Otevřít originální obrázek '+(q.imageCode||''),p);a.href='https://pranda-sudo.github.io/PPL/'+path;a.target='_blank';a.rel='noopener'}};im.onclick=()=>window.open(im.src,'_blank','noopener')}
+function mapFigure(p){
+  const source=materials;
+  const figure=E('figure',null,p,'law-map');
+  E('figcaption','AL-001 · Studijní mapa pro tuto úlohu, nepoužívat k navigaci.',figure);
+  const open=B('Načítám mapu…',()=>showMap(im),figure,'map-preview');
+  open.disabled=true;
+  const im=new Image();
+  im.alt='Mapa AL-001 s vyznačenými místy';
+  function failed(){
+    if(!figure.isConnected||source!==materials)return;
+    open.remove();
+    const a=E('a','Otevřít mapu AL-001 v PDF ↗',figure);
+    a.href='https://kurzy.aeroweb.cz/prilohyObrazkyKTestum/32/Priloha_AL001.pdf?v=2';
+    a.target='_blank';
+    a.rel='noopener noreferrer';
+  }
+  im.onerror=failed;
+  im.onload=()=>{
+    if(!figure.isConnected||source!==materials)return;
+    open.replaceChildren(im);
+    E('span','Zvětšit mapu',open);
+    open.disabled=false;
+  };
+  source.map().then(url=>{
+    if(figure.isConnected&&source===materials)im.src=url;
+  }).catch(failed);
+}
+
+function showMap(im){
+  const viewer=E('dialog',null,document.body,'map-viewer');
+  viewer.setAttribute('aria-label','Mapa AL-001');
+  const controls=row(viewer,'map-controls');
+  const close=B('← Zpět',()=>viewer.close(),controls,'primary');
+  const less=B('−',()=>scale(width/1.6),controls);
+  less.setAttribute('aria-label','Oddálit mapu');
+  const more=B('+',()=>scale(width*1.6),controls);
+  more.setAttribute('aria-label','Přiblížit mapu');
+  B('Celá',()=>scale(0),controls);
+  const view=row(viewer,'map-scroll');
+  const full=im.cloneNode();
+  full.draggable=false;
+  view.append(full);
+  let width=0, drag;
+  function scale(target){
+    const w=view.clientWidth,h=view.clientHeight;
+    const fit=Math.min(w,h*im.naturalWidth/im.naturalHeight);
+    const x=width>w?(view.scrollLeft+w/2)/width:0.5;
+    const y=full.height>h?(view.scrollTop+h/2)/full.height:0.5;
+    width=Math.round(Math.max(fit,Math.min(im.naturalWidth*2,target)));
+    full.width=width;
+    less.disabled=width<=Math.round(fit);
+    more.disabled=width>=im.naturalWidth*2;
+    view.scrollTo(width*x-w/2,full.height*y-h/2);
+  }
+  view.onpointerdown=e=>{
+    if(e.pointerType!=='mouse'||e.button!==0)return;
+    drag=[e.clientX+view.scrollLeft,e.clientY+view.scrollTop];
+    view.setPointerCapture(e.pointerId);
+  };
+  view.onpointermove=e=>{if(drag)view.scrollTo(drag[0]-e.clientX,drag[1]-e.clientY)};
+  view.onlostpointercapture=()=>{drag=null};
+  viewer.onclose=()=>viewer.remove();
+  viewer.showModal();
+  close.focus();
+  scale(view.clientWidth*1.6);
+}
+
+function image(q,p){
+  if(q.map)return mapFigure(p);
+  if(q.sign){
+    const sign=E('img',null,p,'qimg');
+    sign.alt='Letištní značka u otázky '+q.sourceNumber;
+    sign.src=q.sign;
+    return;
+  }
+  if(!q.image)return;
+  let im=E('img',null,p,'qimg');im.alt=q.imageCode||'Obrazová příloha otázky';let path=q.image.replace(/^\.\//,'');im.src=path;let remote=false;im.onerror=()=>{if(!remote){remote=true;im.src='https://pranda-sudo.github.io/PPL/'+path}else{im.hidden=true;let a=E('a','Otevřít originální obrázek '+(q.imageCode||''),p);a.href='https://pranda-sudo.github.io/PPL/'+path;a.target='_blank';a.rel='noopener'}};im.onclick=()=>window.open(im.src,'_blank','noopener')}
+function lawLabel(q){return (q.supplement?'Doplňková':'ÚCL')+' · otázka '+q.sourceNumber}
 function questionHeading(q,parent,tag,position){
   const law=q.category==='Pravo';
   if(law){
     const ref=row(parent,'law-ref');
-    E('strong','ÚCL · otázka '+q.sourceNumber,ref);
-    E('small',q.sourceNumber===30?'str. 6–7':'str. '+q.page,ref);
+    E('strong',lawLabel(q),ref,q.supplement?'extra-ref':'');
+    if(!q.supplement)E('small',q.sourceNumber===30?'str. 6–7':'str. '+q.page,ref);
   }
   const prefix=!law&&position!==undefined?(position+1)+'. ':'';
   E(tag,prefix+q.question,parent,'question');
+  if(q.context)E('p',q.context,parent,'law-context');
 }
 function questionNumbers(s,p){
   const lawOnly=s.ids.every(id=>byId.get(id)?.category==='Pravo');
-  if(lawOnly)E('small','Čísla otázek podle ÚCL',p,'law-nav');
+  if(lawOnly)E('small',s.ids.some(id=>byId.get(id)?.supplement)?
+    'Čísla otázek · ÚCL 1–97 · doplňkové od 98':'Čísla otázek podle ÚCL',p,'law-nav');
   const nums=row(p,'numbers');
   s.ids.forEach((id,i)=>{
     const q=byId.get(id),law=q?.category==='Pravo';
-    const label=law?(lawOnly?'':'ÚCL ')+q.sourceNumber:String(i+1);
+    const label=law?(lawOnly?'':q.supplement?'Dop. ':'ÚCL ')+q.sourceNumber:String(i+1);
     const b=B(label,()=>goToQuestion(i),nums,i===s.i?'active':s.answers[i]?'chosen':'');
     if(law){
-      b.title='ÚCL · otázka '+q.sourceNumber;
+      b.title=lawLabel(q);
       if(i===s.i)b.setAttribute('aria-current','step');
     }
   });
@@ -182,7 +291,7 @@ function goToQuestion(i){
   if(byId.get(s.ids[i])?.category==='Pravo')A.scrollIntoView({block:'start'});
 }
 function result(){let s=records[active];if(!s)return goto('Historie');let p=card(),correct=Object.values(s.answers).filter(a=>a.ok).length;E('h2',s.partial?'Výsledek po resetu předmětu':'Výsledek testu',p);E('div',pct(correct,s.ids.length)+' %',p,'metric');E('p',correct+' správně / '+s.ids.length+' otázek · '+fmt(s.ended-s.start),p);if(s.mode==='Simulace zkoušky'){E('h3','Výsledky podle předmětů',p);for(let [cat] of mockPlan){let indices=s.ids.map((id,i)=>byId.get(id)?.category===cat?i:-1).filter(i=>i>=0),ok=indices.filter(i=>s.answers[i]?.ok).length;if(!indices.length)continue;E('p',(names[cat]||cat)+' · '+ok+'/'+indices.length+' · '+pct(ok,indices.length)+' %',p);bar(p,pct(ok,indices.length))}}B('Přehled',()=>goto('Přehled'),p,'primary');for(let [i,id] of s.ids.entries()){let q=byId.get(id);if(!q)continue;let a=s.answers[i],c=card();questionHeading(q,c,'h3',i);image(q,c);E('p','Tvoje odpověď: '+(a?q.options[a.index]:'Nezodpovězeno'),c,a?.ok?'':'warn');E('p','Správná odpověď: '+q.options[q.correctIndex],c);E('p',q.explanation||'',c,'question')}}
-function mistakes(){let l=latest(),p=card();E('h2','Chyby a oblíbené',p);let r=row(p);for(let mode of ['Chyby','Neviděné','Oblíbené'])B(mode+' ('+pool('all',mode).length+')',()=>{screen='Testy';render();let selects=A.querySelectorAll('select');selects[1].value=mode;selects[1].dispatchEvent(new Event('change'))},r);for(let q of Q.filter(q=>l.get(q.id)?.ok===false)){let c=card();E('small',names[q.category]||q.category,c);questionHeading(q,c,'h3');B('Procvičit otázku',()=>{let id=uuid();put(id,{id,kind:'session',mode:'Chyby',ids:[q.id],i:0,answers:{},start:Date.now(),finished:false});openSession(id)},c)}}
+function mistakes(){let l=latest(),p=card();E('h2','Chyby a oblíbené',p);let r=row(p);for(let mode of ['Chyby','Neviděné','Oblíbené'])B(mode+' ('+pool('all',mode).length+')',()=>{screen='Testy';render();let selects=A.querySelectorAll('select');selects[1].value=mode;selects[1].dispatchEvent(new Event('change'))},r);for(let q of Q.filter(q=>l.get(q.id)?.ok===false)){let c=card();E('small',names[q.category]||q.category,c);questionHeading(q,c,'h3');if(q.supplement)image(q,c);B('Procvičit otázku',()=>{let id=uuid();put(id,{id,kind:'session',mode:'Chyby',ids:[q.id],i:0,answers:{},start:Date.now(),finished:false});openSession(id)},c)}}
 function hist(){let p=card();E('h2','Historie testů',p);let h=history().reverse();if(!h.length)E('p','Zatím žádné dokončené testy.',p,'muted');for(let x of h){let c=row(p,'row spread panel');E('div',new Date(x.date).toLocaleString('cs-CZ')+' · '+x.mode+(x.partial?' · po resetu předmětu':''),c);E('strong',x.correct+'/'+x.total+' · '+pct(x.correct,x.total)+' %',c);E('small',fmt(x.duration||0),c);if(x.id&&records[x.id])B('Detail',()=>{active=x.id;screen='Výsledek';render()},c)}}
 const notice=document.getElementById('resetNotice');
 const dialog=document.getElementById('resetDialog');
@@ -315,15 +424,38 @@ async function sync(){
 document.getElementById('syncNow').onclick=()=>uid?sync():location.assign('../../');
 async function auth(){try{let mod=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.10/+esm');db=mod.createClient('https://ftcyirljbvioylrtmcrc.supabase.co','sb_publishable_O9vZmusMkpqzkc4LSMSCug_CR8wv8nt',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});async function switchUser(user){
   const id=user?.id||null;
-  if(ready&&id===uid)return;
+  if(id===uid&&(ready||id))return;
+  const version=++accountVersion;
+  ready=false;
   if(dialog.open)dialog.close();
+  document.querySelector('.map-viewer[open]')?.close();
+  materials?.close();
+  materials=null;
+  replaceSupplement([]);
   notice.textContent='';
-  uid=id;
-  scope=id||'guest';
-  load();
-  ready=true;
   active=null;
   screen='Přehled';
+  uid=id;
+  scope=id||'guest';
+  records={};
+  pending={};
+  A.replaceChildren();
+  nav.replaceChildren();
+  if(id){
+    status.textContent='Načítám otázky…';
+    try{
+      materials=LawMaterials.connect(db,id);
+      const items=await materials.questions();
+      if(version!==accountVersion)return;
+      replaceSupplement(items);
+    }catch(error){
+      if(version!==accountVersion)return;
+      notice.textContent='Doplňkové otázky se nepodařilo načíst. ';
+      B('Zkusit znovu',()=>location.reload(),notice);
+    }
+  }
+  load();
+  ready=true;
   if(id){
     const guest=read(prefix+'guest',{});
     // A guest reset must never reset a signed-in account.
@@ -342,6 +474,6 @@ async function auth(){try{let mod=await import('https://cdn.jsdelivr.net/npm/@su
     render();
   }
 }
-let {data}=await db.auth.getUser();await switchUser(data?.user);db.auth.onAuthStateChange((_e,s)=>setTimeout(()=>switchUser(s?.user),0));setInterval(sync,20000)}catch(e){ready=true;status.textContent='Lokální režim – cloud není dostupný.';render()}}
+let {data}=await db.auth.getUser();db.auth.onAuthStateChange((_e,s)=>setTimeout(()=>switchUser(s?.user),0));await switchUser(data?.user);setInterval(sync,20000)}catch(e){ready=true;status.textContent='Lokální režim – cloud není dostupný.';render()}}
 setInterval(()=>{let t=document.getElementById('timer'),s=records[active];if(t&&s&&!s.finished){if(s.limit&&Date.now()-s.start>=s.limit){put(active,{...s,finished:true,ended:s.start+s.limit});screen='Výsledek';render()}else t.textContent=s.mode+' · '+(s.limit?'Zbývá '+fmt(s.limit-(Date.now()-s.start)):fmt(Date.now()-s.start))}},1000);window.addEventListener('online',sync);window.addEventListener('focus',sync);render();auth();
 </script></body></html>

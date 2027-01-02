@@ -265,8 +265,10 @@ function renderStudyMenu(d,textbooks,tracks){
     const copy=make('div','',b);
     make('h3',title,copy);
     make('p',description,copy);
-    make('span',count,b).className='mp-choice-count';
+    const badge=make('span',count,b);
+    badge.className='mp-choice-count';
     make('span',label,b).className='mp-choice-bottom';
+    return badge;
   }
   const n=generalFlying.topics.length;
   const general=group('general',generalFlying.title,'mp-study-general mp-study-general-topics');
@@ -312,9 +314,20 @@ function renderStudyMenu(d,textbooks,tracks){
     });
   }
   for(const t of tracks)practiceChoice(t);
-  wideChoice(group('tests','Testy','mp-study-tests'),'✓','Testy PPL(A)',
-    'Originální testová databáze · letouny a komunikace','884 otázek',
+  const baseCount=884;
+  const examCount=wideChoice(group('tests','Testy','mp-study-tests'),'✓','Testy PPL(A)',
+    'Teoretické zkoušky · letouny a komunikace',baseCount+' otázek',
     'Otevřít testy →',()=>{location.href='study/ppl-tests/index.html'});
+  const cloud=window.MyPilotCloud,owner=cloud?.user?.id;
+  if(owner&&cloud.client){
+    // Avoid downloading the private questions or the map on the Study menu.
+    cloud.client.from('mypilot_ppl_materials').select('question_count')
+      .eq('user_id',owner).eq('material_key','law-supplement').maybeSingle()
+      .then(({data,error})=>{
+        if(!error&&data?.question_count>0&&examCount.isConnected&&window.MyPilotCloud?.user?.id===owner)
+          examCount.textContent=(baseCount+data.question_count)+' otázek';
+      }).catch(()=>{}); // The base bank is available even when offline.
+  }
   return populated=>{
     for(const track of populated){
       if(!counters.has(track.id))practiceChoice(track);
